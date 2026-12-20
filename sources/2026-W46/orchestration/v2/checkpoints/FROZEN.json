@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "from_state": "FROZEN",
+  "to_state": "RELEASED",
+  "checkpoints": [
+    "release"
+  ],
+  "recorded_at": "2026-12-20T16:20:40Z",
+  "implementation": {
+    "repository_commit_sha": "43f109e7a41268a5fda9e0760edcb07ed9d6e716",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "merge-verification",
+      "path": "sources/2026-W46/publication/v2/merge-verification-v2.json",
+      "sha256": "11de3af803ffd24bc4689d7c994556e2226c21a2c46233f5ae6afa1561d24124"
+    },
+    {
+      "name": "release-record",
+      "path": "sources/2026-W46/publication/v2/release-record-v2.json",
+      "sha256": "0ae4da57e2f25b847f865cbb6c9c235139cc462b1501f9c786119d9e09cd1b99"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "survey-production-v2-release.yml",
+      "evidence": "Exact pre-transition Production State, Production Profile, Core contract identity, implementation identity, and stage release artifacts were verified before release adoption.",
+      "result": {
+        "path": "sources/2026-W46/publication/v2/core-stage-contract-v2.json",
+        "sha256": "ba7604c73d0309543d8114854ead3ff218ae3781dc63d351690f8b1cf4da1348"
+      }
+    },
+    {
+      "check_id": "RELEASE_EXACT_BYTE_RECONCILIATION",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "survey-production-v2-release.yml",
+      "evidence": "Public issue-only Release identity, target and downloaded asset bytes were reconciled against the frozen Release Manifest before adoption.",
+      "result": {
+        "path": "sources/2026-W46/publication/v2/release-record-v2.json",
+        "sha256": "0ae4da57e2f25b847f865cbb6c9c235139cc462b1501f9c786119d9e09cd1b99"
+      }
+    }
+  ],
+  "summary": "Exact frozen publication bytes were released or reconciled idempotently, CORE_STAGE_CONTRACT was verified, and the immutable Release Record was validated."
+}
