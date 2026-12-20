@@ -250,6 +250,12 @@ def build_acceptance(
     _validate_graph(records)
     records_sorted = sorted(records, key=lambda value: value["discovery_id"])
     _validate_x_integration(x_manifest, records_sorted)
+    x_intake.validate_dailyx_binding_for_manifest(
+        repo_root,
+        cfg,
+        x_manifest,
+        {row["discovery_id"]: row for row in records_sorted},
+    )
     payload = {
         "schema_version": "2.0-rc1",
         "issue_id": issue_id,
@@ -291,6 +297,12 @@ def validate_acceptance(repo_root: Path, acceptance_path: Path) -> dict[str, Any
     _validate_graph(rebuilt)
     rebuilt_sorted = sorted(rebuilt, key=lambda value: value["discovery_id"])
     _validate_x_integration(x_manifest, rebuilt_sorted)
+    x_intake.validate_dailyx_binding_for_manifest(
+        repo_root,
+        cfg,
+        x_manifest,
+        {row["discovery_id"]: row for row in rebuilt_sorted},
+    )
     if payload["record_count"] != len(rebuilt_sorted) or payload["records"] != rebuilt_sorted:
         raise ValueError("accepted Discovery graph differs from current Discovery/Raw bytes")
     if payload["graph_sha256"] != _canonical_graph_sha(rebuilt_sorted):

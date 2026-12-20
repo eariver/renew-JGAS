@@ -25,6 +25,8 @@ SPECIAL_PROMPT = Path("config/prompts/grok/x-source-intake-special-v1.md")
 DEFAULT_RELATIVE_MANIFEST = Path("external/x/x-source-intake-v2.json")
 TASK_FILENAME = "grok-task.md"
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+DAILYX_PROVENANCE_REL = "external/x/dailyx/dailyx-source-provenance-v0.1.json"
+DAILYX_AUTHORITY_CLASS = "DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY"
 
 
 class XIntakeError(ValueError):
@@ -302,6 +304,123 @@ def build_manifest(
     return manifest_path
 
 
+def _dailyx_mode(payload: dict[str, Any]) -> bool:
+    return (
+        payload.get("research_profile") == "WEEKLY"
+        and payload.get("policy") == "REQUIRED_BY_PROFILE"
+        and payload.get("decision") == "NOT_REQUIRED"
+    )
+
+
+def validate_dailyx_provenance(
+    repo_root: Path,
+    profile: dict[str, Any],
+    *,
+    discovery_records_by_id: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    source_root = core.repo_local_path(repo_root, profile["paths"]["source_root"], "DailyX source_root")
+    path = source_root / DAILYX_PROVENANCE_REL
+    if path.is_symlink() or not path.is_file():
+        raise XIntakeError(f"Weekly X intake requires a Grok run or valid DailyX provenance: {_rel(repo_root, path)}")
+    payload = core.load_json(path)
+    if not isinstance(payload, dict) or payload.get("schema_version") != "0.1":
+        raise XIntakeError("DailyX provenance schema_version invalid")
+    if payload.get("issue_id") != profile["issue_id"]:
+        raise XIntakeError("DailyX provenance issue_id mismatch")
+    if payload.get("status") != "COMPLETE_IMPORT":
+        raise XIntakeError("DailyX provenance is not complete")
+    if payload.get("authority_class") != DAILYX_AUTHORITY_CLASS:
+        raise XIntakeError("DailyX authority_class must be DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY")
+    temporal = profile["research_scope"]["temporal_policy"]
+    window = payload.get("canonical_window")
+    if not isinstance(window, dict):
+        raise XIntakeError("DailyX canonical_window missing")
+    for key, profile_key in (("start", "window_start"), ("end", "window_end")):
+        try:
+            same = core.parse_instant(str(window.get(key))) == core.parse_instant(str(temporal[profile_key]))
+        except ValueError as exc:
+            raise XIntakeError(f"DailyX canonical_window.{key} invalid") from exc
+        if not same:
+            raise XIntakeError(f"DailyX canonical_window.{key} differs from Production Profile window")
+    if window.get("timezone") != temporal.get("timezone"):
+        raise XIntakeError("DailyX canonical_window timezone differs from Production Profile")
+    files = payload.get("files")
+    if not isinstance(files, list) or not files:
+        raise XIntakeError("DailyX provenance requires a non-empty files array")
+    raw_root = (source_root / "external/x/dailyx/raw").resolve()
+    seen_paths: set[str] = set()
+    seen_names: set[str] = set()
+    for row in files:
+        if not isinstance(row, dict):
+            raise XIntakeError("DailyX provenance file row must be an object")
+        name = row.get("source_filename")
+        raw_rel = row.get("repository_raw_path")
+        sha = row.get("sha256")
+        byte_count = row.get("byte_count")
+        discovery_ids = row.get("discovery_ids")
+        if not isinstance(name, str) or not name or "/" in name or "\\" in name or name in seen_names:
+            raise XIntakeError("DailyX provenance source_filename invalid or duplicate")
+        seen_names.add(name)
+        if not isinstance(raw_rel, str) or raw_rel in seen_paths:
+            raise XIntakeError("DailyX provenance repository_raw_path invalid or duplicate")
+        raw_path = core.repo_local_path(repo_root, raw_rel, "DailyX raw")
+        try:
+            raw_path.resolve().relative_to(raw_root)
+        except ValueError as exc:
+            raise XIntakeError(f"DailyX raw path outside canonical raw root: {raw_rel}") from exc
+        if raw_path.is_symlink() or not raw_path.is_file():
+            raise XIntakeError(f"DailyX raw missing or unsafe: {raw_rel}")
+        if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{64}", sha) is None or core.sha256_file(raw_path) != sha:
+            raise XIntakeError(f"DailyX raw SHA drift: {raw_rel}")
+        if not isinstance(byte_count, int) or isinstance(byte_count, bool) or byte_count < 0 or raw_path.stat().st_size != byte_count:
+            raise XIntakeError(f"DailyX raw byte_count drift: {raw_rel}")
+        if not isinstance(discovery_ids, list) or any(not isinstance(item, str) or not item.strip() for item in discovery_ids) or len(discovery_ids) != len(set(discovery_ids)):
+            raise XIntakeError(f"DailyX provenance discovery_ids invalid: {name}")
+        seen_paths.add(raw_rel)
+    if discovery_records_by_id is not None:
+        for row in files:
+            for discovery_id in row["discovery_ids"]:
+                record = discovery_records_by_id.get(discovery_id)
+                if record is None:
+                    raise XIntakeError(f"DailyX provenance references unknown Discovery: {discovery_id}")
+                raw_paths = {ref["path"] for ref in record.get("raw_refs", []) if isinstance(ref, dict) and "path" in ref}
+                if row["repository_raw_path"] not in raw_paths:
+                    raise XIntakeError(
+                        f"Discovery {discovery_id} does not bind the DailyX Raw bytes for {row['source_filename']}"
+                    )
+        for discovery_id, record in discovery_records_by_id.items():
+            for ref in record.get("raw_refs", []):
+                rel = ref.get("path") if isinstance(ref, dict) else None
+                if not isinstance(rel, str):
+                    continue
+                try:
+                    raw_path = core.repo_local_path(repo_root, rel, "Discovery raw")
+                    raw_path.resolve().relative_to(raw_root)
+                except ValueError:
+                    continue
+                if rel not in seen_paths:
+                    raise XIntakeError(
+                        f"Discovery {discovery_id} references DailyX Raw not listed in provenance: {rel}"
+                    )
+    return payload
+
+
+def validate_dailyx_binding_for_manifest(
+    repo_root: Path,
+    cfg: dict[str, Any],
+    manifest: dict[str, Any],
+    records_by_id: dict[str, dict[str, Any]],
+) -> None:
+    if not _dailyx_mode(manifest):
+        return
+    profile_ref = manifest["production_profile"]
+    profile_path = core.repo_local_path(repo_root, profile_ref["path"], "X intake Production Profile")
+    if profile_path.is_symlink() or not profile_path.is_file() or core.sha256_file(profile_path) != profile_ref["sha256"]:
+        raise XIntakeError("X intake Production Profile authority drift")
+    _, profile = _profile(repo_root, cfg, profile_path)
+    validate_dailyx_provenance(repo_root, profile, discovery_records_by_id=records_by_id)
+
+
 def _validate_raw_ref(repo_root: Path, result: dict[str, Any], run_id: str) -> Path:
     raw = result["raw"]
     path = core.repo_local_path(repo_root, raw["path"], f"X Source Intake Raw {run_id}")
@@ -328,7 +447,9 @@ def _validate_manifest_basis(
     if payload["policy"] != policy:
         raise XIntakeError("X intake policy differs from current Profile contract")
     if policy == "REQUIRED_BY_PROFILE" and payload["decision"] != "REQUIRED":
-        raise XIntakeError("Profile-required X intake was marked NOT_REQUIRED")
+        if not _dailyx_mode(payload):
+            raise XIntakeError("Profile-required X intake was marked NOT_REQUIRED")
+        validate_dailyx_provenance(repo_root, profile)
     xcfg = _external_cfg(cfg)
     expected_drive = {
         "provider": "GOOGLE_DRIVE",
@@ -352,7 +473,7 @@ def validate_manifest(
     payload = schema_gate.load_and_validate_json(
         manifest_path, repo_root / MANIFEST_SCHEMA, label="X Source Intake manifest"
     )
-    _validate_manifest_basis(repo_root, cfg, payload)
+    profile_path, profile = _validate_manifest_basis(repo_root, cfg, payload)
     if require_complete and payload["status"] != "COMPLETE":
         raise XIntakeError("X Source Intake is not complete")
     accepted_by_id: dict[str, dict[str, Any]] | None = None
@@ -363,6 +484,8 @@ def validate_manifest(
         if accepted["issue_id"] != payload["issue_id"]:
             raise XIntakeError("X intake/Discovery issue identity mismatch")
         accepted_by_id = {row["discovery_id"]: row for row in accepted["records"]}
+    if _dailyx_mode(payload):
+        validate_dailyx_provenance(repo_root, profile, discovery_records_by_id=accepted_by_id)
     for run in payload["runs"]:
         task_ref = run["task"]
         task_path = core.repo_local_path(repo_root, task_ref["path"], f"X intake task {run['run_id']}")
