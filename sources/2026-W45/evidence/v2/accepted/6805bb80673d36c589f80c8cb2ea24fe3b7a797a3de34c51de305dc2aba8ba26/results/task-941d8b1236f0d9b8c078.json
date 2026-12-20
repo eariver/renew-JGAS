@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+  "basis": {
+    "task_sha256": "05833dbcc7f5a469941a4422cf930a3dbfc9a0ba7cff1ec444ce5310e6a86f15",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "ml-intern-slack-bot",
+      "canonical_name": "ML Intern Slack bot",
+      "entity_type": "AGENT",
+      "organization": "Hugging Face",
+      "canonical_url": "https://huggingface.co/docs/chat-ui/ml-intern/slack-bot"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ml-intern-slack-bot",
+    "artifact_type": "AGENT",
+    "canonical_name": "ML Intern Slack bot",
+    "canonical_url": "https://huggingface.co/docs/chat-ui/ml-intern/slack-bot"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-05",
+        "subject_id": "ml-intern-slack-bot",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/docs/chat-ui/ml-intern/slack-bot",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Hugging Face open-source ML Intern Slack bot",
+      "published_at": "2026-11-05",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face's Chat UI documentation describes ML Intern as an agent usable from Slack by mention or direct message, running the same agent as HuggingChat with each thread as a session tied to the user's Hugging Face account.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face documentation."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The documentation says sessions read up to 200 thread messages and up to 10 attached files per request, start with a $0 compute budget requiring approval before Jobs or sandboxes, support bring-your-own MCP servers, and restrict steering/approval to the session owner while other channel members can read replies.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face documentation security and billing sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX observed Hugging Face's official X announcement on November 5-6 JST describing the open-source ML Intern Slack bot for model evaluation, dataset building, and fine-tuning.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-06 observation of official X post."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The docs page has no explicit publication date; the November 5, 2026 date is supported by DailyX observation of the official announcement.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The documentation describes intended behavior and limits; no independent security or reliability audit is in captured bytes.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The official X post was not directly captured; only DailyX recorded it.",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ML Intern Slack bot documentation, session/compute/MCP behavior, and stated responsibility boundaries.",
+        "status": "VERIFIED",
+        "finding": "The primary Hugging Face docs confirm the Slack bot, session isolation, message/file limits, $0 initial compute budget, MCP support, and owner-only controls.",
+        "subject_ids": [
+          "ml-intern-slack-bot"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

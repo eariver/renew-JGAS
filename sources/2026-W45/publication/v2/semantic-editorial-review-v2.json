@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W45/production-profile.json",
+    "sha256": "57f496358c48384ea2df9026665333eabe52b92f23c26c3e1230149182a8ab2a"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W45/publication/v2/reader-manuscript-v2.json",
+    "sha256": "ef8ee8e607b6ac247732b555163b87cbf65011b86f61c4c6e8bc7a0f6c7edc51"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W45/main.tex",
+    "sha256": "02f45db5954391103099e46ef366884a324bef314d2dc24ec6e1ffd9ee3a4f21",
+    "byte_count": 50089
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W45/main.pdf",
+    "sha256": "d0b671034776bae3b5b00067fdb0e9e4afaef8a15e005355373e66ee76f69875",
+    "byte_count": 339860
+  },
+  "page_count": 13,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All five approved Architecture sections are present in order and cover all ten must-cover requirements: section 1 covers GPT-6 Cyber, Anthropic automated misalignment, FlashProve, RSI safety, and robots.txt with vendor/author claim separation and pre-window boundaries; section 2 covers Kimi K3.1 Pro and Tencent Hy4 open weights with Mistral ML4 report context and model-card/license/benchmark separation; section 3 covers vLLM v0.33.0, SGLang v0.5.23, FlashInfer v0.7.3, and abstract-level AdaOffload with project PR benchmark separation; section 4 covers Gemini Omni 1.2 Flash, OpenAI Images 2.6, Gemini API migration, and pre-window Gemini app editing with vendor-reported limits; section 5 covers OpenAI physical-world engineering, Weight-Space Programming, Parametric CAD Bench v3, ML Intern, and Kimi Code CLI with evidence-accuracy differences retained.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 28-41 (P1 frontier cyber defense and safety verification)",
+        "main.tex:section 2 lines 42-53 (P2 open-weight frontier)",
+        "main.tex:section 3 lines 54-66 (P3 inference and serving stack)",
+        "main.tex:section 4 lines 67-79 (P4 multimodal generation and platform migration)",
+        "main.tex:section 5 lines 80-93 (P5 engineering and research agents)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 21 complete public @online entries with title, author, URL, and urldate fields. All 21 citation keys defined in the bibliography are cited by the 31 citation commands in main.tex with no missing or extra keys, and the rendered PDF page 13 lists all 21 numbered entries without internal provenance or materiality tags.",
+      "evidence_locations": [
+        "references.bib:entries 1-21",
+        "main.tex:lines 31, 33-38, 45, 47-50, 57, 59-63, 70, 72-76, 83, 85-90 (all citation commands)",
+        "main.pdf:page 13 (rendered References / Source Notes with 21 numbered entries)"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all five body sections and before references. It contains four substantive paragraphs that look across the whole issue: paragraph 1 synthesizes the weekly developments across all five themes, paragraph 2 preserves the exact approved profile synthesis current_interpretation paragraph character-for-character, paragraph 3 sets practical evaluation criteria and pre-window/verification limits, and paragraph 4 closes with a forward-looking boundary statement.",
+      "evidence_locations": [
+        "main.tex:section 6 lines 96-102",
+        "main.tex:line 100 (exact approved current_interpretation paragraph)",
+        "main.pdf:page 12 (one-column closing summary)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, and 13-page PDF against the reviewed reader surface. Citing, TeX escaping, section ordering, claim-boundary boxes, and closing summary remain semantically consistent with no dropped blocks, truncated claims, or newly introduced internal terminology; projected boundary items read as substantive limitations without raw verification imperatives. Final main.log has no undefined-reference, citation, biblatex-rerun, overfull/underfull box, or missing-character warnings.",
+      "evidence_locations": [
+        "main.tex:lines 1-106 (full rendered source)",
+        "main.pdf:pages 1-13 (full rendered PDF text)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W45/publication/v2/tex-build-logs/r1/04-lualatex.log (final build log)"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all five section claim-boundary boxes preserve source-type, date, and verification limits in reader-facing prose. The scope notes distinguish primary documents from DailyX community observations and state pre-window context treatment; no internal production metadata or workflow identifiers appear in the publication text.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 17-25 (scope and source boundary)",
+        "main.tex:lines 39-41 (P1 claim boundary)",
+        "main.tex:lines 51-53 (P2 claim boundary)",
+        "main.tex:lines 64-66 (P3 claim boundary)",
+        "main.tex:lines 77-79 (P4 claim boundary)",
+        "main.tex:lines 91-93 (P5 claim boundary)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states its source-specific limits: OpenAI/Anthropic/author-reported GPT-6 Cyber, misalignment, and FlashProve figures with restricted availability and prototype limits; model-card/vendor benchmarks, Tencent HTTP 567 capture failure, and license-audit limits for open weights; project-reported PR benchmarks, vLLM tag/name mismatch, and abstract-only AdaOffload for serving; Google/OpenAI reported multimodal claims, Gemini API date-section restriction, and pre-window Gemini app boundary; OpenAI internal results, non-peer-reviewed research blog, abstract-only CAD benchmark, documentation-only ML Intern behavior, and vendor-reported Kimi Code remote-execution limits. Held-back items are not promoted anywhere in the source or PDF.",
+      "evidence_locations": [
+        "main.tex:lines 33-38 (P1 vendor/author claims and boundary notes)",
+        "main.tex:lines 47-50 (P2 model-card, license, and report limits)",
+        "main.tex:lines 59-63 (P3 PR benchmark, AdamOffload, and hardware limits)",
+        "main.tex:lines 72-76 (P4 vendor claims, date restriction, and pre-window boundary)",
+        "main.tex:lines 85-90 (P5 internal results, blog experiment, abstract, docs, and vendor limits)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The article explicitly disposes the W44 carry-over on Kimi K3.1 Pro by reporting the 2026-11-04 open-weights release as the promised follow-up and stating the date-corroboration limits. Mistral Large 4 is bounded as a 2026-11-02 technical report following the 2026-10-29 W44 weight release rather than a new in-window launch. No held-back W44 item is promoted or reintroduced into the W45 reader surface, and the closing summary does not promise unverified follow-up work.",
+      "evidence_locations": [
+        "main.tex:line 47 (Kimi K3.1 Pro open-weights carry-over tracking and date basis)",
+        "main.tex:line 49 (Mistral ML4 W44 weight-release boundary)",
+        "main.tex:line 50 (open-weight date/license evaluation boundary)",
+        "main.tex:line 52 (P2 claim boundary on carry-over and W44 boundary)",
+        "main.tex:line 101 (closing practical boundary statement)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: the frontmatter notes explicitly distinguish DailyX community observations from primary sources, section 1 records the DailyX observation date for the Anthropic research and DailyX-only multi-vendor robots.txt discussion, section 2 records DailyX observation of open-weight release discussion, section 4 records the DailyX post observing Gemini app editing, and section 5 records DailyX observation of the ML Intern announcement without treating it as verified technical evidence.",
+      "evidence_locations": [
+        "main.tex:lines 21-24 (DailyX community observations distinguished in scope notes)",
+        "main.tex:lines 34, 37 (Anthropic observation date and robots.txt DailyX discussion)",
+        "main.tex:lines 47-49 (Kimi, Tencent, and Mistral DailyX observation basis)",
+        "main.tex:line 75 (Gemini app DailyX observation)",
+        "main.tex:line 88 (ML Intern DailyX observation)",
+        "main.tex:line 92 (P5 boundary community-signal limit)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge items have one reader-facing home each and are not duplicated as a separate late-breaking section: the robots.txt learning opt-out appears once in section 1 as pre-window boundary context, the Mistral ML4 technical report appears once in section 2 as a W44 weight-release boundary context, and the Gemini app document/PDF editing announcement appears once in section 4 as a pre-window boundary context with in-window discussion.",
+      "evidence_locations": [
+        "main.tex:line 37 and line 40 (robots.txt single section-1 context home and boundary)",
+        "main.tex:line 49 and line 52 (Mistral ML4 single section-2 context home and boundary)",
+        "main.tex:line 75 and line 78 (Gemini app editing single section-4 context home and boundary)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created and forward-looking constraints are not serialized as internal queue management. Items with unresolved future availability, timing, or testing status (robots.txt future implementation target, Kimi K3.1 Pro date corroboration, Mistral ML4 boundary context, and untested Gemini app editing parity) are stated as reader-facing status and limitation context inside their thematic sections.",
+      "evidence_locations": [
+        "main.tex:line 37 (robots.txt future implementation target stated as reader-facing status)",
+        "main.tex:line 47 (Kimi K3.1 Pro release-date corroboration and limits)",
+        "main.tex:line 49 (Mistral ML4 boundary context)",
+        "main.tex:line 75 (Gemini app editing untested parity and pre-window boundary)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why this week matters across all five themes, and every section deck ties its items to the current window or explicit boundary context: frontier cyber/safety verification, open-weight frontier models, inference and serving stack releases, multimodal generation and API migration, and engineering/research agents.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 31 (section 1 deck)",
+        "main.tex:line 45 (section 2 deck)",
+        "main.tex:line 57 (section 3 deck)",
+        "main.tex:line 70 (section 4 deck)",
+        "main.tex:line 83 (section 5 deck)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-20T11:37:50Z",
+  "review_sha256": "c9e943689fe051c716b86dcf7c94278af0642ece62fdefd178cd600cbabaf613"
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:1176a27e62c64dc2",
+  "basis": {
+    "task_sha256": "c311a4a77deb5194373dba66147d19e0a966866ace36a60188fe3f8296751285",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "tencent-hy4",
+      "canonical_name": "Tencent Hy4",
+      "entity_type": "MODEL",
+      "organization": "Tencent",
+      "canonical_url": "https://huggingface.co/tencent/Hy4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tencent-hy4",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Tencent Hy4",
+    "canonical_url": "https://huggingface.co/tencent/Hy4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-04",
+        "subject_id": "tencent-hy4",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/tencent/Hy4",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Tencent Hy4 open-weight multimodal MoE",
+      "published_at": "2026-11-04",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Hugging Face model card describes Hy4 as a 770B-total mixture-of-experts language backbone with 49B text plus 1.23B vision activated parameters per token, 1M context, 78 layers, 256 routed experts and 1 shared expert, and a 3.3B DFly2 speculative draft head.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face model card model summary."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model card says Hy4 adds native vision and CLI/GUI computer-use capabilities with training on tools such as Blender and CAD, and that Tencent open-sourced Hy4, Hy4-FP8, and the pretrained Hy4 base weights on Hugging Face, ModelScope, and AtomGit under the Tencent Hy License.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Model card capabilities and news/license sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX observed Tencent's November 4, 2026 announcement describing Hy4 as a 770-parameter-class model with vision, computer use, and planned open weights; community discussion noted the weights release.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-05 observation."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The Hugging Face model card does not print an explicit publication timestamp; the November 4, 2026 release date is supported by DailyX and Tencent release coverage.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Vendor benchmark and safety claims are not independently reproduced in captured bytes; the Tencent corporate press page and system-card PDF returned HTTP 567 to direct capture, so primary verification relies on the Hugging Face model card.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The Tencent Hy License terms were not fully audited.",
+      "subject_id": "tencent-hy4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Tencent Hy4 model-card identity, architecture/parameter claims, open-weight availability, and stated safety/license context.",
+        "status": "VERIFIED",
+        "finding": "The captured Hugging Face model card confirms the 770B/49B architecture, vision and computer-use positioning, 1M context, speculative drafter, open-weight availability, and license identifier.",
+        "subject_ids": [
+          "tencent-hy4"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

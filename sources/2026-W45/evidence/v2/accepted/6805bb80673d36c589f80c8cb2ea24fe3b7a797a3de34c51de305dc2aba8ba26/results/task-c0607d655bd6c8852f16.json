@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:695d438dc89d6040",
+  "basis": {
+    "task_sha256": "bfeeabf9daaee9013b3dd7ddfd7c96303f720d3e4f58a5a62c8ed5ecfcc1d8b2",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "tensorrt-llm-v1.4.0rc3",
+      "canonical_name": "NVIDIA TensorRT-LLM v1.4.0rc3",
+      "entity_type": "FRAMEWORK",
+      "organization": "NVIDIA",
+      "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc3"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tensorrt-llm-v1.4.0rc3",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "NVIDIA TensorRT-LLM v1.4.0rc3",
+    "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc3"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-06T21:38:32Z",
+        "subject_id": "tensorrt-llm-v1.4.0rc3",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc3",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc3 release",
+      "published_at": "2026-11-06T21:38:32Z",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA published prerelease v1.4.0rc3 on November 6, 2026, adding model support including Muse Spark Open, LTX-2.3 text-to-video, GLM-5.2 NVFP4 targets for GB300/SM103, MiniMax-M3 NVFP4, MiniMax-M3.1-Flash DSpark serving, and Kimi K3 NVFP4 KV caching.",
+      "subject_id": "tensorrt-llm-v1.4.0rc3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release notes."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes list breaking API changes (removing unused LlmRequest fields and obsolete TensorRT-backend compatibility surfaces; defaulting to eight serving frontends) and known issues including incorrect output for DSA models with NVFP4 KV cache and potential hangs for Kimi K3 DSpark with MegaMoE/CUDA graphs on GB300 warmup.",
+      "subject_id": "tensorrt-llm-v1.4.0rc3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release notes known issues and API sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The release is a prerelease candidate and was published late on the window's final day; it is not a stable release.",
+      "subject_id": "tensorrt-llm-v1.4.0rc3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Features and known issues are project-reported; no independent test or performance validation is in captured bytes.",
+      "subject_id": "tensorrt-llm-v1.4.0rc3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify TensorRT-LLM v1.4.0rc3 release metadata, model-support additions, breaking API notes, and known issues.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms the upcoming prerelease timestamp, model-support additions, breaking API notes, and listed known issues.",
+        "subject_ids": [
+          "tensorrt-llm-v1.4.0rc3"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

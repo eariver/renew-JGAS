@@ -1,0 +1,566 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P3-inference-serving-stack",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "b36ed8621c82c9f4452d97963001bc0631c9aac3cec8ab7fa2c90c6177d4a545",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w45-drafting-synthesis-authoring-20261220",
+    "generated_at": "2026-12-20T11:25:36Z",
+    "run_reference": "w45-drafting-synthesis-authoring-20261220"
+  },
+  "headline": "推論・サービング基盤はvLLM、SGLang、FlashInferが更新",
+  "deck": "vLLM v0.33.0とSGLang v0.5.23の2026年11月2日リリース、FlashInfer v0.7.3の11月4日更新、そしてAdaOffloadの研究が推論基盤の変化を並べた。",
+  "deck_attribution_mode": "ATTRIBUTED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p3-heading",
+      "block_type": "HEADING",
+      "text": "推論・サービング基盤はvLLM、SGLang、FlashInferが更新",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p3-vllm",
+      "block_type": "PARAGRAPH",
+      "text": "vLLM プロジェクトは2026年11月2日、タグ v0.33.0rc3 でリリース名 v0.33.0 を公開した。927コミット、389コントリビューターによる更新で、PyTorch 2.14.0 へ移行し、CUDA 12.9 の wheel とイメージを廃止して CUDA 13.0 を採用した。リリースノートには、Reflection Beam-1.0（501B MoE、23B活性）、Muse Spark Open、Step-5 Preview などの新モデル対応と、ブロック拡散ドラフター向け XPress リファイナーやオプトインの FLy 損失付き検証ポリシーといった投機的デコーディングの変更が並ぶ。性能面では、GB300 上の DeepSeek-V4.1-Flash と DSpark が PR ベンチマークで出力毎秒1,373トークンから3,390トークンへ伸び、TP8/TP16 の GB300 で Kimi-K3 のデコードが1.5〜2倍高速になったと報告されている。ただしリリースタグは v0.33.0rc3 で名称 v0.33.0 と一致せず、安定性は取得バイトで確立していない。性能値もプロジェクト報告の PR ベンチマークで独立再現はない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-sglang",
+      "block_type": "PARAGRAPH",
+      "text": "SGLang プロジェクトは2026年11月2日、v0.5.23 を公開した。257コントリビューターから1,007件の PR を取り込み、Muse Spark Open、MiniMax-M3.1-Flash、HY-Nomas、拡散モデルなどのモデル対応を追加した。リリースノートは、DeepSeek-V4.1 が負荷下で prefill スループットを最大1.5倍に高め、GB300 上の32K〜64Kプロンプトで初回トークン遅延を約28%下げると主張する。オプトインの NVIDIA megakernel と AMD monokernel プラグインは、GB300 で単一ユーザーのデコードを最大44%、MI350X で75%高速化し、Paged Experts は CPU オフロード比で最大30倍高速だとされる。ただし性能値はプロジェクト報告の PR ベンチマークで独立再現はなく、ハードウェア依存の利得は構成とワークロードに左右され、その PR 詳細は監査されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-flashinfer",
+      "block_type": "PARAGRAPH",
+      "text": "FlashInfer は2026年11月4日、v0.7.3 を公開した。リリースのハイライトには、Rubin 上の MTP と NVFP4 MLA デコード、Blackwell 上の高速なエキスパート並列 MoE デコード、Hopper 上の MXFP4/NVFP4 エキスパート、ハイブリッド Gated DeltaNet のプレフィックスキャッシュ向けページド再帰状態、DeepSeek Sparse Attention 向けトークンスパースデコード、低遅延の小バッチ MoELayer パスが含まれる。さらに、FP8 吸収 MLA のマルチトークン予測デコード向け BatchMLAPagedAttentionWrapper の cute-dsl-rubin-mtp バックエンドと、Kimi K3 および DeepSeek-V3 のジオメトリで NVFP4 ページド潜在キャッシュから密な MLA をデコードする実験的 CAKE バックエンドが説明されている。ただし機能と高速化の主張はプロジェクト報告で独立再現はなく、Rubin、Blackwell、Hopper にまたがるハードウェア対応のユーザー水準の安定性や回帰の詳細は監査されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-adaoffload",
+      "block_type": "PARAGRAPH",
+      "text": "研究面の補助線として、arXiv 2611.10219 が MoE 推論向けのマルチ GPU ハイブリッド・エキスパートオフロード基盤 AdaOffload を提示している。GPU-CPU の並列性と協調実行を decode と prefill の双方で共設計し、オンラインのワークロード観測を用いる。要旨は、L4、Pro6000、B200 の5プラットフォーム、異なる CPU/NUMA 構成、284Bから753Bの3つのフロンティア級オープンウェイトモデルでの評価で、最先端システム比1.9〜15.5倍のスループット高速化を報告している。ただし確認は arXiv の要旨レベルにとどまり、論文全文、ベースライン、ハードウェア構成、再現物は確認されていない。倍率は著者報告で独立再現もない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-note",
+      "block_type": "NOTE",
+      "text": "推論基盤の更新は、リリース名とタグの不一致、PR ベンチマーク依存、ハードウェア構成への依存という境界を持つ。vLLM の安定性未確立、SGLang と FlashInfer のプロジェクト報告値、AdaOffload の要旨レベル確認を分けて扱い、性能の改善幅を実運用の保証と同一視しないことが要点となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P3-inference-serving-stack-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: vLLM v0.33.0はリリースタグがv0.33.0rc3で名称と不一致、安定性は未確立。性能値はプロジェクトPRベンチで未独立再現。 / SGLang v0.5.23の性能値はプロジェクトPRベンチで未独立再現。ハードウェア依存の利得は構成・ワークロード未監査。 / FlashInfer v0.7.3の機能・高速化主張はプロジェクト報告で未独立再現。Rubin/Blackwell/Hopper構成の安定性・回帰詳細は未監査。 / AdaOffloadはarXiv要旨のみ確認で、完全論文・ベースライン・再現物は未検証。倍率は著者報告で未独立再現。 / The release tag is v0.33.0rc3 while the release name is v0.33.0; stability is not established by captured bytes. / Performance figures are project-reported PR benchmarks and not independently reproduced. / Performance numbers are project-reported PR benchmarks and are not independently reproduced in captured bytes. / Hardware-specific gains depend on configurations and workloads whose PR details were not audited. / Feature and speedup claims are project-reported and not independently reproduced in captured bytes. / Hardware support spans Rubin/Blackwell/Hopper configurations; user-level stability and regression details were not audited. / Abstract-level verification only; full paper, baselines, hardware configurations, and reproducibility artifacts were not inspected. / Speedup figures are author-reported and not independently reproduced in captured bytes.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0.33.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang-v0.5.23",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.3",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.10219",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance vLLM v0.33.0（v0.33.0rc3タグ）とSGLang v0.5.23の2026-11-02リリース、FlashInfer v0.7.3の2026-11-04更新を推論基盤の主要変化として整理する",
+      "block_ids": [
+        "p3-vllm",
+        "p3-sglang",
+        "p3-flashinfer",
+        "p3-adaoffload",
+        "p3-note",
+        "P3-inference-serving-stack-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance プロジェクト報告の性能値・PRベンチマークを独立再現と分離し、AdaOffloadはarXiv要旨レベルの研究文脈として明示する",
+      "block_ids": [
+        "p3-vllm",
+        "p3-sglang",
+        "p3-flashinfer",
+        "p3-adaoffload",
+        "p3-note",
+        "P3-inference-serving-stack-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "vLLM v0.33.0はリリースタグがv0.33.0rc3で名称と不一致、安定性は未確立。性能値はプロジェクトPRベンチで未独立再現。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "SGLang v0.5.23の性能値はプロジェクトPRベンチで未独立再現。ハードウェア依存の利得は構成・ワークロード未監査。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "FlashInfer v0.7.3の機能・高速化主張はプロジェクト報告で未独立再現。Rubin/Blackwell/Hopper構成の安定性・回帰詳細は未監査。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "AdaOffloadはarXiv要旨のみ確認で、完全論文・ベースライン・再現物は未検証。倍率は著者報告で未独立再現。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The release tag is v0.33.0rc3 while the release name is v0.33.0; stability is not established by captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance figures are project-reported PR benchmarks and not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance numbers are project-reported PR benchmarks and are not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hardware-specific gains depend on configurations and workloads whose PR details were not audited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Feature and speedup claims are project-reported and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hardware support spans Rubin/Blackwell/Hopper configurations; user-level stability and regression details were not audited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, baselines, hardware configurations, and reproducibility artifacts were not inspected.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Speedup figures are author-reported and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P3-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "推論・サービング基盤"
+  }
+}

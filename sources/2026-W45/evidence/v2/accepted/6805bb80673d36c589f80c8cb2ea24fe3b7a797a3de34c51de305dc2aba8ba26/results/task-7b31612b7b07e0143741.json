@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:48d0c6cce2abf705",
+  "basis": {
+    "task_sha256": "3a7d8259924ad2bdf10bd253f66c3197d47cf1798fef8e6927ec9a61c8aba21b",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashprove",
+      "canonical_name": "FlashProve",
+      "entity_type": "OTHER",
+      "organization": "Anthropic",
+      "canonical_url": "https://www.anthropic.com/research/provable-inference"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashprove",
+    "artifact_type": "OTHER",
+    "canonical_name": "FlashProve",
+    "canonical_url": "https://www.anthropic.com/research/provable-inference"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02",
+        "subject_id": "flashprove",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Anthropic FlashProve provable inference system",
+      "published_at": "2026-11-02",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published FlashProve on November 2, 2026 as an open-source prototype for provable inference using zkSNARKs, releasing code, Lean proofs, and documentation under Apache 2.0.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Anthropic research publication."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic reports that for Llama 4 Maverick (400B-parameter MoE, 4-bit weights), a single H100 generates proofs at about 110 tokens/second with a proof size of about 18.78 MB per 1,024-token request, roughly 70-95x the GPU time of vLLM, and a CPU verifier checks a proof in about 17 seconds on 24 threads.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Anthropic evaluation section; measurements are author-reported."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Anthropic explicitly limits the release: it is a research prototype, proves an integer model under greedy decoding, does not hide architecture, excludes side-channel attacks, supports contexts up to 1,024 tokens, and does not formally guarantee that fast executable code matches the Lean protocol.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Anthropic stated limitations."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Performance and verification timings are Anthropic-reported and not independently reproduced in captured bytes.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The captured page includes a later December 18, 2026 attribution update; W45 verification is limited to the November 2 publication and its stated results.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The system remains a research prototype with explicit cryptography, model-fidelity, context-length, and side-channel limits.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashProve publication, zkSNARK proof/verification figures, open-source artifacts, and stated limitations.",
+        "status": "VERIFIED",
+        "finding": "The primary Anthropic page confirms the November 2, 2026 FlashProve publication, the 400B MoE evaluation figures, Apache 2.0 open-source artifacts, and the stated technical limitations.",
+        "subject_ids": [
+          "flashprove"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
