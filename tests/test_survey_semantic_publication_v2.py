@@ -80,6 +80,23 @@ class WeeklySemanticPublicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 weekly._closing_summary(candidate)
 
+    def test_claim_boundary_strips_raw_verify_imperative(self):
+        text = (
+            "この節の読解上の境界: First limit. / "
+            "Verify Kimi K3.1 Pro timing: unresolved. / "
+            "Verify Nemotron timing: unresolved."
+        )
+        self.assertEqual(
+            weekly._reader_facing_claim_boundary(text),
+            "この節の読解上の境界: First limit. / "
+            "Kimi K3.1 Pro timing: unresolved. / "
+            "Nemotron timing: unresolved.",
+        )
+        self.assertEqual(
+            weekly._reader_facing_claim_boundary("通常の境界: そのまま。"),
+            "通常の境界: そのまま。",
+        )
+
     def test_bib_text_omits_internal_evidence_materiality(self):
         surface = {"bibliography": [{
             "discovery_id": "example001", "key": "w2026w34example001",
