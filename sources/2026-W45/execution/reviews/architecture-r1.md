@@ -17,7 +17,7 @@
   - `sources/2026-W45/candidate-selection-v2.json` — SHA-256 `5017bf5c8deb61af096c22e107b0578ef9df1bc2f55cb231b19a868b3ebd8a24`
   - `sources/2026-W45/orchestration/v2/interactive/selection-architecture-input.json` — SHA-256 `bbdbdbe4ad61acc46af6ad4af0ff0ef6a390b42c648188976dec0ea898d025dc`
   - `sources/2026-W45/orchestration/v2/interactive/selection-architecture-audit.json` — SHA-256 `c62af5cf3b7f0041453b5f4a712777700cadfe82a39604ec427b6a07901fe1d3`
-- Durable review surface: the exact pushed commit on `weekly/2026-W45-v2-work` whose tree contains these dossier, State, and Gate-input exact bytes (not a mutable branch name or uncommitted worktree). The presented commit SHA is recorded in the execution session and final handoff; no approval is inferred from this dossier or from deterministic readiness.
+- Durable review surface: the exact pushed commit on `weekly/2026-W45-v2-work` whose tree contains these dossier, State, and Gate-input exact bytes (not a mutable branch name or uncommitted worktree). The presented commit SHA is recorded in the final handoff; no approval is inferred from this dossier or from deterministic readiness.
 
 ## Human decision
 
