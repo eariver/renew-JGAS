@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:bbaab723ae6f21b9",
+  "discovery_ids": [
+    "w46-transformers-v5230"
+  ],
+  "source_records": [
+    {
+      "source_type": "github_release_api_response",
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W46-20261220T123126Z",
+      "observed_at": "2026-12-20T12:58:39Z",
+      "title": "Hugging Face Transformers v5.23.0 release",
+      "locator": "https://github.com/huggingface/transformers/releases/tag/v5.23.0",
+      "raw_paths": [
+        "sources/2026-W46/collectors/github-releases/runs/20261220T123126Z/raw/huggingface__transformers.json"
+      ],
+      "published_at": "2026-11-13T14:10:57Z",
+      "summary_text": "Transformers v5.23.0 adds model support including Inkling2, JEV decision heads/experimental decision pipeline, and LFM3, with breaking changes and fixes; it also includes continued Jinja sandbox hardening, rechecking W45's v5.22.2 HOLD.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "technical_evidence_accepted": false,
+        "issue_window": "[2026-11-06T18:00:00-05:00, 2026-11-13T18:00:00-05:00)",
+        "lane": "ml-framework-security",
+        "w45_followup": "W45 HOLD Transformers v5.22.2 Jinja sandbox hardening watchlist; v5.23.0 is the new W46 in-window signal"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Transformers v5.23.0 release metadata, new model support, and Jinja sandbox hardening; recheck W45 v5.22.2 HOLD status."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "decisions": [
+      {
+        "discovery_id": "w46-transformers-v5230",
+        "decision": "KEEP",
+        "scope_tags": [
+          "framework",
+          "open-source",
+          "models",
+          "security"
+        ]
+      }
+    ]
+  }
+}

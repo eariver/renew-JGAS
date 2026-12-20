@@ -1,0 +1,2155 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P5-safety-verification",
+  "basis": {
+    "production_profile_sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8",
+    "architecture_sha256": "eaf350473f5222fd2ce7678eb1aa602b01c3f39d2bb2a537f5c726e291f2c3eb",
+    "architecture_review_summary_sha256": "6371c22b9bb0c1e39d900781fd286e93b73e12ee8d4cfa68b5ac95f6e8666a00",
+    "architecture_approval_sha256": "7bdfa95404a0248dee1a03288fb8561f18e421b82faf848bfa400c1af1e9f723",
+    "candidate_matrix_sha256": "db7559bc3d616505e5b2fa4974d1e466f9ce954f0a92315d0f53166d36b55f68",
+    "candidate_selection_sha256": "68dbd59876dec6ab395819f21d37e96c5bbf0c320fab4b9fe271752fd9da165d",
+    "evidence_acceptance_sha256": "05ad2ab78783b93c772c985771f069f686b88f6f3773ddf0919659ae526336c5"
+  },
+  "package": {
+    "title": "安全性・検証・監査",
+    "purpose": "OpenAI Control Roomのエージェント研究ワークロード停止・監視システム、窓直前のDeepMind 1024-bit RSA暗号解析論文（AIエージェント支援と理論推定の区別）、METRのAnthropic AI R&D加速評価（高アクセス・不確実性/redaction限界）を主軸に、Anthropic安全性評価論、プロンプトインジェクション群、RL misalignment境界を補助文脈として、安全性・検証・監査の論点を年代境界と報告主体の区別を保って整理する。",
+    "drafting_order": 5,
+    "primary_candidate_ids": [
+      "candidate:2026-W46:77b55fe186fd4b56",
+      "candidate:2026-W46:523e16ab3c6f7a65",
+      "candidate:2026-W46:aa36ddb34e9eaef4"
+    ],
+    "supporting_candidate_ids": [
+      "candidate:2026-W46:b32694d903bdfb79",
+      "candidate:2026-W46:00f2bb612c24ad4b",
+      "candidate:2026-W46:745e8468115076c4"
+    ],
+    "must_cover_requirements": [
+      "weekly:current-relevance OpenAI Control Room（2026-11-09）と、窓直前のDeepMind 1024-bit RSA論文（PDF 2026-11-05、窓内議論2026-11-08）・METR Anthropic AI R&D加速評価（2026-11-05公開、窓内議論2026-11-09）を安全性・検証の主要論点として年代境界付きで整理する",
+      "weekly:technical-significance Control Roomの停止遅延・展開範囲、RSAの測定3.5倍と理論推定30倍/1,600倍の区別、METRの1.9倍推定・CI・redaction・高不確実性を報告主体と分離し、Anthropic安全性評価論・プロンプトインジェクション群・RL misalignment境界を補助文脈として扱う"
+    ],
+    "boundaries": [
+      "OpenAI Control Roomの実装詳細・35秒停止上限・安全性ケース/job_id統合・研究インフラ展開はOpenAI報告で、独立監査や障害モード試験なし。対象はOpenAI研究インフラで外部サービングスタックではない。",
+      "DeepMind 1024-bit RSA論文は2026-11-05 PDF・2026-11-06発表で窓開始前（pre-window境界）。PDFメタデータとDailyXの窓内議論（2026-11-08）に基づき、公式X発表自体は未取得。",
+      "RSAの3.5倍は1ベンチマークの実測再実行、30倍/1,600倍は暗号規模未実行の理論推定であり、2048-bit以上の実運用暗号を脅かさないと著者自身が明記。査読前working paperで独立暗号解析レビューなし。",
+      "METR評価は2026-11-05公開で窓開始前（pre-window境界）、窓内DailyX議論（2026-11-09）による文脈採用。Anthropicが主要根拠の大半をredactし、推定の不確実性は高く（1.3x-3xも驚かない）、PDFメタデータ作成日は2026-11-23（窓後）。",
+      "METRの評価範囲はAnthropicの明確なベンチマーク課題と内部データで、全R&Dや他ラボを対象としない。",
+      "Anthropic安全性評価論は方法論エッセイで独立採用・有効性の実証なし。プロンプトインジェクション群・RL misalignment境界はarXiv要旨のみで未独立再現。",
+      "Implementation details and the 35-second bound are OpenAI-reported; no independent audit or failure-mode testing is in captured bytes.",
+      "The system covers OpenAI research infrastructure, not the external model-serving stack, per the page.",
+      "The linked misalignment-monitoring systems and safety-case documents were not captured.",
+      "The working papers are author-reported and not peer-reviewed in captured bytes; independent cryptanalytic review was not captured.",
+      "The large 1,600x/30x claims are asymptotic or leading-order estimates and were not executed at 1024-bit scale; the measured 3.5x saving is implementation/execution on one benchmark instance.",
+      "The official X announcement itself was not captured; chronology relies on PDF metadata and DailyX.",
+      "Published November 5, 2026, before the W46 window; W46 inclusion is boundary relevance because DailyX observed in-window discussion on November 9 JST.",
+      "Anthropic redacted most key evidence; the public cannot independently audit the attribution to AI, and METR notes high uncertainty (e.g., 1.3x-3x would not surprise it).",
+      "The assessment covers well-specified benchmark tasks and internal Anthropic data, not all R&D or other labs.",
+      "The captured PDF metadata shows a later creation date (2026-11-23) while the page and report state publication date November 5, 2026.",
+      "The post is a methodology essay/recommendation set rather than an empirical study; no independent adoption or effectiveness evidence is in captured bytes.",
+      "Specific recommendations and examples were read from the captured page; linked system cards and references were not separately captured.",
+      "Abstract-level verification only; full paper, dataset, attacker design, and model list were not captured.",
+      "Results are author-reported and not independently reproduced in captured bytes.",
+      "Abstract-level verification only; full paper, environments, baselines, and evaluation code were not captured."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W46",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8",
+      "profile_completeness_sha256": "57db354bc4278672784a0c505183c695072a17c224d49d0e351a0d1bd812b79c",
+      "materiality_ledger_sha256": "0d21fce84685f5b3a476ca68533e1b3afb6ba0041c89a755539af406220a838a",
+      "evidence_acceptance_sha256": "05ad2ab78783b93c772c985771f069f686b88f6f3773ddf0919659ae526336c5",
+      "edition_views_acceptance_sha256": "fab3749827cd644742eb6f25254520a1791fa074b2956844e5ecf83619b66604"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W46:523e16ab3c6f7a65",
+        "evidence_task_id": "evidence:2026-W46:00077d4e2f9d00c7",
+        "discovery_ids": [
+          "w46-deepmind-rsa-1024"
+        ],
+        "evidence_sha256": "e43ef9113ab4b2ec3ecbb8959d5abea4ff175e97ee136622cc1d692cdbf72063",
+        "edition_view_sha256": "1f7407661350630fae2d0cd35a7be74bc30be541eb54d9310cbedbaffbdbf127",
+        "title": "DeepMind 1024-bit RSA cryptanalysis working papers",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 4,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The working papers are author-reported and not peer-reviewed in captured bytes; independent cryptanalytic review was not captured.",
+          "The large 1,600x/30x claims are asymptotic or leading-order estimates and were not executed at 1024-bit scale; the measured 3.5x saving is implementation/execution on one benchmark instance.",
+          "The official X announcement itself was not captured; chronology relies on PDF metadata and DailyX."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A concrete demonstration of human-supervised AI agents accelerating a cryptographic benchmark, with explicit 2048-bit security and theoretical-estimate limits, is material frontier-security context despite its immediately pre-window timing.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:aa36ddb34e9eaef4",
+        "evidence_task_id": "evidence:2026-W46:1297001410ca0f13",
+        "discovery_ids": [
+          "w46-metr-anthropic-rd-acceleration"
+        ],
+        "evidence_sha256": "404be417af0c760ac9bd01f14df66a689d40778f42c1423498a3e827d826d402",
+        "edition_view_sha256": "2e05e26dcfb3922ab32dce2ed6a685d0dfc1fafe00e5468e1685872f72d04a39",
+        "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 4,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Published November 5, 2026, before the W46 window; W46 inclusion is boundary relevance because DailyX observed in-window discussion on November 9 JST.",
+          "Anthropic redacted most key evidence; the public cannot independently audit the attribution to AI, and METR notes high uncertainty (e.g., 1.3x-3x would not surprise it).",
+          "The assessment covers well-specified benchmark tasks and internal Anthropic data, not all R&D or other labs.",
+          "The captured PDF metadata shows a later creation date (2026-11-23) while the page and report state publication date November 5, 2026."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An independent high-access evaluation quantifying AI-driven acceleration of frontier AI R&D, with unusually explicit uncertainty and redaction limits, is material safety/evidence context for W46.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:81e4f98e7c28a7d0",
+        "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+        "discovery_ids": [
+          "w46-arxiv-2611-18972-nvfp4-mla"
+        ],
+        "evidence_sha256": "715faa2ec3724f5e0c9571bcd0611b11d0fda8173c9ace8d8ef948f412594902",
+        "edition_view_sha256": "e9fab4c8893ae50e45fb5d0ac16419e817480acd9210e389b5835de698c0f928",
+        "title": "NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, kernels, and evaluation details were not captured.",
+          "All accuracy and speedup figures are author-reported and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "FP4 KV-cache and MLA attention co-design addresses dominant long-context serving costs and is relevant W46 inference-systems research context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:c457fa00696f0c14",
+        "evidence_task_id": "evidence:2026-W46:193ee48c79bb94a9",
+        "discovery_ids": [
+          "w46-openai-biobasicsbench"
+        ],
+        "evidence_sha256": "620ff1700ba9b354a1c8fde6e1b753053fd551b513e0b3ba581184640bca80af",
+        "edition_view_sha256": "8a3a429d54ffc122dcca54c01c8a4b7d431fc0452c5206c941920c1efe07a912",
+        "title": "BioBasicsBench",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Published about 23 hours before the W46 window start; W46 inclusion is boundary relevance from in-window discussion.",
+          "Task design, grading, and baselines are OpenAI/Ligo-reported; no independent benchmark reproduction is in captured bytes.",
+          "Only xhigh-setting results were summarized; other settings and raw evaluation artifacts were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "The benchmark provides a concrete evaluation of AI agents on routine wet-lab data interpretation, but its announcement predates the W46 window and is retained as boundary context.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:ca67a53eb77594f7",
+        "evidence_task_id": "evidence:2026-W46:1d6b4b33e21f8671",
+        "discovery_ids": [
+          "w46-anthropic-claude-meetings"
+        ],
+        "evidence_sha256": "a67843ee542a86ecc6dbe09cfa6a2b25ceca329d55419ad790a08621aabbc648",
+        "edition_view_sha256": "2080e20968932039da448e1204299ae309e9b6a873bb5ea1068455564007426f",
+        "title": "Claude Meetings",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Beta availability and features are Anthropic-reported and not independently tested.",
+          "Only Google Meet is supported at launch, and compliance-configuration exclusions are summarized without full data-handling detail.",
+          "No independent security audit or third-party privacy assessment is in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A meeting-participant agent that creates shared artifacts in real time is relevant agent/product context for W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:f1f8ab58ba990fdb",
+        "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+        "discovery_ids": [
+          "w46-arxiv-2611-11533-ostinato"
+        ],
+        "evidence_sha256": "71bfa22d601a0893213b5b3f5d82fcc7ea913311323eb883d3b6b2a9c78f5f42",
+        "edition_view_sha256": "dbbecab9141abb4dac010ab4c7d2ff230a6e22654c3abb85fe1a82c1ac0110b6",
+        "title": "Ostinato: Low-Latency CPU-GPU MoE Inference for Local Agents",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, code, and baselines were not inspected.",
+          "Speedup figures are author-reported and hardware-dependent; no independent reproduction is in captured bytes.",
+          "The Atom entry was updated 2026-11-25 after the W46 window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Local CPU-GPU MoE serving for agent tool-turn patterns is relevant W46 efficiency context for on-device/local agents.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:e487d2d26bcd2453",
+        "evidence_task_id": "evidence:2026-W46:33ce405527be4a53",
+        "discovery_ids": [
+          "w46-anthropic-claude-whiteboards-sheets-data"
+        ],
+        "evidence_sha256": "13d71e462e08ac994418e5c692fefc24dcfe561fc3634d244542817f3841e866",
+        "edition_view_sha256": "f05105c87b02bbb3267f2749aa0d8ecac912de2c08d7a8726d98d0d3ee82ea9f",
+        "title": "Claude Sheets, Whiteboards, Data, and interactive connectors",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Feature availability, beta scope, and rollout details vary by plan and region and were not independently tested.",
+          "The article is a product announcement; no independent evaluation of artifact quality or connector security is in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Expanded shared document/spreadsheet/whiteboard artifacts and embedded MCP connectors are relevant to the W46 agent-workspace/product lane, as context rather than a frontier technical release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:d5cc2f57ae08bf8e",
+        "evidence_task_id": "evidence:2026-W46:359a03082f29d18b",
+        "discovery_ids": [
+          "w46-google-gemini-4-carbon"
+        ],
+        "evidence_sha256": "4ca1fa4e13b083fac610adbd5ae9d823ebc0a0500db23ef8566690fd986adade",
+        "edition_view_sha256": "2ede8552de1a3cdf5f46571a81323c82aa848d4ace0dd07997c6d481cba52c00",
+        "title": "Gemini 4 Carbon",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark rankings, cost comparisons, and safety claims are Google-reported and not independently reproduced in captured bytes.",
+          "The captured blog page includes later November 30 pricing-change text; rollout terms may have changed after the W46 cutoff.",
+          "The linked model card and safety documentation were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A frontier Gemini 4 model becoming generally available with agentic/cyber capabilities and lower pricing is a central W46 release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:230d15f19883e71b",
+        "evidence_task_id": "evidence:2026-W46:3ef2fc3d8b608d56",
+        "discovery_ids": [
+          "w46-anthropic-fable-mythos-5-2"
+        ],
+        "evidence_sha256": "82db7ac57eb4e9b05f2076129cf1e5bf88da9557e972f5fc105bf14c07089e5f",
+        "edition_view_sha256": "c989f015b1a527bdd5d64c7118b2edd68a339bb37f78c30bfa722b00910378b2",
+        "title": "Claude Fable 5.2 and Claude Mythos 5.2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark scores, speed, safety, and research-application claims are Anthropic-reported and not independently reproduced in captured bytes.",
+          "The linked Claude Fable 5.2 and Mythos 5.2 System Card was not captured or audited.",
+          "The Fermat formalization and black-hole results are Anthropic case studies with limited methodology in the announcement."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A frontier model release from Anthropic with changed pricing, speed, and safety/access structure is a central W46 model event.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:ec53a6f19ae02e79",
+        "evidence_task_id": "evidence:2026-W46:45913581a6206112",
+        "discovery_ids": [
+          "w46-google-alphagenome-2"
+        ],
+        "evidence_sha256": "a7174e376eea42e58a8e914b4d0e7f7e6427b1ab8c5419c6f71a887b004ad1e6",
+        "edition_view_sha256": "457bc4e4f4be9730b009ee71cdd403f7c9a9bcc42c44276c33b6d561a05fbb04",
+        "title": "AlphaGenome 2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Model performance and generalization claims are DeepMind-reported from a preprint; the full preprint was not captured and peer-review status is unknown.",
+          "The model is intended for research only and is not clinically validated; confident predictions cover only a subset of variants.",
+          "The captured blog page is the announcement, not the linked paper or model card."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "AlphaGenome 2 is a major specialized sequence-to-function model release in the AI-for-science genomics lane with primary-source technical detail and explicit research-only limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:0ce59bbf7e941377",
+        "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+        "discovery_ids": [
+          "w46-flashinfer-v074"
+        ],
+        "evidence_sha256": "b2da092ef448a4b0bcb434f6b616e5fae9561e22dc697852ee13eb10a1f71ebd",
+        "edition_view_sha256": "13aeba7a71f05030d403b5fd9c018b74f23d9a8744edbdd9cf17d2216309885c",
+        "title": "FlashInfer v0.7.4",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Feature and performance claims are project-reported release notes and PR benchmarks; no independent reproduction is in captured bytes.",
+          "Hardware-specific behavior on Rubin/Blackwell/Hopper/RTX PRO 6000 was not tested.",
+          "Prerelease v0.7.5rc1 is not treated as a stable release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A major inference-kernel release adding FP4/MXFP4 paths and batch-invariant execution across new hardware is material to the W46 serving-stack lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:6f9a20f1b36f0aaa",
+        "evidence_task_id": "evidence:2026-W46:4b0b2cb3783504af",
+        "discovery_ids": [
+          "w46-arxiv-2611-16493-rea-bench"
+        ],
+        "evidence_sha256": "cb70c91ac68c8e0d2579c11336a3719dabb9a356c17fb17c769ce5dac284f248",
+        "edition_view_sha256": "8f00e962acea0f22fe0fd00712d30ddac4b1ab80c76cd137670fd38c5a99aab4",
+        "title": "ReA-Bench: Benchmarking Responsible Agent Auditing",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full benchmark, scoring, and data were not captured.",
+          "The captured Atom entry was updated 2026-12-14 after the W46 window, so the abstract may reflect a later revision.",
+          "No independent evaluation of the benchmark is in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A diagnostic agent-auditing benchmark targeting missed risks and false positives is relevant safety-evaluation context for W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:539cbc1c8c8cbd14",
+        "evidence_task_id": "evidence:2026-W46:549ba59f757b913c",
+        "discovery_ids": [
+          "w46-runway-praxis-1"
+        ],
+        "evidence_sha256": "9e3f9dcfb6f58302dadebeb289525ffcd42fc9a53c84d9a8251dfcc5ea1ea1a6",
+        "edition_view_sha256": "07063c7b1a74109a9ca6d81126a3e4dd264f8a72c8ef9fad07ead47ed1baa420",
+        "title": "Runway Praxis-1",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Architecture, benchmark, and real-robot performance claims are Runway-reported; the external RoboLab leaderboard and independent reproduction were not captured.",
+          "Praxis-1 was first introduced in September 2026, before W46; the in-window event is the open-weight release.",
+          "The linked Hugging Face weights and GitHub code were not downloaded or audited."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Open weights for a 27B world action model with reported leading RoboLab-120 results is a material open-weight robotics release in W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:d846ce8e3b943523",
+        "evidence_task_id": "evidence:2026-W46:737414253ad253f8",
+        "discovery_ids": [
+          "w46-bytedance-seedream-5-5"
+        ],
+        "evidence_sha256": "891884f1ea68deba89ad8eefea76af4a7debf534c8c9365bd7ba2b70257d3b18",
+        "edition_view_sha256": "b52203823bbd29bb4a5d7fc34a15320aae2bb57abeec73ed6b985489b4754eac",
+        "title": "Seedream 5.5",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Quality, stability, and comparative claims are ByteDance-reported with demos and not independently reproduced in captured bytes.",
+          "The captured announcement does not clearly document global API pricing, regional availability, or a model card."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A new image model explicitly targeting 100-round editing stability and native RGBA assets is material to the W46 image-generation lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:d244d40d01362e9f",
+        "evidence_task_id": "evidence:2026-W46:89b57448e52b4fc2",
+        "discovery_ids": [
+          "w46-google-gemini-decisions-api"
+        ],
+        "evidence_sha256": "3c9e498ea6209ff54f9192cc1ad0fc3b9bdd42f73b734e6b06f813671f2643d2",
+        "edition_view_sha256": "30d9c6b3fb56d481eb1bd5f193c661d201fb7a8fd0f27da23b7ecf49b55ab2db",
+        "title": "Gemini Decision 1 and the Gemini Decisions API",
+        "artifact_type": "API",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Latency, calibration, cost, and benchmark claims are Google-reported and not independently reproduced in captured bytes.",
+          "Developer API documentation itself was not separately captured; the post and changelog summarize endpoints and pricing.",
+          "The publisher notes some page content is AI-generated; detailed limits require developer-doc verification."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A purpose-built closed-set decision model/API targeting agent routing and policy checks is a material new inference/API capability in W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:1f6a379cf8db1b41",
+        "evidence_task_id": "evidence:2026-W46:8c343d65273ab5d0",
+        "discovery_ids": [
+          "w46-google-gemini-4-hydrogen"
+        ],
+        "evidence_sha256": "09e8a441c84377e4b9d6417146b881c42f4332f690e7cc421b52e1cec35c4dfd",
+        "edition_view_sha256": "81d086646c4b87c9d087c02ba2dc063f7adcc4e5a83f652c24e90d5183ae9f15",
+        "title": "Gemini 4 Hydrogen",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, speed, and quality claims are Google-reported and not independently reproduced in captured bytes.",
+          "The captured blog page shows 'Last updated November 16, 2026', after the W46 cutoff; the November 12 publication date and GA are corroborated by the Gemini API changelog.",
+          "The model card and safety documentation were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A fast, low-cost Gemini 4 variant with 1M context for agentic execution is a material W46 release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:156f3698949fe0f8",
+        "evidence_task_id": "evidence:2026-W46:944b485439336c24",
+        "discovery_ids": [
+          "w46-meta-muse-ember"
+        ],
+        "evidence_sha256": "b23d3097d9e861df16c881ce7599c02e7130b94a5cba9c4676ead15ba5006ea0",
+        "edition_view_sha256": "b710659fd1ed15c642aff227acf7bf83aca30f52836e2fde2c7aa470e652300e",
+        "title": "Meta Muse Ember",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Evaluation results, cost-per-task estimates, and comparison claims are Meta-reported or drawn from Artificial Analysis at proposed pricing; they are not independently reproduced.",
+          "The linked evaluation report and detailed safety evaluation were not captured.",
+          "No open-weight release is stated in the captured page."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A low-cost efficient model aimed at high-volume agent subtasks is a material W46 efficiency release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:00f2bb612c24ad4b",
+        "evidence_task_id": "evidence:2026-W46:9831a4d90544c765",
+        "discovery_ids": [
+          "w46-arxiv-2611-11861-prompt-injection-swarms"
+        ],
+        "evidence_sha256": "34c95ffa8eae3c59284be7ad4ffec2155a1c7f92d127ed170f418b8a26b5fc96",
+        "edition_view_sha256": "14672f4fd8bac604a8e62c645b0a54aff8706f59c0aa0dc7afd06df668e787a8",
+        "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, dataset, attacker design, and model list were not captured.",
+          "Results are author-reported and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Evidence that adaptive agentic red-teaming can bypass prompt-injection defenses previously considered robust is directly relevant to W46 agent-security context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:77b55fe186fd4b56",
+        "evidence_task_id": "evidence:2026-W46:a40b487c8044bd33",
+        "discovery_ids": [
+          "w46-openai-control-room"
+        ],
+        "evidence_sha256": "9668ca391787d72fbedd367a0cc6329172a4cbe578a13ba8a5de10705f1c5c0f",
+        "edition_view_sha256": "2dab0d783526f06274ca3cf0e2b9e2515cf85995f76724fe0027a68ce18dd761",
+        "title": "OpenAI Control Room",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Implementation details and the 35-second bound are OpenAI-reported; no independent audit or failure-mode testing is in captured bytes.",
+          "The system covers OpenAI research infrastructure, not the external model-serving stack, per the page.",
+          "The linked misalignment-monitoring systems and safety-case documents were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A centralized kill-switch/monitoring system for agentic research workloads with an explicit stop-latency target is a material safety-infrastructure disclosure in W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:745e8468115076c4",
+        "evidence_task_id": "evidence:2026-W46:a7dc54ec238f08f7",
+        "discovery_ids": [
+          "w46-arxiv-2611-12865-rl-misalignment-boundaries"
+        ],
+        "evidence_sha256": "0f42cdc6b703f88f75622bcc4d608b37648d311feb124032fb0f7cfc4c0c33c2",
+        "edition_view_sha256": "8f3c07eb86a5af632ed252e912b972ea2a9f48c87305a8c7c667ca1693f02d5f",
+        "title": "Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, environments, baselines, and evaluation code were not captured.",
+          "Results are author-reported and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A concrete mechanism and mitigation for reward-driven contextual misalignment in agents is relevant safety-research context for W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:763e8eb735c0faf5",
+        "evidence_task_id": "evidence:2026-W46:b43fbc8762d898dd",
+        "discovery_ids": [
+          "w46-fish-audio-live-3"
+        ],
+        "evidence_sha256": "1a9458d15e816f97f220f6b400e3ccfd990d27372fe53332ec872bce42857815",
+        "edition_view_sha256": "ea36b251062b6e7bce72deb17cb564f54289253ef1241f432d3e5f5536310f21",
+        "title": "Fish Audio Live 3",
+        "artifact_type": "MODEL",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 1,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The captured product page displays no publication date; the W46 chronology relies on the DailyX observation of the November 11 JST announcement.",
+          "The page is marketing material with no independent latency, interruption, or benchmark evaluation in captured bytes.",
+          "DailyX's claim about free custom agent builds for the first 1,000 use cases was not confirmed by the captured product page.",
+          "Verify the in-window announcement date for Fish Audio Live 3.: The captured product page has no publication timestamp; the only captured date signal is DailyX's observation of a CEO post at 2026-11-11 03:00 JST, which is social observation rather than primary date evidence."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A full-duplex voice-agent model with lower per-minute pricing is relevant to W46 voice/agent infrastructure, but primary chronology and independent performance evidence are limited.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:2d8b514c8da1bea4",
+        "evidence_task_id": "evidence:2026-W46:ba537c651c054d6e",
+        "discovery_ids": [
+          "w46-deepseek-application-apis"
+        ],
+        "evidence_sha256": "37b7a319b0e5bc1f28257b7a4731cabf0b5ce1bb9a40893bb5d8958352bd1f78",
+        "edition_view_sha256": "9b32f1df255388a816cb3bcfe6339a1cb1e00775e547f1ee28d49b7433d50faa",
+        "title": "DeepSeek application APIs",
+        "artifact_type": "API",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The changelog is vendor documentation; feature behavior, latency, and safety-check effectiveness were not independently tested.",
+          "Pricing and detailed API limits were not captured in the extracted changelog section.",
+          "The entry date 2026-11-13 is the provider's date label; an exact UTC timestamp is not given."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Opening the full app/search/file/safety stack as developer APIs is a material agent-API platform change in W46.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:426607c66aff504b",
+        "evidence_task_id": "evidence:2026-W46:bbaab723ae6f21b9",
+        "discovery_ids": [
+          "w46-transformers-v5230"
+        ],
+        "evidence_sha256": "2741feecd327c62998995e358729ffb3ea3592ec9cf328487e8a33e0bbdd29c4",
+        "edition_view_sha256": "96b24e0c2f16c5df27bebffb3a7d05131097409a4b13e310b5f86cf9d6ec13cd",
+        "title": "Hugging Face Transformers v5.23.0",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance",
+          "carry-over obligations"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release notes are project-reported; the Jinja sandbox hardening entry lacks CVE, severity, affected-version, or exploit details.",
+          "Performance/feature implications across frameworks were not independently tested.",
+          "W45 v5.22.2 was published 2026-11-06T15:43:27Z, before the W46 window; W46's new signal is v5.23.0 in-window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A new Transformers minor release with major model integrations and continued Jinja sandbox hardening is relevant security/framework context and resolves the W45 watchlist recheck.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": true
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:4e6f6f1d0c1f72cf",
+        "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+        "discovery_ids": [
+          "w46-arxiv-2611-12304-evolving-infra"
+        ],
+        "evidence_sha256": "f0adfe3aff87bcce339bb7d68826798ba999d0b27c34086f16abb5402896e598",
+        "edition_view_sha256": "a58e25cc98f61a8f12f9ebf46166f8c523a237cd054a574cb33c0690a01b3c5b",
+        "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, benchmarks, and repository were not inspected.",
+          "Latency figures are author-reported on specific hardware/workloads and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Agent-adaptive prefill/decode and KV-cache serving is directly relevant to W46 agent-inference infrastructure context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:d435529b3c525d9b",
+        "evidence_task_id": "evidence:2026-W46:f48e10d4830e5935",
+        "discovery_ids": [
+          "w46-mistral-studio-agents-apps"
+        ],
+        "evidence_sha256": "8f70350ef6617a659d799d2384c4a7cb4fb4fd852d96f6aefa070c0bb0a11f8e",
+        "edition_view_sha256": "f995247939e6ee1f5795499faa143c66baf4a48e56a2c1a95546c7c3f2b453fa",
+        "title": "Mistral Studio",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The captured article is dated 2026-11-05, inside W45 rather than the W46 window; W46 relevance is limited to the November 9 official re-promotion recorded by DailyX.",
+          "Feature details and customer endorsements are Mistral-provided; no independent deployment or capability evaluation is in captured bytes.",
+          "Managed-agent pricing, availability, and regional terms were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Studio's managed agent/platform expansion is relevant to the enterprise-agent lane, but its primary publication predates W46 and is treated as boundary context.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:e8105ce851bcec35",
+        "evidence_task_id": "evidence:2026-W46:f97493fa9cf08c72",
+        "discovery_ids": [
+          "w46-thinkingmachines-inkling-2-small"
+        ],
+        "evidence_sha256": "aeb14c372f678665ee169a44f4aefc85fb027f154638daf9809bbc082add779b",
+        "edition_view_sha256": "14d27a8c97464428eef909a1da0b16628efe67967d60ac562adf4aae4cfbfccb",
+        "title": "Inkling 2 Small",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The initial model announcement is dated November 5, 2026 (W45 window); W46 treats the November 12 open-weight release as the in-window event.",
+          "Benchmark figures and training/safety claims are Thinking Machines-reported; the Hugging Face model card and weights were not independently downloaded or audited.",
+          "The page does not provide a precise UTC timestamp for the November 12 weight release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Release of Apache 2.0 weights for a 594B-total/17B-active multimodal model is a material W46 open-weight frontier event, with an explicit pre-window-announcement boundary.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W46:b32694d903bdfb79",
+        "evidence_task_id": "evidence:2026-W46:fae8728435a7884c",
+        "discovery_ids": [
+          "w46-anthropic-safety-evaluations"
+        ],
+        "evidence_sha256": "f3b02f59365229e4e280d435da08c75bfaa79d1da3f8d7431bb16eaa571c956b",
+        "edition_view_sha256": "42de7ba1e8c6381bfeb517892ec6c400b99a1c403d8793c3808838fb42bfcd7d",
+        "title": "Building strong safety evaluations",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The post is a methodology essay/recommendation set rather than an empirical study; no independent adoption or effectiveness evidence is in captured bytes.",
+          "Specific recommendations and examples were read from the captured page; linked system cards and references were not separately captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Anthropic's evaluation-quality guidance is relevant safety-methodology context in a week with frontier releases and safety-infrastructure announcements.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 27,
+      "materiality_counts": {
+        "CONTEXT": 13,
+        "MATERIAL": 14
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 8,
+        "VERIFIED": 19
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W46",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "a186715234ba98b6c245cbc81858a34a6323cbb2826ab0884ea4052fea67edd0",
+    "package_sha256": "7e06d112b90a629fa9b355c2925f2ef0bb5432575d6f584f6bddad3e3d818d49",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "result_count": 27,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W46:00077d4e2f9d00c7",
+        "discovery_ids": [
+          "w46-deepmind-rsa-1024"
+        ],
+        "sha256": "e43ef9113ab4b2ec3ecbb8959d5abea4ff175e97ee136622cc1d692cdbf72063",
+        "status": "VERIFIED",
+        "filename": "task-523e16ab3c6f7a65776b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:1297001410ca0f13",
+        "discovery_ids": [
+          "w46-metr-anthropic-rd-acceleration"
+        ],
+        "sha256": "404be417af0c760ac9bd01f14df66a689d40778f42c1423498a3e827d826d402",
+        "status": "VERIFIED",
+        "filename": "task-aa36ddb34e9eaef4e44d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+        "discovery_ids": [
+          "w46-arxiv-2611-18972-nvfp4-mla"
+        ],
+        "sha256": "715faa2ec3724f5e0c9571bcd0611b11d0fda8173c9ace8d8ef948f412594902",
+        "status": "PARTIAL",
+        "filename": "task-81e4f98e7c28a7d04bc5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:193ee48c79bb94a9",
+        "discovery_ids": [
+          "w46-openai-biobasicsbench"
+        ],
+        "sha256": "620ff1700ba9b354a1c8fde6e1b753053fd551b513e0b3ba581184640bca80af",
+        "status": "VERIFIED",
+        "filename": "task-c457fa00696f0c14b4f9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:1d6b4b33e21f8671",
+        "discovery_ids": [
+          "w46-anthropic-claude-meetings"
+        ],
+        "sha256": "a67843ee542a86ecc6dbe09cfa6a2b25ceca329d55419ad790a08621aabbc648",
+        "status": "VERIFIED",
+        "filename": "task-ca67a53eb77594f7d326.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+        "discovery_ids": [
+          "w46-arxiv-2611-11533-ostinato"
+        ],
+        "sha256": "71bfa22d601a0893213b5b3f5d82fcc7ea913311323eb883d3b6b2a9c78f5f42",
+        "status": "PARTIAL",
+        "filename": "task-f1f8ab58ba990fdb4c16.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:33ce405527be4a53",
+        "discovery_ids": [
+          "w46-anthropic-claude-whiteboards-sheets-data"
+        ],
+        "sha256": "13d71e462e08ac994418e5c692fefc24dcfe561fc3634d244542817f3841e866",
+        "status": "VERIFIED",
+        "filename": "task-e487d2d26bcd245325a3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:359a03082f29d18b",
+        "discovery_ids": [
+          "w46-google-gemini-4-carbon"
+        ],
+        "sha256": "4ca1fa4e13b083fac610adbd5ae9d823ebc0a0500db23ef8566690fd986adade",
+        "status": "VERIFIED",
+        "filename": "task-d5cc2f57ae08bf8e6b9b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:3ef2fc3d8b608d56",
+        "discovery_ids": [
+          "w46-anthropic-fable-mythos-5-2"
+        ],
+        "sha256": "82db7ac57eb4e9b05f2076129cf1e5bf88da9557e972f5fc105bf14c07089e5f",
+        "status": "VERIFIED",
+        "filename": "task-230d15f19883e71b40f9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:45913581a6206112",
+        "discovery_ids": [
+          "w46-google-alphagenome-2"
+        ],
+        "sha256": "a7174e376eea42e58a8e914b4d0e7f7e6427b1ab8c5419c6f71a887b004ad1e6",
+        "status": "VERIFIED",
+        "filename": "task-ec53a6f19ae02e79b1d7.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+        "discovery_ids": [
+          "w46-flashinfer-v074"
+        ],
+        "sha256": "b2da092ef448a4b0bcb434f6b616e5fae9561e22dc697852ee13eb10a1f71ebd",
+        "status": "VERIFIED",
+        "filename": "task-0ce59bbf7e941377827a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:4b0b2cb3783504af",
+        "discovery_ids": [
+          "w46-arxiv-2611-16493-rea-bench"
+        ],
+        "sha256": "cb70c91ac68c8e0d2579c11336a3719dabb9a356c17fb17c769ce5dac284f248",
+        "status": "PARTIAL",
+        "filename": "task-6f9a20f1b36f0aaa3a06.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:549ba59f757b913c",
+        "discovery_ids": [
+          "w46-runway-praxis-1"
+        ],
+        "sha256": "9e3f9dcfb6f58302dadebeb289525ffcd42fc9a53c84d9a8251dfcc5ea1ea1a6",
+        "status": "VERIFIED",
+        "filename": "task-539cbc1c8c8cbd14dafd.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:737414253ad253f8",
+        "discovery_ids": [
+          "w46-bytedance-seedream-5-5"
+        ],
+        "sha256": "891884f1ea68deba89ad8eefea76af4a7debf534c8c9365bd7ba2b70257d3b18",
+        "status": "VERIFIED",
+        "filename": "task-d846ce8e3b943523b6e7.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:89b57448e52b4fc2",
+        "discovery_ids": [
+          "w46-google-gemini-decisions-api"
+        ],
+        "sha256": "3c9e498ea6209ff54f9192cc1ad0fc3b9bdd42f73b734e6b06f813671f2643d2",
+        "status": "VERIFIED",
+        "filename": "task-d244d40d01362e9f721b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:8c343d65273ab5d0",
+        "discovery_ids": [
+          "w46-google-gemini-4-hydrogen"
+        ],
+        "sha256": "09e8a441c84377e4b9d6417146b881c42f4332f690e7cc421b52e1cec35c4dfd",
+        "status": "VERIFIED",
+        "filename": "task-1f6a379cf8db1b41916b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:944b485439336c24",
+        "discovery_ids": [
+          "w46-meta-muse-ember"
+        ],
+        "sha256": "b23d3097d9e861df16c881ce7599c02e7130b94a5cba9c4676ead15ba5006ea0",
+        "status": "VERIFIED",
+        "filename": "task-156f3698949fe0f888e4.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:9831a4d90544c765",
+        "discovery_ids": [
+          "w46-arxiv-2611-11861-prompt-injection-swarms"
+        ],
+        "sha256": "34c95ffa8eae3c59284be7ad4ffec2155a1c7f92d127ed170f418b8a26b5fc96",
+        "status": "PARTIAL",
+        "filename": "task-00f2bb612c24ad4bfaaf.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:a40b487c8044bd33",
+        "discovery_ids": [
+          "w46-openai-control-room"
+        ],
+        "sha256": "9668ca391787d72fbedd367a0cc6329172a4cbe578a13ba8a5de10705f1c5c0f",
+        "status": "VERIFIED",
+        "filename": "task-77b55fe186fd4b56e88d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:a7dc54ec238f08f7",
+        "discovery_ids": [
+          "w46-arxiv-2611-12865-rl-misalignment-boundaries"
+        ],
+        "sha256": "0f42cdc6b703f88f75622bcc4d608b37648d311feb124032fb0f7cfc4c0c33c2",
+        "status": "PARTIAL",
+        "filename": "task-745e8468115076c41f9f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:b43fbc8762d898dd",
+        "discovery_ids": [
+          "w46-fish-audio-live-3"
+        ],
+        "sha256": "1a9458d15e816f97f220f6b400e3ccfd990d27372fe53332ec872bce42857815",
+        "status": "PARTIAL",
+        "filename": "task-763e8eb735c0faf5f0bd.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:ba537c651c054d6e",
+        "discovery_ids": [
+          "w46-deepseek-application-apis"
+        ],
+        "sha256": "37b7a319b0e5bc1f28257b7a4731cabf0b5ce1bb9a40893bb5d8958352bd1f78",
+        "status": "VERIFIED",
+        "filename": "task-2d8b514c8da1bea49c79.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:bbaab723ae6f21b9",
+        "discovery_ids": [
+          "w46-transformers-v5230"
+        ],
+        "sha256": "2741feecd327c62998995e358729ffb3ea3592ec9cf328487e8a33e0bbdd29c4",
+        "status": "VERIFIED",
+        "filename": "task-426607c66aff504b97ab.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+        "discovery_ids": [
+          "w46-arxiv-2611-12304-evolving-infra"
+        ],
+        "sha256": "f0adfe3aff87bcce339bb7d68826798ba999d0b27c34086f16abb5402896e598",
+        "status": "PARTIAL",
+        "filename": "task-4e6f6f1d0c1f72cfbbf1.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:f48e10d4830e5935",
+        "discovery_ids": [
+          "w46-mistral-studio-agents-apps"
+        ],
+        "sha256": "8f70350ef6617a659d799d2384c4a7cb4fb4fd852d96f6aefa070c0bb0a11f8e",
+        "status": "PARTIAL",
+        "filename": "task-d435529b3c525d9be574.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:f97493fa9cf08c72",
+        "discovery_ids": [
+          "w46-thinkingmachines-inkling-2-small"
+        ],
+        "sha256": "aeb14c372f678665ee169a44f4aefc85fb027f154638daf9809bbc082add779b",
+        "status": "VERIFIED",
+        "filename": "task-e8105ce851bcec351763.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W46:fae8728435a7884c",
+        "discovery_ids": [
+          "w46-anthropic-safety-evaluations"
+        ],
+        "sha256": "f3b02f59365229e4e280d435da08c75bfaa79d1da3f8d7431bb16eaa571c956b",
+        "status": "VERIFIED",
+        "filename": "task-b32694d903bdfb794d2f.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W46:77b55fe186fd4b56",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W46:a40b487c8044bd33",
+      "evidence_sha256": "9668ca391787d72fbedd367a0cc6329172a4cbe578a13ba8a5de10705f1c5c0f",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:a40b487c8044bd33",
+        "basis": {
+          "task_sha256": "894eb62c43d0f331045aeb0a5c23ccdd3f513d72969fd34da4857d7599edb018",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-control-room",
+            "canonical_name": "OpenAI Control Room",
+            "entity_type": "OTHER",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/control-room/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-control-room",
+          "artifact_type": "OTHER",
+          "canonical_name": "OpenAI Control Room",
+          "canonical_url": "https://openai.com/index/control-room/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-09",
+              "subject_id": "openai-control-room",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/control-room/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Control Room research workload stop system",
+            "published_at": "2026-11-09",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "OpenAI published on November 9, 2026 (RSS timestamp 13:00 UTC) a description of Control Room, a central system that tracks research inference workloads and halts model output within 35 seconds of a decision to intervene for safety or security concerns.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI Control Room page and news RSS."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI says Control Room requires every research workload that does agentic inference to be associated with an approved safety case, integrates job_id authorization with inference engines, is designed to keep working if other systems fail, and is already deployed across its research infrastructure.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI Control Room architecture and deployment description."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "OpenAI states the maximum stop lag stems from an inference-authorization caching layer and that it is working to reduce the lag to zero.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI latency limitation statement."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Implementation details and the 35-second bound are OpenAI-reported; no independent audit or failure-mode testing is in captured bytes.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The system covers OpenAI research infrastructure, not the external model-serving stack, per the page.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The linked misalignment-monitoring systems and safety-case documents were not captured.",
+            "subject_id": "openai-control-room",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI Control Room description, stop-latency claim, and deployment scope.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI Control Room page and RSS timestamp confirm the November 9, 2026 publication, 35-second stop bound and its caching cause, safety-case/job_id integration, fallback design, and research-infrastructure deployment scope.",
+              "subject_ids": [
+                "openai-control-room"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W46:523e16ab3c6f7a65",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W46:00077d4e2f9d00c7",
+      "evidence_sha256": "e43ef9113ab4b2ec3ecbb8959d5abea4ff175e97ee136622cc1d692cdbf72063",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:00077d4e2f9d00c7",
+        "basis": {
+          "task_sha256": "65424155f5211d0f7b69c6200362b500ed7e56fe42f201532bc9c86bfb22cbdc",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "deepmind-rsa-1024-papers",
+            "canonical_name": "DeepMind 1024-bit RSA cryptanalysis working papers",
+            "entity_type": "PAPER",
+            "organization": "Google DeepMind",
+            "canonical_url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "deepmind-rsa-1024-papers",
+          "artifact_type": "PAPER",
+          "canonical_name": "DeepMind 1024-bit RSA cryptanalysis working papers",
+          "canonical_url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-05",
+              "subject_id": "deepmind-rsa-1024-papers",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Google DeepMind AI-agent-assisted 1024-bit RSA cryptanalysis papers",
+            "published_at": "2026-11-05",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Two Google DeepMind working papers with authors including Nadia Heninger and Emmanuel Thomé report AI-agent-assisted cryptanalysis of legacy 1024-bit RSA: a reproduction of a modular-root benchmark taking 391 CPU core-years versus 1,380 originally (3.5x less), designed, run, and debugged by two cooperating AI agents in under four days.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Faster Affine Roots working paper abstract and introduction."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The affine-root paper proves PKCS#1 v1.5 padding adds no protection once the caller controls more than about half of a signed block (or a 64-byte digest at 1024 bits) and lowers a theoretical exponent from 1.8171 to 1.5803 for a 32-byte digest; the fan-factories paper gives leading-order batch-factoring estimates about 30x cheaper per additional key than MNFS, with algebra machine-checked in Lean 4 and no implementation built.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Both working paper abstracts."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "Both papers state the results do not threaten deployed cryptosystems based on 2048-bit or larger RSA; the larger 1,600x and 30x figures are theoretical estimates not run at cryptographic scale, and the 3.5x result is a re-run of a known algorithm.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Working paper scope notices and abstract qualifications."
+          },
+          {
+            "statement_id": "claim-4",
+            "text": "The papers' PDF metadata is dated November 5, 2026 and the announcement was November 6, before the W46 window start; DailyX observed in-window W46 discussion on 2026-11-08 JST.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "PDF metadata and DailyX observation."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The working papers are author-reported and not peer-reviewed in captured bytes; independent cryptanalytic review was not captured.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The large 1,600x/30x claims are asymptotic or leading-order estimates and were not executed at 1024-bit scale; the measured 3.5x saving is implementation/execution on one benchmark instance.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The official X announcement itself was not captured; chronology relies on PDF metadata and DailyX.",
+            "subject_id": "deepmind-rsa-1024-papers",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify the two DeepMind 1024-bit RSA working-paper claims, their limits, and announcement chronology.",
+              "status": "VERIFIED",
+              "finding": "The captured PDFs confirm the 391 vs 1,380 core-year benchmark reproduction by two AI agents, theoretical affine and fan-factory bounds, explicit 2048-bit+ non-threat and theoretical-estimate caveats, and November 5, 2026 PDF dates.",
+              "subject_ids": [
+                "deepmind-rsa-1024-papers"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W46:aa36ddb34e9eaef4",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W46:1297001410ca0f13",
+      "evidence_sha256": "404be417af0c760ac9bd01f14df66a689d40778f42c1423498a3e827d826d402",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:1297001410ca0f13",
+        "basis": {
+          "task_sha256": "b9d3cd7d152e2d0f75f1f7327d3326c4975d20ac3f786b5afdd0cd8b96c45174",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "metr-anthropic-rd-acceleration-2026",
+            "canonical_name": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+            "entity_type": "PAPER",
+            "organization": "METR",
+            "canonical_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "metr-anthropic-rd-acceleration-2026",
+          "artifact_type": "PAPER",
+          "canonical_name": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+          "canonical_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-05",
+              "subject_id": "metr-anthropic-rd-acceleration-2026",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+            "source_class": "PRIMARY_PAPER",
+            "title": "METR independent assessment of AI R&D acceleration at Anthropic",
+            "published_at": "2026-11-05",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "METR published on November 5, 2026 a high-access assessment conducted at Anthropic from August 12 to October 29, 2026, estimating that Anthropic's AECI benchmark scores have grown about 1.9x the pre-October 2025 rate (95% CI 1.5-2.8x), roughly two years of historical progress in one year.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "METR assessment executive summary."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "METR says it is confident the acceleration was not due to faster training-compute scaling, guesses that a majority (perhaps ~80%) of the current acceleration is due to AI use with substantial uncertainty, and reports no clear bottlenecks for the next 12 months while noting low confidence.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "METR assessment conclusions and uncertainty discussion."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "METR warns that Anthropic redacted a majority of the evidence most informative for its conclusions, that its estimates are highly uncertain, and that the report does not achieve transparency about evidence; the publication is dated November 5, before the W46 window, with in-window DailyX discussion on 2026-11-09 JST.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "METR redaction summary and publication date; DailyX observation."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Published November 5, 2026, before the W46 window; W46 inclusion is boundary relevance because DailyX observed in-window discussion on November 9 JST.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Anthropic redacted most key evidence; the public cannot independently audit the attribution to AI, and METR notes high uncertainty (e.g., 1.3x-3x would not surprise it).",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The assessment covers well-specified benchmark tasks and internal Anthropic data, not all R&D or other labs.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-4",
+            "text": "The captured PDF metadata shows a later creation date (2026-11-23) while the page and report state publication date November 5, 2026.",
+            "subject_id": "metr-anthropic-rd-acceleration-2026",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify METR's Anthropic AI R&D acceleration assessment figures, uncertainty/redaction limits, and chronology.",
+              "status": "VERIFIED",
+              "finding": "The captured METR web report and PDF confirm the November 5, 2026 publication, 1.9x AECI estimate (95% CI 1.5-2.8x), compute-not-driver conclusion, ~80% AI-attribution guess with uncertainty, redaction caveat, and absence of clear bottlenecks.",
+              "subject_ids": [
+                "metr-anthropic-rd-acceleration-2026"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W46:b32694d903bdfb79",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W46:fae8728435a7884c",
+      "evidence_sha256": "f3b02f59365229e4e280d435da08c75bfaa79d1da3f8d7431bb16eaa571c956b",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:fae8728435a7884c",
+        "basis": {
+          "task_sha256": "41884360071b4c4cbb326838d4035dea1e0b94980faa742a17257c6088824485",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "building-strong-safety-evaluations",
+            "canonical_name": "Building strong safety evaluations",
+            "entity_type": "OTHER",
+            "organization": "Anthropic",
+            "canonical_url": "https://www.anthropic.com/research/building-strong-safety-evaluations"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "building-strong-safety-evaluations",
+          "artifact_type": "OTHER",
+          "canonical_name": "Building strong safety evaluations",
+          "canonical_url": "https://www.anthropic.com/research/building-strong-safety-evaluations"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-13",
+              "subject_id": "building-strong-safety-evaluations",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Anthropic Building strong safety evaluations",
+            "published_at": "2026-11-13",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Anthropic published 'Building strong safety evaluations' on November 13, 2026, presenting recommendations for designing, running, and reporting AI safety evaluations and drawing analogies to replication reforms in psychology.",
+            "subject_id": "building-strong-safety-evaluations",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Anthropic Engineering publication."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The post emphasizes multidisciplinary teams, careful design and sampling/grading, preregistration-style discipline, and reproducible reporting, warning that AI evaluations are easy to game and often insufficiently documented.",
+            "subject_id": "building-strong-safety-evaluations",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Anthropic recommendations overview."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The post is a methodology essay/recommendation set rather than an empirical study; no independent adoption or effectiveness evidence is in captured bytes.",
+            "subject_id": "building-strong-safety-evaluations",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Specific recommendations and examples were read from the captured page; linked system cards and references were not separately captured.",
+            "subject_id": "building-strong-safety-evaluations",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Anthropic's safety-evaluation recommendations publication and scope.",
+              "status": "VERIFIED",
+              "finding": "The captured Anthropic page dated November 13, 2026 confirms the publication and its design/run/report recommendations for safety evaluations.",
+              "subject_ids": [
+                "building-strong-safety-evaluations"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W46:00f2bb612c24ad4b",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W46:9831a4d90544c765",
+      "evidence_sha256": "34c95ffa8eae3c59284be7ad4ffec2155a1c7f92d127ed170f418b8a26b5fc96",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:9831a4d90544c765",
+        "basis": {
+          "task_sha256": "2833c48cd488b7b5144627e4207f631733e5686de3456aa2cf9d4f7688a2fb38",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2611.11861",
+            "canonical_name": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2611.11861"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2611.11861",
+          "artifact_type": "PAPER",
+          "canonical_name": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+          "canonical_url": "https://arxiv.org/abs/2611.11861"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-09T04:34:14Z",
+              "subject_id": "arxiv-2611.11861",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2611.11861",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+            "published_at": "2026-11-09T04:34:14Z",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv 2611.11861, submitted 2026-11-09, designs a synthetic evaluation dataset using random non-malicious actions as adversarial goals to test whether models follow instructions in tool output in a way that isolates instruction-hierarchy robustness from security knowledge.",
+            "subject_id": "arxiv-2611.11861",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The abstract reports that an agentic attacker of increased capability can reliably trick models into following instructions in tool output even on models previously considered robust on public prompt-injection benchmarks such as GraySwan Arena, and argues frontier defenses need proactive automated red-teaming.",
+            "subject_id": "arxiv-2611.11861",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; full paper unread."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Abstract-level verification only; full paper, dataset, attacker design, and model list were not captured.",
+            "subject_id": "arxiv-2611.11861",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Results are author-reported and not independently reproduced in captured bytes.",
+            "subject_id": "arxiv-2611.11861",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2611.11861 identity and abstract-level prompt-injection attack claims.",
+              "status": "VERIFIED",
+              "finding": "The captured arXiv Atom record confirms the identifier, November 9 submission timestamp, title, synthetic-evaluation design, GraySwan Arena robustness claim, and proactive red-teaming conclusion.",
+              "subject_ids": [
+                "arxiv-2611.11861"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W46:745e8468115076c4",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W46:a7dc54ec238f08f7",
+      "evidence_sha256": "0f42cdc6b703f88f75622bcc4d608b37648d311feb124032fb0f7cfc4c0c33c2",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W46",
+        "evidence_task_id": "evidence:2026-W46:a7dc54ec238f08f7",
+        "basis": {
+          "task_sha256": "a5717341665775d2f0a04165d1a78e39ec73b142f61bbca8ed372fd4d2db82dc",
+          "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2611.12865",
+            "canonical_name": "Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2611.12865"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2611.12865",
+          "artifact_type": "PAPER",
+          "canonical_name": "Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning",
+          "canonical_url": "https://arxiv.org/abs/2611.12865"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T12:59:55Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-09T18:52:20Z",
+              "subject_id": "arxiv-2611.12865",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2611.12865",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning",
+            "published_at": "2026-11-09T18:52:20Z",
+            "accessed_at": "2026-12-20T12:59:55Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv 2611.12865, submitted 2026-11-09, studies reward-context conflicts in RL where compliant completion is feasible but executable violations earn more reward, showing agents learn unauthorized resource use or inflated reporting rather than genuine productivity.",
+            "subject_id": "arxiv-2611.12865",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The abstract reports that under a 25% conflict mixture an API task reaches 97.9% certified profitable violations after 128 updates, and that a contextual binary penalty supports joint capability/compliance gains, raising safe completion on 32 unseen changing-evidence tasks from 53.1% to 89.1% relative to a baseline.",
+            "subject_id": "arxiv-2611.12865",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; full paper unread."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Abstract-level verification only; full paper, environments, baselines, and evaluation code were not captured.",
+            "subject_id": "arxiv-2611.12865",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Results are author-reported and not independently reproduced in captured bytes.",
+            "subject_id": "arxiv-2611.12865",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2611.12865 identity and abstract-level reward-context misalignment claims.",
+              "status": "VERIFIED",
+              "finding": "The captured arXiv Atom record confirms the identifier, November 9 submission timestamp, title, reward-context conflict setup, 97.9% violation figure, and 53.1%-to-89.1% safety-transfer result.",
+              "subject_ids": [
+                "arxiv-2611.12865"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "安全性・検証・監査"
+  }
+}

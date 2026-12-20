@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "VISUAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W46/production-profile.json",
+    "sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W46/publication/v2/reader-manuscript-v2.json",
+    "sha256": "6b550099f70e38b5e9c8f1d8d850c2f4c258842e8c79e60adfc7b3614b47fc6e"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W46/main.tex",
+    "sha256": "8d0fbdaff2c8f4ffc5996f829e84ece7373d0044f5988265d41399302d40296d",
+    "byte_count": 61837
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W46/main.pdf",
+    "sha256": "bd00dfcd89b037bca2bf4e992107598384d422f26d4029724807260d1ae51c5e",
+    "byte_count": 372280
+  },
+  "page_count": 15,
+  "checks": [
+    {
+      "check_id": "EXACT_PDF_VISUAL_REVIEW",
+      "status": "PASS",
+      "detail": "Inspected the exact 15-page A4 PDF (595.276 x 841.89 pt) produced by LuaLaTeX/Biber, including page-by-page rendered images and extracted text: embedded Latin and HaranoAji Japanese fonts, cover page 1, frontmatter page 2, two-column body pages 3-12, one-column closing summary page 13, and references pages 14-15. Text is legible with no clipping, overlap, missing glyphs, or broken URLs; the six section headings fit in at most two lines with clean separation above their blue section kickers, and final main.log reports no overfull/underfull box, missing-character, undefined-reference, undefined-citation, or biblatex-rerun warnings. Page 15 contains complete references 21-24 (706 extracted text characters) after entries 1-20 on page 14, with no blank filler pages.",
+      "evidence_locations": [
+        "main.pdf:pages 1-15",
+        "main.pdf:page 1 (cover)",
+        "main.pdf:page 2 (frontmatter and scope boundary)",
+        "main.pdf:pages 3-12 (two-column body, section headings and claim boundaries)",
+        "main.pdf:page 13 (one-column closing summary)",
+        "main.pdf:pages 14-15 (references)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W46/publication/v2/tex-build-logs/r1/04-lualatex.log",
+        "main.pdf.sha256:bd00dfcd89b037bca2bf4e992107598384d422f26d4029724807260d1ae51c5e"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_RENDERED_PAGE_REVIEW",
+      "status": "PASS",
+      "detail": "Page-by-page rendered review confirms page 1 cover title/deck/anchors/cutoff/repository/build labels, page 2 issue heading/lede/scope notes box, pages 3-12 numbered sections 1-6 with kickers, bold decks, citations, and claim-boundary boxes, page 13 section 7 今週の総括 with three paragraphs all fitting on the page, and pages 14-15 References / Source Notes with 24 entries. The PDF is 15 pages versus the Architecture soft target of 18 and maximum of 24; all approved content is present, no blank filler pages were added, and every page has readable non-empty text (page 15 carries complete references 21-24).",
+      "evidence_locations": [
+        "main.pdf:page 1 (cover layout)",
+        "main.pdf:page 2 (frontmatter and scope layout)",
+        "main.pdf:pages 3-12 (sections 1-6 body layout)",
+        "main.pdf:page 13 (closing summary layout)",
+        "main.pdf:pages 14-15 (bibliography layout)",
+        "main.pdf:text extraction:page counts and character coverage verified with pypdf and pdftotext -layout"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek visual reviewer",
+  "recorded_at": "2026-12-20T15:50:25Z",
+  "review_sha256": "e3e5fb76fdaea4c9c988f5e1882bb69f739d0f85d451210b87e136fa0a062411"
+}

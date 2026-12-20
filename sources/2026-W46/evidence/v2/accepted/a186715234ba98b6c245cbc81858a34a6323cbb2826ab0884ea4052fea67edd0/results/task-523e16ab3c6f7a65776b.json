@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:00077d4e2f9d00c7",
+  "basis": {
+    "task_sha256": "65424155f5211d0f7b69c6200362b500ed7e56fe42f201532bc9c86bfb22cbdc",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "deepmind-rsa-1024-papers",
+      "canonical_name": "DeepMind 1024-bit RSA cryptanalysis working papers",
+      "entity_type": "PAPER",
+      "organization": "Google DeepMind",
+      "canonical_url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepmind-rsa-1024-papers",
+    "artifact_type": "PAPER",
+    "canonical_name": "DeepMind 1024-bit RSA cryptanalysis working papers",
+    "canonical_url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-05",
+        "subject_id": "deepmind-rsa-1024-papers",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Google DeepMind AI-agent-assisted 1024-bit RSA cryptanalysis papers",
+      "published_at": "2026-11-05",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Two Google DeepMind working papers with authors including Nadia Heninger and Emmanuel Thomé report AI-agent-assisted cryptanalysis of legacy 1024-bit RSA: a reproduction of a modular-root benchmark taking 391 CPU core-years versus 1,380 originally (3.5x less), designed, run, and debugged by two cooperating AI agents in under four days.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Faster Affine Roots working paper abstract and introduction."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The affine-root paper proves PKCS#1 v1.5 padding adds no protection once the caller controls more than about half of a signed block (or a 64-byte digest at 1024 bits) and lowers a theoretical exponent from 1.8171 to 1.5803 for a 32-byte digest; the fan-factories paper gives leading-order batch-factoring estimates about 30x cheaper per additional key than MNFS, with algebra machine-checked in Lean 4 and no implementation built.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Both working paper abstracts."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Both papers state the results do not threaten deployed cryptosystems based on 2048-bit or larger RSA; the larger 1,600x and 30x figures are theoretical estimates not run at cryptographic scale, and the 3.5x result is a re-run of a known algorithm.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Working paper scope notices and abstract qualifications."
+    },
+    {
+      "statement_id": "claim-4",
+      "text": "The papers' PDF metadata is dated November 5, 2026 and the announcement was November 6, before the W46 window start; DailyX observed in-window W46 discussion on 2026-11-08 JST.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "PDF metadata and DailyX observation."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The working papers are author-reported and not peer-reviewed in captured bytes; independent cryptanalytic review was not captured.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The large 1,600x/30x claims are asymptotic or leading-order estimates and were not executed at 1024-bit scale; the measured 3.5x saving is implementation/execution on one benchmark instance.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The official X announcement itself was not captured; chronology relies on PDF metadata and DailyX.",
+      "subject_id": "deepmind-rsa-1024-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify the two DeepMind 1024-bit RSA working-paper claims, their limits, and announcement chronology.",
+        "status": "VERIFIED",
+        "finding": "The captured PDFs confirm the 391 vs 1,380 core-year benchmark reproduction by two AI agents, theoretical affine and fan-factory bounds, explicit 2048-bit+ non-threat and theoretical-estimate caveats, and November 5, 2026 PDF dates.",
+        "subject_ids": [
+          "deepmind-rsa-1024-papers"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

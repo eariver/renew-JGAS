@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:bbaab723ae6f21b9",
+  "basis": {
+    "task_sha256": "ed9cdd4c745d4f64e3cb712c8a9705dd38e29d995e5db2b9ab2a8dc19b577ebc",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "transformers-v5.23.0",
+      "canonical_name": "Hugging Face Transformers v5.23.0",
+      "entity_type": "FRAMEWORK",
+      "organization": "Hugging Face",
+      "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.23.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "transformers-v5.23.0",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Hugging Face Transformers v5.23.0",
+    "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.23.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-13T14:10:57Z",
+        "subject_id": "transformers-v5.23.0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.23.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Hugging Face Transformers v5.23.0 release",
+      "published_at": "2026-11-13T14:10:57Z",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face published Transformers v5.23.0 on 2026-11-13T14:10:57Z, adding model support including Inkling2 (594B total/17B active, 48 MoE layers, 8 of 384 experts, vision encoder), JEV/GEV decision heads and an experimental decision pipeline, and LFM3, along with breaking changes and broad fixes.",
+      "subject_id": "transformers-v5.23.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release body."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The v5.23.0 release body includes 'Harden our Jinja sandboxing (#50431)', following the W45 v5.22.2 patch that also mentioned Jinja sandbox hardening without CVE/severity detail; W45's HOLD on v5.22.2 is rechecked, and v5.23.0 is a new in-window release with continued hardening but still no detailed advisory in captured bytes.",
+      "subject_id": "transformers-v5.23.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release body and W45 release comparison."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are project-reported; the Jinja sandbox hardening entry lacks CVE, severity, affected-version, or exploit details.",
+      "subject_id": "transformers-v5.23.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Performance/feature implications across frameworks were not independently tested.",
+      "subject_id": "transformers-v5.23.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "W45 v5.22.2 was published 2026-11-06T15:43:27Z, before the W46 window; W46's new signal is v5.23.0 in-window.",
+      "subject_id": "transformers-v5.23.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Transformers v5.23.0 release metadata, new model support, and Jinja sandbox hardening; recheck W45 v5.22.2 HOLD status.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms v5.23.0 publication at 2026-11-13T14:10:57Z, Inkling2/JEV/LFM3 additions, breaking changes, and the 'Harden our Jinja sandboxing (#50431)' entry; W45 v5.22.2 remains pre-window and its HOLD is not promoted, while v5.23.0 is recorded as the new in-window signal with the same advisory-detail limitation.",
+        "subject_ids": [
+          "transformers-v5.23.0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

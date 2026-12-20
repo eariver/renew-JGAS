@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "from_state": "DRAFT_COMPLETE",
+  "to_state": "VALIDATED_DRAFT",
+  "checkpoints": [
+    "validation"
+  ],
+  "recorded_at": "2026-12-20T15:51:14Z",
+  "implementation": {
+    "repository_commit_sha": "588edc5818a4ef738989bf5e5429f468f4bc9bdc",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-pdf",
+      "path": "surveys/weekly/2026-W46/main.pdf",
+      "sha256": "bd00dfcd89b037bca2bf4e992107598384d422f26d4029724807260d1ae51c5e"
+    },
+    {
+      "name": "quality-regression-bundle",
+      "path": "sources/2026-W46/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "374f10e97d899db41e03f03290a0bc5fba86620a05b0787514cfd5917bae7807"
+    },
+    {
+      "name": "reader-manuscript",
+      "path": "sources/2026-W46/publication/v2/reader-manuscript-v2.json",
+      "sha256": "6b550099f70e38b5e9c8f1d8d850c2f4c258842e8c79e60adfc7b3614b47fc6e"
+    },
+    {
+      "name": "reader-surface-gate",
+      "path": "sources/2026-W46/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "eba7482bb93d8dea517cc8b5ae35e3f74a02046ebd5405d23f7d73d2eae3ed3b"
+    },
+    {
+      "name": "semantic-review",
+      "path": "sources/2026-W46/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "2d359fd2fc768b70e280f6a1f2af0b1d574df8fecf057f62c6de41a2b4cf06ac"
+    },
+    {
+      "name": "validated-source",
+      "path": "surveys/weekly/2026-W46/main.tex",
+      "sha256": "8d0fbdaff2c8f4ffc5996f829e84ece7373d0044f5988265d41399302d40296d"
+    },
+    {
+      "name": "visual-review",
+      "path": "sources/2026-W46/publication/v2/visual-review-v2.json",
+      "sha256": "dd909fc196591da29e7daef25200b87cde6de3938b219c3545fc00fa16cc2062"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; validated Weekly reader manuscript/source, real LuaLaTeX PDF, deterministic quality bundle, semantic-editorial and visual reviews, and reader-surface gate bindings verified through Core; draft-stage section headlines were corrected for clean 2-line layout and closing summary fits on one page, preserving all approved content and boundaries",
+      "result": {
+        "path": "sources/2026-W46/orchestration/v2/stage-validation/DRAFT_COMPLETE-report.json",
+        "sha256": "7146b3f361dc98053c40c73fbd6ce74fa9854df43f4c33098b2441ac5d94ee73"
+      }
+    }
+  ],
+  "summary": "Advance DRAFT_COMPLETE -> VALIDATED_DRAFT: exact Weekly reader manuscript, validated source, real 15-page LuaLaTeX/Biber PDF, deterministic quality bundle, semantic-editorial and visual reviews, and reader-surface gate validated; no Publication Candidate or Publication Preview approval created."
+}

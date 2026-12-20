@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:f97493fa9cf08c72",
+  "basis": {
+    "task_sha256": "89e2c3bf76ab5a2fb28a798c0539275fbd97b5201186512325d65a83dc9bd8ed",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "inkling-2-small",
+      "canonical_name": "Inkling 2 Small",
+      "entity_type": "MODEL",
+      "organization": "Thinking Machines Lab",
+      "canonical_url": "https://thinkingmachines.ai/news/inkling-2-small/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "inkling-2-small",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Inkling 2 Small",
+    "canonical_url": "https://thinkingmachines.ai/news/inkling-2-small/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-12",
+        "subject_id": "inkling-2-small",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Thinking Machines Inkling 2 Small open-weight release",
+      "published_at": "2026-11-12",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Thinking Machines Lab announced Inkling 2 Small on November 5, 2026 as a 594B-total/17B-active mixture-of-experts multimodal model with image inputs, variable effort, and a reported Artificial Analysis Intelligence Index score of 31; a November 12, 2026 update states the weights are now available on Hugging Face under Apache 2.0.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Thinking Machines announcement and November 12 update."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The November 12 update says Inkling 2 Small is integrated with Unsloth, SGLang, vLLM, and TokenSpeed, can be post-trained with Miles, SkyRL, and Snowflake Cortex Training, and is available via API through NVIDIA, Fireworks, Together, Baseten, Nebius, Modal, and Cloudflare.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Thinking Machines November 12 update."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The original model announcement is dated November 5, 2026 and the open-weight update is dated November 12, 2026; the release followed stated external safety testing and red-teaming before weights were made available.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Thinking Machines page dates and release note."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The initial model announcement is dated November 5, 2026 (W45 window); W46 treats the November 12 open-weight release as the in-window event.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark figures and training/safety claims are Thinking Machines-reported; the Hugging Face model card and weights were not independently downloaded or audited.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The page does not provide a precise UTC timestamp for the November 12 weight release.",
+      "subject_id": "inkling-2-small",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Inkling 2 Small architecture, open-weight release date, integrations, and benchmark claims.",
+        "status": "VERIFIED",
+        "finding": "The captured Thinking Machines page confirms the 594B/17B MoE architecture, image inputs and variable effort, November 5 announcement, November 12 Hugging Face Apache 2.0 weight availability, named integrations, and reported AA Index score of 31.",
+        "subject_ids": [
+          "inkling-2-small"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

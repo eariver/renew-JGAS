@@ -1,0 +1,595 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-inference-serving-stack",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "ed87f35c72385aaf251641031a046f4dc48eba6af541417bdab8a141f4a83f67",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w46-drafting-synthesis-layout-correction-20261220",
+    "generated_at": "2026-12-20T15:39:32Z",
+    "run_reference": "w46-drafting-synthesis-layout-correction-20261220"
+  },
+  "headline": "推論・サービング基盤: FlashInfer v0.7.4の更新とMoE・MLA研究",
+  "deck": "FlashInfer v0.7.4がFP4/MXFP4とbatch-invariant実行を進め、Ostinato、Evolving Infra、NVFP4-MLAのarXiv研究がローカル・分散サービングの論点を補った。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.18972",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.18972",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p4-heading",
+      "block_type": "HEADING",
+      "text": "推論・サービング基盤: FlashInfer v0.7.4の更新とMoE・MLA研究",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p4-flashinfer",
+      "block_type": "PARAGRAPH",
+      "text": "FlashInferは2026年11月11日02:18:17Zにv0.7.4を公開した。リリースノートは、Rubin向けDeepSeek-V4 sparse MLA decodeとMXFP4 expert-parallel MoE、Blackwell/Rubin向けGEMM・量子化器のbatch-invariantモード、SDSAとcontext-parallelなMiniMax-M3 indexer、Gemma 4向けNVFP4 KV-cache decode、融合FP8 GEMM+all-reduce、Hopper向けの高速なspeculative-decode検証・サンプリングを挙げている。取得したGitHub APIデータでは、窓内の関連リリースとしてv0.7.4rc2（2026年11月10日）とプレリリースv0.7.5rc1（2026年11月12日）が確認でき、v0.7.4を安定版リリースとして扱う。ただし機能・性能の主張はプロジェクト報告のリリースノートとPRベンチマークで独立再現はなく、Rubin/Blackwell/Hopper/RTX PRO 6000でのハードウェア固有挙動は未検証である。プレリリースのv0.7.5rc1を安定版として扱わない点も境界となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-ostinato",
+      "block_type": "PARAGRAPH",
+      "text": "arXiv 2611.11533（2026年11月8日投稿）は、ローカルエージェント向けのCPU-GPU MoE推論エンジン「Ostinato」を提示する。静的なcross-layer GPU expert poolを再利用し、常駐するルートをGPUで、疎なcoldルートをCPUで計算し、ツール返答の短いターンでexpert重みのコピーを避ける設計とされる。要旨では、held-outのSWEセッションと3つのMoEモデルで、デフォルトのベースライン比でツールターン待ち中央値を2.5〜6.6倍低減し、セッション完了を1.36〜3.83倍高速化し、ベースラインがアップロード閾値を揃えた場合でも1.30〜1.94倍速いと報告している。ただし確認はarXiv要旨のみで、完全論文・コード・ベースラインは未検査であり、速度改善は著者報告かつハードウェア依存で独立再現はない。Atomエントリは2026年11月25日（窓後）に更新されている点も限界として残る。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-evolving-infra",
+      "block_type": "PARAGRAPH",
+      "text": "arXiv 2611.12304（2026年11月9日投稿）の「Evolving Infra」は、計算資源割り当てとKVキャッシュ管理を切り離すエージェント適応型サービングフレームワークを提案する。オンラインプランナーがワークロード構成に合わせてprefill/decodeの分割を調整し、エージェント認識型の分散KVマネージャを備える。要旨では、GLM-5.2とKimi K2.6を用いたコーディング・数学・computer-useタスクで、最大256台のGB300 GPU上でNVIDIA Dynamo比の平均エンドツーエンドレイテンシを最大4.1倍、P95 TTFTを14倍低減し、実装をオープンソース化したと報告している。ただしarXiv要旨のみの確認で、完全論文・ベンチマーク・リポジトリは未検査であり、レイテンシ値は著者報告で特定のハードウェアとワークロードに依存し、独立再現はない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-nvfp4-mla",
+      "block_type": "PARAGRAPH",
+      "text": "arXiv 2611.18972（2026年11月13日投稿）の「NVFP4-MLA」は、selective residual compensationと2次元量子化ブロックを用い、multi-head latent attention（MLA）のKVキャッシュ保存とattention計算の両方をFP4へ押し下げる設計を提示する。要旨では、DeepSeek-R1とKimi-K3の9ベンチマークでBF16 MLAの平均精度に一致しつつ、KVキャッシュを3.20倍/3.05倍圧縮し、Rubin上でFP8 MLA比のattentionカーネルを最大2.82倍/2.71倍高速化し、エージェントサービングでのp90 TTFTを最大3.5倍/2.1倍低減し、disaggregatedなDeepSeek-R1サービングでGPUあたりスループットを最大2.30倍向上させると報告している。ただし確認はarXiv要旨のみで、完全論文・カーネル・評価詳細は取得されておらず、精度と高速化の数値はすべて著者報告で独立再現はない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-note",
+      "block_type": "NOTE",
+      "text": "本節は推論・サービング基盤のW46変化としてFlashInfer v0.7.4の安定版リリースを主軸に置き、Ostinato、Evolving Infra、NVFP4-MLAの3本のarXiv研究を補助文脈として扱った。FlashInferの機能・性能はプロジェクト報告のリリースノートとPRベンチマークであり、arXiv3件はいずれも要旨レベルのPARTIAL確認で完全論文・コード・ベースライン・評価詳細が未検査である。ハードウェア依存の数値、窓後のAtom更新、プレリリースと安定版の区別を保持し、コミュニティ/ベンダー報告の性能値を独立再現として扱わないことが本節の要点となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P4-inference-serving-stack-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: FlashInfer v0.7.4の機能・性能・PRベンチマークはプロジェクト報告で未独立再現。Rubin/Blackwell/Hopper/RTX PRO 6000でのハードウェア挙動は未検証。 / v0.7.5rc1はプレリリースとして安定版扱いせず、v0.7.4を安定リリースとして扱う。 / Ostinato・Evolving Infra・NVFP4-MLAはarXiv要旨のみのPARTIAL確認で、完全論文・コード・ベースライン・評価詳細は未検査。速度・精度・倍率は著者報告で未独立再現。 / Feature and performance claims are project-reported release notes and PR benchmarks; no independent reproduction is in captured bytes. / Hardware-specific behavior on Rubin/Blackwell/Hopper/RTX PRO 6000 was not tested. / Prerelease v0.7.5rc1 is not treated as a stable release. / Abstract-level verification only; full paper, code, and baselines were not inspected. / Speedup figures are author-reported and hardware-dependent; no independent reproduction is in captured bytes. / The Atom entry was updated 2026-11-25 after the W46 window. / Abstract-level verification only; full paper, benchmarks, and repository were not inspected. / Latency figures are author-reported on specific hardware/workloads and not independently reproduced in captured bytes. / Abstract-level verification only; full paper, kernels, and evaluation details were not captured. / All accuracy and speedup figures are author-reported and not independently reproduced in captured bytes.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0.7.4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.11533",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.12304",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W46:174aa99d484218e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.18972",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance FlashInfer v0.7.4（2026-11-11）のFP4/MXFP4・batch-invariant実行等のカーネル更新と、Ostinato・Evolving Infra・NVFP4-MLAのarXiv研究文脈を推論／サービング基盤の変化として整理する",
+      "block_ids": [
+        "p4-flashinfer",
+        "p4-ostinato",
+        "p4-evolving-infra",
+        "p4-nvfp4-mla",
+        "p4-note",
+        "P4-inference-serving-stack-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance プロジェクト報告の性能・機能主張とarXiv要旨のみの著者報告を独立再現と分離し、ハードウェア依存・完全論文未確認の限界を明記する",
+      "block_ids": [
+        "p4-flashinfer",
+        "p4-ostinato",
+        "p4-evolving-infra",
+        "p4-nvfp4-mla",
+        "p4-note",
+        "P4-inference-serving-stack-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "FlashInfer v0.7.4の機能・性能・PRベンチマークはプロジェクト報告で未独立再現。Rubin/Blackwell/Hopper/RTX PRO 6000でのハードウェア挙動は未検証。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "v0.7.5rc1はプレリリースとして安定版扱いせず、v0.7.4を安定リリースとして扱う。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Ostinato・Evolving Infra・NVFP4-MLAはarXiv要旨のみのPARTIAL確認で、完全論文・コード・ベースライン・評価詳細は未検査。速度・精度・倍率は著者報告で未独立再現。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Feature and performance claims are project-reported release notes and PR benchmarks; no independent reproduction is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hardware-specific behavior on Rubin/Blackwell/Hopper/RTX PRO 6000 was not tested.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Prerelease v0.7.5rc1 is not treated as a stable release.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, code, and baselines were not inspected.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Speedup figures are author-reported and hardware-dependent; no independent reproduction is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The Atom entry was updated 2026-11-25 after the W46 window.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, benchmarks, and repository were not inspected.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Latency figures are author-reported on specific hardware/workloads and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, kernels, and evaluation details were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "All accuracy and speedup figures are author-reported and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-inference-serving-stack-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "推論・サービング基盤"
+  }
+}

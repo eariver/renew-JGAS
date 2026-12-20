@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:460b0065792dceef",
+  "basis": {
+    "task_sha256": "7004755e9e56e7837fe3753940b5c59a8b66a8d9d2cd2a5289b1504cd9163fe6",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer-v0.7.4",
+      "canonical_name": "FlashInfer v0.7.4",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer-v0.7.4",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer v0.7.4",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-11T02:18:17Z",
+        "subject_id": "flashinfer-v0.7.4",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.4",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.4 release",
+      "published_at": "2026-11-11T02:18:17Z",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer published v0.7.4 on 2026-11-11T02:18:17Z, highlighting DeepSeek-V4 sparse MLA decode and MXFP4 expert-parallel MoE on Rubin, a batch-invariant mode for GEMMs/quantizers on Blackwell/Rubin, SDSA and context-parallel MiniMax-M3 indexers, NVFP4 KV-cache decode for Gemma 4, fused FP8 GEMM+all-reduce, and faster speculative-decode verification/sampling on Hopper.",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release highlights."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The captured GitHub API data shows companion in-window releases v0.7.4rc2 (2026-11-10) and v0.7.5rc1 prerelease (2026-11-12), with v0.7.4 the stable release.",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release API response timestamps and prerelease flags."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Feature and performance claims are project-reported release notes and PR benchmarks; no independent reproduction is in captured bytes.",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Hardware-specific behavior on Rubin/Blackwell/Hopper/RTX PRO 6000 was not tested.",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Prerelease v0.7.5rc1 is not treated as a stable release.",
+      "subject_id": "flashinfer-v0.7.4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.4 release metadata and highlighted kernel/serving changes.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms v0.7.4 publication at 2026-11-11T02:18:17Z, stable status, highlighted sparse-MLA/MXFP4/batch-invariant/indexer/KV-cache changes, and the surrounding rc2 and v0.7.5rc1 timestamps.",
+        "subject_ids": [
+          "flashinfer-v0.7.4"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

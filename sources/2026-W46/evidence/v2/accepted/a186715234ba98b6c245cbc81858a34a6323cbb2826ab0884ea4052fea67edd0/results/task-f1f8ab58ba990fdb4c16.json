@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:2e3a9c45b681c940",
+  "basis": {
+    "task_sha256": "20924eb4c4e032cc2b53a6205667ca0b025a3ede677955cb78203cb349365357",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.11533",
+      "canonical_name": "Ostinato: Low-Latency CPU-GPU MoE Inference for Local Agents",
+      "entity_type": "FRAMEWORK",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.11533"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.11533",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Ostinato: Low-Latency CPU-GPU MoE Inference for Local Agents",
+    "canonical_url": "https://arxiv.org/abs/2611.11533"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-08T18:17:32Z",
+        "subject_id": "arxiv-2611.11533",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.11533",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Ostinato: Low-Latency CPU-GPU MoE Inference for Local Agents",
+      "published_at": "2026-11-08T18:17:32Z",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.11533, submitted 2026-11-08, presents Ostinato, a CPU-GPU MoE inference engine for local agents that reuses a static cross-layer GPU expert pool, computes resident routes on GPU and sparse cold routes on CPU, and avoids copying expert weights on short tool-return turns.",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports 2.5-6.6x lower median tool-turn waits and 1.36-3.83x faster session completion than default baselines across held-out SWE sessions and three MoE models, remaining 1.30-1.94x faster when baselines align upload thresholds.",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and baselines were not inspected.",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speedup figures are author-reported and hardware-dependent; no independent reproduction is in captured bytes.",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The Atom entry was updated 2026-11-25 after the W46 window.",
+      "subject_id": "arxiv-2611.11533",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.11533 identity and abstract-level Ostinato claims.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms the identifier, November 8 submission timestamp, title, static GPU-pool/CPU-sparse-routing design, the stated tool-turn and session speedups, and the later November 25 update.",
+        "subject_ids": [
+          "arxiv-2611.11533"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:a40b487c8044bd33",
+  "basis": {
+    "task_sha256": "894eb62c43d0f331045aeb0a5c23ccdd3f513d72969fd34da4857d7599edb018",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-control-room",
+      "canonical_name": "OpenAI Control Room",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/control-room/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-control-room",
+    "artifact_type": "OTHER",
+    "canonical_name": "OpenAI Control Room",
+    "canonical_url": "https://openai.com/index/control-room/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-09",
+        "subject_id": "openai-control-room",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/control-room/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Control Room research workload stop system",
+      "published_at": "2026-11-09",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published on November 9, 2026 (RSS timestamp 13:00 UTC) a description of Control Room, a central system that tracks research inference workloads and halts model output within 35 seconds of a decision to intervene for safety or security concerns.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Control Room page and news RSS."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says Control Room requires every research workload that does agentic inference to be associated with an approved safety case, integrates job_id authorization with inference engines, is designed to keep working if other systems fail, and is already deployed across its research infrastructure.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Control Room architecture and deployment description."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI states the maximum stop lag stems from an inference-authorization caching layer and that it is working to reduce the lag to zero.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI latency limitation statement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Implementation details and the 35-second bound are OpenAI-reported; no independent audit or failure-mode testing is in captured bytes.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The system covers OpenAI research infrastructure, not the external model-serving stack, per the page.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The linked misalignment-monitoring systems and safety-case documents were not captured.",
+      "subject_id": "openai-control-room",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI Control Room description, stop-latency claim, and deployment scope.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI Control Room page and RSS timestamp confirm the November 9, 2026 publication, 35-second stop bound and its caching cause, safety-case/job_id integration, fallback design, and research-infrastructure deployment scope.",
+        "subject_ids": [
+          "openai-control-room"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

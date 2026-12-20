@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:193ee48c79bb94a9",
+  "basis": {
+    "task_sha256": "c825486e2231071c738ee148cb1256345f0020ed10cd49b6ecf4990637574c1f",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "biobasicsbench",
+      "canonical_name": "BioBasicsBench",
+      "entity_type": "BENCHMARK",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "biobasicsbench",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "BioBasicsBench",
+    "canonical_url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-06",
+        "subject_id": "biobasicsbench",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI and Ligo BioBasicsBench wet-lab agent benchmark",
+      "published_at": "2026-11-06",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI, with biotech company Ligo, published BioBasicsBench on November 6, 2026 (RSS 00:00 UTC), a 100-task benchmark across five routine wet-lab areas testing whether agents can interpret raw experimental data, identify errors, and recognize when evidence cannot support a conclusion.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI publication and news RSS."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports that at the xhigh setting GPT-6 Astra earned 66.7% mean reward versus 43.8% for GPT-5.6 Sol, and documents remaining model failures in interpreting images, checking controls, and applying experimental context.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI BioBasicsBench results and limitations."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The OpenAI publication timestamp is 2026-11-06T00:00Z, before the W46 window start at 2026-11-06T23:00Z; DailyX observed in-window W46 discussion on 2026-11-08 JST.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI RSS timestamp and DailyX observation."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Published about 23 hours before the W46 window start; W46 inclusion is boundary relevance from in-window discussion.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Task design, grading, and baselines are OpenAI/Ligo-reported; no independent benchmark reproduction is in captured bytes.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only xhigh-setting results were summarized; other settings and raw evaluation artifacts were not captured.",
+      "subject_id": "biobasicsbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify BioBasicsBench announcement, benchmark scope, and reported model results.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page and RSS timestamp confirm the November 6, 2026 BioBasicsBench publication, 100-task/five-area scope, GPT-6 Astra 66.7% vs GPT-5.6 Sol 43.8% results, and stated model limitations.",
+        "subject_ids": [
+          "biobasicsbench"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
