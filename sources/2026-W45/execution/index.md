@@ -21,8 +21,8 @@ This file records run context and navigation. Read current machine facts from `s
 - Machine review history path, relative to `sources/2026-W45`: `gates/review-index.json`
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
-- Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval. Architecture Review r1 is recorded as approved in `gates/architecture-approval.json`; publication preview remains pending.
-- Review dossiers: `reviews/architecture-r1.md` (presented for genuine Human `ARCHITECTURE_REVIEW`; Human decision APPROVED and recorded via canonical gate tooling; approval pointer in Production State), `reviews/publication-r1.md` (Publication Preview r1 dossier; Human decision pending on the exact pushed branch head).
+- Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval. Architecture Review r1 is recorded as approved in `gates/architecture-approval.json`; Publication Preview r1 is recorded as approved in `gates/publication-preview-approval.json`.
+- Review dossiers: `reviews/architecture-r1.md` (presented for genuine Human `ARCHITECTURE_REVIEW`; Human decision APPROVED and recorded via canonical gate tooling; approval pointer in Production State), `reviews/publication-r1.md` (Publication Preview r1 dossier; Human decision APPROVED and recorded via canonical gate tooling; approval pointer in Production State).
 
 ## Publication Candidate
 
@@ -52,4 +52,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Initial execution disposition is recorded in `sessions/w45-init-20261220.md`.
+See session records and Production State. Final disposition is `RELEASED` (`terminal_reason=COMPLETE`); release references and final actions are recorded in `sessions/w45-init-20261220.md`.
