@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "from_state": "RELEASE_CANDIDATE",
+  "to_state": "FROZEN",
+  "checkpoints": [
+    "freeze"
+  ],
+  "recorded_at": "2026-12-20T12:22:45Z",
+  "implementation": {
+    "repository_commit_sha": "5c99aff8be9f6738744112fb20df406dd1eca3fb",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "freeze-record",
+      "path": "sources/2026-W45/publication/v2/freeze-record-v2.json",
+      "sha256": "4af33cc0ab4c9de64b64efca6d9b65190f4263ed76ba0c49a49c5143e3288262"
+    },
+    {
+      "name": "release-manifest",
+      "path": "sources/2026-W45/publication/v2/release-manifest-v2.json",
+      "sha256": "6be2c16523f2a45dabd704e8297206f8ac6162edd3f9b2a24658367c49b50b3a"
+    },
+    {
+      "name": "visual-review-record",
+      "path": "sources/2026-W45/publication/v2/visual-review-v2.json",
+      "sha256": "b5cd3b304c410de8548414b6e03d2c45e8d326a0eaf7f464dd2ab5c8a4b7379e"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Human Publication Preview APPROVED on exact reviewed commit 5c99aff8be9f6738744112fb20df406dd1eca3fb with SHA-bound approval; Freeze record, Release Manifest weekly/2026-W45, candidate pre-preview Visual Review, and approval PDF authority all bind the unchanged 13-page PDF SHA-256",
+      "result": {
+        "path": "sources/2026-W45/orchestration/v2/stage-validation/RELEASE_CANDIDATE-report.json",
+        "sha256": "c928a4cd1a3240f9988ed9c7c9d24a2db33bc6cec3d652fc0abe807b0ff10c8b"
+      }
+    }
+  ],
+  "summary": "W45 FROZEN: Human Publication Preview r1 APPROVED on exact reviewed commit 5c99aff8be9f6738744112fb20df406dd1eca3fb; Freeze record and Release Manifest weekly/2026-W45 validated and bound to exact unchanged 13-page PDF bytes for deterministic release."
+}
