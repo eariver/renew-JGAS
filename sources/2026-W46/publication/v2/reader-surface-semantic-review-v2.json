@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W46/publication/v2/reader-surface-input-v2.json",
+    "sha256": "bc40a38060952185a77eec203fb76583d459f35a8dcc6fad123bc602793c0275"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The complete reader surface is projected from the approved Architecture, the six established Draft Packages/Results, and the established Profile Synthesis. Cover, deck, frontmatter heading, lede, scope notes, six concise section headlines/decks, package prose, and final summary read as natural Japanese publication prose for an ordinary technical reader; they explain the issue scope, the 2026-11-06 to 2026-11-13 America/New_York window and cutoff, the distinction between primary-source documentation and DailyX community observations, the 07:00-08:00 JST DailyX cutoff gap, pre-window chronology, and vendor/project/author reporting limits without internal production-pipeline jargon. The structured reader-surface lexical scan over the exact materialized surface reports zero findings (zero blocking and zero warning findings). The exact approved profile synthesis text is preserved as the closing synthesis paragraph as required.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:closing_synthesis",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:blocks",
+        "reader-surface-input-v2.json:packages:P2-agent-apis-workspaces:blocks",
+        "reader-surface-input-v2.json:packages:P3-open-weight-robotics:blocks",
+        "reader-surface-input-v2.json:packages:P4-inference-serving-stack:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-verification:blocks",
+        "reader-surface-input-v2.json:packages:P6-specialized-multimodal:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains three substantive Japanese paragraphs rendered after all six package bodies and before references. Paragraph 2 preserves the exact approved profile synthesis current_interpretation text character-for-character (1,092 characters). The other two paragraphs look across all six packages: frontier model updates (Claude Fable 5.2/Mythos 5.2, Gemini 4 Carbon/Hydrogen, Meta Muse Ember), agent APIs and workspaces (DeepSeek application APIs, Gemini Decision 1/Decisions API, Claude Sheets/Whiteboards/Data, Claude Meetings beta), open weights and robotics (Inkling 2 Small, Runway Praxis-1, Transformers v5.23.0), the inference and serving stack (FlashInfer v0.7.4, Ostinato, Evolving Infra, NVFP4-MLA), safety/verification/audit (OpenAI Control Room, DeepMind 1024-bit RSA papers, METR Anthropic evaluation, Anthropic safety evaluations, prompt-injection and RL misalignment research), and specialized/multimodal models (AlphaGenome 2, Seedream 5.5, BioBasicsBench), with explicit limits on vendor/project/author-reported, abstract-level, pre-window, and post-window claims.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All six sections preserve vendor, project, and author attribution boundaries: Anthropic/Google/Meta-reported frontier benchmarks, speed, pricing, and safety claims; DeepSeek/Google/Anthropic vendor documentation and beta/compliance limits; Thinking Machines/Runway project-reported benchmarks and unaudited weights/code; FlashInfer project-reported release notes/PR benchmarks and abstract-only arXiv verification for Ostinato, Evolving Infra, and NVFP4-MLA; OpenAI-reported Control Room limits, author-reported RSA working papers distinguishing the measured 3.5x saving from unexecuted 30x/1,600x theoretical estimates, and METR's redacted high-uncertainty assessment; and DeepMind preprint/ByteDance demo/OpenAI-Ligo benchmark limits. Pre-window boundaries are explicit: DeepMind RSA PDF 2026-11-05 and announcement 2026-11-06, METR 2026-11-05 publication, BioBasicsBench 2026-11-06T00:00Z, and Inkling 2 Small first announcement 2026-11-05 separated from the 2026-11-12 Apache 2.0 weight release. The frontmatter notes the DailyX 07:00-08:00 JST cutoff gap and post-window updates (Gemini 4 Hydrogen page updated 2026-11-16, Gemini 4 Carbon 2026-11-30 pricing note, METR PDF metadata 2026-11-23, Ostinato Atom update 2026-11-25). Items lacking sufficient primary-source date/verification support for main conclusions (Mistral Studio, ReA-Bench, Fish Audio Live 3) are excluded from the reader-facing main conclusions.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:frontmatter.scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:4",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:5",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:blocks:P1-frontier-model-updates-boundaries",
+        "reader-surface-input-v2.json:packages:P2-agent-apis-workspaces:blocks:P2-agent-apis-workspaces-boundaries",
+        "reader-surface-input-v2.json:packages:P3-open-weight-robotics:blocks:P3-open-weight-robotics-boundaries",
+        "reader-surface-input-v2.json:packages:P4-inference-serving-stack:blocks:P4-inference-serving-stack-boundaries",
+        "reader-surface-input-v2.json:packages:P5-safety-verification:blocks:P5-safety-verification-boundaries",
+        "reader-surface-input-v2.json:packages:P6-specialized-multimodal:blocks:P6-specialized-multimodal-boundaries"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 24 source records with public title, author, URL, and urldate fields only. Every deck and block citation key maps exactly to a bibliography entry (24 defined, 24 used, zero missing or unused keys), and no held-back or unverified item is promoted into the reader-facing surface. All 24 cited discovery records have distinct identities and public URLs.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-agent-apis-workspaces:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-open-weight-robotics:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-inference-serving-stack:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-safety-verification:deck_citations",
+        "reader-surface-input-v2.json:packages:P6-specialized-multimodal:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-20T15:47:33Z",
+  "recorded_at": "2026-12-20T15:47:33Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact W46 structured reader surface reviewed before TeX materialization: reader-pipeline independence with zero lexical findings, end-of-issue closing summary completeness with exact approved interpretation text, attribution/pre-window/DailyX-gap/post-window boundary preservation, and bibliography/citation integrity all pass with no unresolved findings.",
+  "review_sha256": "e473294375bd5673e31027b4bfc38a397800aecdceb60e7c8d5d0655be1622b7"
+}

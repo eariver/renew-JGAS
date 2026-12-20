@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W46/production-profile.json",
+    "sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W46/publication/v2/reader-manuscript-v2.json",
+    "sha256": "6b550099f70e38b5e9c8f1d8d850c2f4c258842e8c79e60adfc7b3614b47fc6e"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W46/main.tex",
+    "sha256": "8d0fbdaff2c8f4ffc5996f829e84ece7373d0044f5988265d41399302d40296d",
+    "byte_count": 61837
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W46/main.pdf",
+    "sha256": "bd00dfcd89b037bca2bf4e992107598384d422f26d4029724807260d1ae51c5e",
+    "byte_count": 372280
+  },
+  "page_count": 15,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All six approved Architecture sections are present in order and cover all twelve must-cover requirements: section 1 covers Claude Fable 5.2/Mythos 5.2, Gemini 4 Carbon/Hydrogen, and Meta Muse Ember with dates, availability, pricing, vendor-claim separation, and post-window page boundaries; section 2 covers DeepSeek application APIs, Gemini Decision 1/Decisions API, Claude Sheets/Whiteboards/Data/interactive connectors, and Claude Meetings beta with beta/compliance limits; section 3 covers Inkling 2 Small weight release, Runway Praxis-1 open weights, and W45 carry-over Transformers v5.23.0 with chronology and CVE-detail absence; section 4 covers FlashInfer v0.7.4 and abstract-level Ostinato, Evolving Infra, and NVFP4-MLA with project/author claim separation; section 5 covers OpenAI Control Room, pre-window DeepMind 1024-bit RSA papers, METR Anthropic AI R&D assessment, and supporting Anthropic safety-evaluation, prompt-injection, and RL misalignment contexts with measured-versus-theoretical and redaction limits; section 6 covers AlphaGenome 2, Seedream 5.5, and pre-window BioBasicsBench with research-only, clinical-unvalidated, and vendor-report boundaries.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 29-41 (P1 frontier model updates)",
+        "main.tex:section 2 lines 42-54 (P2 agent APIs and workspaces)",
+        "main.tex:section 3 lines 55-66 (P3 open weights and robotics)",
+        "main.tex:section 4 lines 67-79 (P4 inference and serving stack)",
+        "main.tex:section 5 lines 80-94 (P5 safety, verification, and audit)",
+        "main.tex:section 6 lines 95-106 (P6 specialized and multimodal)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 24 complete public @online entries with title, author, URL, and urldate fields. All 24 citation keys defined in the bibliography are cited by the 36 citation commands in main.tex with no missing or extra keys; the rendered PDF pages 14-15 list all 24 numbered entries without internal provenance or materiality tags.",
+      "evidence_locations": [
+        "references.bib:entries 1-24",
+        "main.tex:lines 32,34-38,45,47-51,58,60-63,70,72-76,83,85-91,98,100-103,112-114 (all citation commands)",
+        "main.pdf:pages 14-15 (rendered References / Source Notes with 24 numbered entries)"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all six body sections and before references. It contains three substantive paragraphs that look across the whole issue: paragraph 1 synthesizes all six packages and the week's cross-cutting thesis; paragraph 2 preserves the exact approved profile synthesis current_interpretation paragraph character-for-character (1,092 characters); paragraph 3 sets practical evaluation criteria, pre-window/post-window/abstract-only limitations, and a forward-looking boundary statement. The three paragraphs fit on one-column page 13 without a near-empty continuation page.",
+      "evidence_locations": [
+        "main.tex:section 7 lines 109-114",
+        "main.tex:line 113 (exact approved current_interpretation paragraph)",
+        "main.pdf:page 13 (one-column closing summary)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, and 15-page PDF against the reviewed reader surface. Citing, TeX escaping, section ordering, concise section headings with kicker spacing, claim-boundary boxes, and closing summary remain semantically consistent with no dropped blocks, truncated claims, or newly introduced internal terminology; the final main.log has no undefined-reference, citation, biblatex-rerun, overfull/underfull box, or missing-character warnings.",
+      "evidence_locations": [
+        "main.tex:lines 1-118 (full rendered source)",
+        "main.pdf:pages 1-15 (full rendered PDF text)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W46/publication/v2/tex-build-logs/r1/04-lualatex.log (final build log)"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all six section claim-boundary boxes preserve source-type, date, and verification limits in reader-facing prose. The scope notes distinguish primary documents from DailyX community observations, state the 07:00-08:00 JST cutoff gap, state pre-window and post-window boundary treatment, and explain that items lacking sufficient primary-source support are not main conclusions; no internal production metadata or workflow identifiers are introduced outside the mandated exact approved synthesis wording.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 17-26 (scope and source boundary)",
+        "main.tex:lines 22-25 (DailyX gap, pre-window, vendor-claim, and non-promotion notes)",
+        "main.tex:lines 39-41 (P1 claim boundary)",
+        "main.tex:lines 52-54 (P2 claim boundary)",
+        "main.tex:lines 64-66 (P3 claim boundary)",
+        "main.tex:lines 77-79 (P4 claim boundary)",
+        "main.tex:lines 92-94 (P5 claim boundary)",
+        "main.tex:lines 104-106 (P6 claim boundary)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states its source-specific limits: vendor-reported frontier benchmarks/pricing/safety and uncaptured System Card/model cards; vendor documentation and beta/compliance boundaries for agent APIs/workspaces; project-reported benchmarks and unaudited weights/code for Inkling 2 Small, Runway Praxis-1, and Transformers v5.23.0; project release notes/PR benchmarks and abstract-only arXiv verification for FlashInfer, Ostinato, Evolving Infra, and NVFP4-MLA; OpenAI-reported Control Room limits and author-reported, redacted, non-peer-reviewed RSA/METR context; and DeepMind preprint/ByteDance demo/OpenAI-Ligo benchmark limits with research-only/clinical-unvalidated notes. Held-back items are not promoted as main conclusions.",
+      "evidence_locations": [
+        "main.tex:lines 34-38 (P1 vendor/author claims and boundaries)",
+        "main.tex:lines 47-51 (P2 vendor documentation and beta/compliance limits)",
+        "main.tex:lines 60-63 (P3 unaudited weights/code and CVE-detail absence)",
+        "main.tex:lines 72-76 (P4 PR benchmarks, prerelease, abstract-only arXiv, post-window Atom update)",
+        "main.tex:lines 85-91 (P5 reported bounds, redaction, high uncertainty, abstract-only research)",
+        "main.tex:lines 100-103 (P6 preprint/demo/benchmark limits and research-only status)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The article explicitly disposes the W45 carry-over on Hugging Face Transformers v5.22.2 by reporting the 2026-11-13T14:10:57Z v5.23.0 release, Inkling2 integration, and continued Jinja sandbox hardening while preserving the absence of CVE/severity/affected-version/exploit details and separating the pre-window v5.22.2 date. No held-back W44/W45 item is promoted into the reader surface, and the closing summary notes the W45 carry-over within the exact approved interpretation paragraph.",
+      "evidence_locations": [
+        "main.tex:lines 62-63 (Transformers v5.23.0 carry-over and limits)",
+        "main.tex:lines 64-66 (P3 claim boundary on pre-window and missing CVE details)",
+        "main.tex:line 113 (closing summary exact interpretation carry-over mention)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: frontmatter line 22 explicitly distinguishes DailyX community observations from primary sources and states the one-hour cutoff gap; section 5 records DailyX in-window discussion dates for pre-window RSA (2026-11-08) and METR (2026-11-09) without treating them as verified technical evidence; section 6 records DailyX in-window discussion (2026-11-08) for pre-window BioBasicsBench; closing summary reiterates the cut-off limitation. No post-cutoff DailyX corpus is used.",
+      "evidence_locations": [
+        "main.tex:line 22 (DailyX community observations distinguished and cutoff gap)",
+        "main.tex:lines 86-87,91,93 (RSA and METR DailyX discussion dates and limits)",
+        "main.tex:lines 102-103,105 (BioBasicsBench DailyX discussion date and limit)",
+        "main.tex:line 114 (closing summary cutoff-gap limitation)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge items have one reader-facing substantive home each and are not duplicated as a separate late-breaking section: pre-window DeepMind RSA and METR are treated as boundary context in section 5 only; pre-window BioBasicsBench is treated as boundary context in section 6 only; Inkling 2 Small's first announcement is separated from the in-window weight release within section 3; items lacking sufficient primary-source date/verification support for main conclusions (Mistral Studio, ReA-Bench, Fish Audio Live 3) are not promoted. Scope notes and closing summary mention boundaries without creating duplicate substantive sections.",
+      "evidence_locations": [
+        "main.tex:lines 23-25 (pre-window and non-promotion scope notes)",
+        "main.tex:lines 60,64-66 (Inkling 2 Small initial-announcement boundary in P3)",
+        "main.tex:lines 86-87,92-94 (RSA and METR single home in P5)",
+        "main.tex:lines 102-105 (BioBasicsBench single home in P6)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created and forward-looking constraints are not serialized as internal queue management. Items with unresolved future availability, timing, or testing status (Gemini 4 Hydrogen post-window page update, Gemini 4 Carbon future pricing text, uncaptured model cards/System Cards, unaudited weights/code, abstract-only arXiv papers, METR redaction/uncertainty, and BioBasicsBench/Xhigh-only limits) are stated as reader-facing status and limitation context inside their thematic sections, and the closing summary closes with a forward-looking verification posture.",
+      "evidence_locations": [
+        "main.tex:lines 35-40 (frontier post-window and model-card limits)",
+        "main.tex:lines 47-53 (agent API vendor-document and beta limits)",
+        "main.tex:lines 60-65 (open-weight weights/code and CVE-detail limits)",
+        "main.tex:lines 72-78 (inference prerelease and abstract-only limits)",
+        "main.tex:lines 85-93 (safety redaction, uncertainty, methodology/abstract limits)",
+        "main.tex:lines 100-105 (specialized preprint/demo/benchmark limits)",
+        "main.tex:line 114 (forward-looking verification posture)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why this week matters across all six themes, and every section deck ties its items to the current window or explicit boundary context: frontier model updates, agent APIs and workspaces, open weights and robotics, inference/serving stack, safety/verification/audit, and specialized/multimodal models.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 32 (section 1 deck)",
+        "main.tex:line 45 (section 2 deck)",
+        "main.tex:line 58 (section 3 deck)",
+        "main.tex:line 70 (section 4 deck)",
+        "main.tex:line 83 (section 5 deck)",
+        "main.tex:line 98 (section 6 deck)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-20T15:50:25Z",
+  "review_sha256": "cf7af0d1efa0ac03cb2fae5709e234126238637ef747cc281953f2f90fbbd4e5"
+}
