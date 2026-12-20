@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "from_state": "EVIDENCE_REVIEWED",
+  "to_state": "SELECTION_COMPLETE",
+  "checkpoints": [
+    "selection"
+  ],
+  "recorded_at": "2026-12-20T08:11:00Z",
+  "implementation": {
+    "repository_commit_sha": "a68da26c4d1236ec6f57fdfe1b9982853151944d",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "candidate-matrix",
+      "path": "sources/2026-W44/candidate-matrix-v2.json",
+      "sha256": "b4841198ce56f89e6c88708687f910248ea454564ccd8aa2155b9ce581e75d13"
+    },
+    {
+      "name": "candidate-selection",
+      "path": "sources/2026-W44/candidate-selection-v2.json",
+      "sha256": "72019f2fe9a9d9e1828cd6b47834ca085d08e50a57a500c2ed83083a20181e09"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Candidate Matrix and Selection validated through Core",
+      "result": {
+        "path": "sources/2026-W44/orchestration/v2/stage-validation/EVIDENCE_REVIEWED-report.json",
+        "sha256": "9462eac6e50bf363ab510a53db3d9417974670bba7c67464af45e6d91dcdb901"
+      }
+    }
+  ],
+  "summary": "Selection validated for 19 Matrix candidates: 16 SELECTED across 5 packages and 3 HOLD."
+}

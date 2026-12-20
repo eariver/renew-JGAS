@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:acedb44377140224",
+  "basis": {
+    "task_sha256": "728c04896959c4a2b1eea6982ef5addb4de6d4d98f8e091de8de6782922cf72c",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "deepinfer",
+      "canonical_name": "DeepInfer",
+      "entity_type": "FRAMEWORK",
+      "organization": "DeepSeek",
+      "canonical_url": "https://github.com/deepseek-ai/DeepInfer"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepinfer",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "DeepInfer",
+    "canonical_url": "https://github.com/deepseek-ai/DeepInfer"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "DeepSeek DeepInfer open-source inference framework",
+      "published_at": null,
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The deepseek-ai/DeepInfer repository describes DeepInfer as the high-performance inference framework powering DeepSeek's large-scale production services and provides an open-source release for offline inference.",
+      "subject_id": "deepinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DeepSeek repository README."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The repository lists DeepSeek-V4.1-Flash as its supported model and documents FlashMLA, DeepGEMM, DeepEP, TileKernels, DeepSelect and TileLang kernels, DSpark decoding, SWA bounded replay, asynchronous scheduling, and structured outputs.",
+      "subject_id": "deepinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project README feature list."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The repository README establishes project identity and features but provides no independent throughput measurements or parity verification in captured bytes.",
+      "subject_id": "deepinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "DailyX community claims comparing SGLang and vLLM are social observations and are not technical Evidence authority.",
+      "subject_id": "deepinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify DeepInfer repository identity, supported model, and documented serving features.",
+        "status": "VERIFIED",
+        "finding": "The primary repository page confirms DeepInfer's identity, supported model, and documented serving features; independent parity benchmarks remain unverified.",
+        "subject_ids": [
+          "deepinfer"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

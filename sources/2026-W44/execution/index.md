@@ -31,16 +31,17 @@ This file records run context and navigation. Read current machine facts from `s
 ## Grok/X
 
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
-- Latest Drive task-file path/reference: none recorded yet
-- Latest result disposition: none recorded yet
+- Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
+- DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json`
+- Latest result disposition: `COMPLETE_IMPORT`; `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY` (see Discovery/Screening records)
 
 ## Deviations
 
-- None recorded at initialization.
+- Stray 1-byte placeholder `external/x/dailyx/raw/put` remains in Raw index; excluded from DailyX observation provenance and Discovery use.
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- `defects/shared-core-dailyx-intake-v1.md` (DailyX-only Weekly X Source Intake contract; separate core-maintenance repair `b70ff1e`).
 
 ## Sessions
 
