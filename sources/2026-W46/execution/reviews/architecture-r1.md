@@ -25,15 +25,15 @@
 
 ## Human decision
 
-`PENDING` — 2026-W46 r1 の genuine Human `ARCHITECTURE_REVIEW` decision はまだ記録されていない。State の `human_gates.architecture_review=pending`、`human_gates.publication_preview=pending`、`human_gate_provenance.architecture_review=null`、`human_gate_provenance.publication_preview=null` を確認し、`gates/review-index.json` および W46 approval record は存在しない。`READY_FOR_ARCHITECTURE_REVIEW` と下記 recommendation は承認ではなく、承認と推定してはならない。
+`APPROVED` — Human は 2026-W46 Architecture Review r1 を chat で genuine に承認した（「OKです、続行してください。」）。canonical `survey_human_gate_v2.py record-architecture-approval` で reviewed commit `6d6f8ecaefd2d01fa8b30bd230ae124a69d9921f`（reviewed State SHA-256 `2cc82a7a18b9c68b4e08f27741a23bf39d30dcd31a7443bf5aaff5d258c266f4`、3 Gate inputs は上記 exact hashes）に対し `reviewed_at=2026-12-20T15:05:19Z`、`reviewed_by=Human`、`review_reference=chat: Human APPROVED 2026-W46 Architecture Review r1 (OKです、続行してください。)` として記録した。`gates/architecture-approval.json`（SHA-256 `7bdfa95404a0248dee1a03288fb8561f18e421b82faf848bfa400c1af1e9f723`）、review record `gates/reviews/architecture-r1.json`（SHA-256 `32f842a157c120122bfe45c29b92253f818e342cb12c5597e496ee82b76283b7`）、approval snapshot `gates/reviews/approvals/architecture-r1.json`、`gates/review-index.json` を確認した。State は `lifecycle_state=ARCHITECTURE_ESTABLISHED`、`human_gates.architecture_review=approved`、`human_gates.publication_preview=pending`、`human_gate_provenance.architecture_review` が上記 approval を指す。Publication Preview の承認は記録・推測していない。
 
 ## Requested changes
 
-2026-W46 r1 については、Human decision が未記録のため Human からの変更要求は存在しない。W44/W45 の Human editorial rules は承認を流用せず、forward-looking な編集制約としてのみ適用した: 窓直前のリリースでも窓内の主要議論がある場合は明示的な年代境界付きで選択してよいこと、および Architecture が号全体を俯瞰する end-of-issue weekly closing summary を必須とすること。これらは W46 の Human approval ではない。
+承認時点の `requested_changes` は `null`（変更要求なし）。W44/W45 の Human editorial rules は承認を流用せず、forward-looking な編集制約としてのみ適用した: 窓直前のリリースでも窓内の主要議論がある場合は明示的な年代境界付きで選択してよいこと、および Architecture が号全体を俯瞰する end-of-issue weekly closing summary を必須とすること。
 
 ## Regeneration boundary
 
-Genuine Human decision が存在しないため、選択済みの regeneration boundary はない。Human が変更を要求した場合、canonical Human Gate tooling を通じて Human が明示選択した boundary のみを使用できる。本 dossier は boundary を事前選択しない。
+`APPROVED` decision のため regeneration boundary は該当なし（`regeneration_boundary=null`）。選択済みの再生成境界はなく、本 dossier も boundary を選択しない。
 
 ## Shared-Core implication
 
@@ -169,9 +169,9 @@ Closing summary requirement（Architecture の canonical fields）:
 - オープンウェイトのライセンス/重みは完全監査していない: Inkling 2 Small と Runway Praxis-1 は Apache 2.0 とページに記載があるが、Hugging Face 重み・モデルカード・GitHub code は未ダウンロード・未監査。Transformers v5.23.0 の Jinja sandbox hardening は CVE/severity/影響版の詳細なし。
 - Fish Audio Live 3 は公開日 UNRESOLVED、Mistral Studio は 2026-11-05 の W45 記事で W46 は DailyX 観測の repost のみ、ReA-Bench は abstract の窓後改訂あり。これらは INSPECT/HOLD として main claims から除外済み。
 - DailyX は `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY` で 07:00-08:00 JST の cutoff ギャップあり。Nov 15 corpus は未使用。negative-space の未確認主張は DROP 済み。
-- まだ Publication PDF / Publication Preview Candidate は構築していない。PDF toolchain・exact-byte preview・reader-facing QA は後段の義務であり、本段階の Architecture は `PROPOSED`、Human `ARCHITECTURE_REVIEW` は `PENDING`。承認を推定してはならない。
+- まだ Publication PDF / Publication Preview Candidate は構築していない。PDF toolchain・exact-byte preview・reader-facing QA は後段の義務であり、本段階の Architecture は `PROPOSED`、Human `ARCHITECTURE_REVIEW` は `APPROVED`（2026-12-20T15:05:19Z）。Publication Preview は `pending` のままである。
 - 6パッケージ・18ページ target（max 24）は soft plan であり、drafting 時にページ配分と主張密度を調整する必要がある。HOLD/INSPECT/DROP 項目を本文の主要結論へ混入させず、各 package の automatically union された Evidence boundaries を維持するリスクがある。
 
 ## Editorial recommendation
 
-Deterministic readiness は `READY_FOR_ARCHITECTURE_REVIEW`。`EVIDENCE_REVIEWED` と `SELECTION_COMPLETE` の stage validation reports は PASS、Production State は `ARCHITECTURE_ESTABLISHED`（`human_gates.architecture_review=pending`、`publication_preview=pending`、`next_action=ARCHITECTURE_REVIEW`、`terminal_reason=HUMAN_GATE_REACHED`）、Architecture は `PROPOSED` である。exact pushed commit、3つの Gate inputs、本 dossier を Human に提示し、genuine `ARCHITECTURE_REVIEW` decision を求めることを推奨する。この recommendation は承認を記録するものではなく、Human decision は明示的な Human decision が canonical gate tooling で記録されるまで `PENDING` のままである。
+Deterministic readiness は `READY_FOR_ARCHITECTURE_REVIEW`。`EVIDENCE_REVIEWED` と `SELECTION_COMPLETE` の stage validation reports は PASS、Production State は `ARCHITECTURE_ESTABLISHED`（`human_gates.architecture_review=approved`、`publication_preview=pending`、`next_action=stage:drafting-synthesis`）、Architecture は `PROPOSED` である。exact pushed commit、3つの Gate inputs、本 dossier を Human に提示した結果、Human は 2026-12-20T15:05:19Z に r1 を APPROVED し、canonical Human Gate tooling で exact bytes に対し記録した。承認済み Architecture に基づき Drafting/Synthesis へ進む。Publication Preview は未承認であり、推測・捏造しない。
