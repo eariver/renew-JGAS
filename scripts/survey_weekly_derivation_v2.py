@@ -403,16 +403,33 @@ def _key(issue_id: str, discovery_id: str) -> str:
 
 def _closing_summary(architecture: dict[str, Any]) -> tuple[str, str]:
     closing = architecture.get("publication_extensions", {}).get("closing_summary", {})
-    weekly = architecture.get("profile_extensions", {}).get("weekly_closing_summary", {})
+    profile_extensions = architecture.get("profile_extensions", {})
+    error = "Weekly closing summary must be required and sourced from profile_synthesis.current_interpretation"
+    if not isinstance(closing, dict) or closing.get("required") is not True:
+        raise ValueError(error)
+    if not isinstance(profile_extensions, dict):
+        raise ValueError(error)
+    weekly = profile_extensions.get("weekly_closing_summary", {})
+    if "position" in closing or "requirement" in closing:
+        if (
+            closing.get("position") != "END_OF_ISSUE"
+            or not isinstance(closing.get("requirement"), str)
+            or not closing["requirement"].strip()
+            or "heading" in closing
+            or "placement" in closing
+            or "weekly_closing_summary" in profile_extensions
+        ):
+            raise ValueError(error)
+        return "今週の総括", "after_body_before_references"
     if (
-        closing.get("required") is not True
-        or not isinstance(closing.get("heading"), str)
+        not isinstance(closing.get("heading"), str)
         or not closing["heading"].strip()
         or closing.get("placement") != "after_body_before_references"
+        or not isinstance(weekly, dict)
         or weekly.get("required") is not True
         or weekly.get("source") != "profile_synthesis.current_interpretation"
     ):
-        raise ValueError("Weekly closing summary must be required and sourced from profile_synthesis.current_interpretation")
+        raise ValueError(error)
     return closing["heading"], closing["placement"]
 
 

@@ -54,6 +54,32 @@ class WeeklySemanticPublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "profile_synthesis.current_interpretation"):
             weekly._closing_summary(architecture)
 
+    def test_closing_summary_accepts_approved_end_of_issue_form(self):
+        architecture = {
+            "publication_extensions": {
+                "closing_summary": {
+                    "required": True,
+                    "position": "END_OF_ISSUE",
+                    "requirement": "この週の記事全体を見通してこの週の総括を必ず記事最後に入れる",
+                }
+            },
+            "profile_extensions": {},
+        }
+        self.assertEqual(
+            weekly._closing_summary(architecture),
+            ("今週の総括", "after_body_before_references"),
+        )
+        malformed = [
+            {**architecture, "publication_extensions": {"closing_summary": {"required": True, "position": "END_OF_ISSUE"}}},
+            {**architecture, "publication_extensions": {"closing_summary": {"required": True, "position": "END_OF_ISSUE", "requirement": " "}}},
+            {**architecture, "publication_extensions": {"closing_summary": {"required": True, "position": "BODY", "requirement": "r"}}},
+            {**architecture, "publication_extensions": {"closing_summary": {"required": True, "position": "END_OF_ISSUE", "requirement": "r", "heading": "今週の総括"}}},
+            {**architecture, "profile_extensions": {"weekly_closing_summary": {"required": True, "source": "profile_synthesis.current_interpretation"}}},
+        ]
+        for candidate in malformed:
+            with self.assertRaises(ValueError):
+                weekly._closing_summary(candidate)
+
     def test_bib_text_omits_internal_evidence_materiality(self):
         surface = {"bibliography": [{
             "discovery_id": "example001", "key": "w2026w34example001",
