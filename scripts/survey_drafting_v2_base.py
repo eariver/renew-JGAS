@@ -679,13 +679,32 @@ def derive_draft_package_from_accepted_state(
             raise ValueError(f"accepted Drafting requires passed checkpoint: {_cp}")
         if not isinstance(state.get("checkpoint_provenance", {}).get(_cp), dict):
             raise ValueError(f"accepted Drafting requires checkpoint provenance: {_cp}")
-    # Active research four-ref binding (strict pinned-record family, no
-    # triplet heuristic, no old canonical fallback).
-    four = agent_mod.resolve_active_research_four_refs(repo_root, cfg, state)
-    refs = four.get("artifact_refs")
-    if not isinstance(refs, dict) or set(refs) != {"evidence-acceptance", "edition-views-acceptance", "materiality-ledger", "profile-completeness"}:
-        raise ValueError("PREARCH artifact_refs must be exactly the 4 NamedRefs")
-    for _key, _supplied in (("evidence-acceptance", evidence_path), ("edition-views-acceptance", views_path), ("materiality-ledger", ledger_path), ("profile-completeness", completeness_path)):
+    # Active research artifact binding (strict pinned-record family). PREARCH
+    # uses the four versioned refs from the same typed record; LEGACY uses the
+    # State-bound canonical Evidence/View/Ledger/Completeness artifacts. No
+    # old canonical fallback for PREARCH and no triplet heuristic routing.
+    supplied_refs = (
+        ("evidence-acceptance", evidence_path),
+        ("edition-views-acceptance", views_path),
+        ("materiality-ledger", ledger_path),
+        ("profile-completeness", completeness_path),
+    )
+    if agent_mod._dm022_pinned_family(repo_root, state) == "PREARCH":
+        four = agent_mod.resolve_active_research_four_refs(repo_root, cfg, state)
+        refs = four.get("artifact_refs")
+        if not isinstance(refs, dict) or set(refs) != {"evidence-acceptance", "edition-views-acceptance", "materiality-ledger", "profile-completeness"}:
+            raise ValueError("PREARCH artifact_refs must be exactly the 4 NamedRefs")
+    else:
+        refs = {}
+        for _checkpoint, _key in (
+            ("evidence", "evidence-acceptance"),
+            ("evidence", "edition-views-acceptance"),
+            ("materiality", "materiality-ledger"),
+            ("completeness", "profile-completeness"),
+        ):
+            _resolved = agent_mod.resolve_checkpoint_artifact(repo_root, cfg, state, _checkpoint, _key)
+            refs[_key] = _resolved["artifact"]
+    for _key, _supplied in supplied_refs:
         try:
             _rel = str(Path(_supplied).resolve().relative_to(repo_root))
         except ValueError as exc:
