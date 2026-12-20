@@ -1,0 +1,51 @@
+# Survey Production execution index — 2026-W44
+
+This file records run context and navigation. Read current machine facts from `sources/2026-W44/production-state.json` and its typed pointers; the sections below are not a live State summary.
+
+## Current authority
+
+- Issue / edition: `2026-W44`
+- Research Profile: `WEEKLY`
+- Publication Profile: `WEEKLY_MAGAZINE`
+- Work branch: `weekly/2026-W44-v2-work`
+- Start-of-run reviewed `main`: `77ced401a82c992f841b2ed61b72459967093a1f`
+- Run started: `2026-12-20T07:00:00Z`
+- Initial requested stop (historical): `ARCHITECTURE_REVIEW`
+- Initial objective: see `sessions/w44-init-20261220.md`, Starting authority.
+- Execution mode/transport: see each session's Deterministic execution transport section.
+- Production Profile: `sources/2026-W44/production-profile.json`
+- Production State: `sources/2026-W44/production-state.json`
+
+## Human Gates
+
+- Machine review history path, relative to `sources/2026-W44`: `gates/review-index.json`
+- Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
+- Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
+- Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
+
+## Publication Candidate
+
+- Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
+- Candidate/PDF bytes and review validity must be checked by existing Core before action.
+
+## Grok/X
+
+- Profile applicability policy: `REQUIRED_BY_PROFILE`
+- Latest Drive task-file path/reference: none recorded yet
+- Latest result disposition: none recorded yet
+
+## Deviations
+
+- None recorded at initialization.
+
+## Shared Core defects
+
+- None recorded at initialization.
+
+## Sessions
+
+- `sessions/w44-init-20261220.md`
+
+## Final disposition
+
+See session records and Production State. Initial execution disposition is recorded in `sessions/w44-init-20261220.md`.
