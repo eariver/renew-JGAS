@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "production_profile": {
+    "path": "sources/SP-efficient-llm-2026/production-profile.json",
+    "sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45"
+  },
+  "research_profile": "THEMATIC",
+  "policy": "CHATGPT_DECIDES",
+  "series_context": null,
+  "decision": "REQUIRED",
+  "rationale": "Archival reuse for isolated rehearsal (no new Grok request): same historical edition SP-efficient-llm-2026 and window as fixed-ref source; reuses archived run efficient-llm-reception-pass-01 criteria verbatim (purpose/questions/coverage/time_scope/filename) from intake-20261101T023147Z-p4-20261101T031826Z/DATA.p4x02.x-source-intake-v2.json (old profile 22f2e822732e... kept archived); old external observed_at 2026-09-21T17:16:12+00:00 preserved; current local import time is real (2026-11-01T03:33:41Z); rendered task is local re-render for stage plumbing, NOT a new external request; SOCIAL/X remains reception lead per archived result rationale, not primary truth.",
+  "drive_handoff": {
+    "provider": "GOOGLE_DRIVE",
+    "root_folder_name": "Grok_X_SourseIntake",
+    "category": "Thematic_Special",
+    "edition_folder": "efficient-llm-2026"
+  },
+  "runs": [
+    {
+      "run_id": "efficient-llm-reception-pass-01",
+      "purpose": "Perform one bounded, targeted X/community reception and deployment-experience pass for the SP-efficient-llm-2026 Thematic Special on LLM efficiency, covering practical behavior of the 2026 capstone models, the local-inference/deployment stack, efficiency mechanisms in practice, and independent performance observations, for downstream review by ChatGPT/Sol.",
+      "research_questions": [
+        "How are the LLM-efficiency technologies and 2026 capstone models covered by this Special actually behaving in practice according to developers, operators, local-inference users, benchmarkers and runtime maintainers on X?",
+        "Which reproducible implementation experiences, hardware/configuration details, measured runtime behaviors, compatibility reports, failures, counterexamples, quality degradations and adoption signals exist for DeepSeek V4.1 Flash, Qwen3.8-Flash-Next, Kimi Linear, GLM-5.3-Flash, and Jev?",
+        "Which efficiency mechanisms show visible practical gains, which gains are workload-dependent, and what unexpected implementation costs appear?",
+        "Which independent benchmark/reproduction leads and which failure/counter-signal leads must downstream ChatGPT verify from primary/authoritative sources?"
+      ],
+      "coverage_focus": [
+        "2026 capstone models in practice: DeepSeek V4.1 Flash, Qwen3.8-Flash-Next, Kimi Linear, GLM-5.3-Flash, Jev",
+        "local inference / deployment stack: GGUF, llama.cpp, KTransformers, vLLM, SGLang, LMCache, CPU/GPU heterogeneous inference, MoE local inference, quantized large-MoE deployment",
+        "efficiency mechanisms in practice: MoE, sparse/linear attention, KV-cache reduction, FP8/FP4, INT4/GGUF quantization, speculative/MTP decoding, test-time reasoning budgets, model routing, Conditional Memory",
+        "independent performance observations with interpretable configuration"
+      ],
+      "time_scope": "2025-01-01 through 2026-09-21 (UTC); strongly prioritize 2026",
+      "expected_result_filename": "x-reception-result.md",
+      "run_folder": "Grok_X_SourseIntake/Thematic_Special/efficient-llm-2026/efficient-llm-reception-pass-01",
+      "task_file_name": "grok-task.md",
+      "drive_task_path": "Grok_X_SourseIntake/Thematic_Special/efficient-llm-2026/efficient-llm-reception-pass-01/grok-task.md",
+      "task": {
+        "path": "sources/SP-efficient-llm-2026/external/x/efficient-llm-reception-pass-01/grok-task.md",
+        "sha256": "edc7aef99eef0283a2e476499d7dac1f0b06155481e35de0cb11ea03f8f9f46b"
+      },
+      "result": {
+        "status": "SUCCESS",
+        "drive_file_name": "x-reception-result-r3.md",
+        "observed_at": "2026-09-21T17:16:12Z",
+        "imported_at": "2026-11-01T03:33:41Z",
+        "raw": {
+          "path": "sources/SP-efficient-llm-2026/external/x/efficient-llm-reception-pass-01/raw/x-reception-result-r3.md",
+          "sha256": "b3a8a0404e6d4a1abfaa6bde54c4a6f5d7979ec24870bcd629865f8443377d79",
+          "byte_count": 30213
+        },
+        "discovery_disposition": "DISCOVERY_RECORDED",
+        "discovery_ids": [
+          "EFF-D162"
+        ],
+        "rationale": "Archival re-import (no new external completion): result raw historically SUCCESS (x-reception-result-r3.md, observed 2026-09-21T17:16:12+00:00) re-imported from fixed-ref bytes (sha b3a8a0404e6d..., 30213B); imported_at is real current local time 2026-11-01T03:33:41Z; disposition DISCOVERY_RECORDED ['EFF-D162'] preserved; X-only claims remain non-technical leads per archived rationale."
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}

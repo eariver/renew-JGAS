@@ -1,0 +1,1014 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "package_id": "p6-precision-local",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "ddc82aa05ac5b0c94fee92393d29f0cbe47145418547c3a2760bff12eb548e78",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "UNEXPOSED",
+    "model": "UNEXPOSED",
+    "invocation": "general-authoring-proposal-sp-r3",
+    "generated_at": "2026-12-06T12:47:49Z",
+    "run_reference": "sp-proposal-r3-20261206"
+  },
+  "headline": "精度を落とさず軽く持つ",
+  "deck": "重みの量子化と活性の扱い、微調整と枝刈り、素朴な低ビットと型の定め、容れ物と実行環境が中心。手法と容れ物を混同せずに読む。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "llm-int8-2022",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "llm-int8-2022",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "qlora-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "qlora-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "sparsegpt-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "sparsegpt-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "bitnet-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "bitnet-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gguf-spec",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gguf-spec",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "llama-cpp",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "llama-cpp",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "llamacpp-qwen38-pr",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "llamacpp-qwen38-pr",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "llamacpp-qwen38-pr",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p6-heading",
+      "block_type": "HEADING",
+      "text": "精度と配置",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p6-port",
+      "block_type": "PARAGRAPH",
+      "text": "実行環境への移植の存在は、結合要求の記録で確かめられる。65件の変更、8月27日の併合、変換器や混合の記述、検証の手順が報告される。パープレキシティのわずかな差や正答率の一致、行の一致、アーキテクチャ試験の通過は、頁で報告された検証の範囲で、独立した作り直しや測定は行っていない。ホスト側の表の振る舞いも実装の説明として受け止める。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-ptq",
+      "block_type": "PARAGRAPH",
+      "text": "学習後の量子化は、突出した要素の分離、二次情報を用いた重みのみの整形、活性の難しさの移し替え、顕著さの保護という別々の道筋で読む。層ごとの誤差や平滑化の係数、顕著さの表や装置上の表の全体は追っておらず、要旨の区別として置く。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:68ee4b60a2861e17",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gptq-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:68ee4b60a2861e17",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gptq-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:68ee4b60a2861e17",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gptq-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eed11eb746bb850b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "smoothquant-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eed11eb746bb850b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "smoothquant-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eed11eb746bb850b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "smoothquant-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:fdb03808269b515f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "awq-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:fdb03808269b515f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "awq-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:fdb03808269b515f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "awq-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-native",
+      "block_type": "PARAGRAPH",
+      "text": "微調整と量子化の接点、刈り込みの一発処理、素朴な低ビットの育成は、方向の証拠として置く。工業的な普及の有無は開いたままで、否定にはしない。三値の重みや微小塊の定め、置換としての評価の全体は追っておらず、定めの水準や確立した役割として扱う。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sparsegpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sparsegpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sparsegpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eec7977c6c3bacf6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "bitnet-b158-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eec7977c6c3bacf6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "bitnet-b158-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eec7977c6c3bacf6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-b158-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cd8290fb3220d870",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ocp-mx-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cd8290fb3220d870",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ocp-mx-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cd8290fb3220d870",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ocp-mx-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0fc9c7d9cb0449f1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "mx-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0fc9c7d9cb0449f1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "mx-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0fc9c7d9cb0449f1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mx-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-local",
+      "block_type": "PARAGRAPH",
+      "text": "容れ物の仕様は、配置や読み込みの定めであって、手法そのものではない。実行環境の実装や異種の配置、量子化されたモデルの案内、利用側の計測は、頁や記録の範囲で押さえる。コードの実装の正確さや指南の版結び、表の品質の裏づけは、独立した確認がないものとして残す。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "llama-cpp",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "llama-cpp",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llama-cpp",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:3bdc99598e1d27a6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-ascend-glm53-tutorial",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:3bdc99598e1d27a6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-ascend-glm53-tutorial",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:3bdc99598e1d27a6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-ascend-glm53-tutorial",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-compare",
+      "block_type": "TABLE",
+      "text": "| 区分 | 内容 | 限定 |\n| --- | --- | --- |\n| 移植の存在 | 結合要求の記録と報告された検証 | 正しさの作り直しはしない |\n| 学習後の整形 | 分離と整形、移し替えと保護 | 細部の表全体は未読 |\n| 素朴な低ビット | 育成の方向と型の定め | 普及や表全体は未確定 |\n| 容れ物と実行 | 仕様と実装、案内と計測 | 実装の監査や裏づけは未了 |",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-limits",
+      "block_type": "NOTE",
+      "text": "読みの境界として、突出の生起や層ごとの誤差、平滑化の係数、顕著さや最適化、求解や安定性、普及の有無、仕様書の細部、評価一式、品質の裏づけ、分岐先の内容の監査、版の結びつけ、表の条件の全体は追っていない。容れ物を手法と呼ばず、移植の正しさや速度の主張は行わない。",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llama-cpp",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p6-precision-local-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: GGUFを量子化algorithmと呼ばない / importance-matrixとmixed-quant詳細とoutlier監査とrebuildは扱わない / D165 correctnessとrebuildは主張しない / Port correctness rests on PR-reported validation; no independent rebuild or measurement performed. / Host-side PLE memory behavior (97.7GiB table, streaming converter, ~300GB RSS peak avoided) is implementation-described. / Full-body outlier-emergence analysis and benchmark tables not consumed. / Full-body layer-wise error analysis not consumed. / Full-body smoothing-factor derivations and tables not consumed. / Full-body salience analysis and on-device tables not consumed. / Full-body optimizer/memory analysis not consumed. / Full-body OBS solver derivations and perplexity tables not consumed. / Full-body training-stability analysis not consumed. / adoption status: Non-MSR industrial adoption not confirmed this pass; recorded as open, not as negative. / Spec page not fetched; claims scoped to established role + D050/D164 corroboration. / Codebase not cloned or audited; implementation-correctness claims rest on PR-page validation reports. / version/content binding at Evidence: No version pin extracted; project is continuously developed, binding deferred. / Tutorial page not fetched; claims scoped to Discovery summary with corroboration. / tutorial/model-version binding: Exact tutorial-to-checkpoint version pin not extracted. / Full-body scaling-law derivations not consumed; deployment status per D047 limitation. / deployment status: Industrial deployment beyond research open; consistent with D047. / Spec PDF not fetched; element/format details at established level. / Full-body benchmark suite (two dozen benchmarks) not consumed. / GGUF quality figures (top-1/KLD) are Unsloth-measured; independent quantization-quality verification outstanding. / llama.cpp fork PR contents not audited beyond the docs' description. / MTP claim independence: MTP speedup figures vendor-measured only; independent confirmation outstanding.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "llamacpp-qwen38-pr",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5366509256232ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llm-int8-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:68ee4b60a2861e17",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gptq-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eed11eb746bb850b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "smoothquant-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:fdb03808269b515f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "awq-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:26e9d501ba1edc03",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qlora-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:21dfcc5a3e58f933",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sparsegpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4284b43272ff4ce9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:ede0d9772a1b0925",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gguf-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "llama-cpp",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:3bdc99598e1d27a6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-ascend-glm53-tutorial",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eec7977c6c3bacf6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "bitnet-b158-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:cd8290fb3220d870",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ocp-mx-spec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0fc9c7d9cb0449f1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mx-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d42890f1dd0c0f89",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "unsloth-glm53-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "EFF-O06",
+      "block_ids": [
+        "p6-port",
+        "p6-ptq",
+        "p6-native",
+        "p6-local",
+        "p6-compare",
+        "p6-limits",
+        "p6-precision-local-boundaries"
+      ]
+    },
+    {
+      "requirement": "EFF-O07",
+      "block_ids": [
+        "p6-port",
+        "p6-ptq",
+        "p6-native",
+        "p6-local",
+        "p6-compare",
+        "p6-limits",
+        "p6-precision-local-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "GGUFを量子化algorithmと呼ばない",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "importance-matrixとmixed-quant詳細とoutlier監査とrebuildは扱わない",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "D165 correctnessとrebuildは主張しない",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Port correctness rests on PR-reported validation; no independent rebuild or measurement performed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Host-side PLE memory behavior (97.7GiB table, streaming converter, ~300GB RSS peak avoided) is implementation-described.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body outlier-emergence analysis and benchmark tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body layer-wise error analysis not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body smoothing-factor derivations and tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body salience analysis and on-device tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body optimizer/memory analysis not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body OBS solver derivations and perplexity tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body training-stability analysis not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "adoption status: Non-MSR industrial adoption not confirmed this pass; recorded as open, not as negative.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Spec page not fetched; claims scoped to established role + D050/D164 corroboration.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Codebase not cloned or audited; implementation-correctness claims rest on PR-page validation reports.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version/content binding at Evidence: No version pin extracted; project is continuously developed, binding deferred.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Tutorial page not fetched; claims scoped to Discovery summary with corroboration.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "tutorial/model-version binding: Exact tutorial-to-checkpoint version pin not extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body scaling-law derivations not consumed; deployment status per D047 limitation.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "deployment status: Industrial deployment beyond research open; consistent with D047.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Spec PDF not fetched; element/format details at established level.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body benchmark suite (two dozen benchmarks) not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "GGUF quality figures (top-1/KLD) are Unsloth-measured; independent quantization-quality verification outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "llama.cpp fork PR contents not audited beyond the docs' description.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "MTP claim independence: MTP speedup figures vendor-measured only; independent confirmation outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p6-precision-local-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {}
+}

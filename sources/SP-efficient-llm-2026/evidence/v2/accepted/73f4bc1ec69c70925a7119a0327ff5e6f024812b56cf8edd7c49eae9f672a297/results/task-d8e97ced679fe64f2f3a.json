@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d7c557013c1a26b8",
+  "basis": {
+    "task_sha256": "c677c14c431966244ad9eb216e68e0615cd2cd5af34f21ee6ebed9203862e7c6",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "routellm-2024",
+      "canonical_name": "RouteLLM: Learning to Route LLMs with Preference Data (Ong et al., 2024)",
+      "entity_type": "PAPER",
+      "organization": "Berkeley/LMSYS",
+      "canonical_url": "https://arxiv.org/abs/2406.18665"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "routellm-2024",
+    "artifact_type": "PAPER",
+    "canonical_name": "RouteLLM: Learning to Route LLMs with Preference Data (Ong et al., 2024)",
+    "canonical_url": "https://arxiv.org/abs/2406.18665"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2024-06-26",
+        "subject_id": "routellm-2024",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2406.18665",
+      "source_class": "PRIMARY_PAPER",
+      "title": "RouteLLM (preference-data router)",
+      "published_at": "2024-06-26",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "RouteLLM routes per-query between strong (GPT-4) and weak (Mixtral-8x7B) LLMs via Bradley-Terry win-prediction trained on 65K Arena pairs (64 models) plus 120K Nectar-derived GPT-4-judge pairs ($700 collection cost), with MMLU/MT-Bench/GSM8K eval and decontamination checks.",
+      "subject_id": "routellm-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed data pipeline + eval design (§3)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Preference-data staleness bounds router generalization — the limit D157 systematizes.",
+      "subject_id": "routellm-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Limitation linkage."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Savings/results tables not extracted; router-architecture ablations outstanding.",
+      "subject_id": "routellm-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body data-pipeline + eval design consumed; results tables outstanding as limitation.",
+        "subject_ids": [
+          "routellm-2024"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "package_id": "p3-moe",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "75b2f91949bde153586be4207330636167cc4f45bddae60d2322a78bfc398817",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "UNEXPOSED",
+    "model": "UNEXPOSED",
+    "invocation": "general-authoring-proposal-sp-r3",
+    "generated_at": "2026-12-06T12:47:49Z",
+    "run_reference": "sp-proposal-r3-20261206"
+  },
+  "headline": "必要な部分だけ計算する",
+  "deck": "まばらな扉付きの仕組みの出発点から、専門家並列と細粒度の共有専門家、通信の支え、深さ方向の条件づけまで。全体を動かさずに要所を動かす考えを示す。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "shazeer-sparse-moe-2017",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "shazeer-sparse-moe-2017",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gshard-2020",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gshard-2020",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "deepseekmoe-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "deepseekmoe-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "deepep",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "deepep",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "mixture-of-depths-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "mixture-of-depths-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p3-heading",
+      "block_type": "HEADING",
+      "text": "条件付き計算",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p3-origin",
+      "block_type": "PARAGRAPH",
+      "text": "まばらな扉付きの出発点は、上位の専門家だけを選んで負荷を均す仕組みで、後の大規模な専門家並列の考えにつながる。細分化された送りや容量の係数は、通信と計算の折り合いとして読む。拡張曲線や多言語の表の全体は追っておらず、見出しの整理として置く。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gshard-2020",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gshard-2020",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gshard-2020",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0605e6d3a07354b7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "switch-transformer-2021",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0605e6d3a07354b7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "switch-transformer-2021",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0605e6d3a07354b7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "switch-transformer-2021",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-deepseek-family",
+      "block_type": "PARAGRAPH",
+      "text": "開放された重みの転換点や細粒度と共有専門家を持つ構成、潜在注意との結合、報告書の幅は、系譜の連続として押さえる。V4系の点検記録は精度の低い専門家や混合精度の記述を含むが、配置の頁本体までは読み込んでおらず、版や許諾の文字列は確定させない。V4構成の節ごとの定式や評価表も要旨の範囲に留め、数値は引用しない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:89ac03731df4162b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "mixtral-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:89ac03731df4162b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "mixtral-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:89ac03731df4162b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mixtral-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28b1d02d765111b4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepseek-v2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28b1d02d765111b4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepseek-v2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28b1d02d765111b4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:02c5fa8fc2a0007b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "qwen3-report-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:02c5fa8fc2a0007b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "qwen3-report-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:02c5fa8fc2a0007b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qwen3-report-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepseek-v4-flash-card",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepseek-v4-flash-card",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-flash-card",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-systems",
+      "block_type": "PARAGRAPH",
+      "text": "異種配置での実行や高効率の送受信、疎行列としての定式、専門家の選択方式は、計算と通信の両輪として読む。専門家がトークンを選ぶ方式は、扉付きの三つ目の整理になる。リポジトリの実装や通信量、核設計の速度表の全体は追っておらず、仕組みの説明に留める。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:144a652b9efeadf1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ktransformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:144a652b9efeadf1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ktransformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:144a652b9efeadf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ktransformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepep",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepep",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepep",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-depth",
+      "block_type": "PARAGRAPH",
+      "text": "層ごとの参加上限や層脱落と早期終了による自己推測は、深さ方向の条件づけとして、専門家選択とは別の軸になる。容量配分や脱落日程の全体は追っておらず、構造の範囲で置く。V4構成の節の定式も同様に要旨の範囲に留める。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "mixture-of-depths-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "mixture-of-depths-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mixture-of-depths-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c0b3a34cd33faf96",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "layerskip-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c0b3a34cd33faf96",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "layerskip-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c0b3a34cd33faf96",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "layerskip-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepseek-v4-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepseek-v4-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-compare",
+      "block_type": "TABLE",
+      "text": "| 仕組み | 要点 | 限定 |\n| --- | --- | --- |\n| 扉付きの起点 | 上位選択と負荷均し | 曲線や表全体は未読 |\n| 細粒度と共有 | 装置で抑える送り、結合の分岐点 | 定式や表全体は未読 |\n| 通信と計算 | 送受信と疎行列核 | 実装や数値は未読 |\n| 深さの条件 | 参加上限と自己推測 | 配分や日程全体は未読 |",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-limits",
+      "block_type": "NOTE",
+      "text": "読みの境界として、扉ごとの微小な評価や粒度走査、潜在の定式や評価表、精度や版の結びつけ、通信核や速度表の全体は追っていない。監視対象の扱いや版の特定は未確定として残す。",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28b1d02d765111b4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-flash-card",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p3-moe-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: per-expert micro-benchmarksは扱わない / MiniMax/gpt-ossはwatchとして言及のみ / Full-body gating equations and LSTM experimental tables not consumed; mechanism stated at survey level. / Full-body sharding annotations and translation-benchmark tables not consumed. / Full-body scaling curves and multilingual tables not consumed. / Full-body routing analyses and benchmark tables not consumed; active-param figure stated at established level. / Full-body ablation tables (expert granularity sweeps) not consumed. / Full-body MLA formulation and benchmark tables not consumed. / Full-body family benchmark tables not consumed; no per-model numbers quoted. / Card page body not fetched; figures corroborated only via the V4 report abstract. / license/precision variant binding: Per-mirror license/precision strings not pinned; retained as limitation, not cited. / Repository not fetched; mechanism details at description level. / version/content binding at Evidence: No version pin extracted. / Library code and benchmark numbers not consumed. / version binding at Evidence: No version pin extracted. / Full-body capacity/allocation analysis not consumed. / Full-body dropout-schedule and speedup tables not consumed. / Per-section formulations and evaluation tables outstanding. / Full-body pretraining-speedup analysis not consumed. / Full-body kernel design and speedup tables not consumed.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:366a595212d83a25",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "shazeer-sparse-moe-2017",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gshard-2020",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:0605e6d3a07354b7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "switch-transformer-2021",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:89ac03731df4162b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mixtral-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:43ae3cf2f5ab8adb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseekmoe-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28b1d02d765111b4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:02c5fa8fc2a0007b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qwen3-report-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-flash-card",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:144a652b9efeadf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ktransformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8ffb8da4034204e8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepep",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mixture-of-depths-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c0b3a34cd33faf96",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "layerskip-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepseek-v4-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:e4d268c52516fbda",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "expert-choice-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b4561355f5d40979",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "megablocks-2022",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "EFF-O03",
+      "block_ids": [
+        "p3-origin",
+        "p3-deepseek-family",
+        "p3-systems",
+        "p3-depth",
+        "p3-compare",
+        "p3-limits",
+        "p3-moe-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "per-expert micro-benchmarksは扱わない",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "MiniMax/gpt-ossはwatchとして言及のみ",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body gating equations and LSTM experimental tables not consumed; mechanism stated at survey level.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body sharding annotations and translation-benchmark tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body scaling curves and multilingual tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body routing analyses and benchmark tables not consumed; active-param figure stated at established level.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body ablation tables (expert granularity sweeps) not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body MLA formulation and benchmark tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body family benchmark tables not consumed; no per-model numbers quoted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Card page body not fetched; figures corroborated only via the V4 report abstract.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "license/precision variant binding: Per-mirror license/precision strings not pinned; retained as limitation, not cited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Repository not fetched; mechanism details at description level.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version/content binding at Evidence: No version pin extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Library code and benchmark numbers not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version binding at Evidence: No version pin extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body capacity/allocation analysis not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body dropout-schedule and speedup tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Per-section formulations and evaluation tables outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body pretraining-speedup analysis not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body kernel design and speedup tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p3-moe-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {}
+}

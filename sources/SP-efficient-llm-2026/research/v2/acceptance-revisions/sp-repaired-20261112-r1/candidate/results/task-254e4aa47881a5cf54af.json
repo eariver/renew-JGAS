@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:4603e979402caa89",
+  "basis": {
+    "task_sha256": "944b263f9af67620350def67b3ac379243d4657f7045a06e8fd0262de902e0e2",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "vllm-v41-recipe",
+      "canonical_name": "vLLM DeepSeek-V4.1-Flash recipe (deployment authority)",
+      "entity_type": "ORGANIZATION",
+      "organization": "vLLM Project",
+      "canonical_url": "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "vllm-v41-recipe",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "vLLM DeepSeek-V4.1-Flash recipe (deployment authority)",
+    "canonical_url": "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-dbca62183fd36d05",
+      "url": "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "deepseek-ai DeepSeek-V4.1-Flash vLLM Recipes current 2026-11-01",
+      "published_at": null,
+      "accessed_at": "2026-11-01T16:35:42Z",
+      "role": "Post-Screening exact authority supplement: CURRENT-ONLY UNCONFIRMED highest drift risk pinned 2026-09-20 unverified in headers; gap proven 0 of 13 commits <=cutoff in vllm-project vllm path file created Oct17 Host recipes plus sync 1136 1137 historical likely in vllm-project recipes path unknown STOP no broad clone; topology-conditional plus DSpark-only wording current only. Body DATA.sp14-vllm-recipe.html 2705796B fa61427e75ee14b172bc56ce79e46179e1a6c906fad4142625c4a0eea7d908c2."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Maintainer recipe authority: vLLM 0.30.0+ floor (Docker only, no pip wheel; main PR #56228, nightly from 2026-09-10); 552B backbone + 196.6B Engram; 8B-prefill/16B-decode CED; two-tier sparse attention (128-token SWA + indexer-selected 512, only layers 2/8/14/20 compress); MXFP4 experts / MXFP8 dense / BF16 embeddings.",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Recipe page fully consumed this pass (recipes.vllm.ai, updated 2026-09-20)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "DSpark is the only speculative method (5-token blocks, Markov bias + confidence heads, ~14B drafter); V4.1 dropped the MTP module. On AMD, vLLM refuses adaptive verification (two failed checks: CPU-query-lens mismatch unsupported, ROCm backend UNIFORM_BATCH); the recipe pins enable_adaptive_verification:false with full-block verification.",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "DSpark/MTP distinction and AMD conditions per recipe; do not generalize to other stacks."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Reasoning effort is numeric 1-100 (low25/high50/xhigh75/max100 in vLLM mapping vs API 50/75/100); default-on at effort 50 with small max_tokens reads as breakage (empty content, finish_reason=length) — a deployment-behavior fact.",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Effort semantics + failure-mode documentation per recipe."
+    },
+    {
+      "statement_id": "claim-4",
+      "text": "Verified layouts: 1P1D disaggregation on GB200 NVL4 (TP4 pools, NIXL KV handoff, max-num-seqs 32); TP2+Engram-CPU-offload on Blackwell/H200/MI355X with per-SKU overrides; FlashInfer autotune/JIT/CuTeDSL and DeepGEMM warmup disabled; KV offload validated on 4xH200 (TieringOffloadingSpec, GSM8K 31/32 diagnostic, small-sample).",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Layout facts with validation scope; benchmark config (InferenceX #3058, golden acceptance 3.51) is pinned-config evidence only."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Recipe is living documentation (nightly drift); pinned-config validation does not transfer to other images or scheduler caps.",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Throughput-mode synthetic acceptance is measurement-only; EVAL_ONLY=true (real rejection) governs serving.",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Historical version UNCONFIRMED; current bytes do not prove 09-21 revision (see verification).",
+      "subject_id": "vllm-v41-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-dbca62183fd36d05"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "UNRESOLVED",
+        "finding": "Recipe current 2705796B fa61427e75ee14b172bc56ce79e46179e1a6c906fad4142625c4a0eea7d908c2 Vercel HIT no version header supports current topology-conditional + DSpark-only wording; pinned 2026-09-20 NOT verified; gap proven 0/13 commits <=cutoff in vllm-project/vllm path (file created Oct17 Host recipes + sync 1136/1137, historical likely in vllm-project/recipes unknown STOP). Historical VERIFIED requires version header/commit/archived revision. Prior VERIFIED without body corrected per 113240 §3-11 P0.",
+        "subject_ids": [
+          "vllm-v41-recipe"
+        ],
+        "source_ids": [
+          "supplement-src-dbca62183fd36d05"
+        ]
+      },
+      {
+        "target": "recipe/version conditions",
+        "status": "UNRESOLVED",
+        "finding": "0.30.0+ floor DSpark MTP CED 552B+196.6B 8B/16B AMD per-SKU current-only; pinned-09-20 VERIFIED pending. Highest drift risk retained.",
+        "subject_ids": [
+          "vllm-v41-recipe"
+        ],
+        "source_ids": [
+          "supplement-src-dbca62183fd36d05"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "Evidence-stage full-body verification: Recipe current 2705796B fa61427e75ee14b172bc56ce79e46179e1a6c906fad4142625c4a0eea7d908c2 Vercel HIT no version header supports current topology-conditional + DSpark-only wording; pinned 2026-09-20 NOT verified; gap proven 0/13 commits <=cutoff in vllm-project/vllm path (file created Oct17 Host recipes + sync 1136/1137, historical likely in vllm-project/recipes unknown STOP). Historical VERIFIED requires version header/commit/archived revision. Prior VERIFIED without body corrected per 113240 §3-11 P0.",
+      "recipe/version conditions: 0.30.0+ floor DSpark MTP CED 552B+196.6B 8B/16B AMD per-SKU current-only; pinned-09-20 VERIFIED pending. Highest drift risk retained."
+    ],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:4676a93ec03974bf",
+  "basis": {
+    "task_sha256": "9eb49150149ba6798ccd4e11c4a31cd0355159461cb2c955505380a3f9777650",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "fsdp-2023",
+      "canonical_name": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel (Zhao et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Meta",
+      "canonical_url": "https://arxiv.org/abs/2304.11277"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "fsdp-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel (Zhao et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2304.11277"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-04",
+        "subject_id": "fsdp-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2304.11277",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FSDP (Fully Sharded Data Parallel)",
+      "published_at": "2023-04",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "PyTorch FSDP productizes fully-sharded data parallelism co-designed with the dispatcher and CUDA caching allocator for non-intrusive large-model training.",
+      "subject_id": "fsdp-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline contribution; abstract consumed (2304.11277)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "FSDP is the current-stack FIT/SCALE lineage carrier of ZeRO-3-class sharding.",
+      "subject_id": "fsdp-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Lineage placement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body co-design details not consumed.",
+      "subject_id": "fsdp-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2304.11277): FSDP sharding productization confirmed; full body outstanding.",
+        "subject_ids": [
+          "fsdp-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

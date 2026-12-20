@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d55d1f65341bb12e",
+  "basis": {
+    "task_sha256": "ecb60896f196b26f255998fb1572746a88c471f0bbda460866c72d40d0f756ff",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepseek-v32-report",
+      "canonical_name": "DeepSeek-V3.2 report (2025)",
+      "entity_type": "PAPER",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://arxiv.org/abs/2512.02556"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-v32-report",
+    "artifact_type": "PAPER",
+    "canonical_name": "DeepSeek-V3.2 report (2025)",
+    "canonical_url": "https://arxiv.org/abs/2512.02556"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-12-02T09:25:14Z",
+        "subject_id": "deepseek-v32-report",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-932f948f35a308ac"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-932f948f35a308ac",
+      "url": "https://arxiv.org/pdf/2512.02556v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "DeepSeek-V3.2 report (v1, 2025-12-02)",
+      "published_at": "2025-12-02T09:25:14Z",
+      "accessed_at": "2026-11-01T16:36:45Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v1 CONFIRMED; binds DSA formulation + parity; indexer parity protocols outstanding. Body DATA.sp10-v32-v1.pdf 980616B 2bec0671778769c159ec389412727d1f3d4889fe1c71564b61edaa24705bd17b."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DSA (§2.1): lightning indexer I(t,s)=Σw·ReLU(q^I·k^I) with few heads (FP8-implementable) + fine-grained top-k token selection; instantiated under MLA in MQA mode (latents shared across query heads) for continued training from V3.1-Terminus as the only architectural change.",
+      "subject_id": "deepseek-v32-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-932f948f35a308ac"
+      ],
+      "context": "Body-consumed §2.1 formulation (equations 1-2)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "V3.2-Exp holds Elo parity with V3.1-Terminus (2025-11-10 evals) despite sparsity; Speciale reaches Gemini-3.0-Pro parity with 2025 IMO/IOI/ICPC/CMO golds (high-compute variant).",
+      "subject_id": "deepseek-v32-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "supplement-src-932f948f35a308ac"
+      ],
+      "context": "Parity + peaks per report excerpts; variant-bound."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Indexer warm-up protocol and benchmark tables at excerpt scope; full-body ablations outstanding.",
+      "subject_id": "deepseek-v32-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-932f948f35a308ac"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v1 2bec0671778769c159ec389412727d1f3d4889fe1c71564b61edaa24705bd17b consumed: DSA section2 prototype lightning indexer It,s + fine-grained top-k + MLA-MQA continuation V3.1-Terminus; ablations outstanding. Binds DATA.sp10-v32-v1.pdf 980616B v1 2025-12-02 CONFIRMED + indexer equations belong to D125 per 172752.",
+        "subject_ids": [
+          "deepseek-v32-report"
+        ],
+        "source_ids": [
+          "supplement-src-932f948f35a308ac"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+  "basis": {
+    "task_sha256": "f62243e616bbfd4ebe28c9d9e470470687aa78df1ad3776f0fffda020b59341e",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "s1-2025",
+      "canonical_name": "s1: Simple test-time scaling (Muennighoff et al., 2025)",
+      "entity_type": "PAPER",
+      "organization": "Stanford",
+      "canonical_url": "https://arxiv.org/abs/2501.19393"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "s1-2025",
+    "artifact_type": "PAPER",
+    "canonical_name": "s1: Simple test-time scaling (Muennighoff et al., 2025)",
+    "canonical_url": "https://arxiv.org/abs/2501.19393"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-03-01T06:07:39Z",
+        "subject_id": "s1-2025",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-960dd079a3825c8c"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-960dd079a3825c8c",
+      "url": "https://arxiv.org/pdf/2501.19393v3",
+      "source_class": "PRIMARY_PAPER",
+      "title": "s1: Simple test-time scaling (v3, 2025-03-01)",
+      "published_at": "2025-03-01T06:07:39Z",
+      "accessed_at": "2026-11-01T16:36:43Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v3 CONFIRMED; binds sections2-3 s1K 59K to 1K difficulty/diversity/quality + budget forcing Wait + 27 percent over o1-preview 50 to 57 percent AIME24 Qwen2.5-32B scope; ablations outstanding. Body DATA.sp03-s1-v3.pdf 1480533B 598932c9f96849cd52495d8b3e12ba4d224e41d5588d2278a78f76c744d8a3bc."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "s1K curates 59K→1K questions (difficulty/diversity/quality with ablations, grading prompt, decontamination appendix); budget forcing truncates thought or appends 'Wait' to extend it, often fixing reasoning.",
+      "subject_id": "s1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-960dd079a3825c8c"
+      ],
+      "context": "Body-consumed method + curation structure (§2-§3, appendices)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "s1-32B (Qwen2.5-32B-Instruct SFT on s1K + budget forcing) exceeds o1-preview on competition math by up to 27% (MATH/AIME24); test-time scaling extrapolates 50%→57% on AIME24; model/data/code open (simplescaling/s1).",
+      "subject_id": "s1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-960dd079a3825c8c"
+      ],
+      "context": "Body-consumed headline results; benchmark-bound."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Ablation tables (quantity/diversity/difficulty, forcing-vs-rejection-sampling) at structural scope.",
+      "subject_id": "s1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-960dd079a3825c8c"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v3 598932c9f96849cd52495d8b3e12ba4d224e41d5588d2278a78f76c744d8a3bc consumed at p1-2 s1K 59K to 1K difficulty/diversity/quality + budget forcing Wait + 27 percent over o1-preview 50 to 57 percent AIME24; ablations outstanding. Binds DATA.sp03-s1-v3.pdf 1480533B v3 2025-03-01 CONFIRMED.",
+        "subject_ids": [
+          "s1-2025"
+        ],
+        "source_ids": [
+          "supplement-src-960dd079a3825c8c"
+        ]
+      },
+      {
+        "target": "claim scope",
+        "status": "VERIFIED",
+        "finding": "Qwen2.5-32B-bound scope recorded; o1-preview comparison benchmark-bound. Binds same v3 body + open-source github.com/simplescaling/s1.",
+        "subject_ids": [
+          "s1-2025"
+        ],
+        "source_ids": [
+          "supplement-src-960dd079a3825c8c"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

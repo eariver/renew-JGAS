@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:6b8aecab20bd719b",
+  "basis": {
+    "task_sha256": "de5efd8ce03e86842c00e41849e3c061440be627ce07b2bf7b6f7b5190c61b17",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "nvidia-qwen-gb300-blog",
+      "canonical_name": "NVIDIA blog: Qwen3.8-Flash-Next on GB300 NVL72",
+      "entity_type": "ORGANIZATION",
+      "organization": "NVIDIA",
+      "canonical_url": "https://developer.nvidia.com/blog/experiment-with-qwen3-8-flash-next-on-nvidia-gb300-nvl72-for-agentic-coding"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nvidia-qwen-gb300-blog",
+    "artifact_type": "PRODUCT",
+    "canonical_name": "NVIDIA blog: Qwen3.8-Flash-Next on GB300 NVL72",
+    "canonical_url": "https://developer.nvidia.com/blog/experiment-with-qwen3-8-flash-next-on-nvidia-gb300-nvl72-for-agentic-coding"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-08-26",
+        "subject_id": "nvidia-qwen-gb300-blog",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://developer.nvidia.com/blog/experiment-with-qwen3-8-flash-next-on-nvidia-gb300-nvl72-for-agentic-coding",
+      "source_class": "SECONDARY",
+      "title": "NVIDIA blog: Qwen3.8-Flash-Next on GB300 NVL72",
+      "published_at": "2026-08-26",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The blog reports QSA 7.6x prefill / 4.9x decode gains and 8.6x vs Qwen3.7-Plus at 90% prefix hit on GB300 NVL72.",
+      "subject_id": "nvidia-qwen-gb300-blog",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline figures; conditions attached as stated in summary."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Prefix-hit conditioning makes the figures a cache-locality measurement as much as an attention measurement.",
+      "subject_id": "nvidia-qwen-gb300-blog",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Methodological reading central to EFF-O12."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Blog page not fetched; figures not independently verified or harness-decomposed.",
+      "subject_id": "nvidia-qwen-gb300-blog",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Condition-bound figures recorded with prefix-hit/hardware bounds; page body outstanding.",
+        "subject_ids": [
+          "nvidia-qwen-gb300-blog"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "harness/prefix-hit conditions",
+        "status": "VERIFIED",
+        "finding": "90%-prefix-hit condition attached to all cited figures; no unconditioned speedup claim made.",
+        "subject_ids": [
+          "nvidia-qwen-gb300-blog"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

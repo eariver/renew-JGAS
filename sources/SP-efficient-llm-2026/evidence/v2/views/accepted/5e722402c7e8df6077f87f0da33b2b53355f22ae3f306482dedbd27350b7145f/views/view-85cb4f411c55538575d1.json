@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d1592f4bf556f388",
+  "evidence_sha256": "57a44627d041a7ce53c49007361a307d1e6e31af4a5f65c5a3a6293b94986750",
+  "materiality": {
+    "status": "MATERIAL",
+    "rationale": "Score-driven eviction (heavy-hitter + recent); category (3) eviction."
+  },
+  "scope_dimensions": [
+    "attention_sequence_kv_cache",
+    "inference_kernels_serving"
+  ],
+  "profile_annotations": {
+    "lineage_role": "CORE",
+    "branch_ids": [
+      "attention-kv",
+      "inference-serving"
+    ],
+    "transition_ids": [
+      "full-cache-to-eviction"
+    ],
+    "inheritance_note": null,
+    "historical_attribution_caveat": "Eviction is lossy by construction; StreamingLLM sink constraints (D110) bound all eviction claims."
+  }
+}

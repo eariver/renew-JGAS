@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+  "basis": {
+    "task_sha256": "39eb87c78b62e09c07e2fb3a6d7b54391496ffead4a6ede3728c710446dd6db3",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "ttc-snell-2024",
+      "canonical_name": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+      "entity_type": "PAPER",
+      "organization": "Berkeley/Google DeepMind",
+      "canonical_url": "https://arxiv.org/abs/2408.03314"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ttc-snell-2024",
+    "artifact_type": "PAPER",
+    "canonical_name": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+    "canonical_url": "https://arxiv.org/abs/2408.03314"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2024-08",
+        "subject_id": "ttc-snell-2024",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Scaling LLM Test-Time Compute Optimally (Snell et al.)",
+      "published_at": "2024-08",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Compute-optimal TTC allocation (difficulty-adaptive verifier search + distribution revision) improves test-time scaling efficiency by 4x+ over best-of-N baselines.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed headline findings (abstract + §7 synthesis)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "FLOPs-matched: smaller model + TTC outperforms a 14x larger model where the base attains non-trivial success rates.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline comparison with stated condition."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Verifier-training details (PRM/ORM appendices) and revision-model ablations outstanding.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body findings consumed at claim scope; training-detail appendices outstanding as limitation.",
+        "subject_ids": [
+          "ttc-snell-2024"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

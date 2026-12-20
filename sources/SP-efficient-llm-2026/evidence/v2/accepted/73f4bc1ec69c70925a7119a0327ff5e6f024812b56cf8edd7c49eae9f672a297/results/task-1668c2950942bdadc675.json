@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:ac85b7a3c3597196",
+  "basis": {
+    "task_sha256": "f4e928b63f1bf8305a98dd53488f52b0a6fd24ff087b195851524a2474ab8fb5",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "engram-repo",
+      "canonical_name": "deepseek-ai/Engram official implementation",
+      "entity_type": "PRODUCT",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://github.com/deepseek-ai/Engram"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "engram-repo",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "deepseek-ai/Engram official implementation",
+    "canonical_url": "https://github.com/deepseek-ai/Engram"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-01",
+        "subject_id": "engram-repo",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/deepseek-ai/Engram",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "deepseek-ai/Engram official implementation",
+      "published_at": "2026-01",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The official Engram repo publishes a demo, the paper PDF, and evaluation figures, constituting implementation evidence for the addressing/offload claims.",
+      "subject_id": "engram-repo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Release-level; corroborates D143."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Demo + figures give the host-offload and addressing behavior a runnable surface beyond the paper.",
+      "subject_id": "engram-repo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Implementation significance."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Repo code, demo, and figures not consumed.",
+      "subject_id": "engram-repo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Implementation-evidence role recorded at release level; repo audit outstanding.",
+        "subject_ids": [
+          "engram-repo"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

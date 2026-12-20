@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+  "basis": {
+    "task_sha256": "838c49b7b8d30b883253b01806991863647577fefa6edb6ce5d0ebcfa81a0418",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "overthinking-2026",
+      "canonical_name": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling (2026)",
+      "entity_type": "PAPER",
+      "organization": "Independent",
+      "canonical_url": "https://arxiv.org/abs/2604.10739"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "overthinking-2026",
+    "artifact_type": "PAPER",
+    "canonical_name": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling (2026)",
+    "canonical_url": "https://arxiv.org/abs/2604.10739"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-04-12T17:20:35Z",
+        "subject_id": "overthinking-2026",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-89bf74c7065d29cd"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-89bf74c7065d29cd",
+      "url": "https://arxiv.org/pdf/2604.10739v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "When More Thinking Hurts (overthinking, v1, 2026-04-12 corr.)",
+      "published_at": "2026-04-12T17:20:35Z",
+      "accessed_at": "2026-11-01T16:36:43Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v1 CONFIRMED<=cutoff; CORRECTS Discovery published_at 2026-08-24 to API/abs 2026-04-12 single v1 no v2 exists P5 08-24 UNVERIFIED record date Discovery immutable; binds flip abandon-correct + Table3 CI 1.21-1.68 straddling + U_lambda 16k 32x; mechanism section scope. Body DATA.sp05-overthinking-v1.pdf 531162B c4254e531f3ab61bc5979357f6d8f0988f5c413f8d96f8d906ababb2c7e7ad3d."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Extended reasoning shows peak-then-decline accuracy with flip events abandoning correct answers; crossover statistics (8K-token 95% CI [1.21,1.68] above 1.0; 6K CI [0.71,1.05] straddling) localize where overthinking reliably occurs.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-89bf74c7065d29cd"
+      ],
+      "context": "Body-consumed methods (§3.3 flip events) + experiments."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Cost-aware utility U_λ(t) penalizes compute: 16,000 tokens cost 32x vs 500 tokens; early stopping wins at λ=1.0 (cost-sensitive) with large savings at comparable accuracy.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-89bf74c7065d29cd"
+      ],
+      "context": "Body-consumed §5 cost framework; illustration arithmetic, not invoice."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Flip-mechanism causal analysis at section scope; full ablations outstanding.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-89bf74c7065d29cd"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v1 c4254e531f3ab61bc5979357f6d8f0988f5c413f8d96f8d906ababb2c7e7ad3d consumed: flip abandon-correct + Table3 p4 8K CI 1.21-1.68 above 1.0 + 7K 1.09 p0.038 + 6K straddling + U_lambda 16k 32x cost; flip-mechanism causal at section scope. CORRECTS Discovery published_at 2026-08-24 to API/abs 2026-04-12 single v1 no v2 (P5 08-24 UNVERIFIED record date, Discovery immutable). Binds DATA.sp05-overthinking-v1.pdf 531162B v1 2026-04-12 CONFIRMED <cutoff.",
+        "subject_ids": [
+          "overthinking-2026"
+        ],
+        "source_ids": [
+          "supplement-src-89bf74c7065d29cd"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

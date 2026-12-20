@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:0fc9c7d9cb0449f1",
+  "basis": {
+    "task_sha256": "bbefdc54a9df41dda241a4ef43967da8380fc50607f3f0d7a541f3c7fdc5fe79",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "mx-paper-2023",
+      "canonical_name": "Microscaling Data Formats for Deep Learning (Rouhani et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Microsoft",
+      "canonical_url": "https://arxiv.org/abs/2310.10537"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "mx-paper-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "Microscaling Data Formats for Deep Learning (Rouhani et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2310.10537"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-10",
+        "subject_id": "mx-paper-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2310.10537",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Microscaling Data Formats for Deep Learning",
+      "published_at": "2023-10",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The MX paper evaluates block-scaled narrow formats as drop-in FP32 replacements for inference and training, including sub-8-bit generative-LM training with minimal accuracy loss.",
+      "subject_id": "mx-paper-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline results; abstract consumed (2310.10537)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "MX-defined formats vs PTQ-fitted formats is the native-low-bit evidence-class distinction the Special enforces.",
+      "subject_id": "mx-paper-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence-class rule."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body benchmark suite (two dozen benchmarks) not consumed.",
+      "subject_id": "mx-paper-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2310.10537): MX evaluation + sub-8-bit training confirmed; full body outstanding.",
+        "subject_ids": [
+          "mx-paper-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

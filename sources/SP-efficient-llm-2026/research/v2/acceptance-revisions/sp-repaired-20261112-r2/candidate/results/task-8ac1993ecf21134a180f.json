@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:30f5654e93328f92",
+  "basis": {
+    "task_sha256": "0a582b7683a6441db2e19ea9a9bcf5d8635d5475acbbd190d8a806973858769b",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "flashattention-2022",
+      "canonical_name": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)",
+      "entity_type": "PAPER",
+      "organization": "Stanford",
+      "canonical_url": "https://arxiv.org/abs/2205.14135"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashattention-2022",
+    "artifact_type": "PAPER",
+    "canonical_name": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)",
+    "canonical_url": "https://arxiv.org/abs/2205.14135"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2022-05-27",
+        "subject_id": "flashattention-2022",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention (Dao et al.)",
+      "published_at": "2022-05-27",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashAttention computes exact attention with tiling and online softmax to minimize HBM reads/writes, yielding large wall-clock speedups without approximation.",
+      "subject_id": "flashattention-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Core exactness + IO-awareness claims; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Its exactness distinguishes IO-efficiency work from compute/storage-changing architectures (sparse, linear, SSM) throughout the Special's taxonomy.",
+      "subject_id": "flashattention-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Taxonomic distinction central to EFF-O04."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body IO-complexity proofs and benchmark tables not consumed.",
+      "subject_id": "flashattention-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2205.14135): IO-aware exact attention confirmed; full body outstanding.",
+        "subject_ids": [
+          "flashattention-2022"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

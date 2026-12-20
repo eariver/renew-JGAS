@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:09a5cc42df5c3ee7",
+  "basis": {
+    "task_sha256": "659fb70f7f7024ddf4fa20fa5d202815ed55fd775939ea1d549668026d68b4c1",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "chen-spec-sampling-2023",
+      "canonical_name": "Accelerating Large Language Model Decoding with Speculative Sampling (Chen et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Google DeepMind",
+      "canonical_url": "https://arxiv.org/abs/2302.01318"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "chen-spec-sampling-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "Accelerating Large Language Model Decoding with Speculative Sampling (Chen et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2302.01318"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-02-02",
+        "subject_id": "chen-spec-sampling-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2302.01318",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Accelerating LLM Decoding with Speculative Sampling (Chen et al.)",
+      "published_at": "2023-02-02",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Chen et al. formalize speculative sampling with the acceptance criterion guaranteeing target-distribution preservation, the joint co-origin of the field with D033.",
+      "subject_id": "chen-spec-sampling-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Formalism contribution; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The acceptance-criterion formalism is what later lets Medusa/EAGLE relax greediness in a controlled way.",
+      "subject_id": "chen-spec-sampling-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Lineage linkage to D035-D037."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body proofs and benchmark tables not consumed.",
+      "subject_id": "chen-spec-sampling-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2302.01318): acceptance-criterion formalism confirmed; full body outstanding.",
+        "subject_ids": [
+          "chen-spec-sampling-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

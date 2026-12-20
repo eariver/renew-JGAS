@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+  "basis": {
+    "task_sha256": "fd368c474d16cac8167a931bc986e22805c6576a52102a51a2b2c6b542f906c3",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "ttc-snell-2024",
+      "canonical_name": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+      "entity_type": "PAPER",
+      "organization": "Berkeley/Google DeepMind",
+      "canonical_url": "https://arxiv.org/abs/2408.03314"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ttc-snell-2024",
+    "artifact_type": "PAPER",
+    "canonical_name": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2024)",
+    "canonical_url": "https://arxiv.org/abs/2408.03314"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2024-08-06T17:35:05Z",
+        "subject_id": "ttc-snell-2024",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-a37ddc72f19c9273"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-a37ddc72f19c9273",
+      "url": "https://arxiv.org/pdf/2408.03314v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Scaling LLM Test-Time Compute Optimally (Snell, v1, 2024-08-06)",
+      "published_at": "2024-08-06T17:35:05Z",
+      "accessed_at": "2026-11-01T16:36:43Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v1 CONFIRMED single-version; binds section7 synthesis + 4x+ over BoN / 14x FLOPs-matched with non-trivial-success condition; PRM/ORM appendices outstanding. Body DATA.sp02-snell-v1.pdf 3870997B ded7b20b51493258c5ce2a1a024cd33dd752de1fa3373d1207620da4cfe24545."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Compute-optimal TTC allocation (difficulty-adaptive verifier search + distribution revision) improves test-time scaling efficiency by 4x+ over best-of-N baselines.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-a37ddc72f19c9273"
+      ],
+      "context": "Body-consumed headline findings (abstract + §7 synthesis)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "FLOPs-matched: smaller model + TTC outperforms a 14x larger model where the base attains non-trivial success rates.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-a37ddc72f19c9273"
+      ],
+      "context": "Headline comparison with stated condition."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Verifier-training details (PRM/ORM appendices) and revision-model ablations outstanding.",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-a37ddc72f19c9273"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v1 ded7b20b51493258c5ce2a1a024cd33dd752de1fa3373d1207620da4cfe24545 consumed at Intro p1-2 4x+ over BoN + 14x larger where small base non-trivial + section7 synthesis; appendices outstanding. Binds DATA.sp02-snell-v1.pdf 3870997B v1 2024-08-06 CONFIRMED. AUTHOR_CLAIM quarantine preserved.",
+        "subject_ids": [
+          "ttc-snell-2024"
+        ],
+        "source_ids": [
+          "supplement-src-a37ddc72f19c9273"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

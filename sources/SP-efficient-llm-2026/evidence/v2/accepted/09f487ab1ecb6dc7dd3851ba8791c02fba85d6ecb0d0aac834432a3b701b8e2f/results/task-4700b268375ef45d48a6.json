@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:deaa552e6dcabb5b",
+  "basis": {
+    "task_sha256": "99c2e7bd1e6331ffb0a1c761335a7ca845f08fa1fbe03393654eb0a908a504fa",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "typesafe-models-page",
+      "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+      "entity_type": "PRODUCT",
+      "organization": "TypeSafe AI",
+      "canonical_url": "https://docs.typesafe.ai/models"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "typesafe-models-page",
+    "artifact_type": "PRODUCT",
+    "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+    "canonical_url": "https://docs.typesafe.ai/models"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://docs.typesafe.ai/models",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Jev 1.13 official Models page (card equivalent)",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Models page pins jev-1.13.0 at $42/BTok ($0.042/MTok) input with free outputs, 250k tok/s + 1200 req/min limits, 64k request context (32k state + longest question), text-only input, and jev-latest/jev-preview aliases both resolving to 1.13.0.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Docs page fully consumed this pass."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Alias drift is explicitly warned: answers behind an alias can change without customer-side changes; the response model field reports the versioned ID for threshold logging.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "First-party versioning semantics; material to evaluation-validity."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Jev is not fine-tuned per customer; RLCD-calibrated shared weights serve all accounts with domain shaping via state/instructions/criteria.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Training/serving facts per page; RLCD internals undisclosed."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Behavioral compliance with documented limits untested independently.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Non-English (incl. CJK) accuracy explicitly weaker; test-on-own-content warning recorded.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Models page fully consumed: pricing/limits/context/alias/versioning/training facts extracted.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "version/alias binding",
+        "status": "VERIFIED",
+        "finding": "jev-1.13.0 + alias-drift semantics pinned from the official page.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

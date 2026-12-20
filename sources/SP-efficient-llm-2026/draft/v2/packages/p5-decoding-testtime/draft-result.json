@@ -1,0 +1,778 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "package_id": "p5-decoding-testtime",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "fd872e388e2a1c72fcfd3a92a6c728f6eb9be1ecc60af9498f2acac766990547",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "UNEXPOSED",
+    "model": "UNEXPOSED",
+    "invocation": "general-authoring-proposal-sp-r3",
+    "generated_at": "2026-12-06T12:47:49Z",
+    "run_reference": "sp-proposal-r3-20261206"
+  },
+  "headline": "推測で速め試行で整える",
+  "deck": "草案と検証の推測的復号、計算量に見合う試行の配分、切り詰めと振り返りが中心。速さと質の折り合いを試行の側から整える。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "eagle-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "eagle-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "ttc-snell-2024",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "vllm-mtp-docs",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "vllm-mtp-docs",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p5-heading",
+      "block_type": "HEADING",
+      "text": "復号と試行",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p5-eagle",
+      "block_type": "PARAGRAPH",
+      "text": "推測的復号の出発点は、草案が当たる割合で速さが決まり、分布を保つことを条件にする。軽い頭を足す方式や木構造の検証、機能段階での草案は、この枠の発展で、貪欲な場合の保全や木の作り、受容の表の全体は追っていない。報告される倍率は著者側の節の範囲で、バッチの大きさへの感じ方や品質との絡みは未確定として残す。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bd7a0a951960f06a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "leviathan-spec-decoding-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bd7a0a951960f06a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "leviathan-spec-decoding-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bd7a0a951960f06a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "leviathan-spec-decoding-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09a5cc42df5c3ee7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "chen-spec-sampling-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09a5cc42df5c3ee7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "chen-spec-sampling-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09a5cc42df5c3ee7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "chen-spec-sampling-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2d5407c168ac8cb0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "medusa-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2d5407c168ac8cb0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "medusa-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2d5407c168ac8cb0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "medusa-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:39d9c4e84186066a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "eagle2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:39d9c4e84186066a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "eagle2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:39d9c4e84186066a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-reasoning",
+      "block_type": "PARAGRAPH",
+      "text": "試行の計算配分は、難しさに応じた探索と分布の直しで、基本の選び方より効率を上げると報告される。小さなモデルと試行の組み合わせが大きなモデルを上回る場合があるが、成功しうる条件つきの話である。問い集めの作りや予算強制、長く考える学習の切り詰め、考え過ぎの山と谷は、いずれも表や節の範囲の報告で、検証器の作りや数量の分解、特定のモデルや数学の種目を超える一般化、学習費用、仕組みの因果の全体は追っていない。費用を入れた効用では長い生成の割高さが示され、早止めの考えにつながるが、仕組みの証明にはしない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "overthinking-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "overthinking-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "overthinking-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-deploy",
+      "block_type": "PARAGRAPH",
+      "text": "実装の側では、モデル自身の層で草案する文書化や、共有の記録にある受容の伸び、実行環境の対応表が配置の事実として置かれる。頁本体までは読み込んでおらず、数値の裏づけとしては引用しない。リポジトリ同一性など未解決の点は事実として扱わない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-mtp-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-mtp-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-mtp-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:85459117fec5dfad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "glm5-github",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:85459117fec5dfad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "glm5-github",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:85459117fec5dfad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "glm5-github",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-compare",
+      "block_type": "TABLE",
+      "text": "| 方向 | 報告の要点 | 限定 |\n| --- | --- | --- |\n| 草案と検証 | 当たり割合で決まる速さ、分布の保全 | 受容や木の全体は未読 |\n| 試行の配分 | 難しさ応じの探索と分布直し | 検証器や数量の分解は未読 |\n| 切り詰め | 予算強制と学習による刈り込み | 特定種目超の一般化はしない |\n| 振り返り | 山谷と早止め、費用の割高さ | 因果の全体は未読 |",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-limits",
+      "block_type": "NOTE",
+      "text": "読みの境界として、木の作りや学習資料、検証器の作りや数量の分解、特定種目を超える一般化、学習費用、受容の仕組みの全体は追っていない。倍率や伸びは著者側の節や表の範囲で、独立した再現はない。推測の工夫を単体で費用や速さの確定にはしない。",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-mtp-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-decoding-testtime-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: DSparkとMedusaとMTPのper-body acceptanceとHWとbatchingとqualityはoutstanding明記 / EAGLE ablationsとSnell appendicesとs1 ablationsはoutstanding / Ablation details (tree structure, training data) at section scope; batch-size sensitivity outstanding. / Verifier-training details (PRM/ORM appendices) and revision-model ablations outstanding. / Ablation tables (quantity/diversity/difficulty, forcing-vs-rejection-sampling) at structural scope. / Generalization beyond R1-Distill-1.5B/AIME24-class math outstanding. / RL training-cost accounting not extracted. / Flip-mechanism causal analysis at section scope; full ablations outstanding. / Full-body acceptance-criterion proofs and speedup tables not consumed. / Full-body proofs and benchmark tables not consumed. / Full-body tree-construction and speedup tables not consumed. / Full-body acceptance-model details and tables not consumed. / Docs page body not fetched; claims scoped to Discovery summary with downstream corroboration. / runtime version binding: Exact doc revision / supported-version floor not pinned from this page. / Repo not fetched; IndexShare/MTP figures unconfirmed beyond repo reporting. / IndexPool resolution: IndexPool identity unresolved; Sol judgment whether to pursue.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:8d32aaecfd755f45",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ttc-snell-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7d91c84eaf47155",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "s1-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "thinkprune-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "overthinking-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bd7a0a951960f06a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "leviathan-spec-decoding-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09a5cc42df5c3ee7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "chen-spec-sampling-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2d5407c168ac8cb0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "medusa-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:39d9c4e84186066a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "eagle2-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:b88787d501c62098",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-mtp-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:85459117fec5dfad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "glm5-github",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "EFF-O05",
+      "block_ids": [
+        "p5-eagle",
+        "p5-reasoning",
+        "p5-deploy",
+        "p5-compare",
+        "p5-limits",
+        "p5-decoding-testtime-boundaries"
+      ]
+    },
+    {
+      "requirement": "EFF-O14",
+      "block_ids": [
+        "p5-eagle",
+        "p5-reasoning",
+        "p5-deploy",
+        "p5-compare",
+        "p5-limits",
+        "p5-decoding-testtime-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "DSparkとMedusaとMTPのper-body acceptanceとHWとbatchingとqualityはoutstanding明記",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "EAGLE ablationsとSnell appendicesとs1 ablationsはoutstanding",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Ablation details (tree structure, training data) at section scope; batch-size sensitivity outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Verifier-training details (PRM/ORM appendices) and revision-model ablations outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Ablation tables (quantity/diversity/difficulty, forcing-vs-rejection-sampling) at structural scope.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Generalization beyond R1-Distill-1.5B/AIME24-class math outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "RL training-cost accounting not extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Flip-mechanism causal analysis at section scope; full ablations outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body acceptance-criterion proofs and speedup tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body proofs and benchmark tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body tree-construction and speedup tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body acceptance-model details and tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Docs page body not fetched; claims scoped to Discovery summary with downstream corroboration.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "runtime version binding: Exact doc revision / supported-version floor not pinned from this page.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Repo not fetched; IndexShare/MTP figures unconfirmed beyond repo reporting.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "IndexPool resolution: IndexPool identity unresolved; Sol judgment whether to pursue.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p5-decoding-testtime-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {}
+}

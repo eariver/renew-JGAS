@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:abce30ccc43cf2d3",
+  "basis": {
+    "task_sha256": "4bbb84602a85fdc43a69d8409a97a6ad8886a6b5917f5ef3b2ee3a939e9de186",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "kda-fla-impl",
+      "canonical_name": "KDA kernel implementation (FLA) + vLLM path",
+      "entity_type": "PRODUCT",
+      "organization": "fla-org/Moonshot AI",
+      "canonical_url": "https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "kda-fla-impl",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "KDA kernel implementation (FLA) + vLLM path",
+    "canonical_url": "https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "KDA kernel implementation (FLA) + vLLM path",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The FLA KDA kernel plus vLLM path constitutes deployability proof for Kimi Linear beyond the paper: third-party executable implementation.",
+      "subject_id": "kda-fla-impl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Release-level; consistent with D027's open-source claims."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Kernel numerics and serving performance remain outstanding and are cited for no fact.",
+      "subject_id": "kda-fla-impl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Boundary statement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Kernel code, numerics, and perf numbers not consumed.",
+      "subject_id": "kda-fla-impl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Deployability-proof role recorded at release level; code audit outstanding.",
+        "subject_ids": [
+          "kda-fla-impl"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "numerics/perf at Evidence",
+        "status": "UNRESOLVED",
+        "finding": "Numerics/perf unconsumed; no performance fact cited.",
+        "subject_ids": [
+          "kda-fla-impl"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "numerics/perf at Evidence: Numerics/perf unconsumed; no performance fact cited."
+    ],
+    "contradictions": []
+  }
+}

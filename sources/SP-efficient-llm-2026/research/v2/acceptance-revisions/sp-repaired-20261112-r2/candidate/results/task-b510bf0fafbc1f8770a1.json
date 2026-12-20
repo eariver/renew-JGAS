@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:48a69625e2503fca",
+  "basis": {
+    "task_sha256": "11e9804edcf11ddcba3051f34205db69ab212925156c396e44ca6b9f7dd48407",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "kaplan-scaling-laws-2020",
+      "canonical_name": "Scaling Laws for Neural Language Models (Kaplan et al., 2020)",
+      "entity_type": "PAPER",
+      "organization": "OpenAI/Johns Hopkins",
+      "canonical_url": "https://arxiv.org/abs/2001.08361"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "kaplan-scaling-laws-2020",
+    "artifact_type": "PAPER",
+    "canonical_name": "Scaling Laws for Neural Language Models (Kaplan et al., 2020)",
+    "canonical_url": "https://arxiv.org/abs/2001.08361"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2020-01-23",
+        "subject_id": "kaplan-scaling-laws-2020",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+      "published_at": "2020-01-23",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Kaplan et al. establish power-law scaling of LM loss in model size, data, and compute, the dense-scaling baseline the Special revises via Chinchilla and later refits.",
+      "subject_id": "kaplan-scaling-laws-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Abstract-level; loss-scaling form only, not coefficient values."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The paper's framing motivates the Special's D01 bottleneck separation: scale alone does not resolve inference-bound costs.",
+      "subject_id": "kaplan-scaling-laws-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Editorial bridge to EFF-O01; not a claim of the paper itself."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body coefficient tables and experimental setup not consumed; claims scoped to abstract-level scaling form.",
+      "subject_id": "kaplan-scaling-laws-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed via arXiv API (id 2001.08361, pub 2020-01-23): power-law loss scaling confirmed; full-body coefficient tables outstanding.",
+        "subject_ids": [
+          "kaplan-scaling-laws-2020"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

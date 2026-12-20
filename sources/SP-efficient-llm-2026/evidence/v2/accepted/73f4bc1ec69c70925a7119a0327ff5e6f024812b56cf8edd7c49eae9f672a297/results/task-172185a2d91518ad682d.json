@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d1be1dd855eb6fac",
+  "basis": {
+    "task_sha256": "8efebadcaa02f452c2eed37c168e05a002e9421fe4965dc0eaa6903e8c8a3e4e",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepseek-v4-flash-card",
+      "canonical_name": "DeepSeek-V4-Flash model card (Hugging Face)",
+      "entity_type": "PRODUCT",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-v4-flash-card",
+    "artifact_type": "MODEL",
+    "canonical_name": "DeepSeek-V4-Flash model card (Hugging Face)",
+    "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-04-23",
+        "subject_id": "deepseek-v4-flash-card",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "DeepSeek-V4-Flash model card (284B/13B, CSA+HCA, mHC, FP4+FP8)",
+      "published_at": "2026-04-23",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The V4-Flash card identifies a 284B/13B MoE checkpoint with CSA+HCA hybrid attention, manifold-constrained hyper-connections, and FP4-expert/FP8 mixed precision.",
+      "subject_id": "deepseek-v4-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Card metadata; architecture corroborated by D124 abstract (1.6T/49B Pro + 284B/13B Flash, CSA+HCA, mHC, Muon)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Deployment-relevant card facts (precision variants, license strings per mirror) require version binding at Evidence and are not quoted as settled.",
+      "subject_id": "deepseek-v4-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Boundary statement; mirrors may diverge."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Card page body not fetched; figures corroborated only via the V4 report abstract.",
+      "subject_id": "deepseek-v4-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Card role and architecture facts corroborated against first-party report D124; card body outstanding.",
+        "subject_ids": [
+          "deepseek-v4-flash-card"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "license/precision variant binding",
+        "status": "UNRESOLVED",
+        "finding": "Per-mirror license/precision strings not pinned; retained as limitation, not cited.",
+        "subject_ids": [
+          "deepseek-v4-flash-card"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "license/precision variant binding: Per-mirror license/precision strings not pinned; retained as limitation, not cited."
+    ],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:c53e34460b25eb48",
+  "basis": {
+    "task_sha256": "9e92d25667fabc6063dc87bf69b31e78a313023148d5515693309c51efd838e2",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "bfcl-gorilla",
+      "canonical_name": "BFCL / Berkeley Function-Calling Leaderboard (Gorilla repo)",
+      "entity_type": "PRODUCT",
+      "organization": "Berkeley",
+      "canonical_url": "https://github.com/ShishirPatil/gorilla"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "bfcl-gorilla",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "BFCL / Berkeley Function-Calling Leaderboard (Gorilla repo)",
+    "canonical_url": "https://github.com/ShishirPatil/gorilla"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/ShishirPatil/gorilla",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "BFCL / Berkeley Function-Calling Leaderboard repo",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "BFCL evaluates tool/function-calling with a live leaderboard; parser dependence makes the harness part of the measured quantity.",
+      "subject_id": "bfcl-gorilla",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Harness-role level; scaffold-risk framing per screening."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Paper counterpart linkage is required before citing any BFCL figure in the Special.",
+      "subject_id": "bfcl-gorilla",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Boundary rule."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Repo and paper not consumed; no figure cited.",
+      "subject_id": "bfcl-gorilla",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Harness-role and scaffold-risk framing recorded; repo/paper bodies outstanding.",
+        "subject_ids": [
+          "bfcl-gorilla"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "paper counterpart; parser dependence",
+        "status": "UNRESOLVED",
+        "finding": "Paper counterpart not linked; parser-dependence audit outstanding.",
+        "subject_ids": [
+          "bfcl-gorilla"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "paper counterpart; parser dependence: Paper counterpart not linked; parser-dependence audit outstanding."
+    ],
+    "contradictions": []
+  }
+}

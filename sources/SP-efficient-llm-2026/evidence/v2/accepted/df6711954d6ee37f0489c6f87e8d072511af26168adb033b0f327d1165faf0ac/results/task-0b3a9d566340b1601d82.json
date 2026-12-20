@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:42da1ab5ebd8e6c6",
+  "basis": {
+    "task_sha256": "19004a49d93db80376e4a8415c6aa2fcdeaf84a0a0e70a9c6bac476be8bafe13",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepseek-v4-report",
+      "canonical_name": "DeepSeek-V4 technical report (2026)",
+      "entity_type": "PAPER",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://arxiv.org/abs/2606.19348"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-v4-report",
+    "artifact_type": "PAPER",
+    "canonical_name": "DeepSeek-V4 technical report (2026)",
+    "canonical_url": "https://arxiv.org/abs/2606.19348"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-04-26",
+        "subject_id": "deepseek-v4-report",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2606.19348",
+      "source_class": "PRIMARY_PAPER",
+      "title": "DeepSeek-V4 technical report (V4-Flash first-party anchor)",
+      "published_at": "2026-04-26",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "V4 architecture (§2): V3 inheritance (MoE, MTP); mHC (standard HC → manifold-constrained residual mapping, dynamic parameterization, parameter constraints); CSA+HCA hybrid (compressed KV, lightning indexer, shared-KV MQA, grouped output projection, partial RoPE, SWA branch + attention sink); Muon (hybrid Newton-Schulz, exploding-logit avoidance); fine-grained EP overlap (§3).",
+      "subject_id": "deepseek-v4-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed section structure."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "1.6T/49B Pro + 284B/13B Flash on 32T+ tokens; Pro-Max open SOTA mode; 1M-context 27%-FLOPs/10%-KV vs V3.2 deltas.",
+      "subject_id": "deepseek-v4-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Abstract figures retained with bounds."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Per-section formulations and evaluation tables outstanding.",
+      "subject_id": "deepseek-v4-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body section structure consumed; formulations/tables outstanding as limitation.",
+        "subject_ids": [
+          "deepseek-v4-report"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "ratio conditions",
+        "status": "VERIFIED",
+        "finding": "Deltas recorded strictly as 1M-context first-party comparisons.",
+        "subject_ids": [
+          "deepseek-v4-report"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

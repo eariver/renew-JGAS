@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:308b2abb8a3f3c62",
+  "basis": {
+    "task_sha256": "5f4ab6c47ca1ec9bb70705389c8219487e4d4b1904bc0c1edb2a1e3a09ee0b91",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "thinkprune-2025",
+      "canonical_name": "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+      "entity_type": "PAPER",
+      "organization": "UCSB",
+      "canonical_url": "https://arxiv.org/abs/2504.01296"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "thinkprune-2025",
+    "artifact_type": "PAPER",
+    "canonical_name": "ThinkPrune: Pruning Long Chain-of-Thought of LLMs via Reinforcement Learning (Hou et al., 2025)",
+    "canonical_url": "https://arxiv.org/abs/2504.01296"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-04",
+        "subject_id": "thinkprune-2025",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2504.01296",
+      "source_class": "PRIMARY_PAPER",
+      "title": "ThinkPrune (RL pruning of long CoT)",
+      "published_at": "2025-04",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "ThinkPrune trains long-thinking LLMs with RL under a strict token limit (over-limit output discarded before reward computation, reward 0 even if correct), iteratively tightening the limit across rounds (4k→3k) with checkpoint selection at ≤10% relative pass@1 drop on AIME22/23.",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed method (§3.3, §5-equivalent implementation details: Verl framework, batch 128, 16 rollouts, GRPO)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Body results table (R1-Distill-Qwen-1.5B): accuracy preserved across budgets (MATH500 ~83, AIME24 27-29, AMC ~72, OlympiadBench ~45-46, avg ~57) while generation length roughly halves (AIME24 15484→6389-8301; avg 10355→~4940-5232). Eval protocol: temp 0.6, top-p 0.95, N=64 (AIME/AMC) / N=16 (MATH/OlympiadBench), max 32768, Qwen2.5-Math harness.",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed results table + eval config; benchmark- and student-bound."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "ThinkPrune is a trainable TTC method (learned policy, not heuristic cutoff) in the test-time-compute taxonomy.",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Taxonomic resolution of the INSPECT question."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Generalization beyond R1-Distill-1.5B/AIME24-class math outstanding.",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "RL training-cost accounting not extracted.",
+      "subject_id": "thinkprune-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Full-text body consumed: method, iterative schedule, results table, eval protocol extracted.",
+        "subject_ids": [
+          "thinkprune-2025"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "confirm body weight or substitute",
+        "status": "VERIFIED",
+        "finding": "Weight confirmed with body-level numbers; no substitute needed.",
+        "subject_ids": [
+          "thinkprune-2025"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

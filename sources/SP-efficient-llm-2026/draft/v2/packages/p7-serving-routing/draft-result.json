@@ -1,0 +1,991 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "package_id": "p7-serving-routing",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "953033e00181a7802995a162d7c979360d8d3256340b73cb570dcc66ba446bbd",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "UNEXPOSED",
+    "model": "UNEXPOSED",
+    "invocation": "general-authoring-proposal-sp-r3",
+    "generated_at": "2026-12-06T12:47:49Z",
+    "run_reference": "sp-proposal-r3-20261206"
+  },
+  "headline": "捌きと振り分けを整える",
+  "deck": "溜め置きと接頭辞の再利用、核と実行基盤、前後段の分離とまとめ、連鎖と振り分けが中心。単体で費用や速さを決めない読み方を示す。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "pagedattention-vllm-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "pagedattention-vllm-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashmla",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashmla",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "splitwise-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "splitwise-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p7-heading",
+      "block_type": "HEADING",
+      "text": "提供と振り分け",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p7-routing",
+      "block_type": "PARAGRAPH",
+      "text": "連鎖の出発点は、採点と止め手で強いモデルと弱いモデルを使い分け、資料によって数割からほぼ全部の節約を報告する。価格の並びは資料で変わり、古さは構造として残る。好み資料で学ぶ振り分けは、集め方や費用の記録とともに置かれるが、表の取り出しや構成の分解は追っていない。分布がずれると脆くなる報告は、振り分けの伸びに条件が要ることを示す反例で、本文の全体までは追っていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7c557013c1a26b8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "routellm-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7c557013c1a26b8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "routellm-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7c557013c1a26b8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "routellm-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c5e0f329ab5bec9b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "router-fragility-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c5e0f329ab5bec9b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "router-fragility-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c5e0f329ab5bec9b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "router-fragility-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-memory",
+      "block_type": "PARAGRAPH",
+      "text": "鍵と値の置き場は、区画で割って詰め替えを減らし、接頭辞の木や構造化された手順で要求をまたいで再利用する。粒度の違いは構造の違いとして読む。表設計や日程、実装の詳細、文書の版結びの全体は追っておらず、確立した役割として置く。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09954c962da34ee3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09954c962da34ee3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09954c962da34ee3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:deccb2250a7e1ff9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-apc-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:deccb2250a7e1ff9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-apc-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:deccb2250a7e1ff9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-apc-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-kernels",
+      "block_type": "PARAGRAPH",
+      "text": "復号の核や機種別の最適化、製品の基盤、共有の基盤、文書と処方の組み合わせは、配置の事実として押さえる。核のコードや計測の手順、対応版の細部、文書の版結びの全体は追っておらず、数値の裏づけとしては引用しない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashmla-etap-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashmla-etap-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla-etap-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:37ec251ef35b5db8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "tensorrt-llm",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:37ec251ef35b5db8",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "tensorrt-llm",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:37ec251ef35b5db8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tensorrt-llm",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eb3679083ecd38a3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eb3679083ecd38a3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eb3679083ecd38a3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2836153a624e03aa",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-deepseek-v41-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2836153a624e03aa",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-deepseek-v41-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2836153a624e03aa",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-deepseek-v41-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-disagg",
+      "block_type": "PARAGRAPH",
+      "text": "前処理と復号の分け置きや、締切を意識した良品率、溜めの共有、詰め込みとの同居は、分離と費用の折り合いとして読む。配置や良品率、取決めや評価の全体は追っておらず、要旨の範囲に留める。発見子のずれは上流の由来として残し、引用には使わない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:40e42f75a717f956",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "distserve-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:40e42f75a717f956",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "distserve-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:40e42f75a717f956",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "distserve-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-compare",
+      "block_type": "TABLE",
+      "text": "| 対象 | できること | 測られていない点 |\n| --- | --- | --- |\n| 連鎖と振り分け | 使い分けと止め手、条件つきの伸び | 定式や価格の古さは残る |\n| 置き場と再利用 | 区画と接頭辞の共有 | 設計や版の全体は未読 |\n| 核と基盤 | 復号の核と製品の支え | コードや計測は未読 |\n| 分離 | 段の分け置きと共有 | 配置や評価の全体は未読 |",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-limits",
+      "block_type": "NOTE",
+      "text": "読みの境界として、連鎖の定式や価格の古さ、表設計や日程、核のコードや計測、対応版や配置、評価の全体は追っていない。速度や費用の数値は独立に確かめられておらず、構成単体で費用や速さを決めない。脆さの条件を外して伸びだけを引用しない。",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla-etap-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p7-serving-routing-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: D061とD062はabstract-scope / survey unifierは二次としてdeferred follow-ups明記 / Full cascade-optimization formulation outstanding; prices stale by construction. / Full-body block-table design and throughput tables not consumed. / Repository not fetched; mechanism details rest on the paper record D055. / version binding at Evidence: No version pin extracted. / Full-body scheduler design and speedup tables not consumed. / Kernel code and benchmark tables not consumed. / Full-body measurement methodology not consumed; number not independently verified. / Repository not fetched; supported-version details outstanding. / version/precision binding: Exact supported-version/precision matrix not pinned. / Full-body placement analysis and cost tables not consumed. / Full-body placement algorithms and goodput tables not consumed. / Full paper body (disaggregation protocol, evaluation) outstanding. / Canonical locator amendment deferred to Sol. / Full bodies (chunking algorithm, tradeoff analysis, evaluations) outstanding. / Kernel code and coverage matrix not consumed. / Docs page not fetched separately; claims rest on D163 consumption and Discovery summary. / version binding: Doc-to-release version pin not extracted. / Docs page not fetched; mechanism scoped to established role. / version binding: No version pin extracted. / Savings/results tables not extracted; router-architecture ablations outstanding. / Paper body not consumed; fragility conditions at summary level.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "frugalgpt-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2473d6aebf4893eb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "pagedattention-vllm-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:f5921063de88097f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:09954c962da34ee3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang-paper-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:1173800888bed890",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashmla-etap-2025",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:37ec251ef35b5db8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tensorrt-llm",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:93112c6b0161c5a4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "splitwise-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:40e42f75a717f956",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "distserve-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:58933a2e23602cf1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "mooncake-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:9073dccdccc41f52",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sarathi-2023",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:eb3679083ecd38a3",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:2836153a624e03aa",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-deepseek-v41-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:deccb2250a7e1ff9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-apc-docs",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:d7c557013c1a26b8",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "routellm-2024",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:SP-efficient-llm-2026:c5e0f329ab5bec9b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "router-fragility-2026",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "EFF-O08",
+      "block_ids": [
+        "p7-routing",
+        "p7-memory",
+        "p7-kernels",
+        "p7-disagg",
+        "p7-compare",
+        "p7-limits",
+        "p7-serving-routing-boundaries"
+      ]
+    },
+    {
+      "requirement": "EFF-O15",
+      "block_ids": [
+        "p7-routing",
+        "p7-memory",
+        "p7-kernels",
+        "p7-disagg",
+        "p7-compare",
+        "p7-limits",
+        "p7-serving-routing-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "D061とD062はabstract-scope",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "survey unifierは二次としてdeferred follow-ups明記",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full cascade-optimization formulation outstanding; prices stale by construction.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body block-table design and throughput tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Repository not fetched; mechanism details rest on the paper record D055.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version binding at Evidence: No version pin extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body scheduler design and speedup tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Kernel code and benchmark tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body measurement methodology not consumed; number not independently verified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Repository not fetched; supported-version details outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version/precision binding: Exact supported-version/precision matrix not pinned.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body placement analysis and cost tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full-body placement algorithms and goodput tables not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full paper body (disaggregation protocol, evaluation) outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Canonical locator amendment deferred to Sol.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Full bodies (chunking algorithm, tradeoff analysis, evaluations) outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Kernel code and coverage matrix not consumed.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Docs page not fetched separately; claims rest on D163 consumption and Discovery summary.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version binding: Doc-to-release version pin not extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Docs page not fetched; mechanism scoped to established role.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "version binding: No version pin extracted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Savings/results tables not extracted; router-architecture ablations outstanding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Paper body not consumed; fragility conditions at summary level.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "p7-serving-routing-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {}
+}

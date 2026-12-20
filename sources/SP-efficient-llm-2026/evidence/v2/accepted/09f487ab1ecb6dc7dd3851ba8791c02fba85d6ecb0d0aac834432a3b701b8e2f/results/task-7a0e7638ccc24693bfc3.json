@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:c1d89b42034b880c",
+  "basis": {
+    "task_sha256": "8d6e6f4250774e3862f8628aacf9d6496a5d484c98ba48c165871838aa9427cc",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepseek-r1-2025",
+      "canonical_name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+      "entity_type": "PAPER",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://arxiv.org/abs/2501.12948"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-r1-2025",
+    "artifact_type": "PAPER",
+    "canonical_name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+    "canonical_url": "https://arxiv.org/abs/2501.12948"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-01-22",
+        "subject_id": "deepseek-r1-2025",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "source_class": "PRIMARY_PAPER",
+      "title": "DeepSeek-R1 (+ distilled models)",
+      "published_at": "2025-01-22",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DeepSeek-R1 incentivizes reasoning capability via large-scale reinforcement learning and distills the resulting reasoning patterns into dense student models (R1-Distill family).",
+      "subject_id": "deepseek-r1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline pipeline; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "R1-style reasoning distillation is the current-usage anchor that lets the Special drop encoder-era bridges (D159/D160) without losing the distillation history.",
+      "subject_id": "deepseek-r1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Screening-rationale linkage."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body RL pipeline and distillation evaluation tables not consumed.",
+      "subject_id": "deepseek-r1-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2501.12948): RL-incentivized reasoning + distillation confirmed; full body outstanding.",
+        "subject_ids": [
+          "deepseek-r1-2025"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

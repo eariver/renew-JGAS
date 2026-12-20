@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:35694d5c2893492e",
+  "basis": {
+    "task_sha256": "1097b051e893b7a58e848dc19555bf7cfe0a81a9f4541ad2595926fc60c9779b",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "tau-bench-2024",
+      "canonical_name": "tau-bench: A Benchmark for Tool-Agent-User Interaction (Yao et al., 2024)",
+      "entity_type": "PAPER",
+      "organization": "Sierra/Stanford",
+      "canonical_url": "https://arxiv.org/abs/2406.12045"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tau-bench-2024",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "tau-bench: A Benchmark for Tool-Agent-User Interaction (Yao et al., 2024)",
+    "canonical_url": "https://arxiv.org/abs/2406.12045"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2024-06-20",
+        "subject_id": "tau-bench-2024",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "source_class": "PRIMARY_PAPER",
+      "title": "tau-bench",
+      "published_at": "2024-06-20",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "tau-bench measures tool-agent-user interaction with pass^k consistency semantics over repeated trials.",
+      "subject_id": "tau-bench-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Design facts; abstract-level (2406.12045)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Consistency-semantics binding (k, trials, user simulator) is required for any cited figure.",
+      "subject_id": "tau-bench-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Methodological rule."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body simulator and task design not consumed.",
+      "subject_id": "tau-bench-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2406.12045): interactive tool benchmark with consistency semantics confirmed; full body outstanding.",
+        "subject_ids": [
+          "tau-bench-2024"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

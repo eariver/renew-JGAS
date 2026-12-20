@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:f68093e34eeac853",
+  "evidence_sha256": "da3afda105f1da6ee104f7e55af5fdb0b2158eeb475c802da85086c34f6204e9",
+  "materiality": {
+    "status": "MATERIAL",
+    "rationale": "PR27742 merged existence + full conversation CONFIRMED (65+144 <=cutoff, eaf93765...); existence not correctness, no rebuild."
+  },
+  "scope_dimensions": [
+    "attention_sequence_kv_cache",
+    "capstone_2026_models",
+    "model_representation_local_inference"
+  ],
+  "profile_annotations": {
+    "lineage_role": "CORE",
+    "branch_ids": [
+      "attention-kv",
+      "local-inference",
+      "capstone-2026-v41"
+    ],
+    "transition_ids": [
+      "reference-to-community-port"
+    ],
+    "inheritance_note": null,
+    "historical_attribution_caveat": "Port-validation figures are fixture-bound (tiny fixtures, single-model comparisons); known gaps documented on-PR, not hidden."
+  }
+}

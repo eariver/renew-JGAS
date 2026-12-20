@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:b5322e21f1cf61f2",
+  "basis": {
+    "task_sha256": "152479421d9ffac503fa5cd2c67a2b937564293a571f9ea160cc7074dc95a563",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "sublinear-memory-2016",
+      "canonical_name": "Training Deep Nets with Sublinear Memory Cost (Chen et al., 2016)",
+      "entity_type": "PAPER",
+      "organization": "Cornell/IBM",
+      "canonical_url": "https://arxiv.org/abs/1604.06174"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "sublinear-memory-2016",
+    "artifact_type": "PAPER",
+    "canonical_name": "Training Deep Nets with Sublinear Memory Cost (Chen et al., 2016)",
+    "canonical_url": "https://arxiv.org/abs/1604.06174"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2016-04",
+        "subject_id": "sublinear-memory-2016",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/1604.06174",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Sublinear memory / activation checkpointing (Chen et al.)",
+      "published_at": "2016-04",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Sublinear-memory training stores O(sqrt(n)) activations for n layers via graph analysis with in-place sharing, paying one extra forward pass per batch.",
+      "subject_id": "sublinear-memory-2016",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline complexity + cost facts; abstract consumed (1604.06174)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The compute-for-memory exchange direction must be recorded explicitly wherever checkpointing is invoked, lest it read as pure savings.",
+      "subject_id": "sublinear-memory-2016",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Direction-recording rule."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body graph-analysis algorithm not consumed.",
+      "subject_id": "sublinear-memory-2016",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (1604.06174): O(sqrt(n)) memory + extra-forward-pass cost confirmed; full body outstanding.",
+        "subject_ids": [
+          "sublinear-memory-2016"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:848e02eb785bd09f",
+  "basis": {
+    "task_sha256": "924999ec52ec26e0de1aeb86d9e7869eb437a5c415a6a3e2d378386c286b1faa",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepseek-v41-flash-card",
+      "canonical_name": "deepseek-ai/DeepSeek-V4.1-Flash model card (Hugging Face)",
+      "entity_type": "PRODUCT",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-v41-flash-card",
+    "artifact_type": "MODEL",
+    "canonical_name": "deepseek-ai/DeepSeek-V4.1-Flash model card (Hugging Face)",
+    "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-09-10T08:18:10Z",
+        "subject_id": "deepseek-v41-flash-card",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-ee795fde92025089"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-ee795fde92025089",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/dba1be0a40aa45a94ad051997016db3960a90277/README.md",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "DeepSeek-V4.1-Flash README at dba1be0 2026-09-10",
+      "published_at": "2026-09-10T08:18:10Z",
+      "accessed_at": "2026-11-01T17:27:09Z",
+      "role": "Post-Screening exact authority supplement: Historical README at dba1be0 CONFIRMED <=cutoff latest <=cutoff matches P5 09-10 corroborated 11 Sep10 plus 6 Oct in 267351B b32414f9 commits-main; binds CED CSA Engram DSpark spec at README scope; current card 452330B 99c60974 lastModified 2026-10-16 UNCONFIRMED drift; B200-conditionality preserved. Body DATA.s16-README-dba1be0.md 13110B 347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The card identifies the 552B-backbone + 196B-Engram checkpoint with CED (8B prefill / 16B decode active), CSA2 sparse attention, FP4 KV at 890 bytes/token, SWA bounded replay, and DSpark drafting.",
+      "subject_id": "deepseek-v41-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-ee795fde92025089"
+      ],
+      "context": "Spec facts corroborated by D123 report abstract and D163 recipe consumption."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Precision/format bindings (MXFP4 experts, MXFP8, FP4 KV) determine serving requirements and are backend-conditional (B200-class for FP4 paths).",
+      "subject_id": "deepseek-v41-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-ee795fde92025089"
+      ],
+      "context": "Deployment reading corroborated by D163."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Historical README dba1be0 CONFIRMED at README scope; current card UNCONFIRMED drift; per-figure/version pins outstanding.",
+      "subject_id": "deepseek-v41-flash-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-ee795fde92025089"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Spec facts at README scope CONFIRMED: README at dba1be0 13110B 347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251 2026-09-10T08:18:10Z latest<=cutoff (11 Sep10 +6 Oct in 267351B b32414f9 commits-main, matches P5 09-10) binds CED CSA Engram DSpark; current card 452330B 99c60974 lastModified 2026-10-16 UNCONFIRMED drift. Prior card-body-outstanding resolved as README historical + current observation. B200-conditionality preserved.",
+        "subject_ids": [
+          "deepseek-v41-flash-card"
+        ],
+        "source_ids": [
+          "supplement-src-ee795fde92025089"
+        ]
+      },
+      {
+        "target": "spec/precision binding",
+        "status": "UNRESOLVED",
+        "finding": "MXFP4/MXFP8/FP4-KV bindings at README scope with B200-conditionality; historical VERIFIED for 09-21 revision requires README scope only, current card pin pending. D163 current-only + V4.1 section scope corroborate but still PENDING semantic PASS.",
+        "subject_ids": [
+          "deepseek-v41-flash-card"
+        ],
+        "source_ids": [
+          "supplement-src-ee795fde92025089"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "spec/precision binding: MXFP4/MXFP8/FP4-KV bindings at README scope with B200-conditionality; historical VERIFIED for 09-21 revision requires README scope only, current card pin pending. D163 current-only + V4.1 section scope corroborate but still PENDING semantic PASS."
+    ],
+    "contradictions": []
+  }
+}

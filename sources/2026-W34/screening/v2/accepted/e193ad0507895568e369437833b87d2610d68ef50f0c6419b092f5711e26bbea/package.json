@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "research_profile": "WEEKLY",
+  "basis": {
+    "profile_path": "sources/2026-W34/production-profile.json",
+    "profile_sha256": "2a8c3089cec29eb64e121cdf0429eed38670df704ebe955079751198557cfeb1",
+    "state_path": "sources/2026-W34/production-state.json",
+    "state_sha256": "699426809524b9bfbae9f95c77d6f704d9728f7497097e493b4b77ac05713306",
+    "discovery_path": "sources/2026-W34/screening/input/event-discovery-v2.jsonl",
+    "discovery_sha256": "0a23be47dad8ddaf4f0a9c3261d97cc0006ac942bfd2321be2487289a34da31e"
+  },
+  "prompt": {
+    "path": "config/prompts/source-screening-v2.md",
+    "sha256": "3e45900ead73688eab8734036e6e476c1ec4f1a7ce38da42d5ca52a68ef0a862"
+  },
+  "result_contract": {
+    "path": "schemas/screening-v2-batch-result.schema.json",
+    "sha256": "a05b65b41efbcaf654df5c3c5944254a76d93d8a28cab961f2c06f6d580da5a2"
+  },
+  "input": {
+    "record_count": 439,
+    "batch_policy": {
+      "max_records": 50,
+      "max_json_chars": 120000
+    },
+    "batches": [
+      {
+        "batch_id": "batch-001",
+        "path": "input/batches/batch-001.jsonl",
+        "record_count": 43,
+        "sha256": "6ff2bf503d59d866d0840b1d90fcb1f151f6e638ebd7f8faa142dea2f0ff3228"
+      },
+      {
+        "batch_id": "batch-002",
+        "path": "input/batches/batch-002.jsonl",
+        "record_count": 44,
+        "sha256": "d406a8f9aeff7e7e26b1f52ea40d422492ee078c9a50057fd6536cfb5963f11e"
+      },
+      {
+        "batch_id": "batch-003",
+        "path": "input/batches/batch-003.jsonl",
+        "record_count": 41,
+        "sha256": "f95d4eb0d43ed23a72d1d8fdc96dcae8e33a4d155a6f5c95ddd7108c43c4c0c0"
+      },
+      {
+        "batch_id": "batch-004",
+        "path": "input/batches/batch-004.jsonl",
+        "record_count": 37,
+        "sha256": "6523b952898333979fdcaa9d334e90e804a11420fe1bab7e27b2526acd56829d"
+      },
+      {
+        "batch_id": "batch-005",
+        "path": "input/batches/batch-005.jsonl",
+        "record_count": 37,
+        "sha256": "bc427f9ff0d3899e0366b6301d2475b401798f70f84c8e520cc3eb0cc84e5776"
+      },
+      {
+        "batch_id": "batch-006",
+        "path": "input/batches/batch-006.jsonl",
+        "record_count": 37,
+        "sha256": "c327aa85b441e94d37139a2fc6014313eb0b754c4c63d43d737c5b07be959de0"
+      },
+      {
+        "batch_id": "batch-007",
+        "path": "input/batches/batch-007.jsonl",
+        "record_count": 37,
+        "sha256": "91855f23744eb4eaebbda69e2eb2e5912885cb525d4ed3b8a5e90591f3c44c86"
+      },
+      {
+        "batch_id": "batch-008",
+        "path": "input/batches/batch-008.jsonl",
+        "record_count": 37,
+        "sha256": "9444597dfa9a41450b687f2198efa14c934fcc58eb812d806bc2f14abd2e34ed"
+      },
+      {
+        "batch_id": "batch-009",
+        "path": "input/batches/batch-009.jsonl",
+        "record_count": 37,
+        "sha256": "b71128b09edb66d7c0b72fa12c470c24615dce0271744a1a5ea4623196c4c83a"
+      },
+      {
+        "batch_id": "batch-010",
+        "path": "input/batches/batch-010.jsonl",
+        "record_count": 37,
+        "sha256": "e66b6db9d0f9b5caa28a6511f7b33319f3357ff4bca24fefa194803a35bbb843"
+      },
+      {
+        "batch_id": "batch-011",
+        "path": "input/batches/batch-011.jsonl",
+        "record_count": 38,
+        "sha256": "d29d6a7b4db05a981711d283cd8a5cb2dcea7a139a55d5a519d6fcc9252987e6"
+      },
+      {
+        "batch_id": "batch-012",
+        "path": "input/batches/batch-012.jsonl",
+        "record_count": 14,
+        "sha256": "912505dedb03d839dd3ec3372c823348be3576d67493a6e4b7da02fbf2a4cc92"
+      }
+    ]
+  },
+  "expected_outputs": {
+    "file_pattern": "results/batch-###.json",
+    "one_result_per_batch": true,
+    "schema_version": "2.0-rc1"
+  },
+  "rules": [
+    "Exactly one decision is required for every discovery record and no extra discovery_id is allowed.",
+    "Core Screening uses free-form scope_tags; Weekly why_now and fixed A-L topic lanes are not result fields.",
+    "Discovery provenance is not evidence of materiality; uncertain records remain INSPECT/MAYBE until verified."
+  ]
+}

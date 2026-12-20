@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:deaa552e6dcabb5b",
+  "basis": {
+    "task_sha256": "1ce3824eaea9a576360a67f2bc5a55261fc4a0548fb8f1a79ff88b9567d78e88",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "typesafe-models-page",
+      "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+      "entity_type": "PRODUCT",
+      "organization": "TypeSafe AI",
+      "canonical_url": "https://docs.typesafe.ai/models"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "typesafe-models-page",
+    "artifact_type": "PRODUCT",
+    "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+    "canonical_url": "https://docs.typesafe.ai/models"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-95365faf9fae84f7",
+      "url": "https://docs.typesafe.ai/models",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Models TypeSafe current 2026-11-01 1.13 plus 1.14",
+      "published_at": null,
+      "accessed_at": "2026-11-01T16:35:41Z",
+      "role": "Post-Screening exact authority supplement: CURRENT-ONLY UNCONFIRMED dateModified 2026-11-01 after cutoff 1.13 presence plus 1.14 table does not prove 09-21 revision 1.14 drift; jev-1.13.0 alias-drift current observation only. Body DATA.sp13-models.html 219035B 59b6c17b12d3cb8ac781abdf5f9b52888ce336d840d35c49cc9c1f9ec9286e60."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Models page pins jev-1.13.0 at $42/BTok ($0.042/MTok) input with free outputs, 250k tok/s + 1200 req/min limits, 64k request context (32k state + longest question), text-only input, and jev-latest/jev-preview aliases both resolving to 1.13.0.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "Docs page fully consumed this pass."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Alias drift is explicitly warned: answers behind an alias can change without customer-side changes; the response model field reports the versioned ID for threshold logging.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "First-party versioning semantics; material to evaluation-validity."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Jev is not fine-tuned per customer; RLCD-calibrated shared weights serve all accounts with domain shaping via state/instructions/criteria.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "Training/serving facts per page; RLCD internals undisclosed."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Behavioral compliance with documented limits untested independently.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Non-English (incl. CJK) accuracy explicitly weaker; test-on-own-content warning recorded.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Historical version UNCONFIRMED; current bytes do not prove 09-21 revision (see verification).",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-95365faf9fae84f7"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "UNRESOLVED",
+        "finding": "Models current 219035B 59b6c17b12d3cb8ac781abdf5f9b52888ce336d840d35c49cc9c1f9ec9286e60 dateModified 2026-11-01 supports current jev-1.13.0 + alias-drift + 1.14 table at current scope (1.13 presence + 1.14 does not prove 09-21 revision); historical VERIFIED requires 09-21 revision. Prior VERIFIED without body corrected per 113240 §3-5.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "supplement-src-95365faf9fae84f7"
+        ]
+      },
+      {
+        "target": "version/alias binding",
+        "status": "UNRESOLVED",
+        "finding": "jev-1.13.0 + alias-drift semantics observed current-only; historical pin pending 09-21 revision.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "supplement-src-95365faf9fae84f7"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "Evidence-stage full-body verification: Models current 219035B 59b6c17b12d3cb8ac781abdf5f9b52888ce336d840d35c49cc9c1f9ec9286e60 dateModified 2026-11-01 supports current jev-1.13.0 + alias-drift + 1.14 table at current scope (1.13 presence + 1.14 does not prove 09-21 revision); historical VERIFIED requires 09-21 revision. Prior VERIFIED without body corrected per 113240 §3-5.",
+      "version/alias binding: jev-1.13.0 + alias-drift semantics observed current-only; historical pin pending 09-21 revision."
+    ],
+    "contradictions": []
+  }
+}

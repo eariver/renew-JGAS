@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+  "basis": {
+    "task_sha256": "4e78e24e0083597c48f6622f6a4852473ef5589a886787017f0bca362aa0f918",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "frugalgpt-2023",
+      "canonical_name": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Stanford",
+      "canonical_url": "https://arxiv.org/abs/2305.05176"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "frugalgpt-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2305.05176"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-05-09T05:11:02Z",
+        "subject_id": "frugalgpt-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-6df8822a389e0f8b"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-6df8822a389e0f8b",
+      "url": "https://arxiv.org/pdf/2305.05176v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FrugalGPT (v1, 2023-05-09)",
+      "published_at": "2023-05-09T05:11:02Z",
+      "accessed_at": "2026-11-01T16:36:44Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v1 CONFIRMED P5 05-10 1-day diff immaterial API governs; binds section4 Table3 50-98 percent + OVERULLING +1 minus73 percent + heterogeneous pricing; cascade-optimization outstanding prices stale. Body DATA.sp06-frugalgpt-v1.pdf 1171365B 035ae8b90333dad8b7817fc8f55e7c4cbca435368c5c1a4dbf7bba9e5db87473."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FrugalGPT cascade (scoring + router + stop judge over prompt-adaptation/approximation/cascade strategies) saves 50-98% across datasets at matched accuracy (Table 3), e.g., OVERRULING +1% accuracy at -73% cost vs GPT-4; at matched cost, accuracy improves up to 5%.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-6df8822a389e0f8b"
+      ],
+      "context": "Body-consumed results (§4-equivalent evaluation)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Heterogeneous pricing (J1 free-input/expensive-output vs GPT-3 both-sided) makes model selection matter even without budget constraints; price ranking is dataset-dependent.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-6df8822a389e0f8b"
+      ],
+      "context": "Body-consumed pricing analysis."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full cascade-optimization formulation outstanding; prices stale by construction.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-6df8822a389e0f8b"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v1 035ae8b90333dad8b7817fc8f55e7c4cbca435368c5c1a4dbf7bba9e5db87473 consumed: Table3 p6-7 HEADLINES GPT-4 33.1 to 0.6 98.3 percent OVERULLING 9.7 to 2.6 73.3 percent + heterogeneous pricing; formulation outstanding prices stale. Binds DATA.sp06-frugalgpt-v1.pdf 1171365B v1 2023-05-09 CONFIRMED (P5 05-10 1-day immaterial).",
+        "subject_ids": [
+          "frugalgpt-2023"
+        ],
+        "source_ids": [
+          "supplement-src-6df8822a389e0f8b"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

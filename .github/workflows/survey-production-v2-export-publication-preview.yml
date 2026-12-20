@@ -1,0 +1,644 @@
+name: Survey Production Core v2 exact Publication Preview export
+
+on:
+  pull_request:
+    paths:
+      - 'sources/**/publication/v2/publication-candidate-v2.json'
+      - 'sources/**/publication/v2/publication-surface-revalidation-*.json'
+      - 'sources/**/production-state.json'
+      - 'sources/**/publication/v2/editorial-corrections/**/publication-candidate-v2.json'
+      - 'sources/**/publication/v2/editorial-corrections/**/publication-set.json'
+      - 'surveys/weekly/**/main.pdf'
+      - 'surveys/special/**/main.pdf'
+  workflow_dispatch:
+    inputs:
+      candidate_path:
+        description: Repository path to one Publication Candidate (must equal State-bound active Candidate; stale canonical refused)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: survey-production-v2-preview-export-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact candidate revision
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Core v2 validation dependencies
+        run: python -m pip install -r config/survey-production-v2-requirements.txt
+
+      - name: Resolve and validate exact Publication Candidate
+        id: preview
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          REQUESTED_CANDIDATE: ${{ inputs.candidate_path || '' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib
+          import os
+          import pathlib
+          import subprocess
+          from scripts import survey_publication_v2 as publication
+
+          root = pathlib.Path('.').resolve()
+          # Group C strict (contract §8, no swallowed pointer errors): watch State activation +
+          # versioned Candidate paths; choose exact State-bound Candidate via sourceRoot issue lookup
+          # with strict normalized path; manual+PR same identity check; initial canonical allowed;
+          # inert revision never exported; ambiguous State paths refuse. No absolute-vs-relative bug.
+          from scripts import survey_publication_set_v2 as setmod
+          from scripts import survey_production_v2 as core
+          import glob as _glob, json as _json
+
+          def _norm(p):
+              # Strict normalized repo-relative posix; refuses absolute outside root, .., symlink later.
+              if isinstance(p, pathlib.Path):
+                  s = p.as_posix()
+              else:
+                  s = str(p)
+              if not s or s.startswith('/') or '..' in pathlib.PurePosixPath(s).parts or '\\' in s:
+                  raise SystemExit(f'unsafe path (must be strict repo-relative): {s!r}')
+              return pathlib.PurePosixPath(s).as_posix()
+
+          def _strict_loads(raw: bytes, label: str):
+              # Strict JSON: nested duplicates refused BEFORE digest/schema, no last-wins.
+              import json as _js_strict
+              def _no_dup(pairs):
+                  o = {}
+                  for k, v in pairs:
+                      if k in o:
+                          raise ValueError(f'duplicate JSON key refused: {k!r}')
+                      o[k] = v
+                  return o
+              try:
+                  text = raw.decode('utf-8')
+              except UnicodeDecodeError as exc:
+                  raise SystemExit(f'{label} not UTF-8 JSON: {exc}') from exc
+              try:
+                  return _js_strict.loads(text, object_pairs_hook=_no_dup)
+              except ValueError as exc:
+                  raise SystemExit(f'{label} invalid/duplicate JSON refused: {exc}') from exc
+
+          def _reject_symlink_ancestors(abs_path: pathlib.Path, label: str):
+              # lstat-reject symlinked State/candidate files/ancestors before read (no alias laundering).
+              cur = abs_path
+              # Check leaf + each ancestor up to repo root.
+              for _ in range(32):
+                  try:
+                      if cur.is_symlink():
+                          raise SystemExit(f'{label} symlink refused: {cur}')
+                  except OSError as exc:
+                      raise SystemExit(f'{label} lstat failed: {exc}') from exc
+                  if cur == root or cur.parent == cur:
+                      break
+                  # Stop when we reach repo root.
+                  try:
+                      cur.relative_to(root)
+                  except ValueError:
+                      break
+                  cur = cur.parent
+              # Also walk intermediate parts from root to abs_path for symlink dirs.
+              rel_parts = abs_path.relative_to(root).parts if abs_path.is_absolute() else pathlib.Path(label).parts
+              cur2 = root
+              for part in abs_path.relative_to(root).parts[:-1] if abs_path.is_absolute() else []:
+                  cur2 = cur2 / part
+                  if cur2.is_symlink():
+                      raise SystemExit(f'{label} symlinked ancestor refused: {cur2}')
+
+          def _is_canonical_state(state_rel: str) -> bool:
+              # Fallback pre-filter only (initial scoped sources/specials glob); NOT authority.
+              # Authority is exact Profile-bound equality in _selection_for_state (State path ==
+              # Profile source_root + authoritative_filename). No substring bans (legitimate 'history'/
+              # 'copy' names allowed if exact), no len==3 universal (Profile root may nest).
+              # Retained/history copies excluded by exact equality (their paths != expected), not bans.
+              try:
+                  parts = pathlib.PurePosixPath(state_rel).parts
+              except Exception:
+                  return False
+              if len(parts) < 3:
+                  return False
+              if parts[-1] != 'production-state.json':
+                  return False
+              if not parts[0] or parts[0].startswith('.'):
+                  return False
+              # Initial scoped fallback: sources/specials default; other validated roots supported
+              # via explicit Profile derivation in manual/PR (no forest scan as authority).
+              # Do NOT refuse legitimate nested/‘history’ names here; exact equality decides.
+              return True
+
+          def _all_states():
+              # Declared sourceRoot support: initial W (sources) + THEMATIC (specials), no broad glob laundering.
+              # recursive=True so ** recurses; then filter to exact canonical + lstat-reject aliases.
+              pats = sorted(set(
+                  _glob.glob('sources/*/production-state.json') +
+                  _glob.glob('sources/**/production-state.json', recursive=True) +
+                  _glob.glob('specials/*/production-state.json') +
+                  _glob.glob('specials/**/production-state.json', recursive=True)
+              ))
+              out = []
+              for s in pats:
+                  try:
+                      rel = _norm(s)
+                  except SystemExit:
+                      continue
+                  if not _is_canonical_state(rel):
+                      continue
+                  abs_p = root / rel
+                  # lstat-reject symlinked files/ancestors before read.
+                  try:
+                      _reject_symlink_ancestors(abs_p, f'State {rel}')
+                  except SystemExit:
+                      continue
+                  # Must be regular file, not symlink/FIFO.
+                  try:
+                      import stat as _st
+                      lst = abs_p.lstat()
+                      if not _st.S_ISREG(lst.st_mode):
+                          continue
+                      if abs_p.is_symlink():
+                          continue
+                  except OSError:
+                      continue
+                  out.append(rel)
+              # Deduplicate normalized; ambiguous retained/cloned already excluded.
+              return sorted(set(out))
+
+          def _rel_expected(exp):
+              # Normalize L-internal expected candidate_path (absolute Path) to repo-relative.
+              # Raw caller input still goes through strict _norm (absolute/traversal/alias refuse).
+              # Unknown/empty branch refuses fail-closed; escapes refuse; exact State-bound check by caller.
+              if exp is None:
+                  raise SystemExit('selection candidate_path missing (unknown branch refuses)')
+              if isinstance(exp, pathlib.Path):
+                  if exp.is_absolute():
+                      try:
+                          rel = exp.relative_to(root)
+                      except ValueError:
+                          raise SystemExit(f'selection candidate escapes repository: {exp!r}')
+                      return _norm(rel.as_posix())
+                  else:
+                      return _norm(exp.as_posix())
+              elif isinstance(exp, str):
+                  if not exp:
+                      raise SystemExit('selection candidate_path missing (unknown branch refuses)')
+                  if exp.startswith('/'):
+                      try:
+                          rel = pathlib.Path(exp).relative_to(root)
+                      except ValueError:
+                          raise SystemExit(f'selection candidate escapes repository: {exp!r}')
+                      return _norm(rel.as_posix())
+                  else:
+                      return _norm(exp)
+              else:
+                  raise SystemExit(f'selection candidate_path shape invalid (unknown branch refuses): {exp!r}')
+
+          def _selection_for_state(state_rel):
+              # Strict + canonical: duplicate-refused State/config, exact Profile-derived expected path, no alias.
+              # Histories excluded by exact canonical path equality (State path == Profile source_root +
+              # authoritative_filename), not substring ban (legitimate 'history' names allowed if exact).
+              # No len==3 universal requirement (validated Profile root may be nested).
+              abs_state = root / state_rel
+              _reject_symlink_ancestors(abs_state, f'State {state_rel}')
+              try:
+                  cfg_raw = (root / 'config/survey-production-v2.json').read_bytes()
+                  cfg = _strict_loads(cfg_raw, 'implementation config')
+                  st_raw = (root / state_rel).read_bytes()
+                  st = _strict_loads(st_raw, f'State {state_rel}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'State/config unreadable: {exc}') from exc
+              # Canonical cross-check: State path must equal Profile source_root + authoritative_filename.
+              try:
+                  profile_rel = st.get('profile', {}).get('path')
+                  source_root = None
+                  # Load Profile strictly to derive source_root (no caller trust).
+                  prof_raw = (root / profile_rel).read_bytes() if isinstance(profile_rel, str) else None
+                  if prof_raw is None:
+                      raise SystemExit(f'State profile ref invalid: {profile_rel!r}')
+                  prof = _strict_loads(prof_raw, 'Production Profile')
+                  source_root = prof.get('paths', {}).get('source_root')
+                  auth_name = cfg.get('state_authority', {}).get('authoritative_filename')
+                  if not isinstance(source_root, str) or not isinstance(auth_name, str):
+                      raise SystemExit(f'Profile/config source_root/authoritative_filename invalid')
+                  expected = (source_root.rstrip('/') + '/' + auth_name).replace('//', '/')
+                  if state_rel != expected:
+                      raise SystemExit(f'State path not canonical Profile-bound: got {state_rel!r}, expected {expected!r}; retained/cloned refused')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'Profile canonical check failed: {exc}') from exc
+              # Propagate L errors (invalid pointer never falls back to canonical).
+              sel = setmod.resolve_publication_selection(root, cfg, st)
+              if not isinstance(sel, dict):
+                  raise SystemExit('selection shape invalid')
+              if sel.get('mode') not in ('CANONICAL', 'VERSIONED_ACTIVE'):
+                  raise SystemExit(f'selection mode unknown (unknown branch refuses): {sel.get("mode")!r}')
+              return st, sel
+
+          def _issue_of_candidate(cand_rel):
+              # Strict candidate parse + symlink ancestor rejection before issue lookup.
+              abs_cand = root / cand_rel
+              _reject_symlink_ancestors(abs_cand, f'Candidate {cand_rel}')
+              try:
+                  raw = (root / cand_rel).read_bytes()
+                  data = _strict_loads(raw, f'Candidate {cand_rel}')
+                  return data.get('issue_id')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'candidate unreadable: {exc}') from exc
+
+          def _derive_expected_state_for_candidate(cand_rel: str) -> tuple[str, dict]:
+              # Profile-bound scoped derivation, no forest scan as authority.
+              # Get exact candidate.reader_manuscript ref -> verified manuscript.production_profile ref
+              # -> validate Profile + derive source_root/cfg State path. Compares safe paths/hash.
+              # No first-two-parts inference, no len3 universal requirement (Profile root may nest).
+              # Raw caller absolute refused via _norm; retained/history excluded by exact canonical
+              # equality in _selection_for_state (not substring ban).
+              cand_rel_n = _norm(cand_rel)
+              abs_cand = root / cand_rel_n
+              _reject_symlink_ancestors(abs_cand, f'Candidate {cand_rel_n}')
+              try:
+                  cand_raw = (root / cand_rel_n).read_bytes()
+                  cand = _strict_loads(cand_raw, f'Candidate {cand_rel_n}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'candidate unreadable for Profile derivation: {exc}') from exc
+              if not isinstance(cand, dict):
+                  raise SystemExit(f'candidate must be object for Profile derivation: {cand_rel_n!r}')
+              man_ref = cand.get('reader_manuscript')
+              if not isinstance(man_ref, dict) or not isinstance(man_ref.get('path'), str) or not isinstance(man_ref.get('sha256'), str):
+                  raise SystemExit(f'candidate reader_manuscript ref invalid for Profile derivation: {cand_rel_n!r}')
+              man_rel = _norm(man_ref['path'])
+              abs_man = root / man_rel
+              _reject_symlink_ancestors(abs_man, f'Manuscript {man_rel}')
+              try:
+                  man_raw = (root / man_rel).read_bytes()
+                  man = _strict_loads(man_raw, f'Manuscript {man_rel}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'manuscript unreadable for Profile derivation: {exc}') from exc
+              # Verify manuscript bytes match candidate ref (safe paths/hash, no forest scan).
+              try:
+                  import hashlib as _hl
+                  man_sha = _hl.sha256(man_raw).hexdigest()
+              except Exception as exc:
+                  raise SystemExit(f'manuscript hash failed: {exc}') from exc
+              if man_sha != man_ref.get('sha256'):
+                  raise SystemExit(f'manuscript drift vs candidate ref: {man_rel!r}')
+              if isinstance(man_ref.get('byte_count'), int) and len(man_raw) != man_ref.get('byte_count'):
+                  raise SystemExit(f'manuscript byte_count drift vs candidate ref: {man_rel!r}')
+              prof_ref = man.get('production_profile')
+              if not isinstance(prof_ref, dict) or not isinstance(prof_ref.get('path'), str) or not isinstance(prof_ref.get('sha256'), str):
+                  raise SystemExit(f'manuscript production_profile ref invalid: {man_rel!r}')
+              prof_rel = _norm(prof_ref['path'])
+              abs_prof = root / prof_rel
+              _reject_symlink_ancestors(abs_prof, f'Profile {prof_rel}')
+              try:
+                  prof_raw = (root / prof_rel).read_bytes()
+                  prof = _strict_loads(prof_raw, 'Production Profile')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'Profile unreadable for derivation: {exc}') from exc
+              try:
+                  import hashlib as _hl2
+                  if _hl2.sha256(prof_raw).hexdigest() != prof_ref.get('sha256'):
+                      raise SystemExit(f'Profile drift vs manuscript ref: {prof_rel!r}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'Profile hash failed: {exc}') from exc
+              # Validate Profile source_root (safe repo-relative, no traversal) + config authoritative_filename.
+              try:
+                  source_root = prof.get('paths', {}).get('source_root')
+                  if not isinstance(source_root, str) or not source_root or '..' in pathlib.PurePosixPath(source_root).parts or source_root.startswith('/') or '\\' in source_root:
+                      raise SystemExit(f'Profile source_root invalid for derivation: {source_root!r}')
+                  cfg_raw = (root / 'config/survey-production-v2.json').read_bytes()
+                  cfg = _strict_loads(cfg_raw, 'implementation config')
+                  auth_name = cfg.get('state_authority', {}).get('authoritative_filename')
+                  if not isinstance(auth_name, str) or not auth_name or '/' in auth_name or '\\' in auth_name or auth_name.startswith('.'):
+                      raise SystemExit(f'config authoritative_filename invalid: {auth_name!r}')
+                  expected = (source_root.rstrip('/') + '/' + auth_name).replace('//', '/')
+                  expected_n = _norm(expected)
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'Profile/config derivation failed: {exc}') from exc
+              return expected_n, {'path': prof_rel, 'sha256': prof_ref.get('sha256')}
+
+          requested = os.environ.get('REQUESTED_CANDIDATE', '').strip()
+          if requested:
+              if requested.endswith('publication-set.json'):
+                  raise SystemExit('refusing inert publication-set export without activation')
+              cand_rel = _norm(requested)
+              candidate_path = root / cand_rel
+              # Manual scoped: derive bound Profile/source_root canonical State, no global _all_states audit.
+              # Profile-bound via candidate.reader_manuscript -> manuscript.production_profile (no first-two-parts
+              # inference, no len3 universal, no substring bans; histories excluded by exact canonical equality).
+              # Avoids unrelated old edition blocks; supports nested/other validated roots.
+              try:
+                  exp_state_rel, _man_prof_ref = _derive_expected_state_for_candidate(cand_rel)
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'manual Profile-bound derivation failed for {cand_rel!r}: {exc}') from exc
+              # Alias/symlink checks before read.
+              _reject_symlink_ancestors(root / exp_state_rel, f'State {exp_state_rel}')
+              _reject_symlink_ancestors(root / cand_rel, f'Candidate {cand_rel}')
+              try:
+                  _st_scoped, _sel_scoped = _selection_for_state(exp_state_rel)
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'manual scoped State derivation failed for {cand_rel!r} -> {exp_state_rel!r}: {exc}') from exc
+              # Compare State.profile to manuscript production_profile ref (exact path+sha, safe, no forest scan).
+              try:
+                  _st_prof = _st_scoped.get('profile')
+                  if not isinstance(_st_prof, dict) or _st_prof.get('path') != _man_prof_ref.get('path') or _st_prof.get('sha256') != _man_prof_ref.get('sha256'):
+                      raise SystemExit(f'manual State profile != manuscript production_profile ref: State {_st_prof!r} != manuscript {_man_prof_ref!r}; refuse')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'manual State/Profile binding check failed: {exc}') from exc
+              # Candidate issue must match State issue (no cross-issue export).
+              cand_issue_scoped = _issue_of_candidate(cand_rel)
+              if _st_scoped.get('issue_id') != cand_issue_scoped:
+                  raise SystemExit(f'manual candidate issue mismatch: candidate {cand_issue_scoped!r} != State {_st_scoped.get("issue_id")!r}; refuse')
+              _s, _st, _sel = exp_state_rel, _st_scoped, _sel_scoped
+              # Cross-check derived Profile root: candidate must live under State source_root, no alias/roots.
+              # Histories excluded by exact State-bound path equality below (retained copy path != active pin),
+              # not substring ban (legitimate 'history' names allowed if exact).
+              try:
+                  _prof_rel = _st.get('profile', {}).get('path')
+                  _prof = _strict_loads((root / _prof_rel).read_bytes(), 'Production Profile')
+                  _src_root = _prof.get('paths', {}).get('source_root')
+                  if not isinstance(_src_root, str) or not cand_rel.startswith(_src_root.rstrip('/') + '/'):
+                      raise SystemExit(f'manual candidate not under State source_root {_src_root!r}: {cand_rel!r}; alias/roots refused')
+                  _reject_symlink_ancestors(root / cand_rel, f'Candidate {cand_rel}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'manual Profile cross-check failed: {exc}') from exc
+              if _sel.get('mode') == 'VERSIONED_ACTIVE':
+                  exp = _sel.get('candidate_path')
+                  exp_rel = _rel_expected(exp)
+                  # Both normalized repo-relative: exact equality required.
+                  if exp_rel != cand_rel:
+                      raise SystemExit(f'manual candidate_path mismatch: State-bound {exp_rel!r} != requested {cand_rel!r}; stale canonical refused')
+                  # Inert revision guard: versioned candidate must be under editorial-corrections with activation.
+                  # (Selection already proves activation; path must be versioned, not canonical default.)
+                  if '/editorial-corrections/' not in cand_rel and cand_rel.endswith('publication-candidate-v2.json'):
+                      # Allow only if selection candidate_path equals requested (already checked above).
+                      pass
+              else:
+                  # Initial canonical allowed: requested must equal canonical default (State-bound, not guess).
+                  # Selection candidate_path is canonical default (no authority, but must match).
+                  exp = _sel.get('candidate_path')
+                  exp_rel = _rel_expected(exp)
+                  if exp_rel != cand_rel:
+                      raise SystemExit(f'manual candidate_path mismatch in CANONICAL: expected {exp_rel!r}, got {cand_rel!r}')
+          else:
+              base = os.environ.get('BASE_SHA', '').strip()
+              if not base:
+                  raise SystemExit('pull-request candidate resolution requires base SHA')
+              output = subprocess.check_output(
+                  [
+                      'git', 'diff', '--name-only', '--diff-filter=AMR',
+                      f'{base}...HEAD', '--',
+                      'sources/*/publication/v2/publication-candidate-v2.json',
+                      'sources/**/publication/v2/publication-candidate-v2.json',
+                      'specials/**/publication/v2/publication-candidate-v2.json',
+                      'sources/*/publication/v2/editorial-corrections/',
+                      'sources/**/publication/v2/editorial-corrections/',
+                      'specials/**/publication/v2/editorial-corrections/',
+                      'sources/*/publication/v2/editorial-corrections/*/publication/publication-candidate-v2.json',
+                      'sources/**/publication/v2/editorial-corrections/*/publication/publication-candidate-v2.json',
+                      'specials/*/publication/v2/editorial-corrections/*/publication/publication-candidate-v2.json',
+                      'specials/**/publication/v2/editorial-corrections/*/publication/publication-candidate-v2.json',
+                      'sources/**/publication-candidate-v2.json',
+                      'specials/**/publication-candidate-v2.json',
+                      '**/publication-candidate-v2.json',
+                      'sources/*/production-state.json',
+                      'sources/**/production-state.json',
+                      'specials/**/production-state.json',
+                      'specials/*/production-state.json',
+                      '**/production-state.json',
+                      'sources/*/publication/v2/publication-surface-revalidation-*.json',
+                      'sources/**/publication/v2/publication-surface-revalidation-*.json',
+                      'specials/**/publication/v2/publication-surface-revalidation-*.json',
+                      '**/publication-surface-revalidation-*.json',
+                  ],
+                  text=True,
+              )
+              changed = sorted({line.strip() for line in output.splitlines() if line.strip()})
+              # Strict normalize; retained/history excluded from authoritative States (filtered below).
+              def _safe_norm_list(items):
+                  out = []
+                  for c in items:
+                      try:
+                          out.append(_norm(c))
+                      except SystemExit:
+                          continue
+                  return sorted(set(out))
+              candidates_raw = sorted({c for c in changed if c.endswith('publication-candidate-v2.json')})
+              candidates = _safe_norm_list(candidates_raw)
+              # Collect all changed States ending with production-state.json (no substring/len pre-ban).
+              # Histories excluded by exact canonical path equality in _selection_for_state below
+              # (retained copy path != Profile-derived expected), not substring ban on legitimate 'history' names.
+              # No len3 universal requirement (validated Profile root may nest).
+              states_changed_raw = _safe_norm_list([c for c in changed if c.endswith('production-state.json')])
+              # Resolve each changed State via validated Profile exact equality; skip non-canonical (retained/history/copy).
+              states_changed_canonical = []
+              for sc in states_changed_raw:
+                  try:
+                      _st_try, _sel_try = _selection_for_state(sc)
+                  except SystemExit:
+                      continue
+                  except Exception:
+                      continue
+                  states_changed_canonical.append(sc)
+              states_changed_canonical = sorted(set(states_changed_canonical))
+              revalidations = sorted({c for c in changed if 'publication-surface-revalidation-' in c})
+              # Inert-set guard for PR: lone publication-set.json without State activation never exports.
+              inert_sets = sorted({c for c in changed if c.endswith('publication-set.json')})
+              # State-driven authoritative resolution (contract: exact State-bound Candidate, not filename count).
+              # If ONE authoritative current State selects ONE active candidate and State activation changed,
+              # export that exact candidate (even if diff has 0 or 2+ candidate filenames from old+new/inert).
+              # If 2 affected editions genuinely ambiguous -> refuse. If only inert changed and State unchanged -> refuse.
+              active_from_states = []
+              for sc_rel in states_changed_canonical:
+                  try:
+                      st_sc, sel_sc = _selection_for_state(sc_rel)
+                  except SystemExit:
+                      continue
+                  except Exception:
+                      continue
+                  if sel_sc.get('mode') not in ('CANONICAL', 'VERSIONED_ACTIVE'):
+                      continue
+                  cand_pin = sel_sc.get('candidate_ref') if sel_sc.get('mode') == 'VERSIONED_ACTIVE' else None
+                  # For CANONICAL, candidate_path is default (no pin SHA, but path must match).
+                  if sel_sc.get('mode') == 'VERSIONED_ACTIVE':
+                      if not isinstance(cand_pin, dict) or not isinstance(cand_pin.get('path'), str):
+                          continue
+                      active_from_states.append((sc_rel, st_sc, sel_sc, cand_pin.get('path')))
+                  else:
+                      # CANONICAL: use resolver candidate_path.
+                      try:
+                          exp_c = _rel_expected(sel_sc.get('candidate_path'))
+                      except SystemExit:
+                          continue
+                      active_from_states.append((sc_rel, st_sc, sel_sc, exp_c))
+              # Deduplicate by candidate path.
+              uniq_cands = sorted(set(c for _, _, _, c in active_from_states))
+              if len(states_changed_canonical) == 0:
+                  # No State activation changed -> refuse (only inert/old files changed).
+                  raise SystemExit(
+                      f'refusing PR without State activation change (only inert/old files changed); '
+                      f'changed candidates={candidates} states={states_changed_raw} revalidations={revalidations}; no export'
+                  )
+              if len(active_from_states) == 0:
+                  raise SystemExit(
+                      f'no authoritative current State selects active/canonical candidate; '
+                      f'changed canonical States={states_changed_canonical} candidates={candidates}; refuse'
+                  )
+              if len(uniq_cands) != 1:
+                  raise SystemExit(
+                      f'genuinely ambiguous PR: {len(uniq_cands)} distinct State-bound candidates {uniq_cands} '
+                      f'from changed States {states_changed_canonical}; refuse'
+                  )
+              # Exactly one authoritative State-bound candidate.
+              cand_rel = uniq_cands[0]
+              candidate_path = root / cand_rel
+              # Retained/history excluded by exact State-bound equality below (active pin check + source_root
+              # prefix + exact exp_rel match), not substring ban (legitimate names allowed if exact).
+              # Derive issue from State (authoritative, not just candidate filename).
+              # Find the State that selects this candidate (first match).
+              _s, _st, _sel = None, None, None
+              for sc_rel, st_sc, sel_sc, cpath in active_from_states:
+                  if cpath == cand_rel:
+                      _s, _st, _sel = sc_rel, st_sc, sel_sc
+                      break
+              if _s is None:
+                  raise SystemExit(f'PR State-bound candidate has no selecting State: {cand_rel!r}; refuse')
+              # PR cross-check: changed State/records/candidates must agree on derived Profile root; exactly one issue/candidate, active only.
+              try:
+                  _prof_rel2 = _st.get('profile', {}).get('path')
+                  _prof2 = _strict_loads((root / _prof_rel2).read_bytes(), 'Production Profile')
+                  _src_root2 = _prof2.get('paths', {}).get('source_root')
+                  if not isinstance(_src_root2, str) or not cand_rel.startswith(_src_root2.rstrip('/') + '/'):
+                      raise SystemExit(f'PR candidate not under State source_root {_src_root2!r}: {cand_rel!r}; alias/roots refused')
+                  _reject_symlink_ancestors(root / cand_rel, f'Candidate {cand_rel}')
+                  # Active only: VERSIONED_ACTIVE or CANONICAL with exact match; inert set alone already refused above.
+                  # No filesystem latest fallback: matched by issue_id + exact State-bound path, unknown pointer refuses.
+                  if _sel.get('mode') not in ('CANONICAL', 'VERSIONED_ACTIVE'):
+                      raise SystemExit(f'PR selection mode unknown, refused: {_sel.get("mode")!r}')
+              except SystemExit:
+                  raise
+              except Exception as exc:
+                  raise SystemExit(f'PR Profile cross-check failed: {exc}') from exc
+              if _sel.get('mode') == 'VERSIONED_ACTIVE':
+                  exp = _sel.get('candidate_path')
+                  exp_rel = _rel_expected(exp)
+                  if exp_rel != cand_rel:
+                      raise SystemExit(f'PR candidate_path mismatch: State-bound {exp_rel!r} != changed {cand_rel!r}; stale canonical refused')
+              else:
+                  exp = _sel.get('candidate_path')
+                  exp_rel = _rel_expected(exp)
+                  if exp_rel != cand_rel:
+                      raise SystemExit(f'PR candidate_path mismatch in CANONICAL: expected {exp_rel!r}, got {cand_rel!r}')
+
+          try:
+              candidate_rel = candidate_path.relative_to(root)
+          except ValueError as exc:
+              raise SystemExit('Publication Candidate escapes repository') from exc
+          if candidate_path.is_symlink() or not candidate_path.is_file():
+              raise SystemExit('Publication Candidate missing or unsafe')
+
+          candidate = publication.validate_candidate(root, candidate_path)
+          if candidate.get('status') != 'READY_FOR_PUBLICATION_PREVIEW':
+              raise SystemExit('Publication Candidate is not ready for Publication Preview')
+          if candidate['pdf'].get('storage') != 'REPOSITORY_FILE':
+              raise SystemExit('Publication Preview requires repository-resident exact PDF bytes')
+
+          pdf_path = (root / candidate['pdf']['path']).resolve()
+          try:
+              pdf_rel = pdf_path.relative_to(root)
+          except ValueError as exc:
+              raise SystemExit('Publication Candidate PDF escapes repository') from exc
+          if pdf_path.is_symlink() or not pdf_path.is_file():
+              raise SystemExit('Publication Candidate PDF missing or unsafe')
+          pdf_sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+          if pdf_sha != candidate['pdf']['sha256'] or pdf_path.stat().st_size != candidate['pdf']['byte_count']:
+              raise SystemExit('Publication Candidate PDF authority drift')
+
+          candidate_sha = hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+          print(f'issue_id={candidate["issue_id"]}')
+          print(f'candidate_path={candidate_rel.as_posix()}')
+          print(f'candidate_sha256={candidate_sha}')
+          print(f'pdf_path={pdf_rel.as_posix()}')
+          print(f'pdf_sha256={pdf_sha}')
+          print(f'page_count={candidate["pdf"]["page_count"]}')
+          PY
+
+      - name: Write exact-byte audit sidecar
+        shell: bash
+        env:
+          ISSUE_ID: ${{ steps.preview.outputs.issue_id }}
+          CANDIDATE_PATH: ${{ steps.preview.outputs.candidate_path }}
+          CANDIDATE_SHA256: ${{ steps.preview.outputs.candidate_sha256 }}
+          PDF_PATH: ${{ steps.preview.outputs.pdf_path }}
+          PDF_SHA256: ${{ steps.preview.outputs.pdf_sha256 }}
+          PAGE_COUNT: ${{ steps.preview.outputs.page_count }}
+        run: |
+          set -euo pipefail
+          mkdir -p preview-export
+          cp "$PDF_PATH" "preview-export/${ISSUE_ID}-publication-preview.pdf"
+          python - <<'PY'
+          import json
+          import os
+          import pathlib
+          payload = {
+              'schema_version': '2.0-rc1',
+              'issue_id': os.environ['ISSUE_ID'],
+              'publication_candidate_path': os.environ['CANDIDATE_PATH'],
+              'publication_candidate_sha256': os.environ['CANDIDATE_SHA256'],
+              'pdf_path': os.environ['PDF_PATH'],
+              'pdf_sha256': os.environ['PDF_SHA256'],
+              'page_count': int(os.environ['PAGE_COUNT']),
+              'export_mode': 'EXACT_PUBLICATION_CANDIDATE_BYTES',
+          }
+          pathlib.Path('preview-export/exact-byte-audit.json').write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          PY
+          actual=$(sha256sum "preview-export/${ISSUE_ID}-publication-preview.pdf" | awk '{print $1}')
+          test "$actual" = "$PDF_SHA256"
+
+      - name: Upload exact Publication Preview bytes
+        uses: actions/upload-artifact@v7
+        with:
+          name: core-v2-publication-preview-${{ steps.preview.outputs.issue_id }}-${{ steps.preview.outputs.pdf_sha256 }}
+          path: preview-export
+          if-no-files-found: error
+          retention-days: 14

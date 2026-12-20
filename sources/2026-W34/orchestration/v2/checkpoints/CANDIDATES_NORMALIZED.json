@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "from_state": "CANDIDATES_NORMALIZED",
+  "to_state": "EVIDENCE_REVIEWED",
+  "checkpoints": [
+    "evidence",
+    "materiality",
+    "completeness"
+  ],
+  "recorded_at": "2026-11-05T13:02:09Z",
+  "implementation": {
+    "repository_commit_sha": "e84a82aca000c990597ea8cf60f548e2ff187bd1",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "edition-views-acceptance",
+      "path": "sources/2026-W34/evidence/v2/views/accepted/574b96ff3ce87f7f2e46fcd78724bf1fbfcdad590e009be1500f03446697b5c5/edition-views-accepted.json",
+      "sha256": "3777133cc09d0189ab97cc1d8ff1f8b420108d43880f69f1745356508b8acfce"
+    },
+    {
+      "name": "evidence-acceptance",
+      "path": "sources/2026-W34/evidence/v2/accepted/5ca6f31033dcaed6a153f0eb6f838f18bc9bdd1674a19a941f8c8378f88e4e48/evidence-accepted.json",
+      "sha256": "edf21e4de5f7ab8db2d5189f45abc8cc6d0cf6475e532b20bcc56b0ce5660218"
+    },
+    {
+      "name": "materiality-ledger",
+      "path": "sources/2026-W34/materiality-ledger-v2.json",
+      "sha256": "f089cc4eedb49a81b4b925c1219f22a77237d16f28fdee73f20a3744e725e91d"
+    },
+    {
+      "name": "profile-completeness",
+      "path": "sources/2026-W34/profile-completeness-v2.json",
+      "sha256": "e8c432dd6275e81df5286cb8c0d55d99e27aa0812c52a114d870dddaf0d2795f"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "General isolated-rehearsal deterministic stage validation (author, not independent reviewer)",
+      "evidence": "validate_stage PASS report sources/2026-W34/orchestration/v2/stage-validation/CANDIDATES_NORMALIZED-report.json sha256 36716416cc2d27cc800a3be1181761c604fefaee8de9daba37eff6e3f1023882 on exact current bytes; independent Evidence W34 resume output BOUNDED_PROCEED to EVIDENCE_REVIEWED (409/439/3 LIMITED, 363 PARTIAL/38 VERIFIED/8 NEEDS_MORE; exact task-target names; residuals per review)",
+      "result": {
+        "path": "sources/2026-W34/orchestration/v2/stage-validation/CANDIDATES_NORMALIZED-report.json",
+        "sha256": "36716416cc2d27cc800a3be1181761c604fefaee8de9daba37eff6e3f1023882"
+      }
+    },
+    {
+      "check_id": "EVIDENCE_SUPERVISORY_REVIEW",
+      "kind": "AGENT_RESEARCH",
+      "status": "PASS",
+      "executor": "General independent supervisory reviewer",
+      "evidence": "Independent Evidence BOUNDED_PROCEED for 2026-W34; W34 resume output BOUNDED_PROCEED to EVIDENCE_REVIEWED (409/439/3 LIMITED, 363 PARTIAL/38 VERIFIED/8 NEEDS_MORE; exact task-target names; residuals per review); review file sources/2026-W34/execution/reviews/w34-resume-output-review-20261105.md sha256 314b22084ae88ce50b7f583d5570f5a8b104f41229caec048656b0350a7a2cf6 + machine sources/2026-W34/execution/reviews/w34-resume-output-decision-map-20261105.json sha256 59d14b5578833e88d41a473bdebf6c7f98c2305fff8fb138db7881fd773c8d48; packet notes/rephase-1-operational-rehearsal-resume-20261104/reviews/w34-resume-output-review-20261105.md + machine notes/rephase-1-operational-rehearsal-resume-20261104/reviews/w34-resume-output-decision-map-20261105.json; bound artifacts evidence edf21e4de5f7ab8db2d5189f45abc8cc6d0cf6475e532b20bcc56b0ce5660218/126592 views 3777133cc09d0189ab97cc1d8ff1f8b420108d43880f69f1745356508b8acfce/159498 ledger f089cc4eedb49a81b4b925c1219f22a77237d16f28fdee73f20a3744e725e91d/186202 completeness e8c432dd6275e81df5286cb8c0d55d99e27aa0812c52a114d870dddaf0d2795f/71532; executor General independent supervisory reviewer (not Sol/Astra/Human); no Gate decided, no full-corpus semantic/publication PASS",
+      "result": null
+    }
+  ],
+  "summary": "Evidence authority-consumption BOUNDED_PROCEED for 2026-W34; advancing CANDIDATES_NORMALIZED->EVIDENCE_REVIEWED via normal checkpoint (4 artifacts + deterministic report + independent review)."
+}

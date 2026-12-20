@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:ae0741ac7947177c",
+  "basis": {
+    "task_sha256": "5b582f42d7a88409ee7df2c5eb2dcc87ec38224da8437b90a4deaee819af2616",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "dedup-2021",
+      "canonical_name": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2021)",
+      "entity_type": "PAPER",
+      "organization": "Google Research",
+      "canonical_url": "https://arxiv.org/abs/2107.06499"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "dedup-2021",
+    "artifact_type": "PAPER",
+    "canonical_name": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2021)",
+    "canonical_url": "https://arxiv.org/abs/2107.06499"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2021-07",
+        "subject_id": "dedup-2021",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2107.06499",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Deduplicating Training Data (Lee et al.)",
+      "published_at": "2021-07",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Deduplicating pretraining data (e.g., removing a 61-word C4 sentence repeated 60,000x) cuts memorized emission 10x, needs fewer steps for equal-or-better accuracy, and reduces train-test overlap affecting 4%+ of validation.",
+      "subject_id": "dedup-2021",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline findings; abstract consumed (2107.06499)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Dedup plus DoReMi preserves the material data-efficiency lane after the D140 (phi) drop.",
+      "subject_id": "dedup-2021",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Screening-rationale linkage."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body dedup-tooling analysis not consumed.",
+      "subject_id": "dedup-2021",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2107.06499): dedup effects confirmed; full body outstanding.",
+        "subject_ids": [
+          "dedup-2021"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

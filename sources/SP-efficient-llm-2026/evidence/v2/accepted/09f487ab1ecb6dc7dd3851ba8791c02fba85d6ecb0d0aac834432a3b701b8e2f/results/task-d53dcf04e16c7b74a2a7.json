@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:cde7f1626af7e91d",
+  "basis": {
+    "task_sha256": "eb584385bbdb796b7ee787f1ecfcc1d56bdd08cd76d8dead8e182cb352d6dcf6",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "llama-cpp",
+      "canonical_name": "llama.cpp (GGML history, GGUF runtime, k-quants, CPU/GPU split)",
+      "entity_type": "PRODUCT",
+      "organization": "ggml-org community",
+      "canonical_url": "https://github.com/ggerganov/llama.cpp"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "llama-cpp",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "llama.cpp (GGML history, GGUF runtime, k-quants, CPU/GPU split)",
+    "canonical_url": "https://github.com/ggerganov/llama.cpp"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/ggerganov/llama.cpp",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "llama.cpp (GGML history, GGUF runtime, k-quants, CPU/GPU split)",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "llama.cpp is the reference local-inference implementation carrying GGML history, the GGUF runtime, k-quant families, and CPU/GPU split execution.",
+      "subject_id": "llama-cpp",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project-role level; corroborated by D164/D165 consumption of its PRs and docs."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Its Qwen3.8 port (PR 27742) and GLM fork PR demonstrate the project's role as day-zero local-deployment vehicle for 2026 MoE capstones.",
+      "subject_id": "llama-cpp",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Port facts per consumed D165 PR page and D164 docs."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Codebase not cloned or audited; implementation-correctness claims rest on PR-page validation reports.",
+      "subject_id": "llama-cpp",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Reference-implementation role corroborated via consumed D164/D165 pages; code audit outstanding.",
+        "subject_ids": [
+          "llama-cpp"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "version/content binding at Evidence",
+        "status": "UNRESOLVED",
+        "finding": "No version pin extracted; project is continuously developed, binding deferred.",
+        "subject_ids": [
+          "llama-cpp"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "version/content binding at Evidence: No version pin extracted; project is continuously developed, binding deferred."
+    ],
+    "contradictions": []
+  }
+}

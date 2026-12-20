@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:902e0d9d70b75c87",
+  "basis": {
+    "task_sha256": "6b8dcf664e1beeb853f739e607c70fa6a68a83d2b0c6c578a3f4fe58d8621a1d",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "gpqa-diamond",
+      "canonical_name": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark (Rein et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "NYU/Anthropic",
+      "canonical_url": "https://arxiv.org/abs/2311.12022"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gpqa-diamond",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark (Rein et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2311.12022"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-11-29",
+        "subject_id": "gpqa-diamond",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2311.12022",
+      "source_class": "PRIMARY_PAPER",
+      "title": "GPQA Diamond",
+      "published_at": "2023-11-29",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "GPQA is an expert-authored science benchmark with Diamond/Main/Extended splits of increasing curation rigor.",
+      "subject_id": "gpqa-diamond",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Design facts; abstract-level (2311.12022)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Capstone citations must name the split and harness; bare 'GPQA' scores are not comparable.",
+      "subject_id": "gpqa-diamond",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Methodological rule."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body curation protocol not consumed.",
+      "subject_id": "gpqa-diamond",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2311.12022): expert-science design confirmed; full body outstanding.",
+        "subject_ids": [
+          "gpqa-diamond"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "split/harness binding",
+        "status": "UNRESOLVED",
+        "finding": "Split/harness pins enforced as rule; no citation audited this pass.",
+        "subject_ids": [
+          "gpqa-diamond"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "split/harness binding: Split/harness pins enforced as rule; no citation audited this pass."
+    ],
+    "contradictions": []
+  }
+}

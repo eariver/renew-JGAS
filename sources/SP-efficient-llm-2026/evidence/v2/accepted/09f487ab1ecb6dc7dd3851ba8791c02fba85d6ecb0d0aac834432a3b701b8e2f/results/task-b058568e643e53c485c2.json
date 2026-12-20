@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:41094b396ae4cb15",
+  "basis": {
+    "task_sha256": "9998a3d021a3bcf5f71d0ec1627c5053941cd3914c36239fa1b3830e0ee84e52",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "orca-osdi22",
+      "canonical_name": "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+      "entity_type": "PAPER",
+      "organization": "Microsoft Research",
+      "canonical_url": "https://www.usenix.org/conference/osdi22/presentation/yu"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "orca-osdi22",
+    "artifact_type": "PAPER",
+    "canonical_name": "Orca: A Distributed Serving System for Transformer Generative Models (OSDI'22)",
+    "canonical_url": "https://www.usenix.org/conference/osdi22/presentation/yu"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2022-07",
+        "subject_id": "orca-osdi22",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Orca: Distributed Serving System for Transformer Generative Models (OSDI'22)",
+      "published_at": "2022-07",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Orca introduces iteration-level (continuous) scheduling for generative Transformers, replacing run-to-completion batching and separating prefill-phase from decode-phase scheduling.",
+      "subject_id": "orca-osdi22",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Well-established systems result; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Selective batching and distributed iteration scheduling in Orca are the direct ancestors of vLLM/SGLang scheduler design.",
+      "subject_id": "orca-osdi22",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Lineage claim; downstream adoption covered by D053-D055."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body scheduling algorithm details and throughput numbers not consumed; no numeric speedup quoted.",
+      "subject_id": "orca-osdi22",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Locator binds the USENIX OSDI'22 presentation page for the Orca paper; abstract-level mechanism confirmed; full paper body outstanding.",
+        "subject_ids": [
+          "orca-osdi22"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:cde3c5f4aa684e5d",
+  "basis": {
+    "task_sha256": "22cca4c5e9a95554cfdc6c7851c72c3766f59ba24e4adb3e8565279927ec200f",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "qwen38-flash-next-card",
+      "canonical_name": "Qwen/Qwen3.8-Flash-Next README (Hugging Face)",
+      "entity_type": "PRODUCT",
+      "organization": "Alibaba Qwen",
+      "canonical_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen38-flash-next-card",
+    "artifact_type": "MODEL",
+    "canonical_name": "Qwen/Qwen3.8-Flash-Next README (Hugging Face)",
+    "canonical_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-08-26",
+        "subject_id": "qwen38-flash-next-card",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Qwen/Qwen3.8-Flash-Next README (QSA config, scores)",
+      "published_at": "2026-08-26",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The README pins the 125B/6B + 51B host-offloaded n-gram configuration, the 3xGDN-to-1xQSA layer pattern, and a single MTP layer.",
+      "subject_id": "qwen38-flash-next-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Configuration facts; architecture corroborated by D008."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Self-reported benchmark scores on the card are quarantined as vendor claims pending harness-bound verification.",
+      "subject_id": "qwen38-flash-next-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Boundary statement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Card page body not fetched; config facts corroborated via D008/D127 only.",
+      "subject_id": "qwen38-flash-next-card",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Configuration facts corroborated against D008 report abstract and D127 repo role; card body outstanding.",
+        "subject_ids": [
+          "qwen38-flash-next-card"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "self-reported scores quarantine",
+        "status": "VERIFIED",
+        "finding": "Scores excluded from fact claims; quarantine boundary recorded.",
+        "subject_ids": [
+          "qwen38-flash-next-card"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

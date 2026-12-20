@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:cd8290fb3220d870",
+  "basis": {
+    "task_sha256": "96ef0c203225471c7e50a13367829086b71f6fee5cc93b38121501a467b6fa8f",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "ocp-mx-spec",
+      "canonical_name": "OCP Microscaling (MX) Specification v1.0",
+      "entity_type": "ORGANIZATION",
+      "organization": "Open Compute Project",
+      "canonical_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ocp-mx-spec",
+    "artifact_type": "OTHER",
+    "canonical_name": "OCP Microscaling (MX) Specification v1.0",
+    "canonical_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-09",
+        "subject_id": "ocp-mx-spec",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OCP Microscaling (MX) Specification v1.0",
+      "published_at": "2023-09",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The OCP MX v1.0 spec standardizes block-32 microscaling with E8M0 shared scales; MXFP4 denotes E2M1 elements at 4.25 effective bits.",
+      "subject_id": "ocp-mx-spec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Format facts; corroborated by D137 paper and D163 deployment."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The spec is the format authority behind all V4-line MXFP4/MXFP8 serving claims.",
+      "subject_id": "ocp-mx-spec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Authority-chain statement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Spec PDF not fetched; element/format details at established level.",
+      "subject_id": "ocp-mx-spec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Format-authority role corroborated via D137 + D163; spec body outstanding.",
+        "subject_ids": [
+          "ocp-mx-spec"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

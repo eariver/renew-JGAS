@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:35846de6961770e5",
+  "basis": {
+    "task_sha256": "a65044a0559753018535d895dbcfd99a9e256c0bbc8dc2bcf6aa29e49250f5a8",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "overthinking-2026",
+      "canonical_name": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling (2026)",
+      "entity_type": "PAPER",
+      "organization": "Independent",
+      "canonical_url": "https://arxiv.org/abs/2604.10739"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "overthinking-2026",
+    "artifact_type": "PAPER",
+    "canonical_name": "When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling (2026)",
+    "canonical_url": "https://arxiv.org/abs/2604.10739"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-08-24",
+        "subject_id": "overthinking-2026",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2604.10739",
+      "source_class": "PRIMARY_PAPER",
+      "title": "When More Thinking Hurts (overthinking)",
+      "published_at": "2026-08-24",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Extended reasoning shows peak-then-decline accuracy with flip events abandoning correct answers; crossover statistics (8K-token 95% CI [1.21,1.68] above 1.0; 6K CI [0.71,1.05] straddling) localize where overthinking reliably occurs.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed methods (§3.3 flip events) + experiments."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Cost-aware utility U_λ(t) penalizes compute: 16,000 tokens cost 32x vs 500 tokens; early stopping wins at λ=1.0 (cost-sensitive) with large savings at comparable accuracy.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed §5 cost framework; illustration arithmetic, not invoice."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Flip-mechanism causal analysis at section scope; full ablations outstanding.",
+      "subject_id": "overthinking-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body consumed: flip methods, crossover stats, cost-utility framework extracted.",
+        "subject_ids": [
+          "overthinking-2026"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

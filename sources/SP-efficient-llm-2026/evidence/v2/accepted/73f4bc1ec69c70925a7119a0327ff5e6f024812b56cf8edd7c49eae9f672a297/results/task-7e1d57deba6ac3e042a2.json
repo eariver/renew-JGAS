@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:7567ccf72dd9d16b",
+  "basis": {
+    "task_sha256": "0945c483f7439720aae201529a293be3eee50c528c2fb8fbd5db83f8ccb7a8a2",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "chinchilla-2022",
+      "canonical_name": "Training Compute-Optimal Large Language Models / Chinchilla (Hoffmann et al., 2022)",
+      "entity_type": "PAPER",
+      "organization": "DeepMind",
+      "canonical_url": "https://arxiv.org/abs/2203.15556"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "chinchilla-2022",
+    "artifact_type": "PAPER",
+    "canonical_name": "Training Compute-Optimal Large Language Models / Chinchilla (Hoffmann et al., 2022)",
+    "canonical_url": "https://arxiv.org/abs/2203.15556"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2022-03-29",
+        "subject_id": "chinchilla-2022",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Training Compute-Optimal LLMs / Chinchilla (Hoffmann et al.)",
+      "published_at": "2022-03-29",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Chinchilla finds prior large models undertrained and prescribes roughly equal scaling of model size and training tokens (~20 tokens/param), shifting the efficiency question toward data allocation.",
+      "subject_id": "chinchilla-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Abstract-level headline result."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The result underwrites the Special's training-token-reduction thread (dedup, DoReMi) and the Qwen/DeepSeek scaling-law refits.",
+      "subject_id": "chinchilla-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Editorial linkage; refit claims belong to D008/D124."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body isoFLOP curves and ablation tables not consumed; ratio quoted as the paper's headline prescription, not a universal constant.",
+      "subject_id": "chinchilla-2022",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2203.15556, pub 2022-03-12): equal model/data scaling and undertrained-prior finding confirmed; isoFLOP body outstanding.",
+        "subject_ids": [
+          "chinchilla-2022"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

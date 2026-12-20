@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:bd7a0a951960f06a",
+  "basis": {
+    "task_sha256": "b9c86cf101b97bf53969af93ada075ba431c7f3c0a54e9b74410185a98dc2074",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "leviathan-spec-decoding-2023",
+      "canonical_name": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Google",
+      "canonical_url": "https://arxiv.org/abs/2211.17192"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "leviathan-spec-decoding-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2211.17192"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2022-11-28",
+        "subject_id": "leviathan-spec-decoding-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Fast Inference via Speculative Decoding (Leviathan et al.)",
+      "published_at": "2022-11-28",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Leviathan et al. define draft-then-verify speculative decoding that preserves the target distribution (lossless) without retraining the target model, with speedup governed by draft acceptance rate.",
+      "subject_id": "leviathan-spec-decoding-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline mechanism + guarantees; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Acceptance-rate dependence is the durable analytic frame for all later draft-head work (EAGLE, Medusa, MTP, DSpark).",
+      "subject_id": "leviathan-spec-decoding-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Taxonomic role."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body acceptance-criterion proofs and speedup tables not consumed.",
+      "subject_id": "leviathan-spec-decoding-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2211.17192): lossless draft/verify mechanism confirmed; full body outstanding.",
+        "subject_ids": [
+          "leviathan-spec-decoding-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

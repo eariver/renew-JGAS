@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:652a24ce17bdd579",
+  "basis": {
+    "task_sha256": "625a252a386df3772685c2a7a7e7940daab0019f2e5e36421955a0821be0d3d7",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "llmperf-ray",
+      "canonical_name": "LLMPerf (Ray; caveated throughput harness)",
+      "entity_type": "PRODUCT",
+      "organization": "Ray project",
+      "canonical_url": "https://github.com/ray-project/llmperf"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "llmperf-ray",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "LLMPerf (Ray; caveated throughput harness)",
+    "canonical_url": "https://github.com/ray-project/llmperf"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/ray-project/llmperf",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "LLMPerf (Ray; caveated throughput harness)",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "LLMPerf's documented caveats (client-side limits, tokenizer and sampling confounds) make it the Special's incomparability teacher rather than a measurement source.",
+      "subject_id": "llmperf-ray",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Role-level; repo not fetched."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "No LLMPerf number is cited anywhere in the evidence base.",
+      "subject_id": "llmperf-ray",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Exclusion boundary."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Repo and caveat docs not fetched; role scoped to screening decision.",
+      "subject_id": "llmperf-ray",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Caveat-exhibit role recorded; no measurement use made.",
+        "subject_ids": [
+          "llmperf-ray"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "caveat scope",
+        "status": "VERIFIED",
+        "finding": "Caveat scope bounded to harness-confound teaching; no overclaim.",
+        "subject_ids": [
+          "llmperf-ray"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

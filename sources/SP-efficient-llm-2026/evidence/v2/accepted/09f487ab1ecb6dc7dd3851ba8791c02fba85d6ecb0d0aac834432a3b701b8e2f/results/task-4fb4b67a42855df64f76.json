@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:bc0e22ead791eba3",
+  "basis": {
+    "task_sha256": "ecb75f5a1c3c3dbd937ea66049c0db5b8083fcfdd9aa343501e16ebf5369d1c2",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "frugalgpt-2023",
+      "canonical_name": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+      "entity_type": "PAPER",
+      "organization": "Stanford",
+      "canonical_url": "https://arxiv.org/abs/2305.05176"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "frugalgpt-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen et al., 2023)",
+    "canonical_url": "https://arxiv.org/abs/2305.05176"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-05-10",
+        "subject_id": "frugalgpt-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2305.05176",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FrugalGPT (LLM cascade)",
+      "published_at": "2023-05-10",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FrugalGPT cascade (scoring + router + stop judge over prompt-adaptation/approximation/cascade strategies) saves 50-98% across datasets at matched accuracy (Table 3), e.g., OVERRULING +1% accuracy at -73% cost vs GPT-4; at matched cost, accuracy improves up to 5%.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed results (§4-equivalent evaluation)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Heterogeneous pricing (J1 free-input/expensive-output vs GPT-3 both-sided) makes model selection matter even without budget constraints; price ranking is dataset-dependent.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed pricing analysis."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full cascade-optimization formulation outstanding; prices stale by construction.",
+      "subject_id": "frugalgpt-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body results + pricing analysis consumed; formulation details outstanding as limitation.",
+        "subject_ids": [
+          "frugalgpt-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

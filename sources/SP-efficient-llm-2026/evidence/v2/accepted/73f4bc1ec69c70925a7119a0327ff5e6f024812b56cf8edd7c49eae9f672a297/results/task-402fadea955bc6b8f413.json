@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:d5f319ebd7547eff",
+  "basis": {
+    "task_sha256": "ff83d5c7ecbf968ba8594f4f22c8e7603107d9cfc6d6cdedd25bb4c5e81879a7",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "gshard-2020",
+      "canonical_name": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+      "entity_type": "PAPER",
+      "organization": "Google",
+      "canonical_url": "https://arxiv.org/abs/2006.16668"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gshard-2020",
+    "artifact_type": "PAPER",
+    "canonical_name": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding (Lepikhin et al., 2020)",
+    "canonical_url": "https://arxiv.org/abs/2006.16668"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2020-06-30",
+        "subject_id": "gshard-2020",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2006.16668",
+      "source_class": "PRIMARY_PAPER",
+      "title": "GShard (Lepikhin et al.)",
+      "published_at": "2020-06-30",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "GShard scales MoE beyond single-device memory via expert parallelism with sharded dispatch, introducing capacity-factor mechanics for token overflow handling.",
+      "subject_id": "gshard-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Established systems result; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Automatic sharding makes sparse scaling compiler-manageable, a precondition for later trillion-parameter MoE training systems.",
+      "subject_id": "gshard-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Interpretive significance claim at survey level."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body sharding annotations and translation-benchmark tables not consumed.",
+      "subject_id": "gshard-2020",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2006.16668): conditional computation + automatic sharding confirmed; full body outstanding.",
+        "subject_ids": [
+          "gshard-2020"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

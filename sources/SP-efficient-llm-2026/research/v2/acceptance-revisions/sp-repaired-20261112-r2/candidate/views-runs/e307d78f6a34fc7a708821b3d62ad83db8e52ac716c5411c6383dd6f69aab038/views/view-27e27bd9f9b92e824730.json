@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:492df8d0c65e7d4a",
+  "evidence_sha256": "7c8815c19a473430281ee0fd25fa5d65ea452f2ff86f07d672e4bb49a231a072",
+  "materiality": {
+    "status": "MATERIAL",
+    "rationale": "Per-token depth routing; NOT MoE (depth vs expert routing object differs)."
+  },
+  "scope_dimensions": [
+    "conditional_compute_moe"
+  ],
+  "profile_annotations": {
+    "lineage_role": "CORE",
+    "branch_ids": [
+      "conditional-compute-moe"
+    ],
+    "transition_ids": [
+      "expert-routing-to-depth-routing"
+    ],
+    "inheritance_note": null,
+    "historical_attribution_caveat": "Depth routing routes tokens to layers, not to experts; MoD-vs-MoE conflation prohibited."
+  }
+}

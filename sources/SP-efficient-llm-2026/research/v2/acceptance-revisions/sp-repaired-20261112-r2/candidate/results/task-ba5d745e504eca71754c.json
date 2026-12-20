@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:555787013650fb17",
+  "basis": {
+    "task_sha256": "b9fd56e5323c4f09a7df67c105c59a7869bc5c268c8eaf6f7e3a42c76aee07bf",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "qwen-engram-lineage",
+      "canonical_name": "Qwen N-gram vs Engram lineage assessment (Qwen3.8-Flash-Next repo)",
+      "entity_type": "PRODUCT",
+      "organization": "Alibaba Qwen",
+      "canonical_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen-engram-lineage",
+    "artifact_type": "MODEL",
+    "canonical_name": "Qwen N-gram vs Engram lineage assessment (Qwen3.8-Flash-Next repo)",
+    "canonical_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-08",
+        "subject_id": "qwen-engram-lineage",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Qwen N-gram vs Engram lineage assessment (PARALLEL_OR_UNRESOLVED_LINEAGE)",
+      "published_at": "2026-08",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Qwen3.8-Flash-Next carries 51B of per-layer n-gram (PLE) tables with host-side hashing; no statement deriving them from Engram was located.",
+      "subject_id": "qwen-engram-lineage",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Configuration facts per D008/D165; derivation absence is a searched negative."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The correct lineage handling is PARALLEL_OR_UNRESOLVED: convergent response to memory-vs-compute pressure, not established derivation.",
+      "subject_id": "qwen-engram-lineage",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Lineage-hygiene ruling."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Exhaustive derivation-statement search not claimed; Qwen-side provenance docs may postdate this pass.",
+      "subject_id": "qwen-engram-lineage",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "PLE configuration corroborated via D008/D165; derivation absence recorded as searched negative.",
+        "subject_ids": [
+          "qwen-engram-lineage"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

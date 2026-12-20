@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W34",
+  "evidence_task_id": "evidence:2026-W34:0dd05128103b336c",
+  "basis": {
+    "task_sha256": "5d974e82b0d65ecad12948feaee6c8f99f73b7e78fa0f2ff1d6c34c7fc26cb83",
+    "screening_acceptance_sha256": "b9d963d83b712ba3fb7e93358f051c4e902f31d0e262c44eea6f76dcdf155841",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "paper-2608.18389",
+      "canonical_name": "A Jagged Frontier: Evaluating Robustness of Code Agents to Semantics-Preserving Transformations",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2608.18389"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "paper-2608.18389",
+    "artifact_type": "PAPER",
+    "canonical_name": "A Jagged Frontier: Evaluating Robustness of Code Agents to Semantics-Preserving Transformations",
+    "canonical_url": "https://arxiv.org/abs/2608.18389"
+  },
+  "temporal": {
+    "observed_at": "2026-09-08T15:34:01Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-c54d707262dc6b1b",
+      "url": "https://arxiv.org/abs/2608.18389",
+      "source_class": "PRIMARY_PAPER",
+      "title": "arXiv full-text HTML body for 2608.18389",
+      "published_at": null,
+      "accessed_at": "2026-09-08T14:37:57Z",
+      "role": "Post-Screening exact authority supplement: primary paper body inspected for method, evaluation, results, artifacts, and limitations; abstract alone not used for substantive claims"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "AI code agents are increasingly deployed to resolve real software issues, yet their reliability under superficial code\nvariations remains poorly understood.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Method as reported Abstract/Introduction/SPT Definition/Catalog/Validation/Composition; not independently reproduced; authors describe as first such evaluation (description only, not asserted as fact here)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Evaluation as reported: 2 scaffolds (mini-SWE agent, OpenCode) each with 4 frontier models (Claude Opus 4.5, Kimi K2.5, MiniMax M2.5, Qwen 3.6-27B) across SWE-bench Verified/Pro instances; multiple runs per unperturbed/perturbed variant yielding paired resolve-rate estimates isolating perturbation effect; resolve-rate/degradation/effort-cost metrics with two-randomness protocol and one-run-per-variant efficient split.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Evaluation design as reported Experiments/Setup/Benchmarks/Agents/Variant generation/Protocol; benchmark/scaffold choice not independently audited."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Maker-reported results (not publication-grade facts): small degradation in most configs, up to 6.7pp mean resolve-rate drop in most affected with significant degradations in 6/16 configs; simpler scaffold consistently more robust; degradation concentrated not diffuse; robustness rankings do not transfer across scaffolds/benchmarks.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Author-reported RQ1/RQ2 as reported; no independent reproduction/significance/holdout beyond reported protocol in captured bytes."
+    },
+    {
+      "statement_id": "claim-4",
+      "text": "The inspected body references a public code/model artifact location (repository or model-hub link present in body text).",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Artifact-link presence observed in body; availability/version not fetch-verified."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "All figures are maker-reported; no independent reproduction beyond reported protocol exists in captured bytes.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Robustness counterweight to vendor GA claims only; no claim that findings invalidate any specific deployment; no first-priority fact asserted here.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "No deployment/reproduction assertion.",
+      "subject_id": "paper-2608.18389",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-c54d707262dc6b1b"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Abstract-level arXiv Discovery lead (2608.18389) in lane agents_tools. Discovery triage only: matched=agents_tools,developer_systems,evaluation,inference_serving,safety_security; title_matches=agents_tools,developer_systems,evaluation,inference_serving,safety_security; score=17. Shortlist status is provisional and requires Sol review; no downstream disposition is encoded. Abstract excerpt: AI code agents are increasingly deployed to resolve real software issues, yet their reliability under superficial code variations remains poorly understood. We evaluate whether coding agents that repair repository-level issues remain reliable when the surrounding codebase is rewritten into a semantically equivalent form. We introduce a random variant sampler that applies common semantics-preserving transformations (SPTs) - spanning control-flow rewrites, dead-code injection, and identifier renaming - to produce perturbed variants. We evaluate two agentic scaffolds (mini-SWE agent and OpenCode)",
+        "status": "VERIFIED",
+        "finding": "Inspected HTML body 388712B 56b4829134fcf85b0131b70ef8ce0641d5289c57c4edd9cb5c79735d3a9d37ea confirms SPT method, 2x4 SWE-bench paired evaluation and reported RQ1/RQ2 (6.7pp/6-of-16/simpler-robust/non-transfer) as AUTHOR_CLAIM; numbers remain author-reported.",
+        "subject_ids": [
+          "paper-2608.18389"
+        ],
+        "source_ids": [
+          "supplement-src-c54d707262dc6b1b"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

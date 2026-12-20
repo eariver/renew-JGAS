@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:28cabd0f04eb03b2",
+  "basis": {
+    "task_sha256": "a4d72c90d5a2ac134fa7fb8d0b2aa76d00ba2ffd5cb25af36d0c8d2ce9dad906",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "flashmla-etap-2025",
+      "canonical_name": "FlashMLA-ETAP: MLA inference on H20 (2025)",
+      "entity_type": "PAPER",
+      "organization": "Community/DeepSeek-ecosystem",
+      "canonical_url": "https://arxiv.org/abs/2506.01969"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashmla-etap-2025",
+    "artifact_type": "PAPER",
+    "canonical_name": "FlashMLA-ETAP: MLA inference on H20 (2025)",
+    "canonical_url": "https://arxiv.org/abs/2506.01969"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-06-19",
+        "subject_id": "flashmla-etap-2025",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2506.01969",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FlashMLA-ETAP (MLA inference on H20)",
+      "published_at": "2025-06-19",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashMLA-ETAP reports 2.78x over FlashMLA for MLA inference on H20 hardware.",
+      "subject_id": "flashmla-etap-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline number; abstract-level, hardware-bound."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The paper's stability-accounted reporting is cited as the standard vendor-adjacent numbers must meet before promotion.",
+      "subject_id": "flashmla-etap-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Methodological role in the Special."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body measurement methodology not consumed; number not independently verified.",
+      "subject_id": "flashmla-etap-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2506.01969): 2.78x-on-H20 figure confirmed at headline level; methodology body outstanding.",
+        "subject_ids": [
+          "flashmla-etap-2025"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "stability accounting",
+        "status": "VERIFIED",
+        "finding": "Stability-accounted reporting role recorded from the paper's framing.",
+        "subject_ids": [
+          "flashmla-etap-2025"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

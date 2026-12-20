@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "from_state": "CANDIDATES_NORMALIZED",
+  "to_state": "EVIDENCE_REVIEWED",
+  "checkpoints": [
+    "evidence",
+    "materiality",
+    "completeness"
+  ],
+  "recorded_at": "2026-11-05T13:00:53Z",
+  "implementation": {
+    "repository_commit_sha": "e84a82aca000c990597ea8cf60f548e2ff187bd1",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb"
+  },
+  "artifacts": [
+    {
+      "name": "edition-views-acceptance",
+      "path": "sources/SP-efficient-llm-2026/evidence/v2/views/accepted/5e722402c7e8df6077f87f0da33b2b53355f22ae3f306482dedbd27350b7145f/edition-views-accepted.json",
+      "sha256": "1557fef75b4b737379a0e84eea983d9151b7148077f65da018206a2fae2b0341"
+    },
+    {
+      "name": "evidence-acceptance",
+      "path": "sources/SP-efficient-llm-2026/evidence/v2/accepted/73f4bc1ec69c70925a7119a0327ff5e6f024812b56cf8edd7c49eae9f672a297/evidence-accepted.json",
+      "sha256": "65784e69559f9379412935fa5e7671beddee59b46b8fdb28a848d450e2b68ce0"
+    },
+    {
+      "name": "materiality-ledger",
+      "path": "sources/SP-efficient-llm-2026/materiality-ledger-v2.json",
+      "sha256": "b7c85b4eb009249b355445f94a4041d4374990fccb07c38595b61c1e770c8c60"
+    },
+    {
+      "name": "profile-completeness",
+      "path": "sources/SP-efficient-llm-2026/profile-completeness-v2.json",
+      "sha256": "d67f7f8363407b30d58dbe2dbe562b3666ea9483f9f16303859cfe459ab5e805"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "General isolated-rehearsal deterministic stage validation (author, not independent reviewer)",
+      "evidence": "validate_stage PASS report sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/CANDIDATES_NORMALIZED-report.json sha256 2b29c3c0cd4abb3a0b1b110a48284dfaaa5a4d480df7ca75b8cfe03ada0f2afe on exact current bytes; independent Evidence SP final BOUNDED_PROCEED to EVIDENCE_REVIEWED (160/165/15 LIMITED, 152 PARTIAL/8 VERIFIED; D165 binds pr.json only; delta 1x2 fields; residuals per review)",
+      "result": {
+        "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/CANDIDATES_NORMALIZED-report.json",
+        "sha256": "2b29c3c0cd4abb3a0b1b110a48284dfaaa5a4d480df7ca75b8cfe03ada0f2afe"
+      }
+    },
+    {
+      "check_id": "EVIDENCE_SUPERVISORY_REVIEW",
+      "kind": "AGENT_RESEARCH",
+      "status": "PASS",
+      "executor": "SAME NEW independent substantive Evidence reviewer",
+      "evidence": "Independent Evidence BOUNDED_PROCEED for SP-efficient-llm-2026; SP final BOUNDED_PROCEED to EVIDENCE_REVIEWED (160/165/15 LIMITED, 152 PARTIAL/8 VERIFIED; D165 binds pr.json only; delta 1x2 fields; residuals per review); review file sources/SP-efficient-llm-2026/execution/reviews/sp-evidence-final-rereview-20261105T011000Z.md sha256 eac326738edd8dc6e60ae3b129248249388f3bb2ea13af46b4acafa5fb9ebaff + machine sources/SP-efficient-llm-2026/execution/reviews/sp-evidence-final-rereview-20261105T011000Z-machine.json sha256 5e3c9d380f22ec3444e1f295b495ac027c82c59bf7c6c1f03810217a9ae95a37; packet notes/rephase-1-operational-rehearsal-resume-20261104/reviews/sp-evidence-final-rereview-20261105T011000Z.md + machine notes/rephase-1-operational-rehearsal-resume-20261104/reviews/sp-evidence-final-rereview-20261105T011000Z-machine.json; bound artifacts evidence 65784e69559f9379412935fa5e7671beddee59b46b8fdb28a848d450e2b68ce0/49237 views 1557fef75b4b737379a0e84eea983d9151b7148077f65da018206a2fae2b0341/64222 ledger b7c85b4eb009249b355445f94a4041d4374990fccb07c38595b61c1e770c8c60/66850 completeness d67f7f8363407b30d58dbe2dbe562b3666ea9483f9f16303859cfe459ab5e805/33683; executor SAME NEW independent substantive Evidence reviewer (not Sol/Astra/Human); no Gate decided, no full-corpus semantic/publication PASS",
+      "result": null
+    }
+  ],
+  "summary": "Evidence authority-consumption BOUNDED_PROCEED for SP-efficient-llm-2026; advancing CANDIDATES_NORMALIZED->EVIDENCE_REVIEWED via normal checkpoint (4 artifacts + deterministic report + independent review)."
+}

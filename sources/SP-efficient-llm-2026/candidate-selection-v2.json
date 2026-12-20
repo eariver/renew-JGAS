@@ -1,0 +1,1464 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "research_profile": "THEMATIC",
+  "publication_profile": "LONGFORM_SPECIAL",
+  "selection_version": "interactive-v2-1",
+  "status": "ESTABLISHED",
+  "basis": {
+    "production_profile_sha256": "aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45",
+    "candidate_matrix_sha256": "2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b",
+    "profile_completeness_sha256": "b43786099456346b2eaf6f6f63f9636b5407aeedb8ba2c77840bac9adc915757",
+    "materiality_ledger_sha256": "5cf81f8f2997d6784da12d805f5cfb54b6c9ebd3b94a2424983b5b591275bdc1"
+  },
+  "assignments": [
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b510bf0fafbc1f87",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Kaplan scaling laws: PARTIAL MATERIAL O01/O02, dense-scaling anchor revised by Chinchilla, abstract power-law scope, full-body coefficients outstanding; placed p1-bottleneck.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:7e1d57deba6ac3e0",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Chinchilla: PARTIAL MATERIAL O01/O02, ~20 tok/param compute-optimal anchor, isoFLOP curves outstanding, headline ratio only; placed p1-bottleneck.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b058568e643e53c4",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Orca: PARTIAL MATERIAL O01/O08, iteration-level scheduling origin, prefill/decode split, scheduling details outstanding; placed p1-bottleneck.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:88ecfbacbed58fee",
+      "disposition": "HOLD",
+      "rationale": "HOLD Dynamo recipe: PARTIAL CONTEXT O01/O08/O11, current-only deployment, historical 09-21 UNCONFIRMED, topology/precision UNRESOLVED; no placement, remains dossier.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:c944abddfd187ae3",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FP8 formats: PARTIAL MATERIAL O02/O06, E4M3/E5M2 origin, supplement-bound verified identity, full-body recipes outstanding; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:027894507da335be",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V3 FP8/MTP: PARTIAL MATERIAL O02/O05, 671B MoE FP8 plus MTP objective reused for speculative decoding, full tables outstanding; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:e2d60d5ecb56a6d7",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Muon: PARTIAL MATERIAL O02, orthogonalized gradients, Qwen/V4 adoption corroborated, code/logs not audited; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:2ad51c4075704080",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY Qwen3.8-Next: PARTIAL MATERIAL O02/O04/O11, body v1 section2 Tab11 measured 14 benchmarks beating predecessor, 1/3 tokens 1/9 FLOPs vendor-quarantined, ablations outstanding; placed p4-attention-engram exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:469668b739fb38b0",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen3-Next blog: PARTIAL MATERIAL O02/O04, 3:1 GDN hybrid ancestor statement, announcement-grade lineage only; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1b3602386136c57d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Shazeer MoE: PARTIAL MATERIAL O03, sparse top-k gating origin with load-balance, mechanism survey-level; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:402fadea955bc6b8",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GShard: PARTIAL MATERIAL O03, expert parallelism with sharded dispatch, capacity-factor mechanics, full tables outstanding; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0e42b601e002e5a7",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Switch: PARTIAL MATERIAL O03, top-1 routing tradeoff anchor, scaling curves outstanding; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:69ba280465a0d426",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Mixtral: PARTIAL MATERIAL O03, 8x7B open-weight MoE inflection, routing analyses outstanding; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:56e9aafdea4093c6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING DeepSeekMoE: PARTIAL MATERIAL O03, fine-grained plus shared experts with device-limited routing, ablations outstanding; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fad7db1b9c91251b",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V2 MLA+MoE: PARTIAL MATERIAL O03/O04, 236B/21B MLA branch point, formulation outstanding; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:121cc8d882ba383f",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen3 breadth: PARTIAL MATERIAL O03, dense/MoE breadth lineage, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:172185a2d91518ad",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V4-Flash card: PARTIAL MATERIAL O03/O06/O11, V4-line MoE lineage, card scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b0ac63976750b497",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MQA: PARTIAL MATERIAL O04, one write-head origin, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6f43affc42e873eb",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GQA: PARTIAL MATERIAL O04, multi-head checkpoint bridge, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:8ac1993ecf21134a",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FlashAttention: PARTIAL MATERIAL O04, IO-aware exact attention origin, kernel details outstanding; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:94b059b627c85482",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FA2: PARTIAL MATERIAL O04, parallelism and work partitioning, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:53d65f176f32d592",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FA3: PARTIAL MATERIAL O04, asynchrony and low-precision, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3ad05060e2b13a53",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Mamba: PARTIAL MATERIAL O04, selective SSM linear-time alternative, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0d6617d2b29c9d0f",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Gated DeltaNet: PARTIAL MATERIAL O04, gated linear attention, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:5cf3feffb8a133d0",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Mistral 7B: PARTIAL MATERIAL O04, SWA baseline, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ae6d3f132eeabadc",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING NSA: PARTIAL MATERIAL O04, hardware-aligned natively trainable sparse, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:bad52a2a1f7ff239",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY Kimi Linear: PARTIAL MATERIAL O04/O11, expressive efficient attention with fair-comparison section scope, per-task tables section scope, independent repro open; placed p4-attention-engram exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ffe79e6955027f08",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Kimi GitHub: PARTIAL MATERIAL O04/O08/O11, repo-side KDA path, code not audited; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:42bee8e78f269f73",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen README: PARTIAL MATERIAL O04/O11, report plus README source of truth, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:c144a78090278fb5",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY V4.1 HF card dba1be0: PARTIAL MATERIAL O04/O05/O06/O11, README CONFIRMED at README scope only, current drift UNCONFIRMED, per-figure pins outstanding; placed p9-capstones-measurement exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:5c58895830e17e56",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V4.1 launch: PARTIAL MATERIAL O04/O11, official launch announcement scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a44df8e64e8a20d9",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY V3.2-Exp launch: VERIFIED MATERIAL O04/O11, dedicated DSA primary URL isolated VERIFIED, launch authority, indexer equations belong to D125; placed p9-capstones-measurement exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1ff8f5b7703b49b4",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING speculative Leviathan: PARTIAL MATERIAL O05, draft-target origin, abstract scope; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0da207cf6835f153",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING speculative Chen: PARTIAL MATERIAL O05, speculative sampling mechanism, abstract scope; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fbeebd1ffa86ddfe",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Medusa: PARTIAL MATERIAL O05, multiple decoding heads, material range only; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:76886cd64a5743f1",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY EAGLE: VERIFIED MATERIAL O05, feature-level tree attention 0.8 vs 0.6, greedy 3x/2x/1.6x, lossless distribution scope, ablations outstanding; placed p5-decoding-testtime exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1f57606119617d5e",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING EAGLE-2: PARTIAL MATERIAL O05, dynamic draft trees, abstract scope; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:c99750a02188c6f9",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MTP Gloeckle: PARTIAL MATERIAL O02/O05, multi-token prediction pretraining origin; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:440ab8dcea9176b1",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING vLLM MTP docs: PARTIAL MATERIAL O05/O08, dispatch documentation scope; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:5370eb8d0284be7d",
+      "disposition": "HOLD",
+      "rationale": "HOLD DSpark bundle: PARTIAL MATERIAL O05/O11, living vLLM docs plus Dynamo recipe, paper-grade ablations absent, workload-measured only, as-of deployment not proved; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fafd1042940cfcd8",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING LLM.int8: PARTIAL MATERIAL O06, 8-bit matmul origin, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:2b84aa05d6985cbf",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GPTQ: PARTIAL MATERIAL O06, accurate PTQ anchor, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:dac4d7ad4dd69cd2",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SmoothQuant: PARTIAL MATERIAL O06, activation-aware PTQ, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:8a5f25cf43a5bf52",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING AWQ: PARTIAL MATERIAL O06, activation-aware weight quantization for on-device, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b1e2dd4352d316ca",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING QLoRA: PARTIAL MATERIAL O06/O09, quantized finetuning, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:28aed068bf01ae34",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SparseGPT: PARTIAL MATERIAL O06, one-shot pruning, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:5b09c57ff50e2054",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING BitNet: PARTIAL MATERIAL O06, 1-bit native scaling, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4bc5db40e85eac5e",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GGUF spec: PARTIAL MATERIAL O06/O07, format not algorithm, spec scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1f0313471a6689a0",
+      "disposition": "HOLD",
+      "rationale": "HOLD MXFP4 deployment: PARTIAL MATERIAL O06/O11, recipe docs current-only, dispatch code not audited, hardware conditions only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:d53dcf04e16c7b74",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING llama.cpp: PARTIAL MATERIAL O06/O07, GGML history and runtime with k-quants and CPU/GPU split, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4e1c1856a98985f1",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING KTransformers: PARTIAL MATERIAL O03/O07, heterogeneous CPU/GPU MoE execution, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ce375b79d8145799",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING vLLM Ascend GLM: PARTIAL MATERIAL O07/O08/O11, deployment tutorial scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fd2c6699609f1e6d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING PagedAttention: PARTIAL MATERIAL O08, efficient memory management origin, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f325ecb7024c5587",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SGLang Radix: PARTIAL MATERIAL O08, RadixAttention structured reuse, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1f72d5c9dfbc366c",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SGLang programs: PARTIAL MATERIAL O08, structured program execution, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f272bafd6c642c4e",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FlashMLA: PARTIAL MATERIAL O08, MLA decode kernel, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ec3aecc79e955138",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FlashMLA-ETAP: PARTIAL MATERIAL O08, H20 MLA path, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6e433351d315e1d6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING TensorRT-LLM: PARTIAL MATERIAL O08, production kernel stack material range; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fa7898ffcb81cd0b",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Splitwise: PARTIAL MATERIAL O08, prefill/decode phase splitting, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:463b0364e21ff1c2",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING DistServe: PARTIAL MATERIAL O08, disaggregated goodput optimization, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3e5fc49c26038504",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Mooncake: PARTIAL MATERIAL O08, KVCache-centric disaggregation, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:cf74ecbbbff883f9",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SARATHI: PARTIAL MATERIAL O08, piggybacked decodes with chunked prefills, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6602393f720355ac",
+      "disposition": "HOLD",
+      "rationale": "HOLD Dynamo serving-lens: PARTIAL MATERIAL O04/O05/O06/O08/O11, joint reading only, body not line-level, experiment UNRESOLVED; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b3ed58884dfb4810",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING DeepEP: PARTIAL MATERIAL O03/O08, expert-parallel communication library, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:bc692472004835f4",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING DeepGEMM: PARTIAL MATERIAL O02/O06/O08, FP8 GEMM library, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:9c5f3bf57f317c27",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FlashInfer: PARTIAL MATERIAL O08, serving kernels, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f0bf3aa6fee0e272",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Hinton distillation: PARTIAL MATERIAL O09, knowledge distillation origin, tutorial not claimed; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:9c07cd38a5cdf09e",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING LoRA: PARTIAL MATERIAL O09, low-rank adaptation, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:7a0e7638ccc24693",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING R1 reasoning: PARTIAL MATERIAL O09/O11, R1 distilled lineage, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b8b9f70aa257d535",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Jev launch u1: PARTIAL CONTEXT O10, vendor historical served 09-21T03:30:22Z bound (wire 42836B CDX MATCH decoded 253542B), new architecture plus parallel sampler plus RLCD name-only plus 70-500ms vendor claim with bias admissions, independent repro outstanding; placed p8-specialization-jev.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:cc12f66d1bfb44ff",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Jev concepts u2: PARTIAL CONTEXT O10, vendor historical served 09-21T04:13:55Z bound (wire 49007B CDX MATCH decoded 307198B), Choice/Score/Noul with group-level calibration and no per-answer guarantee verbatim, 255-cardinality absent archive so current-only; placed p8-specialization-jev.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3bf3aa0d490ac4de",
+      "disposition": "HOLD",
+      "rationale": "HOLD Jev wiki: PARTIAL CONTEXT O10, secondary wiki snapshot not official, fact snapshot only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6e5163a98fbeebdb",
+      "disposition": "HOLD",
+      "rationale": "HOLD OmniJev hub: PARTIAL CONTEXT O10, community reproduction hub leads only, no peer-reviewed reproduction; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4e3e44193894d38f",
+      "disposition": "HOLD",
+      "rationale": "HOLD Jev explainer: PARTIAL CONTEXT O10, secondary explainer with access and pricing only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b9746b8ce1a7146a",
+      "disposition": "HOLD",
+      "rationale": "HOLD V4-Flash Lambda: PARTIAL CONTEXT O03/O08/O11, provider page current-only, pricing snapshot, no as-of proof; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:c8b9c4a14c536fb1",
+      "disposition": "HOLD",
+      "rationale": "HOLD DeepInfra pricing: PARTIAL CONTEXT O11, API pricing snapshot current-only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1a20e24aa8841ee7",
+      "disposition": "HOLD",
+      "rationale": "HOLD V4.1 arch study: PARTIAL CONTEXT O04/O11, infra-oriented parameter accounting current-only study; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:8bde9fa57b59aa3e",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING vLLM code docs: PARTIAL MATERIAL O08/O11, deepseek_v41 model code documentation scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:246bf224ee4d431e",
+      "disposition": "HOLD",
+      "rationale": "HOLD Qwen llm-stats: PARTIAL CONTEXT O11/O12, secondary launch analysis, not primary; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:e7157c0c760b45a1",
+      "disposition": "HOLD",
+      "rationale": "HOLD NVIDIA Qwen blog: PARTIAL CONTEXT O04/O08/O11, vendor blog current-only GB300 specific; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:2f85ca2aa6ae916b",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen official blog: PARTIAL MATERIAL O11, official lineage announcement scope; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0e188f2aea37b4fd",
+      "disposition": "HOLD",
+      "rationale": "HOLD GLM llm-stats: PARTIAL CONTEXT O11/O12, secondary launch analysis, not primary; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f222e412d3f00738",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GLM5-next doc: PARTIAL MATERIAL O04/O11, hybrid sparse with mHC and 30T doc scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3a9c308ab0aa5f81",
+      "disposition": "HOLD",
+      "rationale": "HOLD GLM LM Studio: PARTIAL CONTEXT O11/O12, secondary page with IndexPool and benchmarks; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:d81c04170eaa71f8",
+      "disposition": "HOLD",
+      "rationale": "HOLD NIM GLM card: PARTIAL CONTEXT O11, current-only NIM card; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:687b0492036c0eb2",
+      "disposition": "HOLD",
+      "rationale": "HOLD MiniMax watch: PARTIAL CONTEXT O11, materiality watch with mechanism unconfirmed; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ceb5aa2846453959",
+      "disposition": "HOLD",
+      "rationale": "HOLD gpt-oss watch: PARTIAL CONTEXT O11, open-weight announcement outside efficiency thesis; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b0fc7b79b92d6404",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MMLU-Pro: PARTIAL MATERIAL O12, seed benchmark taxonomy background, no new numbers; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4583e3717400bcf3",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GPQA: PARTIAL MATERIAL O12, graduate-level science taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:cae45d0a218549d5",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING HLE: PARTIAL MATERIAL O12, exam taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:751c86ef815d465d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING LiveCodeBench: PARTIAL MATERIAL O12, code taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:e2fbf2395f30a780",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SWE-bench: PARTIAL MATERIAL O12, real-world GitHub issue resolution with Verified/Pro validity first-class, no new numbers; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a1d24c5083e64fcd",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SWE-Pro: PARTIAL MATERIAL O12, long-horizon agent taxonomy, locator supplement-bound; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:61532b4a895e3a69",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Terminal-Bench: PARTIAL MATERIAL O12, terminal agent taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:499531f52100f745",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING BFCL: PARTIAL MATERIAL O12, function-calling taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:59a7a17c0e90208f",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING tau-bench: PARTIAL MATERIAL O12, tool-agent interaction taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:5bed21e89b9b7632",
+      "disposition": "HOLD",
+      "rationale": "HOLD BrowseComp: PARTIAL CONTEXT O12, web-research announcement with version and harness UNRESOLVED; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f21cef758a2f2f6a",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING RULER: PARTIAL MATERIAL O12, long-context real-size taxonomy, supplement-bound, background only; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ac105938f470a93d",
+      "disposition": "HOLD",
+      "rationale": "HOLD AIME authority: PARTIAL CONTEXT O12, competition authority reference only, no efficiency measurement; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:437c59ea0e05b298",
+      "disposition": "HOLD",
+      "rationale": "HOLD DeepSWE note: PARTIAL CONTEXT O12, methodology note with harness dependence; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b3558002d9d15dfe",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Megatron: PARTIAL MATERIAL O02, model parallelism origin, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:be2bae764031b52d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GPipe: PARTIAL MATERIAL O02, pipeline parallelism origin, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:c0d517b717cb062c",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING ZeRO: PARTIAL MATERIAL O02, memory optimization toward trillion params, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:60f2de25a715bcff",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING ZeRO-Offload: PARTIAL MATERIAL O02, democratizing billion-scale training, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b9d560b7b954dc26",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING sublinear memory: PARTIAL MATERIAL O02, checkpointing origin, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:e6ad3f6955a5d9bd",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING FSDP: PARTIAL MATERIAL O02, fully sharded data parallel, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4b547bca728415e7",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Ulysses: PARTIAL MATERIAL O02, extreme long-sequence training optimization, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:eb8fb0405842d7b9",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Ring Attention: PARTIAL MATERIAL O02, blockwise near-infinite context, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:85cb4f411c555385",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING H2O: PARTIAL MATERIAL O04/O08, heavy-hitter oracle for KV eviction, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:b97bb6cf3b58112f",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING StreamingLLM: PARTIAL MATERIAL O04/O08, attention sinks for streaming, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:483eb44c8afbac82",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING SnapKV: PARTIAL MATERIAL O04/O08, KV knows-what-you-look-for compression, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:985c1af80ce75d8d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING PyramidKV: PARTIAL MATERIAL O04/O08, pyramidal information funneling, locator supplement-bound, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1c0a12fd466ad082",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING vLLM prefix cache: PARTIAL MATERIAL O08, automatic prefix caching docs scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3b2e72aae690ed83",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING LMCache: PARTIAL MATERIAL O04/O08, external KV-cache layer, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:27e27bd9f9b92e82",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MoD: PARTIAL MATERIAL O03, dynamic compute allocation in transformers, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a980d465762b05a4",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING LayerSkip: PARTIAL MATERIAL O03/O05, early exit with self-speculative decoding, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:03fef8fddfed0609",
+      "disposition": "HOLD",
+      "rationale": "HOLD DeeBERT: PARTIAL CONTEXT O03, encoder-era early-exit bridge, supplement-bound identity with body outstanding; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:88b92f88cd1f3f3d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MLPerf: PARTIAL MATERIAL O12, inference methodology taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:d8b2a4aa00c15187",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GenAI-Perf docs: PARTIAL CONTEXT O12, Triton tooling docs usable distinct from AIPerf open, perf_analyzer semantics docs-only, repo not cloned, AIPerf identity open; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:15c6a238a429e1ad",
+      "disposition": "HOLD",
+      "rationale": "HOLD LLMPerf: PARTIAL CONTEXT O12, Ray caveated throughput harness only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:495befe1c4b19f20",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING lm-eval: PARTIAL MATERIAL O12, evaluation harness taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:d5592f5bf028fc12",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING HELM: PARTIAL MATERIAL O12, holistic evaluation taxonomy background; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:fc8b6d6bf93465f6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY V4.1 report: PARTIAL MATERIAL O04/O05/O06/O11, DSpark architecture section 2.4.3 plus inference section 3.2 measured at section scope, per-figure and scaffold outstanding with figures not cited for fact, DSpark from V41 bounds not deployment; placed p4-attention-engram exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0b3a9d566340b160",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V4 report: PARTIAL MATERIAL O03/O04/O06/O11, V4 lineage bridge, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:0f91a3c1d45fc789",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY V3.2 report: PARTIAL MATERIAL O04/O11, indexer warm-up and parity protocols at excerpt scope, full ablations outstanding; placed p4-attention-engram exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:7032f499359e113a",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING V3.2-Exp API: PARTIAL MATERIAL O11, DSA debut with 50 percent price cut docs scope; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:f6feab6e543b821a",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen GitHub: PARTIAL MATERIAL O04/O11/O12, report plus README source of truth, abstract scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a25e760c25def989",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GLM-5 report: PARTIAL MATERIAL O04/O11, fourth model abstract-only rank-free; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:24d5d70dbd8841b8",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GLM-5 GitHub: PARTIAL MATERIAL O05/O11, IndexShare and MTP deployment matrix repo scope; placed p5-decoding-testtime.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:9a1e8695996f4b60",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING GLM-5.3 card: PARTIAL MATERIAL O11, Hugging Face card scope; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:41882e59c2dc6fa7",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Z.ai GLM docs: PARTIAL MATERIAL O11, developer overview docs scope; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:17cdbbb4075316ed",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING KDA kernel: PARTIAL MATERIAL O04/O08/O11, FLA implementation plus vLLM path, impl scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4ef1ba1df3ab2efa",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Expert Choice: PARTIAL MATERIAL O03, expert-choice routing variant, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:005c15e0e1f98d79",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MegaBlocks: PARTIAL MATERIAL O03/O08, efficient sparse training blocks, abstract scope; placed p3-moe.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:8359346139cbca7a",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING 1-bit era: PARTIAL MATERIAL O06, 1.58-bit LLMs era background, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1b1bf5c87d542b81",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING MX spec: PARTIAL MATERIAL O06, OCP microscaling specification v1.0 spec scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3e7dc4b0a18836a7",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING microscaling formats: PARTIAL MATERIAL O06, data formats for deep learning, abstract scope; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:86388aef8783f3f6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING dedup: PARTIAL MATERIAL O02, deduplicating training data makes models better, abstract scope; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a5fb39cc06bdfcc6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING DoReMi: PARTIAL MATERIAL O02, data mixture optimization, supplement-bound verified identity with body outstanding; placed p2-scaling-adaptation.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4700b268375ef45d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Jev models u3: PARTIAL CONTEXT O10, vendor historical served 09-20T20:50:53Z bound (plain 350662B served MATCH requested NO-MATCH), 1.13.0-only aliases with 250k tok/s rate limits not throughput and CJK weaker, 1.14 drift post-cutoff no back-projection; placed p8-specialization-jev.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:21ce0892d8846adf",
+      "disposition": "HOLD",
+      "rationale": "HOLD API reference: PARTIAL MATERIAL O10, reference page unfetched, INFERENCE lead only with API body uninspected not global proof, schema and confidence math outstanding, calibration NOT FOUND; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:53d9064c7c7f4d2d",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY Engram: PARTIAL MATERIAL O13, body-consumed allocation law with delta table MMLU plus 3.4 and others plus U-law and LogitLens, official impl release-level, PLE parallel unresolved and kNN-LM/RETRO boundaries held; placed p4-attention-engram exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:1668c2950942bdad",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Engram impl: PARTIAL MATERIAL O13, official implementation release-level scope; placed p4-attention-engram.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:ba5d745e504eca71",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Qwen N-gram vs Engram: PARTIAL MATERIAL O11/O13, PLE lineage parallel and unresolved assessment only; placed p9-capstones-measurement.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:2a56146e032edc8e",
+      "disposition": "HOLD",
+      "rationale": "HOLD kNN-LM: PARTIAL CONTEXT O13, memorization precedent boundary only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:818d8b0c63b49536",
+      "disposition": "HOLD",
+      "rationale": "HOLD RETRO: PARTIAL CONTEXT O13, retrieval from trillions precedent boundary only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6ff1e24bd2b5f646",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY Snell TTC: VERIFIED MATERIAL O14, compute-optimal allocation with 4x plus vs best-of-N and 14x smaller model wins, verifier and revision ablations outstanding; placed p5-decoding-testtime exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:9b418dc6edbb6684",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY s1: VERIFIED MATERIAL O14, s1K curation with budget forcing exceeding o1-preview by 27 percent, quantity and diversity ablations structural scope; placed p5-decoding-testtime exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3257899e27fab8fc",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY ThinkPrune: VERIFIED MATERIAL O14, RL token-limit pruning preserving MATH500 around 83, R1-Distill-1.5B only with RL cost outstanding; placed p5-decoding-testtime exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:3c97b39cc48f81ce",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY overthinking: VERIFIED MATERIAL O14, peak-then-decline with flip events and U_lambda cost with early stopping wins, mechanism section scope; placed p5-decoding-testtime exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:9090aba950844352",
+      "disposition": "HOLD",
+      "rationale": "HOLD TTC survey: PARTIAL CONTEXT O14, secondary survey with primary candidates UNRESOLVED and follow-ups deferred; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:23d7c5bbe7624e7d",
+      "disposition": "HOLD",
+      "rationale": "HOLD effort-control: PARTIAL MATERIAL O11/O14, current-model binding with card and interface not fetched and tier semantics summary only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:4fb4b67a42855df6",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY FrugalGPT: VERIFIED MATERIAL O15, cascade scoring with 50-98 percent saving at Table3 matched accuracy, prices stale by construction, formulation outstanding; placed p7-serving-routing exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:d8e97ced679fe64f",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING RouteLLM: PARTIAL MATERIAL O15, preference-data routing, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:37a4bb1384103c99",
+      "disposition": "HOLD",
+      "rationale": "HOLD routing survey: PARTIAL CONTEXT O15, secondary unifier with primary follow-ups UNRESOLVED and deferred; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:a558d1a673811397",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING router fragility: PARTIAL MATERIAL O15, EACL Findings fragility bounds routing gain, abstract scope; placed p7-serving-routing.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:7dc41c44f5b22741",
+      "disposition": "HOLD",
+      "rationale": "HOLD X ledger: PARTIAL MATERIAL O07/O08/O10/O11/O12, SOCIAL source class with 27 observations and no per-observation verification, no technical fact sourced, lead only; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:254e4aa47881a5cf",
+      "disposition": "HOLD",
+      "rationale": "HOLD vLLM recipe: PARTIAL CONTEXT O05/O08/O11, living documentation current-only with version conditions UNRESOLVED and nightly drift, EVAL_ONLY governs serving; no placement.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:6f16b3a1e1ac01e8",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED SUPPORTING Unsloth GLM: PARTIAL MATERIAL O06/O07/O11, GGUF table with memory-fit guidance implementation-described; placed p6-precision-local.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:supporting-conditions",
+      "profile_extensions": {}
+    },
+    {
+      "candidate_id": "candidate:SP-efficient-llm-2026:22eef64d61a9d277",
+      "disposition": "SELECTED",
+      "rationale": "SELECTED PRIMARY llama.cpp Qwen PR27742: VERIFIED MATERIAL O04/O07/O11, merged port existence with PR-reported numbers only and no independent rebuild, correctness and rebuild not claimed; placed p6-precision-local exactly once.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "LONGFORM_SPECIAL:reader-facing-technical",
+      "architecture_role": "THEMATIC:core-measured-effect",
+      "profile_extensions": {}
+    }
+  ],
+  "summary": {
+    "candidate_count": 160,
+    "disposition_counts": {
+      "HOLD": 30,
+      "SELECTED": 130
+    },
+    "selected_count": 130
+  }
+}

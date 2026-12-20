@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:4712d8e035c5ce9a",
+  "basis": {
+    "task_sha256": "a1cc7be6fd7328e16067b4599d4b03f97e1ce50357bebc166638caa1d71f6143",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "eagle-2024",
+      "canonical_name": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+      "entity_type": "PAPER",
+      "organization": "Independent/SJTU",
+      "canonical_url": "https://arxiv.org/abs/2401.15077"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "eagle-2024",
+    "artifact_type": "PAPER",
+    "canonical_name": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (ICML'24)",
+    "canonical_url": "https://arxiv.org/abs/2401.15077"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-03-04T13:58:39Z",
+        "subject_id": "eagle-2024",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-25c1f6c365fc812a"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-25c1f6c365fc812a",
+      "url": "https://arxiv.org/pdf/2401.15077v3",
+      "source_class": "PRIMARY_PAPER",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (v3, 2025-03-04)",
+      "published_at": "2025-03-04T13:58:39Z",
+      "accessed_at": "2026-11-01T16:36:42Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v3 CONFIRMED<=cutoff; binds Fig.1 2.90x/3.07x/2.95x, 1.7-2.1x/1.5-1.6x, ~0.8 vs 0.6, lossless, parallel quant/comp; ablations outstanding. Body DATA.sp01-eagle-v3.pdf 1865998B 3484aad4d255ac8ff3ebbb0df9f3b2fdb222145923f59ad25727812f4748a0f4."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "EAGLE drafts at feature level (single decoder layer) with tree attention: draft accuracy ~0.8 vs Medusa 0.6; greedy MT-bench 3x (13B/70B), 2x vs Lookahead, 1.6x vs Medusa, 2x system throughput; 160 tok/s LLaMA2-Chat 13B on RTX 3090 vs 24 tok/s HF baseline.",
+      "subject_id": "eagle-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-25c1f6c365fc812a"
+      ],
+      "context": "Body-consumed results (§5.1 + Figure 1 context)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "No backbone finetuning keeps output distribution constant (lossless scope); EAGLE composes with quantization/compilation.",
+      "subject_id": "eagle-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-25c1f6c365fc812a"
+      ],
+      "context": "Body-consumed guarantee scope + composability."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Ablation details (tree structure, training data) at section scope; batch-size sensitivity outstanding.",
+      "subject_id": "eagle-2024",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-25c1f6c365fc812a"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v3 3484aad4d255ac8ff3ebbb0df9f3b2fdb222145923f59ad25727812f4748a0f4 consumed at Fig.1 p1 2.90x/3.07x/2.95x + text 1.7-2.1x/1.5-1.6x + ~0.8 vs 0.6 + lossless + parallel quant/comp; ablations outstanding as limitation. Binds DATA.sp01-eagle-v3.pdf 1865998B v3 2025-03-04 CONFIRMED. SourceClass PRIMARY_PAPER is resource, not truth; AUTHOR_CLAIM quarantine preserved.",
+        "subject_ids": [
+          "eagle-2024"
+        ],
+        "source_ids": [
+          "supplement-src-25c1f6c365fc812a"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

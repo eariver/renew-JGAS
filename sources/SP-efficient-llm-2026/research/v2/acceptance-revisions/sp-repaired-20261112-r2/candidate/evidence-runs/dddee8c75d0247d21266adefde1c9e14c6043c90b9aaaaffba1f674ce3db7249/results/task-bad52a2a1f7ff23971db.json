@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:5e09bbc97f0fb5da",
+  "basis": {
+    "task_sha256": "52d098f6e25e2af9aea136b185d9d75640aa144d100aa744acae899a761e49c7",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "kimi-linear-2025",
+      "canonical_name": "Kimi Linear: An Expressive, Efficient Attention Architecture (Moonshot AI, 2025)",
+      "entity_type": "PAPER",
+      "organization": "Moonshot AI",
+      "canonical_url": "https://arxiv.org/abs/2510.26692"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "kimi-linear-2025",
+    "artifact_type": "PAPER",
+    "canonical_name": "Kimi Linear: An Expressive, Efficient Attention Architecture (Moonshot AI, 2025)",
+    "canonical_url": "https://arxiv.org/abs/2510.26692"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2025-11-01T12:05:18Z",
+        "subject_id": "kimi-linear-2025",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "supplement-src-8f0c74d69a49bf6c"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-8f0c74d69a49bf6c",
+      "url": "https://arxiv.org/pdf/2510.26692v2",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Kimi Linear (v2, 2025-11-01)",
+      "published_at": "2025-11-01T12:05:18Z",
+      "accessed_at": "2026-11-01T16:36:44Z",
+      "role": "Post-Screening exact authority supplement: Version-pinned body v2 CONFIRMED<=cutoff latest selected P5 now pinned v2; binds KDA+GDN DPLR + identical-recipe + 75 percent 6x KV throughput section scope; per-task tables + license CC BY-NC-ND per prior card repo-side not PDF outstanding. Body DATA.sp07-kimi-v2.pdf 1354769B e2e23a449fc9bb27e34e783d20b2e6cd0f1ac67d58efdc0479c03c54db956a17."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "KDA extends GDN with finer gating; bespoke DPLR-variant chunkwise algorithm; KDA/full-attention 3:1 interleave preserving global flow; identical-recipe wins over full MLA with KV -75% and 6x decode @1M (48B/3B); open KDA kernel + vLLM + checkpoints, drop-in compatible (no cache/scheduler changes).",
+      "subject_id": "kimi-linear-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-8f0c74d69a49bf6c"
+      ],
+      "context": "Body-consumed abstract + architecture/results sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Report license is CC BY-NC-ND 4.0 — non-commercial, no-derivatives: material reuse constraint for the deployment lane (distinct from model weight licensing).",
+      "subject_id": "kimi-linear-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "supplement-src-8f0c74d69a49bf6c"
+      ],
+      "context": "License fact from report front matter."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Fair-comparison per-task tables at section scope; independent reproduction open (D028).",
+      "subject_id": "kimi-linear-2025",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-8f0c74d69a49bf6c"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body v2 e2e23a449fc9bb27e34e783d20b2e6cd0f1ac67d58efdc0479c03c54db956a17 consumed at Abstract p1 KDA+GDN finer gating + DPLR + 3B/48B KDA+MLA hybrid + identical-recipe + KV-75 percent 6x decode; per-task tables + license CC BY-NC-ND repo-side not PDF outstanding. Binds DATA.sp07-kimi-v2.pdf 1354769B v2 2025-11-01 CONFIRMED.",
+        "subject_ids": [
+          "kimi-linear-2025"
+        ],
+        "source_ids": [
+          "supplement-src-8f0c74d69a49bf6c"
+        ]
+      },
+      {
+        "target": "fair-comparison and KV/decode claims",
+        "status": "VERIFIED",
+        "finding": "Identical-recipe protocol + bounds recorded; figures first-party. Binds same v2 body; license fact front-matter, not PDF tables.",
+        "subject_ids": [
+          "kimi-linear-2025"
+        ],
+        "source_ids": [
+          "supplement-src-8f0c74d69a49bf6c"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

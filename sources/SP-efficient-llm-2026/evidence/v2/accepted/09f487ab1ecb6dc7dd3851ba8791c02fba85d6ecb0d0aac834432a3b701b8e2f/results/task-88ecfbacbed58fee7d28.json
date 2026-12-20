@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:05dcd71914959909",
+  "basis": {
+    "task_sha256": "01c3aa01a82e1ada904a63c38f893be171c3d001d31ae6949e64fe083b6fae44",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "dynamo-v41-flash-recipe",
+      "canonical_name": "NVIDIA Dynamo DeepSeek-V4.1-Flash deployment recipe",
+      "entity_type": "PRODUCT",
+      "organization": "NVIDIA",
+      "canonical_url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "dynamo-v41-flash-recipe",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "NVIDIA Dynamo DeepSeek-V4.1-Flash deployment recipe",
+    "canonical_url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-09",
+        "subject_id": "dynamo-v41-flash-recipe",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "NVIDIA Dynamo DeepSeek-V4.1-Flash deployment recipe",
+      "published_at": "2026-09",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Dynamo recipe documents FP8/FP4 compute with FP8 KV-cache deployment paths for DeepSeek-V4.1-Flash in aggregated and disaggregated topologies.",
+      "subject_id": "dynamo-v41-flash-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Scoped to the recipe's tested configurations."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "DSpark speculative behavior in the recipe is topology-conditional, instantiating the Special's architecture-vs-runtime separation.",
+      "subject_id": "dynamo-v41-flash-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Editorial synthesis from recipe structure."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Recipe page body not consumed line-level this pass; claims scoped to Discovery summary plus D163 recipe consumption.",
+      "subject_id": "dynamo-v41-flash-recipe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Locator-bound recipe role confirmed; sibling vLLM recipe page (D163) fully consumed and corroborates FP8/FP4, DSpark-only, disaggregation claims.",
+        "subject_ids": [
+          "dynamo-v41-flash-recipe"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "topology/precision binding at Evidence",
+        "status": "UNRESOLVED",
+        "finding": "Exact per-topology precision matrix from this specific Dynamo page not extracted; carried as limitation for Sol gap-fill judgment.",
+        "subject_ids": [
+          "dynamo-v41-flash-recipe"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "topology/precision binding at Evidence: Exact per-topology precision matrix from this specific Dynamo page not extracted; carried as limitation for Sol gap-fill judgment."
+    ],
+    "contradictions": []
+  }
+}

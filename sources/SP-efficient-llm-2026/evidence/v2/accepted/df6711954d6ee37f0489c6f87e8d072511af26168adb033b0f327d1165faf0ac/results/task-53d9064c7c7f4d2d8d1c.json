@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:aa4a83320569040d",
+  "basis": {
+    "task_sha256": "a9cef675041fcbff7d6e8f8b9934a5e5532b3b7d53de046c5f5c479964e44186",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "engram-paper-2026",
+      "canonical_name": "Conditional Memory via Scalable Lookup / Engram (Cheng et al., 2026)",
+      "entity_type": "PAPER",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://arxiv.org/abs/2601.07372"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "engram-paper-2026",
+    "artifact_type": "PAPER",
+    "canonical_name": "Conditional Memory via Scalable Lookup / Engram (Cheng et al., 2026)",
+    "canonical_url": "https://arxiv.org/abs/2601.07372"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-01-12",
+        "subject_id": "engram-paper-2026",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2601.07372",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Conditional Memory via Scalable Lookup / Engram (Cheng et al.)",
+      "published_at": "2026-01-12",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Engram modernizes N-gram embedding with tokenizer compression, multi-head hashing, contextualized gating, multi-branch integration for O(1) lookup; Sparsity Allocation U-law trades MoE compute vs static memory.",
+      "subject_id": "engram-paper-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed §2 adaptations + allocation formulation."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Engram-27B beats iso-param/iso-FLOP MoE: MMLU +3.4, CMMLU +4.0, MMLU-Pro +1.8, BBH +5.0, ARC-C +3.7, DROP +3.3, HumanEval +3.0, MATH +2.4, GSM8K +2.2; LogitLens shows early-layer static-reconstruction relief (deepening effect).",
+      "subject_id": "engram-paper-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Body-consumed results + mechanistic analysis."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Allocation-curve points and training-cost accounting outstanding.",
+      "subject_id": "engram-paper-2026",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Body adaptations + full delta table + mechanism consumed; curve details outstanding as limitation.",
+        "subject_ids": [
+          "engram-paper-2026"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

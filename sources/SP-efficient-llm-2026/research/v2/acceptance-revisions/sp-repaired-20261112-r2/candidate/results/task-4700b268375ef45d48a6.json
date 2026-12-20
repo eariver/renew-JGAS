@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:deaa552e6dcabb5b",
+  "basis": {
+    "task_sha256": "b2ea604e0887e57dccfa6ae4bc3ed8748dd798b19eac55aeb6a7480b533f9cb4",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "typesafe-models-page",
+      "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+      "entity_type": "PRODUCT",
+      "organization": "TypeSafe AI",
+      "canonical_url": "https://docs.typesafe.ai/models"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "typesafe-models-page",
+    "artifact_type": "PRODUCT",
+    "canonical_name": "Jev 1.13 official Models page (docs.typesafe.ai/models)",
+    "canonical_url": "https://docs.typesafe.ai/models"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "supplement-src-228b81661893f1ea",
+      "url": "https://docs.typesafe.ai/models",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Jev 1.13 Models page (archived 2026-09-20T20:50:53Z, 1.13-only)",
+      "published_at": null,
+      "accessed_at": "2026-11-06T00:19:10.873766Z",
+      "role": "Post-Screening exact authority supplement: Archived revision served 2026-09-20T20:50:53Z via requested 20260921091419 302 (cite served row, not requested row E2BRC73XGREHH2N7TGKRIWTR53A5GE6S NO-MATCH unserved) for original locator; served-row CDX ABQRK5MRIZ6QIRYKMJRJ3PSLMHR5PSIG MATCH raw plain 350662B 97a5dd74ed1e9ba006d21759c14615a7c0a485c4db161dc00a2d0b1e4d651b69; published_at null; historical aliases BOTH->1.13.0 (1.13-only, no 1.14); Nov aliases->1.14.0 drift post-cutoff noted not conflicting, no back-projection."
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "An alias is a model name that resolves to a versioned model ID.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Archived revision served 2026-09-20T20:50:53Z via requested 20260921091419 302 (served row, not requested row E2BRC NO-MATCH unserved); Mintlify docs chrome; alias semantics vendor doc. Literal UTF8 verified present in u3.snapshot.body.bin (plain decoded identity). Historical 1.13-only era."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "250,000 tokens per second / 1,200 requests per minute",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Same archived revision; $42/BTok input outputs free, 64k ctx (32k state + longest question), text only, PLATFORM RATE LIMIT row 250k tok/s + 1200 req/min caps (not measured throughput) in same table. Historical 1.13.0-only, no 1.14. Literal verified in same Raw."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Jev is not fine-tuned or LoRA-adapted with customer data.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Same archived revision; RLCD shared weights, domain via state; internals undisclosed name-only; present BOTH revisions stable. Literal verified in same Raw."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Behavioral compliance with documented limits untested independently.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Non-English (incl. CJK) accuracy explicitly weaker; test-on-own-content warning recorded.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Historical version BOUND to served 2026-09-20T20:50:53Z upon accepted revision. Current 1.14 drift noted, no back-projection.",
+      "subject_id": "typesafe-models-page",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "supplement-src-228b81661893f1ea"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Models archived revision CONFIRMED: served 2026-09-20T20:50:53Z via requested 20260921091419 302, raw plain 350662B 97a5dd74 (served-row CDX ABQRK5MR MATCH; requested-row E2BRC unserved). Single 1.13.0 only, both aliases->1.13.0. Claims 2-3 stable across revisions. Historical 1.13.0-only era; Nov 1.14 drift post-cutoff noted not conflicting, no back-projection. Conditional.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "supplement-src-228b81661893f1ea"
+        ]
+      },
+      {
+        "target": "version/alias binding",
+        "status": "VERIFIED",
+        "finding": "jev-1.13.0 + alias-drift CONFIRMED at served 2026-09-20 scope; 1.13.0-only era. Current aliases->1.14.0 drift kept not conflicting.",
+        "subject_ids": [
+          "typesafe-models-page"
+        ],
+        "source_ids": [
+          "supplement-src-228b81661893f1ea"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

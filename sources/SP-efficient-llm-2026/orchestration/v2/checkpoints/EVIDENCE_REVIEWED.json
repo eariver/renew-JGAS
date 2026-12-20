@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "from_state": "EVIDENCE_REVIEWED",
+  "to_state": "SELECTION_COMPLETE",
+  "checkpoints": [
+    "selection"
+  ],
+  "recorded_at": "2026-11-29T15:59:40Z",
+  "implementation": {
+    "repository_commit_sha": "deaa75b0e10189334eb30583b5fcc3878ff3b701",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "0f575e6d97caec72b2bf8b7f6b78a562d97ca67b2071193417b968ba3d73e6e8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "a6859559dd1b9d42ab8fb4402b74b7bdd8611dbe65c8e02a7b022b545c20f4eb"
+  },
+  "artifacts": [
+    {
+      "name": "candidate-matrix",
+      "path": "sources/SP-efficient-llm-2026/candidate-matrix-v2.json",
+      "sha256": "2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b"
+    },
+    {
+      "name": "candidate-selection",
+      "path": "sources/SP-efficient-llm-2026/candidate-selection-v2.json",
+      "sha256": "4e6884d6bb8e8f5ca92b3344501687b686cd6355a65de69dfc98a9ab2e262a1f"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "scripts.survey_stage_validation_v2@deaa75b0e10189334eb30583b5fcc3878ff3b701",
+      "evidence": "Selection scaling normal CORE report (existing bytes, not rewritten): path sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json sha256 09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf bytes 1704 from EVIDENCE_REVIEWED to SELECTION_COMPLETE implementation deaa75b0e10189334eb30583b5fcc3878ff3b701 recorded 2026-11-25T17:42:25Z production-state sources/SP-efficient-llm-2026/production-state.json 38a6341107a401128d32537cda101321b42b5ec9088d07baba43b2adc4014bde production-profile sources/SP-efficient-llm-2026/production-profile.json aff05fd573ce873afa24c0ede26c2b4591ee28b7048c9ed528e8fc389ed8ee45 candidate-matrix sources/SP-efficient-llm-2026/candidate-matrix-v2.json 2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b candidate-selection sources/SP-efficient-llm-2026/candidate-selection-v2.json 4e6884d6bb8e8f5ca92b3344501687b686cd6355a65de69dfc98a9ab2e262a1f",
+      "result": {
+        "path": "sources/SP-efficient-llm-2026/orchestration/v2/stage-validation/stage-validation-scaling-selection-r1.json",
+        "sha256": "09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf"
+      }
+    },
+    {
+      "check_id": "INDEPENDENT_SELECTION_REVIEW_SP-efficient-llm-2026_R2",
+      "kind": "AGENT_EDITORIAL",
+      "status": "PASS",
+      "executor": "fresh-independent-substantive-reviewer-not-author-operator-root",
+      "evidence": "R2 SP substantive review r2 (EDITORIAL_READY_FOR_NORMAL_STAGE-scoped-r2-corrected, verdict_bounds not_selection_pass/not_architecture_pass/not_human_approval/not_R4/not_adoption/not_net_savings; pending normal checkpoint/advance + Human architecture review; no approval request; root review before stage). Files (full SHA64/bytes, DATA only): sp-substantive-review-r2.md 18822 83103d4cae874afc1121c37a8803af2a6225765c57f1d9fec0aceeb734365355; sp-substantive-review-r2-machine.json 10030 107095b6480850ea5db7949aef8f8cfefc6c375cca5589fcaebb05f6b98c42ab; sp-architecture-dossier-ja-r2.md 11419 01b8a966249bb0578f33b3326c6f89e9162910fae8952ab6981ac39865d68e15. Read scope SP 65 total / 50 shown / 15 overflow (attention 65/50/15; matrix 160, material 132, context 28, selected 130, primary 14, supporting 116, hold 30). Known D142 NOT_ACQUIRED-UNINSPECTED-UNKNOWN (locator https://docs.typesafe.ai/api-known-body-NOT_ACQUIRED, task task-21ce0892d8846adffd6b.json-SUMMARY_CAPTURED-S142-3751B, result PARTIAL-INFERENCE-x2-summary-scope-not-global, verification UNRESOLVED-x2-body-outstanding-no-supplement, label UNKNOWN-NOT_ACQUIRED-not-NOT_FOUND-not-RETRIEVAL_FAILED, ceiling HOLD-NONE-no-placement; not loadbearing for taxonomy). GenuineClaim bound: D165 VERIFIED-existence-PR27742-PR-reported-numbers-only-NOT-correctness-rebuild, role editorial-PRIMARY-existence-narrow; D032 VERIFIED-launch-announcement-narrow (DSA debut/price-cut, not mechanism). Inputs/current14 hash same as R2 verified pins + entry-binding full rows (candidate_matrix 2f62e2a8.../239359 (full 2f62e2a82af38ce0d8d9eaa405399a1b24df5b70d62a9872f3d5aa8549d81a8b); candidate_selection 4e6884d6.../76603 (full 4e6884d6bb8e8f5ca92b3344501687b686cd6355a65de69dfc98a9ab2e262a1f); issue_architecture 4af84ab3.../33219 (full 4af84ab37d60145407adf393a519077aeb5debaea33f0f8305fda636a858396c); architecture_review_summary d0092e13.../67700 (full d0092e132ecb9d094cf04a8ee97b1603bfaa777a18508f834a7a5a55c022a341); architecture_review_attention 482f3c21.../15918 (full 482f3c215597e1d91726506149356f3dbd5190ac173233f1f6ee84acd362dd9f); input_archive 072f90b6.../72613 (full 072f90b6795041f79ab42476faf93ad9e39f7c80ce30e16c1804d4fcbd51e9bd); audit ad5474da.../1530 (full ad5474dafb79276d41a580aa48c394757195b7fe53a60bcd3092498254d15449); evidence/views/ledger/completeness per R2 verified pins, all match current new copy). Identity: R2 execution source_commit f591 old wrong (parent ae0..., tree ff01...), qualified actual d591 per corrigendum (full 3231a0c280287411513bba359f4d3d2b6703d591, not f591; no history global absence/drift claim). Current execution deaa75b0e10189334eb30583b5fcc3878ff3b701 (inherited eariver, NOT Human approval/commit). Words retain limits: boundaries descriptive-not-proved-future-Draft-enforcement, formal compression SELECTED-le-1-not-triggered, special viability LONGFORM_SPECIAL-9-packages-required-not-silently-narrowed, counterfactual scoped-on-reviewed-65-plus-7-direct-reads-plus-bounded-reuse-no-concrete-alternative, no universal-no-captured-body-claim-scoped-with-limits-only, whole NOT_READY/DM021+022OPEN/audit unstarted. Reviewer: fresh-independent-substantive-reviewer-not-author-operator-root (fresh independent substantive, not author/operator/root, not Sol/Human; serving model unknown, no fabrication).",
+      "result": null
+    }
+  ],
+  "summary": "Selection SP-efficient-llm-2026 EVIDENCE_REVIEWED→SELECTION_COMPLETE: 130 selected, 9 packages, bounded R2 review, normal CORE report 09f843b53e04e1c6eb9a0ed7ac7c4a09f932bddd1bf46988c67cc187c4d65edf"
+}

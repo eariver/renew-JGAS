@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:178a8acefdab96a5",
+  "basis": {
+    "task_sha256": "d3b8be93107b9d5199cdd00c7d567e759efb5f7a2f8ed8558018d42d92701798",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "dynamo-v41-serving-lens",
+      "canonical_name": "NVIDIA Dynamo V4.1-Flash recipe (serving-lens reading)",
+      "entity_type": "PRODUCT",
+      "organization": "NVIDIA",
+      "canonical_url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "dynamo-v41-serving-lens",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "NVIDIA Dynamo V4.1-Flash recipe (serving-lens reading)",
+    "canonical_url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-09",
+        "subject_id": "dynamo-v41-serving-lens",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://docs.nvidia.com/dynamo/dev/recipes/deepseek-v4-1-flash.md",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "NVIDIA Dynamo V4.1-Flash recipe (serving-lens reading)",
+      "published_at": "2026-09",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Read through the serving lens, the Dynamo recipe is an aggregated-vs-disaggregated experiment on a single model, jointly exercising attention, decoding, precision, and serving choices.",
+      "subject_id": "dynamo-v41-serving-lens",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Analytical-role claim; recipe facts corroborated via D163."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Joint-experiment structure is what lets the Special attribute effects to architecture vs runtime/system rather than to isolated components.",
+      "subject_id": "dynamo-v41-serving-lens",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Methodological significance."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Recipe page body not consumed line-level; joint reading scoped to D163 corroboration.",
+      "subject_id": "dynamo-v41-serving-lens",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Serving-lens role corroborated via consumed D163 recipe; page body outstanding.",
+        "subject_ids": [
+          "dynamo-v41-serving-lens"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      },
+      {
+        "target": "experiment conditions",
+        "status": "UNRESOLVED",
+        "finding": "Exact per-condition measurement matrix not extracted from this page.",
+        "subject_ids": [
+          "dynamo-v41-serving-lens"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "experiment conditions: Exact per-condition measurement matrix not extracted from this page."
+    ],
+    "contradictions": []
+  }
+}

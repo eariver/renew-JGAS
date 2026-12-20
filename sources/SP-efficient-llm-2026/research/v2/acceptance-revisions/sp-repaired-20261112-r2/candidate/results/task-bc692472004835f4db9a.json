@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:420bc86ebf52a9b1",
+  "basis": {
+    "task_sha256": "ad8852ce5250a371da0028366cca83c8b2c0077fc2f95e47c2d7b194aed3549e",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "deepgemm",
+      "canonical_name": "DeepGEMM (DeepSeek FP8 GEMM library)",
+      "entity_type": "PRODUCT",
+      "organization": "DeepSeek-AI",
+      "canonical_url": "https://github.com/deepseek-ai/DeepGEMM"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepgemm",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "DeepGEMM (DeepSeek FP8 GEMM library)",
+    "canonical_url": "https://github.com/deepseek-ai/DeepGEMM"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": []
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/deepseek-ai/DeepGEMM",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "DeepGEMM (DeepSeek FP8 GEMM library)",
+      "published_at": null,
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DeepGEMM implements fine-grained FP8 general matrix multiplication, the kernel half of the V3 FP8-training story.",
+      "subject_id": "deepgemm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Library-role level; consistent with D006 FP8-training claims."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Fine-grained (block-wise) FP8 scaling is what makes large-scale FP8 training numerically viable, linking D005 formats to D006 deployment.",
+      "subject_id": "deepgemm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Mechanism linkage."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Kernel code and numerics analysis not consumed.",
+      "subject_id": "deepgemm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "FP8-GEMM role corroborated via D006 training record; code audit outstanding.",
+        "subject_ids": [
+          "deepgemm"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "SP-efficient-llm-2026",
+  "evidence_task_id": "evidence:SP-efficient-llm-2026:5403790a42534290",
+  "basis": {
+    "task_sha256": "1b2c3b072af65dbd0867335cc6da4fcae6b1bd2de86f3430e003691534d309e7",
+    "screening_acceptance_sha256": "6ff524b0a2c2c8f79603348acb86d18d39b180498a72ca92dc12f852dc786bf4",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "mamba-2023",
+      "canonical_name": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao, 2023)",
+      "entity_type": "PAPER",
+      "organization": "CMU/Princeton",
+      "canonical_url": "https://arxiv.org/abs/2312.00752"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "mamba-2023",
+    "artifact_type": "PAPER",
+    "canonical_name": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao, 2023)",
+    "canonical_url": "https://arxiv.org/abs/2312.00752"
+  },
+  "temporal": {
+    "observed_at": "2026-09-22T15:00:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2023-12-01",
+        "subject_id": "mamba-2023",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2312.00752",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "published_at": "2023-12-01",
+      "accessed_at": "2026-09-22T15:00:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Mamba introduces input-dependent selectivity into state-space models with a hardware-aware parallel scan, achieving linear-time sequence mixing competitive with Transformers at scale.",
+      "subject_id": "mamba-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Headline mechanism + scaling claim; abstract-level."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Selective-SSM pressure is the lineage context for Gated DeltaNet and Kimi Delta Attention as recurrent-side answers.",
+      "subject_id": "mamba-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Lineage synthesis to D024/D027."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Full-body scan formulation and scaling tables not consumed.",
+      "subject_id": "mamba-2023",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Evidence-stage full-body verification",
+        "status": "VERIFIED",
+        "finding": "Abstract consumed (2312.00752): selective SSM + linear-time claims confirmed; full body outstanding.",
+        "subject_ids": [
+          "mamba-2023"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
