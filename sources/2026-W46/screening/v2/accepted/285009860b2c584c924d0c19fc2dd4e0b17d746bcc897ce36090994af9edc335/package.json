@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "basis": {
+    "profile_path": "sources/2026-W46/production-profile.json",
+    "profile_sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8",
+    "state_path": "sources/2026-W46/production-state.json",
+    "state_sha256": "4178d9cffe2a843f287a196a7d612ac8c90f0a8b18e858602dced8f043686aea",
+    "discovery_path": "sources/2026-W46/discovery/discovery-v2.jsonl",
+    "discovery_sha256": "591ac6e37e193cf62be583a5ee2bc67510dfdb202b0bee18b9c1a7144ad38309"
+  },
+  "prompt": {
+    "path": "config/prompts/source-screening-v2.md",
+    "sha256": "3e45900ead73688eab8734036e6e476c1ec4f1a7ce38da42d5ca52a68ef0a862"
+  },
+  "result_contract": {
+    "path": "schemas/screening-v2-batch-result.schema.json",
+    "sha256": "a05b65b41efbcaf654df5c3c5944254a76d93d8a28cab961f2c06f6d580da5a2"
+  },
+  "input": {
+    "record_count": 37,
+    "batch_policy": {
+      "max_records": 50,
+      "max_json_chars": 120000
+    },
+    "batches": [
+      {
+        "batch_id": "batch-001",
+        "path": "input/batches/batch-001.jsonl",
+        "record_count": 37,
+        "sha256": "614cef33554ade64717d09dd426b31ab124616549665656249722470ff872359"
+      }
+    ]
+  },
+  "expected_outputs": {
+    "file_pattern": "results/batch-###.json",
+    "one_result_per_batch": true,
+    "schema_version": "2.0-rc1"
+  },
+  "rules": [
+    "Exactly one decision is required for every discovery record and no extra discovery_id is allowed.",
+    "Core Screening uses free-form scope_tags; Weekly why_now and fixed A-L topic lanes are not result fields.",
+    "Discovery provenance is not evidence of materiality; uncertain records remain INSPECT/MAYBE until verified."
+  ]
+}

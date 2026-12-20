@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:549ba59f757b913c",
+  "basis": {
+    "task_sha256": "5bf0ce0583c9c899ccf3455e2eeb25c44a03e68e8016f435a1707b481ab069dd",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "praxis-1",
+      "canonical_name": "Runway Praxis-1",
+      "entity_type": "MODEL",
+      "organization": "Runway",
+      "canonical_url": "https://runwayml.com/research/praxis-1-video-pretraining-to-robot-control"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "praxis-1",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Runway Praxis-1",
+    "canonical_url": "https://runwayml.com/research/praxis-1-video-pretraining-to-robot-control"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-11",
+        "subject_id": "praxis-1",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://runwayml.com/research/praxis-1-video-pretraining-to-robot-control",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Runway Praxis-1 open-weight world action model",
+      "published_at": "2026-11-11",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Runway announced on November 11, 2026 that Praxis-1, its world action model introduced in September, is available with open weights under Apache 2.0 on Hugging Face and GitHub, with inference and fine-tuning code including full fine-tuning and LoRA.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Runway launch post and technical report."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Runway describes Praxis-1 as a 27B-parameter mixture-of-experts diffusion transformer (26.9B-parameter backbone with about 2.8B active parameters per token) predicting video and actions together, releasing three checkpoints: DROID fine-tuned, bimanual YAM fine-tuned, and base mid-trained model.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Runway technical report architecture and release sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Runway reports Praxis-1 ranks first on NVIDIA's RoboLab-120 leaderboard at 46.2% success across 1,200 episodes versus 42.9% for FLUX 3 Action, 36.8% for Cosmos3 Nano, and 28.0% for pi0.5, and shows real-robot and new-embodiment adaptation results.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Runway benchmark and robotics results sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Architecture, benchmark, and real-robot performance claims are Runway-reported; the external RoboLab leaderboard and independent reproduction were not captured.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Praxis-1 was first introduced in September 2026, before W46; the in-window event is the open-weight release.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The linked Hugging Face weights and GitHub code were not downloaded or audited.",
+      "subject_id": "praxis-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Runway Praxis-1 open-weight release, architecture/checkpoint scope, and RoboLab-120 claims.",
+        "status": "VERIFIED",
+        "finding": "The captured Runway launch post and technical report dated November 11, 2026 confirm the Apache 2.0 open-weight release, 27B/26.9B MoE architecture with three checkpoints, and the stated RoboLab-120 and real-robot results.",
+        "subject_ids": [
+          "praxis-1"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

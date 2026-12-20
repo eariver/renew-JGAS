@@ -32,17 +32,18 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
 - Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
-- Imported DailyX Raw: `external/x/dailyx/raw/2026-11-08_0700.md` through `2026-11-14_0700.md` (7 exact-byte files); observation periods cover `2026-11-07 07:00 JST` through `2026-11-14 07:00 JST`, with the W46 cutoff at `2026-11-14 08:00 JST` boundary note recorded in session
-- Latest result disposition: raw import only; `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY` (Discovery/Screening not started)
+- DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json` (`COMPLETE_IMPORT`, `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`); X intake manifest: `external/x/x-source-intake-v2.json` (`decision=NOT_REQUIRED`, `runs=[]`, `status=COMPLETE`)
+- Imported DailyX Raw: `external/x/dailyx/raw/2026-11-08_0700.md` through `2026-11-14_0700.md` (7 exact-byte files); actual file-metadata observation windows cover `2026-11-07 07:00 JST` through `2026-11-14 07:00 JST`, with the W46 cutoff at `2026-11-14 08:00 JST` boundary note recorded in session
+- Latest result disposition: Discovery 37 records (`discovery-accepted-v2.json`), Screening 37 decisions (`KEEP=20`, `MAYBE=6`, `INSPECT=1`, `DROP=10`), Evidence 27 records (`VERIFIED=19`, `PARTIAL=8`), State `EVIDENCE_REVIEWED` (`next_action=stage:selection`)
 - Latest Drive task-file path/reference: none (DailyX repository placement mode; no `grok-task.md` run recorded)
 
 ## Deviations
 
-- None recorded at initialization.
+- None material. Captured primary pages sometimes include later updates/metadata dates (e.g., Gemini 4 Hydrogen page updated 2026-11-16; METR PDF metadata 2026-11-23) and are recorded as per-record limitations. DailyX 07:00 JST window ends one hour before W46 cutoff; the 07:00-08:00 JST gap is noted and no Nov 15 corpus was used. Negative-space and W45 recheck items are recorded in Discovery/Screening as DROP where not promoted.
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- None recorded in `2026-W46`; no shared-Core edits/changes were made in this edition stage.
 
 ## Sessions
 
@@ -50,4 +51,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Initial execution disposition is recorded in `sessions/w46-init-20261220.md`.
+See session records and Production State. Current disposition is `EVIDENCE_REVIEWED` (`next_action=stage:selection`), stopped before Selection/Architecture/Human Gate; details are recorded in `sessions/w46-init-20261220.md`.

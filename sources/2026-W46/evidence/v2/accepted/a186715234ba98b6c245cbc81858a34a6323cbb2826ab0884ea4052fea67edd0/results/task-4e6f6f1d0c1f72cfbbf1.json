@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "evidence_task_id": "evidence:2026-W46:d62d3dbcd49a36e2",
+  "basis": {
+    "task_sha256": "05e80759592d7ada1fead622d68d92081d4b2ecfda4b3b070cb9042f307fb905",
+    "screening_acceptance_sha256": "11f538af718376c585553ec8f8b89540a5495fd5efccfea6ad9b7eebfa349c4e",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.12304",
+      "canonical_name": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+      "entity_type": "FRAMEWORK",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.12304"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.12304",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+    "canonical_url": "https://arxiv.org/abs/2611.12304"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T12:59:55Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-09T12:26:02Z",
+        "subject_id": "arxiv-2611.12304",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.12304",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+      "published_at": "2026-11-09T12:26:02Z",
+      "accessed_at": "2026-12-20T12:59:55Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.12304, submitted 2026-11-09, presents Evolving Infra, an agent-adaptive serving framework that decouples compute allocation from KV-cache management, with an online planner matching prefill/decode split to workload composition and an agent-aware distributed KV manager.",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports up to 4.1x lower mean end-to-end latency and 14x lower P95 TTFT than NVIDIA Dynamo across coding, math, and computer-use tasks with GLM-5.2 and Kimi K2.6 on up to 256 GB300 GPUs, and open-sources the implementation.",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper and repository unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, benchmarks, and repository were not inspected.",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Latency figures are author-reported on specific hardware/workloads and not independently reproduced in captured bytes.",
+      "subject_id": "arxiv-2611.12304",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.12304 identity and abstract-level Evolving Infra claims.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms the identifier, November 9 submission timestamp, title, decoupled compute/KV-cache architecture, and the stated 4.1x latency/14x P95 TTFT comparisons.",
+        "subject_ids": [
+          "arxiv-2611.12304"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
