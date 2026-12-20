@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W45/publication/v2/reader-surface-input-v2.json",
+    "sha256": "5236215ceab888984f616dbcd2f129c4899f87d9e7d6cc24a34d081ed857e226"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The complete reader surface is projected from the approved Architecture, established Draft Results, and Profile Synthesis. Cover, deck, frontmatter, lede, scope notes, package prose, and final summary read as natural Japanese publication prose; they explain the issue scope, window, primary-source versus DailyX community-signal boundary, and pre-window context without exposing internal production-pipeline vocabulary or sequence-of-operations jargon. The structured reader-surface lexical scan over the exact materialized surface reports zero findings, including zero blocking and zero warning findings.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-safety:blocks",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:blocks",
+        "reader-surface-input-v2.json:packages:P3-inference-serving-stack:blocks",
+        "reader-surface-input-v2.json:packages:P4-multimodal-platform-media:blocks",
+        "reader-surface-input-v2.json:packages:P5-engineering-research-agents:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains four substantive paragraphs rendered after all five package bodies and before references. Paragraph 2 preserves the exact approved profile synthesis current_interpretation text character-for-character; the other three paragraphs look across the entire issue (frontier cyber and safety verification, open-weight models, inference and serving infrastructure, multimodal generation and Gemini API migration, and engineering/research agents) and provide the required end-of-issue weekly synthesis with explicit limits on vendor-reported, project-reported, and abstract-level claims.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:final_summary.paragraphs:4",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, and author attribution boundaries, including OpenAI-reported GPT-6 Cyber figures and restricted Daybreak Red availability, author-reported Anthropic automated misalignment experiments, Anthropic-reported FlashProve research-prototype performance and limits, abstract-only arXiv verification for RSI safety and AdaOffload, vendor/model-card benchmark claims for Kimi K3.1 Pro, Tencent Hy4, and Mistral Large 4, project PR benchmarks for vLLM/SGLang/FlashInfer, Google/OpenAI reported multimodal claims, and intended-behavior documentation for ML Intern. The W45 pre-window boundary context is explicit: the robots.txt learning opt-out (2026-10-30 pre-window), Mistral ML4 technical report (weights released 2026-10-29 during W44), and Gemini app document/PDF editing (2026-10-29 announcement) are treated as boundary context rather than newly established in-window launches. Items held back from publication are absent from the reader surface.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:frontmatter.scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:4",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-safety:blocks:p1-robots-txt",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-safety:blocks:P1-frontier-cyber-safety-boundaries",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:blocks:p2-mistral-ml4",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:blocks:P2-open-weight-frontier-boundaries",
+        "reader-surface-input-v2.json:packages:P3-inference-serving-stack:blocks:P3-inference-serving-stack-boundaries",
+        "reader-surface-input-v2.json:packages:P4-multimodal-platform-media:blocks:p4-gemini-app-edit",
+        "reader-surface-input-v2.json:packages:P4-multimodal-platform-media:blocks:P4-multimodal-platform-media-boundaries",
+        "reader-surface-input-v2.json:packages:P5-engineering-research-agents:blocks:P5-engineering-research-agents-boundaries"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 21 source records with public title, author, URL, and access-date fields only. Every deck and block citation key maps to a bibliography entry, and no held-back or NEEDS_MORE source is promoted into the reader-facing surface.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-safety:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-inference-serving-stack:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-multimodal-platform-media:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-engineering-research-agents:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-20T11:32:59Z",
+  "recorded_at": "2026-12-20T11:32:59Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact W45 structured reader surface reviewed before TeX materialization: reader-pipeline independence, end-of-issue closing summary completeness with exact approved interpretation text, attribution and pre-window boundary preservation, and bibliography/citation integrity all pass; zero lexical findings and no unresolved findings.",
+  "review_sha256": "2b66dee1d59beb3e5f37dc7fa0c05c5bfc33ead2c6642346203600a63469379a"
+}

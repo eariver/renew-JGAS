@@ -28,6 +28,7 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
+- Phase 2A status: `VALIDATED_DRAFT` established (`next_action=stage:publication-candidate`); validated reader manuscript/quality/review/gate artifacts are under `publication/v2/`, exact source/PDF are under `surveys/weekly/2026-W45/`; no Publication Candidate has been created yet.
 
 ## Grok/X
 
