@@ -60,15 +60,15 @@
 
 ## Human decision
 
-`PENDING` — 2026-W46 Publication Preview r1 について、Human の明示的な決定はまだ記録されていない。本 dossier、Publication Candidate、PDF、source、QA/review/gate の提示は決定依頼であり、承認・却下・変更要求のいずれも推定しない。沈黙を承認とみなさず、Human の明示的な応答なしに `approve-publication-preview` その他の Human Gate 記録を行わない。State は `publication_preview=pending` のままであり、Freeze/Release の記録も行っていない。
+`APPROVED` — Human が 2026-12-20 に `2026-W46` Publication Preview r1 を承認した（review reference: `chat: Human APPROVED 2026-W46 Publication Preview r1 (OKです、承認します。)`、reviewed_by: `Human`、reviewed_at: `2026-12-20T16:18:55Z`）。exact reviewed commit は `a23b38fd3a1b2846dc3ebe6f0ed3f1903ef29b80`、reviewed PDF SHA-256 は `bd00dfcd89b037bca2bf4e992107598384d422f26d4029724807260d1ae51c5e`（15 pages、372,280 bytes）。canonical Human Gate 記録は `sources/2026-W46/gates/reviews/publication-r1.json`、approval snapshot は `sources/2026-W46/gates/publication-preview-approval.json`（approval_id `publication-preview:2026-W46:55e2fc8e02957fe2ab0b`）。
 
 ## Requested changes
 
-現時点では `requested_changes` は未確定（Human 決定待ち）。Human が `APPROVED` を明示した場合は、この exact Candidate/PDF/source bytes を対象に canonical `survey_human_gate_v2.py` / `survey_agent_control_v2.py approve-publication-preview` で記録する。`REQUEST_CHANGES` の場合は、Human が指定する変更範囲・再生成境界に従う。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-現時点では `regeneration_boundary=null`（Human 決定待ち）。Human が `REQUEST_CHANGES` を明示した場合のみ、その指定する境界を canonical に記録し、未指定の範囲を再生成しない。`APPROVED` を推定して Freeze/Release へ進まない。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
