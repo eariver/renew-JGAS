@@ -22,13 +22,13 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
-- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (genuine Human `APPROVED` recorded through `gates/reviews/architecture-r2.json` at reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`; approval snapshot `gates/reviews/approvals/architecture-r2.json`).
+- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (genuine Human `APPROVED` recorded through `gates/reviews/architecture-r2.json` at reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`; approval snapshot `gates/reviews/approvals/architecture-r2.json`), `reviews/publication-r1.md` (Publication Preview r1 dossier; Human decision pending on the exact pushed branch head).
 
 ## Publication Candidate
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
-- Phase 2A status: `VALIDATED_DRAFT` established (`next_action=stage:publication-candidate`); validated reader manuscript/quality/review/gate artifacts are under `publication/v2/`, exact source/PDF are under `surveys/weekly/2026-W44/`; no Publication Candidate has been created yet.
+- Publication Preview navigation: Candidate `publication/v2/publication-candidate-v2.json`, dossier `reviews/publication-r1.md`, and exact reviewed reader manuscript/quality/review/gate artifacts under `publication/v2/`; exact live lifecycle/Gate/Candidate facts remain in Production State and the session record.
 
 ## Grok/X
 
