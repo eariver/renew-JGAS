@@ -236,6 +236,58 @@ class SurveyXIntakeV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not complete"):
             xintake.validate_manifest(self.root, self.cfg, manifest_path)
 
+    def test_weekly_dailyx_provenance_fulfills_required_x_intake(self) -> None:
+        profile = self.write_profile("2026-W35", "WEEKLY", "WEEKLY_MAGAZINE", "surveys/weekly/2026-W35")
+        raw = self.root / "sources/2026-W35/external/x/dailyx/raw/2026-08-16_0700.md"
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        raw.write_text("# DailyX fixture\n", encoding="utf-8")
+        provenance = {
+            "schema_version": "0.1",
+            "issue_id": "2026-W35",
+            "status": "COMPLETE_IMPORT",
+            "authority_class": "DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY",
+            "canonical_window": {
+                "start": "2026-08-14T18:00:00-04:00",
+                "end": "2026-08-21T18:00:00-04:00",
+                "timezone": "America/New_York",
+            },
+            "files": [
+                {
+                    "source_filename": "2026-08-16_0700.md",
+                    "repository_raw_path": "sources/2026-W35/external/x/dailyx/raw/2026-08-16_0700.md",
+                    "sha256": core.sha256_file(raw),
+                    "byte_count": raw.stat().st_size,
+                    "discovery_ids": [],
+                }
+            ],
+        }
+        core.write_json(self.root / "sources/2026-W35/external/x/dailyx/dailyx-source-provenance-v0.1.json", provenance)
+        manifest = {
+            "schema_version": "2.0-rc1",
+            "issue_id": "2026-W35",
+            "production_profile": {"path": "sources/2026-W35/production-profile.json", "sha256": core.sha256_file(profile)},
+            "research_profile": "WEEKLY",
+            "policy": "REQUIRED_BY_PROFILE",
+            "series_context": None,
+            "decision": "NOT_REQUIRED",
+            "rationale": "Weekly X intake is fulfilled by the Human-placed DailyX corpus.",
+            "drive_handoff": {
+                "provider": "GOOGLE_DRIVE",
+                "root_folder_name": "Grok_X_SourseIntake",
+                "category": "Weekly",
+                "edition_folder": "2026-W35",
+            },
+            "runs": [],
+            "status": "COMPLETE",
+        }
+        manifest_path = self.root / "sources/2026-W35/external/x/x-source-intake-v2.json"
+        core.write_json(manifest_path, manifest)
+        payload = xintake.validate_manifest(self.root, self.cfg, manifest_path)
+        self.assertEqual(payload["decision"], "NOT_REQUIRED")
+        raw.write_text("# changed\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "DailyX raw SHA drift"):
+            xintake.validate_manifest(self.root, self.cfg, manifest_path)
+
 
 if __name__ == "__main__":
     unittest.main()
