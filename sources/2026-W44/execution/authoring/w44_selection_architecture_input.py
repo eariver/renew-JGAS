@@ -26,9 +26,9 @@ def boundaries_for(discovery_id: str) -> list[str]:
 packages = [
     {
         "package_id": "P1-frontier-cyber-computer-use",
-        "title": "フロンティアモデルはサイバー防衛とコンピュータ操作へ",
-        "purpose": "Gemini 4 Carbonのサイバー防衛特化とGPT-6.1 Terraの低コストcomputer useを軸に、フロンティアモデルの実務能力と行動規範の更新を整理する。",
-        "primary_discovery_ids": ["w44-gemini-4-carbon", "w44-gpt-61-terra"],
+        "title": "フロンティアモデルはサイバー防衛・コンピュータ操作・long-horizon agentへ",
+        "purpose": "Gemini 4 Carbonのサイバー防衛特化とGPT-6.1 Terraの低コストcomputer useに加え、窓直前公開ながら主な議論が窓内に及んだKimi K3.1 Proのfrontier long-horizon agent modelを文脈として軸に、フロンティアモデルの実務能力と行動規範の更新を整理する。",
+        "primary_discovery_ids": ["w44-gemini-4-carbon", "w44-gpt-61-terra", "w44-kimi-k31-pro"],
         "supporting_discovery_ids": ["w44-openai-model-spec-update"],
         "must_cover_requirements": [
             "weekly:current-relevance frontier cyber and computer-use model updates with primary dates",
@@ -52,10 +52,10 @@ packages = [
     },
     {
         "package_id": "P3-small-multimodal-speech",
-        "title": "小型マルチモーダルと音声の実用化",
-        "purpose": "LFM3の2B級マルチモーダルfamily、Nemotron 3.5 Transcribeの音声モデル、Cloverの拡散言語モデルを通じて、小型・専門特化モデルの実用フロンティアを整理する。",
+        "title": "小型マルチモーダル・音声・local conversational modelの実用化",
+        "purpose": "LFM3の2B級マルチモーダルfamily、Nemotron 3.5 Transcribeの音声モデル、Cloverの拡散言語モデルに加え、October 23 date-only境界ながら窓内議論があるNVIDIA Nemotron 3.5 Bolt E4B 4GBのsmall local conversational modelを通じて、小型・専門特化モデルの実用フロンティアを整理する。",
         "primary_discovery_ids": ["w44-lfm3", "w44-nemotron-35-transcribe"],
-        "supporting_discovery_ids": ["w44-clover-35b-a3b-preview"],
+        "supporting_discovery_ids": ["w44-clover-35b-a3b-preview", "w44-nemotron-35-bolt-e4b-4gb"],
         "must_cover_requirements": [
             "weekly:current-relevance small multimodal, speech, and diffusion-LM releases",
             "weekly:technical-significance preserve open-weight/leaderboard limitations and deployment context",
@@ -94,7 +94,7 @@ packages = [
 assignments_meta = {
     "w44-minimax-m31-flash": ("SELECTED", "PRIMARY", "Open-weight multimodal MoE with 1M context and agent/coding benchmarks is a core open-weight frontier item."),
     "w44-deepinfer-open-source": ("SELECTED", "SUPPORTING", "Open-source DeepSeek serving framework provides the inference-stack context for the open-weight package."),
-    "w44-nemotron-35-bolt-e4b-4gb": ("HOLD", "NONE", "October 23 boundary timing and vendor-only claims leave this small local model as watchlist context rather than a selected W44 story."),
+    "w44-nemotron-35-bolt-e4b-4gb": ("SELECTED", "SUPPORTING", "Human instruction 2026-12-20: October 23 date-only boundary with in-window discussion; include as small local conversational model supporting context while preserving the boundary limitation."),
     "w44-nanbeige-43-33b": ("SELECTED", "SUPPORTING", "Apache-2.0 33B agentic model adds a relevant open-weight competitor in the agentic coding lane."),
     "w44-gpt-61-terra": ("SELECTED", "PRIMARY", "Low-cost visual-reasoning/computer-use model update is a core frontier-model story."),
     "w44-cohere-qwen-sandbox-egress": ("HOLD", "NONE", "Important security signal, but single-source and explicitly root-cause-unresolved with contested reproduction; retain as follow-up rather than a selected W44 conclusion."),
@@ -108,7 +108,7 @@ assignments_meta = {
     "w44-mistral-large-4-oss": ("SELECTED", "PRIMARY", "1T-class open-weight multimodal model release with explicit license and distribution terms is a core open-weight story."),
     "w44-project-suncatcher-response": ("SELECTED", "PRIMARY", "First in-orbit TPU inference response is a distinctive infrastructure milestone for P4."),
     "w44-openai-frontier-misalignment-monitoring": ("SELECTED", "PRIMARY", "Layered frontier-agent monitoring and incident-replay disclosure anchors the monitoring half of P5."),
-    "w44-kimi-k31-pro": ("HOLD", "NONE", "Likely pre-window launch boundary and weights promised only for a later date; retain as chronology/watchlist context."),
+    "w44-kimi-k31-pro": ("SELECTED", "PRIMARY", "Human instruction 2026-12-20: launched immediately before window start with main discussion in-window; include as frontier long-horizon agent model primary context while preserving the pre-window chronology limitation."),
     "w44-arxiv-2610-38095-nemotron-super-lightning": ("SELECTED", "SUPPORTING", "Open hybrid-MoE model paper provides research context for open efficient model releases."),
     "w44-arxiv-2610-40798-web-world-safety": ("SELECTED", "SUPPORTING", "Safety-sufficiency evaluation of web world models complements the Genie 4 discussion."),
 }
@@ -174,22 +174,29 @@ input_doc = {
     },
     "assignments": assignments,
     "architecture": {
-        "editorial_thesis": "2026-W44は、フロンティアモデルがサイバー防衛・コンピュータ操作・世界シミュレーション・宇宙推論へ拡張する一方、オープンウェイト勢が1T級・MoE・小型マルチモーダル・音声で実用フロンティアを押し広げた週である。同時に本番推論の分離事故とフロンティア監視の強化が、性能向上と同じ速度で運用境界を更新する必要を示した。",
+        "editorial_thesis": "2026-W44は、フロンティアモデルがサイバー防衛・コンピュータ操作・long-horizon agent（窓直前公開のKimi K3.1 Proを含む）・世界シミュレーション・宇宙推論へ拡張する一方、オープンウェイト勢が1T級・MoE・小型マルチモーダル・音声・小規模local conversational model（October 23境界のNVIDIA Nemotron 3.5 Bolt E4B 4GBを含む）で実用フロンティアを押し広げた週である。同時に本番推論の分離事故とフロンティア監視の強化が、性能向上と同じ速度で運用境界を更新する必要を示した。",
         "architecture_goals": [
             "フロンティアモデルのサイバー防衛・computer use・世界モデル・宇宙推論の実務的インパクトを、検証済み一次資料に基づいて整理する",
             "オープンウェイトのライセンス・配布・小型化・音声・拡散LMの動きを、ベンチマーク主張と運用制約を分離して提示する",
             "本番推論のKVキャッシュ分離事故とフロンティアエージェント監視を、再現・監査・開示の境界を含むセキュリティ実務として扱う",
             "DailyXの社会的注目と一次資料の確度差を明示し、境界イベントや単一情報源の主張を過大評価しない",
+            "記事全体を俯瞰する今週の総括（Closing Summary）を必ず末尾に置く",
         ],
         "page_plan": {
             "target_pages": 16,
             "max_pages": 24,
-            "notes": "5パッケージ構成。一次資料で確認できた主張と未検証のvendor/author claimを明確に分離し、紙幅は主要モデル・基盤・セキュリティに重点配分する。",
+            "notes": "5パッケージ構成。一次資料で確認できた主張と未検証のvendor/author claimを明確に分離し、紙幅は主要モデル・基盤・セキュリティに重点配分する。記事最後には、この週の記事全体を見通した今週の総括（Closing Summary）を必ず置く。",
         },
         "packages": packages,
         "selected_exceptions": [],
         "profile_extensions": {},
-        "publication_extensions": {},
+        "publication_extensions": {
+            "closing_summary": {
+                "required": True,
+                "position": "END_OF_ISSUE",
+                "requirement": "この週の記事全体を見通してこの週の総括を必ず記事最後に入れる",
+            },
+        },
     },
 }
 

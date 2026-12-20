@@ -3,12 +3,12 @@
   "issue_id": "2026-W44",
   "research_profile": "WEEKLY",
   "basis": {
-    "architecture_sha256": "ec523d0e2f9a6ddff8f85e7a7ce8f13d01e076734954c560e358d7f346efd29c",
+    "architecture_sha256": "b65106f3bf6489a3456a8b691864fc9a341fd281e7ae6b3a585d400ff4c09a69",
     "production_profile_sha256": "a115cc5b59efda87eb17b960014106d02d35e297695e360196c6b68442346865",
     "profile_completeness_sha256": "99d6690fda8a9391cd997580c1aede301558eb0279c7cf80279893f4d460ed5d",
     "materiality_ledger_sha256": "867e8e20ca78c5fa5aad7c7ccb6d269ea2b2325b05dbf4b2c70fc2f15ae36844",
     "candidate_matrix_sha256": "b4841198ce56f89e6c88708687f910248ea454564ccd8aa2155b9ce581e75d13",
-    "candidate_selection_sha256": "72019f2fe9a9d9e1828cd6b47834ca085d08e50a57a500c2ed83083a20181e09"
+    "candidate_selection_sha256": "2bc554aed1ccc860c9ec67d00181ba8453e2a3697f3d8f1cb58a886c6f240242"
   },
   "readiness": {
     "status": "READY_FOR_ARCHITECTURE_REVIEW",
@@ -58,8 +58,8 @@
   "selection": {
     "total": 19,
     "counts": {
-      "HOLD": 3,
-      "SELECTED": 16
+      "HOLD": 1,
+      "SELECTED": 18
     }
   },
   "completeness": {
@@ -237,10 +237,12 @@
       "candidate_id": "candidate:2026-W44:e9e234c53ac05720",
       "title": "Kimi K3.1 Pro",
       "materiality": "CONTEXT",
-      "selection_disposition": "HOLD",
-      "destination_kind": "NOT_SELECTED",
-      "destinations": [],
-      "exception_reason": "Likely pre-window launch boundary and weights promised only for a later date; retain as chronology/watchlist context."
+      "selection_disposition": "SELECTED",
+      "destination_kind": "PRIMARY",
+      "destinations": [
+        "P1-frontier-cyber-computer-use"
+      ],
+      "exception_reason": null
     },
     {
       "candidate_id": "candidate:2026-W44:ecbf0cb46e568189",
@@ -268,10 +270,12 @@
       "candidate_id": "candidate:2026-W44:ff9a6da117ad4010",
       "title": "NVIDIA Nemotron 3.5 Bolt E4B 4GB",
       "materiality": "CONTEXT",
-      "selection_disposition": "HOLD",
-      "destination_kind": "NOT_SELECTED",
-      "destinations": [],
-      "exception_reason": "October 23 boundary timing and vendor-only claims leave this small local model as watchlist context rather than a selected W44 story."
+      "selection_disposition": "SELECTED",
+      "destination_kind": "SUPPORTING",
+      "destinations": [
+        "P3-small-multimodal-speech"
+      ],
+      "exception_reason": null
     }
   ],
   "residual_limitations": [
@@ -281,19 +285,19 @@
   ],
   "architecture": {
     "status": "PROPOSED",
-    "editorial_thesis": "2026-W44は、フロンティアモデルがサイバー防衛・コンピュータ操作・世界シミュレーション・宇宙推論へ拡張する一方、オープンウェイト勢が1T級・MoE・小型マルチモーダル・音声で実用フロンティアを押し広げた週である。同時に本番推論の分離事故とフロンティア監視の強化が、性能向上と同じ速度で運用境界を更新する必要を示した。",
+    "editorial_thesis": "2026-W44は、フロンティアモデルがサイバー防衛・コンピュータ操作・long-horizon agent（窓直前公開のKimi K3.1 Proを含む）・世界シミュレーション・宇宙推論へ拡張する一方、オープンウェイト勢が1T級・MoE・小型マルチモーダル・音声・小規模local conversational model（October 23境界のNVIDIA Nemotron 3.5 Bolt E4B 4GBを含む）で実用フロンティアを押し広げた週である。同時に本番推論の分離事故とフロンティア監視の強化が、性能向上と同じ速度で運用境界を更新する必要を示した。",
     "package_count": 5,
     "packages": [
-      "フロンティアモデルはサイバー防衛とコンピュータ操作へ",
+      "フロンティアモデルはサイバー防衛・コンピュータ操作・long-horizon agentへ",
       "オープンウェイト最前線: 1T級MistralとMoE勢",
-      "小型マルチモーダルと音声の実用化",
+      "小型マルチモーダル・音声・local conversational modelの実用化",
       "世界モデルと宇宙TPU推論",
       "推論基盤のセキュリティと監視"
     ],
     "page_plan": {
       "target_pages": 16,
       "max_pages": 24,
-      "notes": "5パッケージ構成。一次資料で確認できた主張と未検証のvendor/author claimを明確に分離し、紙幅は主要モデル・基盤・セキュリティに重点配分する。"
+      "notes": "5パッケージ構成。一次資料で確認できた主張と未検証のvendor/author claimを明確に分離し、紙幅は主要モデル・基盤・セキュリティに重点配分する。記事最後には、この週の記事全体を見通した今週の総括（Closing Summary）を必ず置く。"
     }
   }
 }

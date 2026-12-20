@@ -22,6 +22,7 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
+- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (revised Architecture Review r2 dossier pending Human decision; no approval recorded).
 
 ## Publication Candidate
 

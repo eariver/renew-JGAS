@@ -1,4 +1,4 @@
-# 2026-W44 — Architecture Review r1 presentation dossier
+# 2026-W44 — Architecture Review r1 dossier (Human REQUEST_CHANGES recorded)
 
 ## Reviewed authority
 
@@ -11,7 +11,7 @@
   - `sources/2026-W44/architecture-v2.json` — SHA-256 `ec523d0e2f9a6ddff8f85e7a7ce8f13d01e076734954c560e358d7f346efd29c`
   - `sources/2026-W44/architecture-review-summary-v2.json` — SHA-256 `44c1c894ae2cf2b78a47187ce4dc217dd8740223781049b46176366441fae91d`
   - `sources/2026-W44/architecture-review-attention-v2.json` — SHA-256 `7c15313507aad24c2e979715aff567fe9eadab1628f3667fc687ca3a2ea76f71`
-- Durable review surface: the exact commit on `weekly/2026-W44-v2-work` containing these State/Gate-input bytes (see the pushed branch head and session log `execution/sessions/w44-init-20261220.md`). No Human decision is recorded in this dossier.
+- Durable review surface: the exact commit on `weekly/2026-W44-v2-work` containing these State/Gate-input bytes (reviewed commit `571ffaa29df050629d4324c52a850f45c847b761`, see session log `execution/sessions/w44-init-20261220.md`). The genuine Human `REQUEST_CHANGES` decision is recorded below and in the canonical gate record; no Human approval is recorded or inferred.
 
 ## Research coverage and Discovery completeness
 
@@ -93,15 +93,20 @@ Package order (drafting order 1-5): P1 frontier cyber/computer use; P2 open-weig
 
 ## Human decision
 
-`PENDING` — no Human `APPROVED` or `REQUEST_CHANGES` decision has been recorded. Silence is not approval.
+`REQUEST_CHANGES` — genuine Human decision recorded at `2026-12-20T08:30:00Z` by `Human`, reference `chat: 2026-12-20 W44 Architecture Review feedback`, reviewed commit `571ffaa29df050629d4324c52a850f45c847b761`. Canonical record: `sources/2026-W44/gates/reviews/architecture-r1.json` (review index: `sources/2026-W44/gates/review-index.json`). The record's `approval` field is `null`; no approval was granted or inferred.
 
 ## Requested changes
 
-None recorded yet.
+Canonical `requested_changes` text:
+
+> Human feedback 2026-12-20: pick up releases immediately before window start whose main discussion is in-window (Kimi K3.1 Pro, NVIDIA Nemotron 3.5 Bolt E4B 4GB); require an end-of-issue overall weekly conclusion (この週の記事全体を見通した総括) in the Architecture.
+
+- Pick up `Kimi K3.1 Pro` (launch immediately before window start; main discussion in-window) and `NVIDIA Nemotron 3.5 Bolt E4B 4GB` (October 23 date-only boundary; in-window discussion) as selected W44 candidates instead of HOLD.
+- Require an overall weekly closing summary at the very end of the article, looking across the whole issue (この週の記事全体を見通してこの週の総括を必ず記事最後に入れる), explicitly in the Architecture.
 
 ## Regeneration boundary
 
-Not applicable until a Human decision is provided. If changes are requested, only the Human-selected allowed boundary may be used.
+`EVIDENCE_REVIEWED` — the Human selected the `EVIDENCE_REVIEWED` regeneration boundary. Canonical `request-architecture-revision` returned Production State to `EVIDENCE_REVIEWED` and removed superseded Selection/Architecture canonical authority; r1 Architecture is superseded and must not be treated as approved. Revised Architecture is presented separately in `sources/2026-W44/execution/reviews/architecture-r2.md`.
 
 ## Shared-Core implication
 
