@@ -3,7 +3,7 @@
   "issue_id": "2026-W46",
   "research_profile": "WEEKLY",
   "publication_profile": "WEEKLY_MAGAZINE",
-  "lifecycle_state": "EVIDENCE_REVIEWED",
+  "lifecycle_state": "ARCHITECTURE_ESTABLISHED",
   "profile": {
     "path": "sources/2026-W46/production-profile.json",
     "sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8"
@@ -31,8 +31,8 @@
     "publication_preview": null
   },
   "target_gate": "ARCHITECTURE_REVIEW",
-  "next_action": "stage:selection",
-  "terminal_reason": null,
+  "next_action": "ARCHITECTURE_REVIEW",
+  "terminal_reason": "HUMAN_GATE_REACHED",
   "exception_gate": {
     "status": "inactive",
     "reason": null
@@ -43,8 +43,8 @@
     "evidence": "passed",
     "materiality": "passed",
     "completeness": "passed",
-    "selection": "pending",
-    "architecture": "pending",
+    "selection": "passed",
+    "architecture": "passed",
     "draft": "pending",
     "validation": "pending",
     "publication_preview": "pending",
@@ -72,8 +72,14 @@
       "path": "sources/2026-W46/orchestration/v2/checkpoints/CANDIDATES_NORMALIZED.json",
       "sha256": "dba50fca18c98056170b2ab517d775b8503bbc009a0ca02c1e56d87c409fa1a8"
     },
-    "selection": null,
-    "architecture": null,
+    "selection": {
+      "path": "sources/2026-W46/orchestration/v2/checkpoints/EVIDENCE_REVIEWED.json",
+      "sha256": "b8cc4f849031a14114929249ce97cf8cbec00518fd96702c99a07ef6a601d0c6"
+    },
+    "architecture": {
+      "path": "sources/2026-W46/orchestration/v2/checkpoints/SELECTION_COMPLETE.json",
+      "sha256": "4117c97158bfb731ff11767a23ed6facd770c01ad44a23dd9f7651c156a81f1f"
+    },
     "draft": null,
     "validation": null,
     "publication_preview": null,
@@ -110,6 +116,18 @@
       "to": "EVIDENCE_REVIEWED",
       "recorded_at": "2026-12-20T13:00:24Z",
       "repository_commit_sha": "2f2793c5def2df07cc03e6cd46187f9ac6868f41"
+    },
+    {
+      "from": "EVIDENCE_REVIEWED",
+      "to": "SELECTION_COMPLETE",
+      "recorded_at": "2026-12-20T13:08:21Z",
+      "repository_commit_sha": "f459bafddd9836b5117d8efca523e3086f7266ac"
+    },
+    {
+      "from": "SELECTION_COMPLETE",
+      "to": "ARCHITECTURE_ESTABLISHED",
+      "recorded_at": "2026-12-20T13:08:51Z",
+      "repository_commit_sha": "f459bafddd9836b5117d8efca523e3086f7266ac"
     }
   ]
 }

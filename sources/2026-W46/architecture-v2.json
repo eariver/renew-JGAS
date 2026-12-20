@@ -1,0 +1,285 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W46",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PROPOSED",
+  "basis": {
+    "production_profile_sha256": "5d993ee6815113904ee5a9e1a0d9e7d82a2cde5aa1e68ec5fd01447150528bf8",
+    "profile_completeness_sha256": "57db354bc4278672784a0c505183c695072a17c224d49d0e351a0d1bd812b79c",
+    "materiality_ledger_sha256": "0d21fce84685f5b3a476ca68533e1b3afb6ba0041c89a755539af406220a838a",
+    "candidate_matrix_sha256": "db7559bc3d616505e5b2fa4974d1e466f9ce954f0a92315d0f53166d36b55f68",
+    "candidate_selection_sha256": "68dbd59876dec6ab395819f21d37e96c5bbf0c320fab4b9fe271752fd9da165d"
+  },
+  "editorial_thesis": "2026-W46は、Claude Fable 5.2/Mythos 5.2、Gemini 4 Carbon/Hydrogen、Meta Muse Emberが同時週にフロンティアモデルの能力・価格・エージェント実行を更新し、DeepSeek application APIsとGemini Decisions APIがエージェント開発者向けAPI面を拡張した週である。オープンウェイトではInkling 2 SmallのApache 2.0重み公開（初回発表は窓前2026-11-05）とRunway Praxis-1のロボティクス向けオープンウェイト公開が進み、FlashInfer v0.7.4のカーネル更新とOstinato・Evolving Infra・NVFP4-MLAの研究が推論・サービング基盤を支えた。安全性・検証ではOpenAI Control Room、窓直前のDeepMind 1024-bit RSA論文とMETR Anthropic AI R&D加速評価が、AIエージェントの能力拡張と監査・停止・評価の不確実性を同時に前景化した。専門領域・マルチモーダルではAlphaGenome 2とSeedream 5.5がゲノム予測と画像編集を更新し、窓直前のBioBasicsBenchが科学エージェント評価の文脈を補った。窓直前項目（DeepMind RSA、METR、BioBasicsBench、Inkling 2 Smallの初回発表）は年代境界を明示し、HOLD/INSPECT項目（Mistral Studio、ReA-Bench、Fish Audio Live 3）や未検証のベンダー/著者/プロジェクト主張を本論の結論へ昇格させない。記事末尾には、全6パッケージを横断して今週の技術変化と実務への含意をまとめる「今週の総括」を必ず置く。",
+  "architecture_goals": [
+    "フロンティアモデル更新（Claude Fable/Mythos 5.2、Gemini 4 Carbon/Hydrogen、Meta Muse Ember）の能力・価格・提供範囲・安全性主張を、ベンダー報告と一次事実の区別を保って整理する",
+    "エージェントAPI・ワークスペース（DeepSeek application APIs、Gemini Decisions API、Claude Sheets/Whiteboards/Data、Claude Meetings）の実務変化とベータ/コンプライアンス・未検証限界を提示する",
+    "オープンウェイトとロボティクス（Inkling 2 Small、Runway Praxis-1）およびTransformers v5.23.0のW45再確認を、初回発表と重み公開の年代境界を保って扱う",
+    "推論・サービング基盤（FlashInfer v0.7.4とarXiv研究3件）のカーネル/サービング変化を、プロジェクト/著者報告と独立再現の不在を分離して整理する",
+    "安全性・検証・監査（OpenAI Control Room、DeepMind RSA、METR評価、Anthropic安全性評価論、プロンプトインジェクション群、RL misalignment境界）を、窓直前の年代境界とredaction・理論推定・未独立検証の限界付きで扱う",
+    "専門領域モデルとマルチモーダル生成（AlphaGenome 2、Seedream 5.5、窓直前BioBasicsBench）の能力主張と研究専用・未独立検証・年代境界を明示する",
+    "HOLD/INSPECT項目（Mistral Studio、ReA-Bench、Fish Audio Live 3）と未検証の主張を本論の主要結論へ昇格させず、限界と留保を保持する",
+    "記事全体を俯瞰する今週の総括（Closing Summary、見出し「今週の総括」、本文末尾・参考文献前）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "page_plan": {
+    "target_pages": 18,
+    "max_pages": 24,
+    "notes": "6パッケージ構成。一次資料で確認できた事実と未検証のベンダー/プロジェクト/著者/social claimを明確に分離し、紙幅はフロンティアモデル、エージェントAPI／ワークスペース、オープンウェイト／ロボティクス、推論・サービング基盤、安全性・検証、専門領域／マルチモーダルへ配分する。窓直前pre-window項目（DeepMind RSA、METR、BioBasicsBench、Inkling 2 Smallの初回発表）とHOLD/INSPECT項目（Mistral Studio、ReA-Bench、Fish Audio Live 3）は本文の主要結論にせず、年代境界と限界を明記する。記事最後には、この週の記事全体を見通した今週の総括（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置く。"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-model-updates",
+      "title": "フロンティアモデル更新: Claude・Gemini・Muse",
+      "purpose": "Anthropic Claude Fable 5.2/Mythos 5.2の共有モデルと安全プログラム、Google Gemini 4 Carbonのサイバー/エージェント特化とGA、Gemini 4 Hydrogenの高速・1M文脈低価格、Meta Muse Emberの高頻度エージェント向け効率を主軸に、W46同時週のフロンティアモデル更新を一次資料の日付・提供範囲・価格・ベンダー報告の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:230d15f19883e71b",
+        "candidate:2026-W46:d5cc2f57ae08bf8e",
+        "candidate:2026-W46:1f6a379cf8db1b41",
+        "candidate:2026-W46:156f3698949fe0f8"
+      ],
+      "supporting_candidate_ids": [],
+      "must_cover_requirements": [
+        "weekly:current-relevance Claude Fable/Mythos 5.2（2026-11-09）、Gemini 4 Carbon（2026-11-10）、Gemini 4 Hydrogen（2026-11-12）、Meta Muse Ember（2026-11-09）の同時週リリースを、一次資料の日付・提供範囲・価格で整理する",
+        "weekly:technical-significance Fable/Mythosの共有モデルと安全プログラム、Carbonのサイバー/エージェント性能、Hydrogenの速度・1M文脈・低価格、Muse Emberの高頻度エージェント向け効率をベンダー報告として区別し、独立再現の不在を明記する"
+      ],
+      "boundaries": [
+        "フロンティアモデルのベンチマーク・速度・価格・安全性/アクセス主張はいずれもベンダー報告で、キャプチャ済み一次バイトに独立再現はない。",
+        "Gemini 4 Hydrogenページは2026-11-16最終更新（窓後）を含み、2026-11-12発表・GAはGemini API changelogで補強するが、窓後の更新内容をW46時点の確定事実として扱わない。",
+        "Gemini 4 Carbonページには2026-11-30価格変更の後日記載が含まれ、W46時点の導入価格と将来条件を分離する。",
+        "Claude Fable/MythosのSystem Card、Gemini 4 Carbon/Hydrogenのモデルカード・安全文書、Metaの評価レポート・詳細安全評価はキャプチャ済みバイトに含まれない。",
+        "Claude Fable/MythosのFermat定理形式化30時間やblack-hole等のケーススタディは方法論詳細が限定的なベンダー事例として扱う。",
+        "Benchmark scores, speed, safety, and research-application claims are Anthropic-reported and not independently reproduced in captured bytes.",
+        "The linked Claude Fable 5.2 and Mythos 5.2 System Card was not captured or audited.",
+        "The Fermat formalization and black-hole results are Anthropic case studies with limited methodology in the announcement.",
+        "Benchmark rankings, cost comparisons, and safety claims are Google-reported and not independently reproduced in captured bytes.",
+        "The captured blog page includes later November 30 pricing-change text; rollout terms may have changed after the W46 cutoff.",
+        "The linked model card and safety documentation were not captured.",
+        "Benchmark, speed, and quality claims are Google-reported and not independently reproduced in captured bytes.",
+        "The captured blog page shows 'Last updated November 16, 2026', after the W46 cutoff; the November 12 publication date and GA are corroborated by the Gemini API changelog.",
+        "The model card and safety documentation were not captured.",
+        "Evaluation results, cost-per-task estimates, and comparison claims are Meta-reported or drawn from Artificial Analysis at proposed pricing; they are not independently reproduced.",
+        "The linked evaluation report and detailed safety evaluation were not captured.",
+        "No open-weight release is stated in the captured page."
+      ],
+      "drafting_order": 1,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "フロンティアモデル更新"
+      }
+    },
+    {
+      "package_id": "P2-agent-apis-workspaces",
+      "title": "エージェントAPIとワークスペース機能",
+      "purpose": "DeepSeek application APIsによるアプリ検索/ファイル/安全スタックのAPI開放と、Gemini Decision 1/Decisions APIの閉集合意思決定モデルを主軸に、Claude Sheets/Whiteboards/Data/対話型コネクタとClaude Meetings betaを補助文脈として、エージェント開発者向けAPIとワークスペース機能の変化を整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:2d8b514c8da1bea4",
+        "candidate:2026-W46:d244d40d01362e9f"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W46:e487d2d26bcd2453",
+        "candidate:2026-W46:ca67a53eb77594f7"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance DeepSeek application APIs（2026-11-13）とGemini Decision 1/Decisions API（2026-11-11）を、エージェント開発者向けAPI/推論機能の主要変化として整理する",
+        "weekly:technical-significance Claude Sheets/Whiteboards/Data/対話型コネクタ（2026-11-10）とClaude Meetings beta（2026-11-12）をワークスペース文脈として扱い、提供範囲・ベータ・コンプライアンス除外・未独立検証の境界を保持する"
+      ],
+      "boundaries": [
+        "DeepSeek application APIsの機能・レイテンシ・安全チェック有効性・価格/詳細制限はベンダー文書で未独立検証。日付2026-11-13はベンダーの日付ラベルでUTC時刻なし。",
+        "Gemini Decision 1/Decisions APIのレイテンシ・較正・コスト・ベンチマークはGoogle報告で未独立再現。開発者ドキュメントは別途未取得で、一部ページ内容はAI生成の注記あり。",
+        "Claude Sheets/Whiteboards/Data/対話型コネクタとClaude Meetings betaは提供プラン・地域・ベータ・コンプライアンス除外が変動し、独立した品質・セキュリティ評価なし。",
+        "Claude MeetingsはGoogle Meetのみ初期対応で、他のプラットフォームは将来対応。ZDR/HIPAA-ready/CMEK構成はベータ中除外。",
+        "The changelog is vendor documentation; feature behavior, latency, and safety-check effectiveness were not independently tested.",
+        "Pricing and detailed API limits were not captured in the extracted changelog section.",
+        "The entry date 2026-11-13 is the provider's date label; an exact UTC timestamp is not given.",
+        "Latency, calibration, cost, and benchmark claims are Google-reported and not independently reproduced in captured bytes.",
+        "Developer API documentation itself was not separately captured; the post and changelog summarize endpoints and pricing.",
+        "The publisher notes some page content is AI-generated; detailed limits require developer-doc verification.",
+        "Feature availability, beta scope, and rollout details vary by plan and region and were not independently tested.",
+        "The article is a product announcement; no independent evaluation of artifact quality or connector security is in captured bytes.",
+        "Beta availability and features are Anthropic-reported and not independently tested.",
+        "Only Google Meet is supported at launch, and compliance-configuration exclusions are summarized without full data-handling detail.",
+        "No independent security audit or third-party privacy assessment is in captured bytes."
+      ],
+      "drafting_order": 2,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "エージェントAPIとワークスペース"
+      }
+    },
+    {
+      "package_id": "P3-open-weight-robotics",
+      "title": "オープンウェイトとロボティクス",
+      "purpose": "Thinking Machines Inkling 2 SmallのApache 2.0重み公開（窓前2026-11-05初回発表、窓内2026-11-12公開）とRunway Praxis-1のオープンウェイト公開（2026-11-11）を主軸に、Transformers v5.23.0のInkling2統合・Jinja sandbox hardening継続を補助線として、オープンウェイトとロボティクス基盤の変化を年代境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:e8105ce851bcec35",
+        "candidate:2026-W46:539cbc1c8c8cbd14"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W46:426607c66aff504b"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Inkling 2 SmallのApache 2.0重み公開（2026-11-12、初回発表は2026-11-05）とRunway Praxis-1のオープンウェイト公開（2026-11-11）を、W46のオープンウェイト／ロボティクス事象として整理する",
+        "weekly:carry-over W45 HOLDのTransformers v5.22.2をv5.23.0（2026-11-13）で再確認し、Inkling2統合・Jinja sandbox hardening継続とCVE/severity詳細の不在を保持する"
+      ],
+      "boundaries": [
+        "Inkling 2 Smallの初回発表は2026-11-05（W45）で、W46の事象は2026-11-12のApache 2.0重み公開に限定する。UTC時刻はページに明示なし。",
+        "Inkling 2 Smallのベンチマーク・学習/安全主張はThinking Machines報告で、Hugging Faceモデルカードと重みは未ダウンロード・未監査。",
+        "Runway Praxis-1は2026年9月に初回紹介済みで、W46の事象は2026-11-11のオープンウェイト公開。RoboLab-120・実機性能はRunway報告で外部リーダーボード未取得・独立再現なし。",
+        "Praxis-1のHugging Face重み・GitHubコードは未ダウンロード・未監査。",
+        "Transformers v5.23.0はプロジェクト報告で、Jinja sandbox hardeningはCVE・severity・影響版・悪用手順の詳細なし。W45 v5.22.2は窓前公開で本論の新規事象としない。",
+        "The initial model announcement is dated November 5, 2026 (W45 window); W46 treats the November 12 open-weight release as the in-window event.",
+        "Benchmark figures and training/safety claims are Thinking Machines-reported; the Hugging Face model card and weights were not independently downloaded or audited.",
+        "The page does not provide a precise UTC timestamp for the November 12 weight release.",
+        "Architecture, benchmark, and real-robot performance claims are Runway-reported; the external RoboLab leaderboard and independent reproduction were not captured.",
+        "Praxis-1 was first introduced in September 2026, before W46; the in-window event is the open-weight release.",
+        "The linked Hugging Face weights and GitHub code were not downloaded or audited.",
+        "Release notes are project-reported; the Jinja sandbox hardening entry lacks CVE, severity, affected-version, or exploit details.",
+        "Performance/feature implications across frameworks were not independently tested.",
+        "W45 v5.22.2 was published 2026-11-06T15:43:27Z, before the W46 window; W46's new signal is v5.23.0 in-window."
+      ],
+      "drafting_order": 3,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "オープンウェイトとロボティクス"
+      }
+    },
+    {
+      "package_id": "P4-inference-serving-stack",
+      "title": "推論・サービング基盤と研究",
+      "purpose": "FlashInfer v0.7.4のFP4/MXFP4・batch-invariant実行等のカーネル更新を主軸に、Ostinato（ローカルエージェント向けCPU-GPU MoE）、Evolving Infra（エージェント適応サービング）、NVFP4-MLA（FP4 KVキャッシュ/MLA）のarXiv要旨レベル研究を補助線として、推論・サービング基盤の変化と未検証境界を整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:0ce59bbf7e941377"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W46:f1f8ab58ba990fdb",
+        "candidate:2026-W46:4e6f6f1d0c1f72cf",
+        "candidate:2026-W46:81e4f98e7c28a7d0"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance FlashInfer v0.7.4（2026-11-11）のFP4/MXFP4・batch-invariant実行等のカーネル更新と、Ostinato・Evolving Infra・NVFP4-MLAのarXiv研究文脈を推論／サービング基盤の変化として整理する",
+        "weekly:technical-significance プロジェクト報告の性能・機能主張とarXiv要旨のみの著者報告を独立再現と分離し、ハードウェア依存・完全論文未確認の限界を明記する"
+      ],
+      "boundaries": [
+        "FlashInfer v0.7.4の機能・性能・PRベンチマークはプロジェクト報告で未独立再現。Rubin/Blackwell/Hopper/RTX PRO 6000でのハードウェア挙動は未検証。",
+        "v0.7.5rc1はプレリリースとして安定版扱いせず、v0.7.4を安定リリースとして扱う。",
+        "Ostinato・Evolving Infra・NVFP4-MLAはarXiv要旨のみのPARTIAL確認で、完全論文・コード・ベースライン・評価詳細は未検査。速度・精度・倍率は著者報告で未独立再現。",
+        "Feature and performance claims are project-reported release notes and PR benchmarks; no independent reproduction is in captured bytes.",
+        "Hardware-specific behavior on Rubin/Blackwell/Hopper/RTX PRO 6000 was not tested.",
+        "Prerelease v0.7.5rc1 is not treated as a stable release.",
+        "Abstract-level verification only; full paper, code, and baselines were not inspected.",
+        "Speedup figures are author-reported and hardware-dependent; no independent reproduction is in captured bytes.",
+        "The Atom entry was updated 2026-11-25 after the W46 window.",
+        "Abstract-level verification only; full paper, benchmarks, and repository were not inspected.",
+        "Latency figures are author-reported on specific hardware/workloads and not independently reproduced in captured bytes.",
+        "Abstract-level verification only; full paper, kernels, and evaluation details were not captured.",
+        "All accuracy and speedup figures are author-reported and not independently reproduced in captured bytes."
+      ],
+      "drafting_order": 4,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "推論・サービング基盤"
+      }
+    },
+    {
+      "package_id": "P5-safety-verification",
+      "title": "安全性・検証・監査",
+      "purpose": "OpenAI Control Roomのエージェント研究ワークロード停止・監視システム、窓直前のDeepMind 1024-bit RSA暗号解析論文（AIエージェント支援と理論推定の区別）、METRのAnthropic AI R&D加速評価（高アクセス・不確実性/redaction限界）を主軸に、Anthropic安全性評価論、プロンプトインジェクション群、RL misalignment境界を補助文脈として、安全性・検証・監査の論点を年代境界と報告主体の区別を保って整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:77b55fe186fd4b56",
+        "candidate:2026-W46:523e16ab3c6f7a65",
+        "candidate:2026-W46:aa36ddb34e9eaef4"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W46:b32694d903bdfb79",
+        "candidate:2026-W46:00f2bb612c24ad4b",
+        "candidate:2026-W46:745e8468115076c4"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance OpenAI Control Room（2026-11-09）と、窓直前のDeepMind 1024-bit RSA論文（PDF 2026-11-05、窓内議論2026-11-08）・METR Anthropic AI R&D加速評価（2026-11-05公開、窓内議論2026-11-09）を安全性・検証の主要論点として年代境界付きで整理する",
+        "weekly:technical-significance Control Roomの停止遅延・展開範囲、RSAの測定3.5倍と理論推定30倍/1,600倍の区別、METRの1.9倍推定・CI・redaction・高不確実性を報告主体と分離し、Anthropic安全性評価論・プロンプトインジェクション群・RL misalignment境界を補助文脈として扱う"
+      ],
+      "boundaries": [
+        "OpenAI Control Roomの実装詳細・35秒停止上限・安全性ケース/job_id統合・研究インフラ展開はOpenAI報告で、独立監査や障害モード試験なし。対象はOpenAI研究インフラで外部サービングスタックではない。",
+        "DeepMind 1024-bit RSA論文は2026-11-05 PDF・2026-11-06発表で窓開始前（pre-window境界）。PDFメタデータとDailyXの窓内議論（2026-11-08）に基づき、公式X発表自体は未取得。",
+        "RSAの3.5倍は1ベンチマークの実測再実行、30倍/1,600倍は暗号規模未実行の理論推定であり、2048-bit以上の実運用暗号を脅かさないと著者自身が明記。査読前working paperで独立暗号解析レビューなし。",
+        "METR評価は2026-11-05公開で窓開始前（pre-window境界）、窓内DailyX議論（2026-11-09）による文脈採用。Anthropicが主要根拠の大半をredactし、推定の不確実性は高く（1.3x-3xも驚かない）、PDFメタデータ作成日は2026-11-23（窓後）。",
+        "METRの評価範囲はAnthropicの明確なベンチマーク課題と内部データで、全R&Dや他ラボを対象としない。",
+        "Anthropic安全性評価論は方法論エッセイで独立採用・有効性の実証なし。プロンプトインジェクション群・RL misalignment境界はarXiv要旨のみで未独立再現。",
+        "Implementation details and the 35-second bound are OpenAI-reported; no independent audit or failure-mode testing is in captured bytes.",
+        "The system covers OpenAI research infrastructure, not the external model-serving stack, per the page.",
+        "The linked misalignment-monitoring systems and safety-case documents were not captured.",
+        "The working papers are author-reported and not peer-reviewed in captured bytes; independent cryptanalytic review was not captured.",
+        "The large 1,600x/30x claims are asymptotic or leading-order estimates and were not executed at 1024-bit scale; the measured 3.5x saving is implementation/execution on one benchmark instance.",
+        "The official X announcement itself was not captured; chronology relies on PDF metadata and DailyX.",
+        "Published November 5, 2026, before the W46 window; W46 inclusion is boundary relevance because DailyX observed in-window discussion on November 9 JST.",
+        "Anthropic redacted most key evidence; the public cannot independently audit the attribution to AI, and METR notes high uncertainty (e.g., 1.3x-3x would not surprise it).",
+        "The assessment covers well-specified benchmark tasks and internal Anthropic data, not all R&D or other labs.",
+        "The captured PDF metadata shows a later creation date (2026-11-23) while the page and report state publication date November 5, 2026.",
+        "The post is a methodology essay/recommendation set rather than an empirical study; no independent adoption or effectiveness evidence is in captured bytes.",
+        "Specific recommendations and examples were read from the captured page; linked system cards and references were not separately captured.",
+        "Abstract-level verification only; full paper, dataset, attacker design, and model list were not captured.",
+        "Results are author-reported and not independently reproduced in captured bytes.",
+        "Abstract-level verification only; full paper, environments, baselines, and evaluation code were not captured."
+      ],
+      "drafting_order": 5,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "安全性・検証・監査"
+      }
+    },
+    {
+      "package_id": "P6-specialized-multimodal",
+      "title": "専門領域モデルとマルチモーダル生成",
+      "purpose": "Google DeepMind AlphaGenome 2のゲノム配列→機能モデルとByteDance Seedream 5.5の100ラウンド編集安定性・RGBA・テキスト描画を主軸に、窓直前のOpenAI/Ligo BioBasicsBench（2026-11-06T00:00Z、窓内議論）を境界文脈として、専門領域モデルとマルチモーダル生成の能力・検証境界を整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W46:ec53a6f19ae02e79",
+        "candidate:2026-W46:d846ce8e3b943523"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W46:c457fa00696f0c14"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance AlphaGenome 2（2026-11-11）とSeedream 5.5（2026-11-09）を、専門領域モデルとマルチモーダル画像生成の主要更新として整理する",
+        "weekly:technical-significance ゲノム予測・画像編集のベンダー報告を独立再現と分離し、研究専用・臨床未検証、画像編集の未独立検証、窓直前BioBasicsBench（2026-11-06T00:00Z、窓内議論2026-11-08）の年代境界とOpenAI/Ligo報告の限界を保持する"
+      ],
+      "boundaries": [
+        "AlphaGenome 2の性能・一般化主張はDeepMindのプレプリント/発表に基づくベンダー報告で、完全プレプリント・査読状況・モデルカードは未確認。研究専用で臨床・診断未承認・未検証。",
+        "Seedream 5.5の品質・100ラウンド編集安定性・RGBA・テキスト描画・比較主張はByteDance報告とデモで未独立再現。グローバルAPI価格・地域提供・モデルカードは未取得。",
+        "BioBasicsBenchはOpenAI RSS 2026-11-06T00:00Z公開で窓開始約23時間前（pre-window境界）。窓内DailyX議論（2026-11-08）による文脈採用。タスク設計・採点・ベースラインはOpenAI/Ligo報告で独立再現なし、xhigh設定の要約のみ。",
+        "Model performance and generalization claims are DeepMind-reported from a preprint; the full preprint was not captured and peer-review status is unknown.",
+        "The model is intended for research only and is not clinically validated; confident predictions cover only a subset of variants.",
+        "The captured blog page is the announcement, not the linked paper or model card.",
+        "Quality, stability, and comparative claims are ByteDance-reported with demos and not independently reproduced in captured bytes.",
+        "The captured announcement does not clearly document global API pricing, regional availability, or a model card.",
+        "Published about 23 hours before the W46 window start; W46 inclusion is boundary relevance from in-window discussion.",
+        "Task design, grading, and baselines are OpenAI/Ligo-reported; no independent benchmark reproduction is in captured bytes.",
+        "Only xhigh-setting results were summarized; other settings and raw evaluation artifacts were not captured."
+      ],
+      "drafting_order": 6,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "専門領域・マルチモーダル"
+      }
+    }
+  ],
+  "selected_exceptions": [],
+  "profile_extensions": {
+    "weekly_closing_summary": {
+      "required": true,
+      "source": "profile_synthesis.current_interpretation"
+    }
+  },
+  "publication_extensions": {
+    "closing_summary": {
+      "required": true,
+      "heading": "今週の総括",
+      "placement": "after_body_before_references"
+    }
+  },
+  "human_review": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_reference": null
+  }
+}

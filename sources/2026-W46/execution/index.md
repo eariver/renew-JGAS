@@ -22,6 +22,7 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
+- Review dossier: `reviews/architecture-r1.md` (presented for genuine Human `ARCHITECTURE_REVIEW`; Human decision PENDING, no approval recorded or inferred).
 
 ## Publication Candidate
 
@@ -34,7 +35,7 @@ This file records run context and navigation. Read current machine facts from `s
 - Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
 - DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json` (`COMPLETE_IMPORT`, `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`); X intake manifest: `external/x/x-source-intake-v2.json` (`decision=NOT_REQUIRED`, `runs=[]`, `status=COMPLETE`)
 - Imported DailyX Raw: `external/x/dailyx/raw/2026-11-08_0700.md` through `2026-11-14_0700.md` (7 exact-byte files); actual file-metadata observation windows cover `2026-11-07 07:00 JST` through `2026-11-14 07:00 JST`, with the W46 cutoff at `2026-11-14 08:00 JST` boundary note recorded in session
-- Latest result disposition: Discovery 37 records (`discovery-accepted-v2.json`), Screening 37 decisions (`KEEP=20`, `MAYBE=6`, `INSPECT=1`, `DROP=10`), Evidence 27 records (`VERIFIED=19`, `PARTIAL=8`), State `EVIDENCE_REVIEWED` (`next_action=stage:selection`)
+- Latest result disposition: Discovery 37 records (`discovery-accepted-v2.json`), Screening 37 decisions (`KEEP=20`, `MAYBE=6`, `INSPECT=1`, `DROP=10`), Evidence 27 records (`VERIFIED=19`, `PARTIAL=8`), Selection 27 Matrix candidates (`SELECTED=24` [14 `PRIMARY`, 10 `SUPPORTING`], `HOLD=2`, `INSPECT=1`), Architecture `PROPOSED` (6 packages), State `ARCHITECTURE_ESTABLISHED` (`next_action=ARCHITECTURE_REVIEW`, `terminal_reason=HUMAN_GATE_REACHED`; `architecture_review=pending`, `publication_preview=pending`)
 - Latest Drive task-file path/reference: none (DailyX repository placement mode; no `grok-task.md` run recorded)
 
 ## Deviations
@@ -51,4 +52,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Current disposition is `EVIDENCE_REVIEWED` (`next_action=stage:selection`), stopped before Selection/Architecture/Human Gate; details are recorded in `sessions/w46-init-20261220.md`.
+See session records and Production State. Current disposition is `ARCHITECTURE_ESTABLISHED` (`next_action=ARCHITECTURE_REVIEW`, `terminal_reason=HUMAN_GATE_REACHED`), stopped at Human `ARCHITECTURE_REVIEW` pending with no approval recorded; details and exact Gate-input hashes are recorded in `sessions/w46-init-20261220.md` and `reviews/architecture-r1.md`.
