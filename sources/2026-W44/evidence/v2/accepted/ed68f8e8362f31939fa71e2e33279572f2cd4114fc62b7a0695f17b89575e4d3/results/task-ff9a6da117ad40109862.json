@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:3a4521599cdf9ebe",
+  "basis": {
+    "task_sha256": "4182250f82519e8db04c00dd8c77741707c4bda83464660b2c70de3414b3c0d4",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "nemotron-3.5-bolt-e4b-4gb",
+      "canonical_name": "NVIDIA Nemotron 3.5 Bolt E4B 4GB",
+      "entity_type": "MODEL",
+      "organization": "NVIDIA",
+      "canonical_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nemotron-3.5-bolt-e4b-4gb",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "NVIDIA Nemotron 3.5 Bolt E4B 4GB",
+    "canonical_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-23",
+        "subject_id": "nemotron-3.5-bolt-e4b-4gb",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "NVIDIA Nemotron 3.5 Bolt E4B 4GB open small model",
+      "published_at": "2026-10-23",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA's page is dated October 23, 2026 and describes Nemotron 3.5 Bolt E4B 4GB as an open small language model built on Gemma 4 E4B with Nemotron post-training for conversational agents and multi-turn agentic use.",
+      "subject_id": "nemotron-3.5-bolt-e4b-4gb",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "NVIDIA Nemotron technical report page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "NVIDIA states Bolt E4B is designed for as little as about 4GB in target workloads, reports about 40% higher average quality against its prior model on key conversational-agent benchmarks, and claims up to about 80% fewer tokens than peers.",
+      "subject_id": "nemotron-3.5-bolt-e4b-4gb",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Vendor summary; not independently reproduced."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The page gives only an October 23, 2026 date, so whether publication occurred before or after the W44 half-open window start is unresolved.",
+      "subject_id": "nemotron-3.5-bolt-e4b-4gb",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Quality and token-efficiency claims are NVIDIA-reported and not independently reproduced in captured bytes.",
+      "subject_id": "nemotron-3.5-bolt-e4b-4gb",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Nemotron 3.5 Bolt E4B 4GB publication timing relative to the W44 window and its primary claims.",
+        "status": "UNRESOLVED",
+        "finding": "The primary page confirms identity and claims, but its date-only October 23 timestamp leaves cutoff-edge inclusion unresolved.",
+        "subject_ids": [
+          "nemotron-3.5-bolt-e4b-4gb"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "Verify Nemotron 3.5 Bolt E4B 4GB publication timing relative to the W44 window and its primary claims.: The primary page confirms identity and claims, but its date-only October 23 timestamp leaves cutoff-edge inclusion unresolved."
+    ],
+    "contradictions": []
+  }
+}

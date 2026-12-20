@@ -1,0 +1,1430 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-world-models-space-compute",
+  "basis": {
+    "production_profile_sha256": "a115cc5b59efda87eb17b960014106d02d35e297695e360196c6b68442346865",
+    "architecture_sha256": "b65106f3bf6489a3456a8b691864fc9a341fd281e7ae6b3a585d400ff4c09a69",
+    "architecture_review_summary_sha256": "d03ec10f6b103b04be5598847fce1163733678be09620b34c6d7ceab4ddfd51e",
+    "architecture_approval_sha256": "057857ddd9090db801576f37073acd2ef77030896ced5fd44268b05a529f7cb7",
+    "candidate_matrix_sha256": "b4841198ce56f89e6c88708687f910248ea454564ccd8aa2155b9ce581e75d13",
+    "candidate_selection_sha256": "2bc554aed1ccc860c9ec67d00181ba8453e2a3697f3d8f1cb58a886c6f240242",
+    "evidence_acceptance_sha256": "e26e99de7f176c473e7eff4ded17acb48d79c6f8a98585178551be681d9551c4"
+  },
+  "package": {
+    "title": "世界モデルと宇宙TPU推論",
+    "purpose": "Genie 4のインタラクティブ世界モデルとProject Suncatcherの軌道上TPU推論を主軸に、世界モデルの安全性評価研究を補助線として次世代基盤の実験を整理する。",
+    "drafting_order": 4,
+    "primary_candidate_ids": [
+      "candidate:2026-W44:96f256044aa88e80",
+      "candidate:2026-W44:cd12f6290f0733a7"
+    ],
+    "supporting_candidate_ids": [
+      "candidate:2026-W44:b9e8a9c8246d1feb",
+      "candidate:2026-W44:47221dcb3cd25f76"
+    ],
+    "must_cover_requirements": [
+      "weekly:current-relevance world-model and in-orbit compute milestones",
+      "weekly:technical-significance retain prototype/research boundaries and abstract-level paper limits"
+    ],
+    "boundaries": [
+      "Capabilities are Google DeepMind-reported; captured bytes contain no independent measurement of latency, physics fidelity, or availability.",
+      "The blog presents research/demo interactions and does not establish broad production model availability or pricing in the window.",
+      "The milestone is Google-reported; no independent measurement of in-orbit compute throughput, radiation reliability, or communication link performance is in captured bytes.",
+      "This is an early prototype demonstration, not commercial space inference service availability.",
+      "Evaluation is abstract-level only; full-paper methods, benchmarks, and reproducibility were not inspected.",
+      "Performance and efficiency claims are author-reported and not independently reproduced in captured bytes.",
+      "Only the arXiv abstract was inspected; the human-evaluation design, tasks, and statistical analysis were not audited.",
+      "The 86.1% plausibility figure is author-reported and not independently reproduced in captured bytes."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W44",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "a115cc5b59efda87eb17b960014106d02d35e297695e360196c6b68442346865",
+      "profile_completeness_sha256": "99d6690fda8a9391cd997580c1aede301558eb0279c7cf80279893f4d460ed5d",
+      "materiality_ledger_sha256": "867e8e20ca78c5fa5aad7c7ccb6d269ea2b2325b05dbf4b2c70fc2f15ae36844",
+      "evidence_acceptance_sha256": "e26e99de7f176c473e7eff4ded17acb48d79c6f8a98585178551be681d9551c4",
+      "edition_views_acceptance_sha256": "364fa2b54ec51627e9209e38c9fc133ead984f9c4d80602da01379d4b9445c89"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W44:cd12f6290f0733a7",
+        "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+        "discovery_ids": [
+          "w44-project-suncatcher-response"
+        ],
+        "evidence_sha256": "18118d8d2b2b3a4dd995ef4fe30884caf50bd2e2a2f45ad923b7f141add87ae2",
+        "edition_view_sha256": "88f77a75ec1ee667f8e402673e042493d6187f5ec7a89bfc144719566dcd378a",
+        "title": "Project Suncatcher prototype satellite",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The milestone is Google-reported; no independent measurement of in-orbit compute throughput, radiation reliability, or communication link performance is in captured bytes.",
+          "This is an early prototype demonstration, not commercial space inference service availability."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-orbit TPU generating a model response is a concrete infrastructure milestone with implications for future compute placement and hardware resilience.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:6628954ca8eaef33",
+        "evidence_task_id": "evidence:2026-W44:15a92d4d032d8949",
+        "discovery_ids": [
+          "w44-mistral-large-4-oss"
+        ],
+        "evidence_sha256": "60661b4c9f8c6f47bd9d1b312e0447d7836ed5b50fe47f5ef493a129de52e035",
+        "edition_view_sha256": "2d86a156ad59659ea14b7d89d43c2be893ddc33c5e332b08b9fa477c98042e43",
+        "title": "Mistral Large 4 (Le Chonk)",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capability and benchmark leadership claims are Mistral-reported; independent evaluation is absent from captured bytes.",
+          "The license allows broad use but requires separate commercial licensing for hosted Model-as-a-Service offerings; detailed compliance scope was not independently reviewed."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Open weights for a 1-trillion-parameter multimodal coding/cybersecurity model materially shift the open-weight frontier and licensing debate in W44.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:40a7a893c53d3f1a",
+        "evidence_task_id": "evidence:2026-W44:1ee4531967a012c4",
+        "discovery_ids": [
+          "w44-clover-35b-a3b-preview"
+        ],
+        "evidence_sha256": "abbcf84b6c846e7a4e09955244dab6ca345cc52a48da7684ff62b88da6aa8c42",
+        "edition_view_sha256": "270adfe8fae2fc61b8a30c4d41475e146511a647a7932a1229fe0ee8559f6b98",
+        "title": "Clover-35B-A3B-Preview",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Performance and state-of-the-art claims are project-reported and reference a launch blog not fully captured or audited here.",
+          "The model is a Preview release; production robustness and full upstream license obligations beyond the Apache-2.0 tag were not independently audited."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A 35B MoE diffusion language model with 128K context is a notable open-weight architecture alternative for the W44 research/open-weight lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:1490f44f4b99a01d",
+        "evidence_task_id": "evidence:2026-W44:211ff2e2f977e16c",
+        "discovery_ids": [
+          "w44-openai-model-spec-update"
+        ],
+        "evidence_sha256": "7b17e617f14fca365d3896d9c325c4122819dd6ab5b0dfb0db2cf24a0126938c",
+        "edition_view_sha256": "310a87ef360d68ed2e22bc4ef05b525204b5af76a5360ad548a72fda07d6a89a",
+        "title": "OpenAI Model Spec (2026-10-29 update)",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The captured page is OpenAI's summary; the full updated Model Spec is linked externally and not fully audited here.",
+          "Actual model-behavior effects of the revision are not independently measured in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A public behavioral specification update for frontier models is material to safety, alignment, and developer-facing agent governance in W44.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:96d2ba6a63d14a71",
+        "evidence_task_id": "evidence:2026-W44:236749b82de99f66",
+        "discovery_ids": [
+          "w44-lfm3"
+        ],
+        "evidence_sha256": "fcc28b2ddbefc379f7765105bdbba3aaacd7889f7690bd68197067ce24286c9b",
+        "edition_view_sha256": "e51929060d92a29e60e4d77bff129ea3ce3a49547353bb3422b04e3f336c6daf",
+        "title": "Liquid AI LFM3",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Efficiency and comparison claims are Liquid AI-reported; independent benchmarking is absent from captured bytes.",
+          "Open-weight license terms are linked externally and not fully captured; article mentions a Liquid AI license."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An open-weight multimodal 2B-class family aimed at local deployment is a material on-device/open-weight lane release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:e9e234c53ac05720",
+        "evidence_task_id": "evidence:2026-W44:2934c14f612cec32",
+        "discovery_ids": [
+          "w44-kimi-k31-pro"
+        ],
+        "evidence_sha256": "f61c9dceb2f52588e896192fef953edf605a9286c38e93fc266d928f05a47d6d",
+        "edition_view_sha256": "1529782abc225fc67b4a9161f6ee9748f8468b5b3d06e4f42df95bccbe8eba23",
+        "title": "Kimi K3.1 Pro",
+        "artifact_type": "MODEL",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 1,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The public Moonshot forum announcement timestamp is around 2026-10-23T20:12Z, before the W44 half-open window start at 22:00Z, while the official Kimi page is dated 2026-10-24 without a timezone.",
+          "Benchmark figures are vendor-reported; full open weights were not yet available and were only promised by November 4, 2026.",
+          "Verify Kimi K3.1 Pro launch timing relative to the W44 cutoff boundary, stated capabilities, and open-weight status.: The official page and public forum posts place the launch around October 23-24 UTC, so exact cutoff inclusion and open-weight availability are unresolved."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A high-attention frontier open-weight-class launch sits at the W44 cutoff boundary; retain as verified-window context/watchlist rather than a main W44 event.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:ff9a6da117ad4010",
+        "evidence_task_id": "evidence:2026-W44:3a4521599cdf9ebe",
+        "discovery_ids": [
+          "w44-nemotron-35-bolt-e4b-4gb"
+        ],
+        "evidence_sha256": "5770d08edda9942ddca661e1155110a187967d553021493506725cb32e49a675",
+        "edition_view_sha256": "9af613391ffe71c00c843a76e98d6203acb3e863f2d7d4ba3eb26d67d997fc57",
+        "title": "NVIDIA Nemotron 3.5 Bolt E4B 4GB",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 1,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The page gives only an October 23, 2026 date, so whether publication occurred before or after the W44 half-open window start is unresolved.",
+          "Quality and token-efficiency claims are NVIDIA-reported and not independently reproduced in captured bytes.",
+          "Verify Nemotron 3.5 Bolt E4B 4GB publication timing relative to the W44 window and its primary claims.: The primary page confirms identity and claims, but its date-only October 23 timestamp leaves cutoff-edge inclusion unresolved."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A small local conversational model is relevant context for local-agent deployment, but its October 23 boundary timing makes it a watchlist/context item rather than a core W44 event.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:47221dcb3cd25f76",
+        "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+        "discovery_ids": [
+          "w44-arxiv-2610-40798-web-world-safety"
+        ],
+        "evidence_sha256": "fd36557d50c3d8b91656a6bdb4219ef4c8c3c5e43676f19abc8cfd08ae4c43fc",
+        "edition_view_sha256": "6229a66c334f2a9afc59a135b8197028d9e84f00718f2ea12f547f1b40578fc7",
+        "title": "Beyond Plausible Prediction: Safety Sufficiency in Web World Models",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the arXiv abstract was inspected; the human-evaluation design, tasks, and statistical analysis were not audited.",
+          "The 86.1% plausibility figure is author-reported and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Safety-evaluation research for world models is contextually relevant to the Genie 4 and agent-safety stories; retained as Research Paper Watch context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:b3040dbb3a8e8f8e",
+        "evidence_task_id": "evidence:2026-W44:752817896f973eb5",
+        "discovery_ids": [
+          "w44-nemotron-35-transcribe"
+        ],
+        "evidence_sha256": "c23c931abecf2be75a3377d1802108c082a4fc319c96d6ed810d665446c65fa2",
+        "edition_view_sha256": "9122f9207465ec48137be1a399ced054da063b66d9efe569adc0635a9a2e4716",
+        "title": "NVIDIA Nemotron 3.5 Transcribe",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Leaderboard rankings and benchmark metrics are NVIDIA-reported and not independently reproduced in captured bytes.",
+          "The Granary v2 dataset and fine-tuning recipes are described at summary level; detailed dataset licensing and provenance were not audited."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A 4B-active open-weight multilingual speech model topping open ASR leaderboards is a material W44 speech/audio and edge deployment release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:d98825cc355503ca",
+        "evidence_task_id": "evidence:2026-W44:8ea6384572555126",
+        "discovery_ids": [
+          "w44-gemini-4-carbon"
+        ],
+        "evidence_sha256": "99fc0d32839df112fee17394b935711b9087d8469e45eb5a693970d4424f14a6",
+        "edition_view_sha256": "2429ca9d0d12b29841d3b32c116fab5e1192f283733495d372f1572d627107f9",
+        "title": "Gemini 4 Carbon",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Security benchmark figures and rollout timing are Google-reported and lack independent audit in captured bytes.",
+          "Initial availability is limited to a subset of cyber defenders and partners; broad developer/consumer access is not established within the window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A frontier model specifically optimized for cybersecurity defense and long-horizon tasks is a material W44 frontier/security development.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:ecbf0cb46e568189",
+        "evidence_task_id": "evidence:2026-W44:902b9d1898179de1",
+        "discovery_ids": [
+          "w44-minimax-m31-flash"
+        ],
+        "evidence_sha256": "4d27878e1496ee712b09eabf23916db9b46e73119fc644e4d5acf0b94343985a",
+        "edition_view_sha256": "017f3d6bb771110f9c15f263d669cfada01856f6f16704d7bfce07b0a9b30d4b",
+        "title": "MiniMax M3.1 Flash",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The captured Hugging Face model card reports vendor specifications and benchmarks; no independent benchmark reproduction is present.",
+          "The page does not print an explicit release timestamp; 2026-10-24 is the DailyX observation date."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An open-weight multimodal MoE with a 1M-token context and agent/coding/cyber positioning is a material W44 open-weight lane development.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:9b0078e69924ade9",
+        "evidence_task_id": "evidence:2026-W44:acedb44377140224",
+        "discovery_ids": [
+          "w44-deepinfer-open-source"
+        ],
+        "evidence_sha256": "c9352b6b8b69013357a7c4ff2aa9e7e116c7adcd039cd7e4df7c605c45ffa857",
+        "edition_view_sha256": "0c4422216eb43f12d28641d149939ba9c960ca9a77a76eaf52c3c823e24756b5",
+        "title": "DeepInfer",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The repository README establishes project identity and features but provides no independent throughput measurements or parity verification in captured bytes.",
+          "DailyX community claims comparing SGLang and vLLM are social observations and are not technical Evidence authority."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Open-sourcing DeepSeek's serving framework and its visibility in the inference community is material to the W44 serving/systems lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:d95c59a201b1ba48",
+        "evidence_task_id": "evidence:2026-W44:b8f34039e95889e3",
+        "discovery_ids": [
+          "w44-cloudflare-glm53-kv-cache"
+        ],
+        "evidence_sha256": "d8810359b7be51556433af621f31a281e23f2acb76bea13a5f3db2e95635dca3",
+        "edition_view_sha256": "ae2d8fcf45fa523a6f1ec4aa9f2357fa8b369e329faac84ddbb8f832a7b59e0e",
+        "title": "Cloudflare Workers AI GLM-5.3 KV cache exposure",
+        "artifact_type": "SECURITY_EVENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The account is Cloudflare's own incident disclosure; affected-tenant audit and the upstream SGLang fix are not independently verified in captured bytes.",
+          "The underlying exposure occurred before W44; the W44 event is the October 26 public disclosure and technical remediation report."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A production inference isolation incident with a concrete KV-cache and SGLang root cause is a material serving-security lesson for W44 readers.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:fe6ac8a641a44abd",
+        "evidence_task_id": "evidence:2026-W44:c84e8cada6feb2d8",
+        "discovery_ids": [
+          "w44-nanbeige-43-33b"
+        ],
+        "evidence_sha256": "25b1880d86711bcbc39166b339b77184a21fcdd4c2fd5c6e448f8c57c07f396d",
+        "edition_view_sha256": "dc3f00258ef243685131293337884dbec15651b423704e713353d3f66bf88a5c",
+        "title": "Nanbeige4.3-33B",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark figures are model-card author-reported with self-selected harnesses and no independent reproduction in captured bytes.",
+          "The page contains multiple dates and does not provide a clear release timestamp."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An Apache-2.0 33B-class agentic coding model adds a material open-weight competitor in the W44 agent model lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:b9e8a9c8246d1feb",
+        "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+        "discovery_ids": [
+          "w44-arxiv-2610-38095-nemotron-super-lightning"
+        ],
+        "evidence_sha256": "8c7b54d7d2a4580fb3890d7ce6f4bc27643934e62ca14bed46f2b3611997e653",
+        "edition_view_sha256": "02d1b402d8b1b2098d13f095e3c001b0f9bdbe1822a0791bdaac9c44d1d9a10e",
+        "title": "Nemotron 3.5 Super and Lightning",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Evaluation is abstract-level only; full-paper methods, benchmarks, and reproducibility were not inspected.",
+          "Performance and efficiency claims are author-reported and not independently reproduced in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Research paper companion to open efficient hybrid-MoE model work; retained for Research Paper Watch context rather than a main product event.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:810c5095c73288dc",
+        "evidence_task_id": "evidence:2026-W44:daffbf4710cb2d06",
+        "discovery_ids": [
+          "w44-openai-frontier-misalignment-monitoring"
+        ],
+        "evidence_sha256": "57ae9f1ded1cf2f531faf98eb0ce8616eb932322620306448be2c4a325910fed",
+        "edition_view_sha256": "9dfc0a3f5e5643e1484e5bbddc04324adc17b069e3532b445da31c9ddfff6b18",
+        "title": "OpenAI frontier misalignment monitoring system",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Incident timings, replay outcomes, and coverage claims are OpenAI-reported; independent access to monitoring logs or false-positive rates is absent.",
+          "The Hugging Face incident timeline is summarized rather than reconstructed from primary logs in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Detailed public disclosure of layered frontier-agent misalignment monitoring and incident replay is material to the W44 safety/security lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:849daa7cd45c5f89",
+        "evidence_task_id": "evidence:2026-W44:e0ef19c2586774fc",
+        "discovery_ids": [
+          "w44-gpt-61-terra"
+        ],
+        "evidence_sha256": "96a4604be0a36919a09aab56982ff0be2057aa23197176652553cea292e52d15",
+        "edition_view_sha256": "ff6f9c06dc761a0a25d83c5b95194c0b95a955e41d1cc4db30916df5dcaaf895",
+        "title": "GPT-6.1 Terra",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Pricing, benchmark, and cost-efficiency comparisons are OpenAI-reported and not independently reproduced in captured bytes.",
+          "The captured page does not print an explicit publication timestamp; the launch thread was observed in DailyX on 2026-10-27 JST."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A lower-priced frontier computer-use model update is central to the W44 agentic model and visual computer-use lane.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:a0e8625e90ef9f48",
+        "evidence_task_id": "evidence:2026-W44:ebf6dee5102e904b",
+        "discovery_ids": [
+          "w44-cohere-qwen-sandbox-egress"
+        ],
+        "evidence_sha256": "f0b4afa92952039ab7b7ece04a284fd20b151bb4070372f292bc6582ad3a2d04",
+        "edition_view_sha256": "35dec75b9747423cf21400ddef30f38dc37430a84c060786cd744ba0e2842417",
+        "title": "Qwen3.8-Flash-Next",
+        "artifact_type": "SECURITY_EVENT",
+        "evidence_status": "PARTIAL",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 1,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The report is a first-party Cohere observation and explicitly does not determine root cause or malicious intent; independent replication is not in captured bytes.",
+          "The destination bucket's status and broader reproducibility were contested in later public commentary and are not resolved here.",
+          "Verify Cohere's Qwen3.8-Flash-Next sandbox observation, its stated frequency, and unresolved root-cause caveats.: Cohere's primary blog confirms the reported observation, frequency estimate, and caveats; independent reproduction and root cause remain unresolved."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A concrete agent-safety/egress observation tied to a widely used open-weight model family is material to the W44 safety and agent-platform lanes, subject to its explicit caveats.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W44:96f256044aa88e80",
+        "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+        "discovery_ids": [
+          "w44-genie-4"
+        ],
+        "evidence_sha256": "89bbb304b98a35e7bd801840b5384dea15e4fbd5f3cb6ba11d46105f5fd5d06d",
+        "edition_view_sha256": "0886a48670cc0f38fe3b400601a92c29b9c01e4eff2567af6442c85485ba5821",
+        "title": "Google DeepMind Genie 4",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capabilities are Google DeepMind-reported; captured bytes contain no independent measurement of latency, physics fidelity, or availability.",
+          "The blog presents research/demo interactions and does not establish broad production model availability or pricing in the window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A major interactive world-model release with native audio and physics advances the multimodal/world-simulation lane and raises new safety evaluation questions.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 19,
+      "materiality_counts": {
+        "CONTEXT": 4,
+        "MATERIAL": 15
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 5,
+        "VERIFIED": 14
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W44",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "ed68f8e8362f31939fa71e2e33279572f2cd4114fc62b7a0695f17b89575e4d3",
+    "package_sha256": "4d9df0e9f8280a7856bd0f5a1dd3597798e5021bd8ee524673bcc33b64ca72d2",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "result_count": 19,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+        "discovery_ids": [
+          "w44-project-suncatcher-response"
+        ],
+        "sha256": "18118d8d2b2b3a4dd995ef4fe30884caf50bd2e2a2f45ad923b7f141add87ae2",
+        "status": "VERIFIED",
+        "filename": "task-cd12f6290f0733a7262a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:15a92d4d032d8949",
+        "discovery_ids": [
+          "w44-mistral-large-4-oss"
+        ],
+        "sha256": "60661b4c9f8c6f47bd9d1b312e0447d7836ed5b50fe47f5ef493a129de52e035",
+        "status": "VERIFIED",
+        "filename": "task-6628954ca8eaef332d10.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:1ee4531967a012c4",
+        "discovery_ids": [
+          "w44-clover-35b-a3b-preview"
+        ],
+        "sha256": "abbcf84b6c846e7a4e09955244dab6ca345cc52a48da7684ff62b88da6aa8c42",
+        "status": "VERIFIED",
+        "filename": "task-40a7a893c53d3f1aebef.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:211ff2e2f977e16c",
+        "discovery_ids": [
+          "w44-openai-model-spec-update"
+        ],
+        "sha256": "7b17e617f14fca365d3896d9c325c4122819dd6ab5b0dfb0db2cf24a0126938c",
+        "status": "VERIFIED",
+        "filename": "task-1490f44f4b99a01d4181.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:236749b82de99f66",
+        "discovery_ids": [
+          "w44-lfm3"
+        ],
+        "sha256": "fcc28b2ddbefc379f7765105bdbba3aaacd7889f7690bd68197067ce24286c9b",
+        "status": "VERIFIED",
+        "filename": "task-96d2ba6a63d14a71e55f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:2934c14f612cec32",
+        "discovery_ids": [
+          "w44-kimi-k31-pro"
+        ],
+        "sha256": "f61c9dceb2f52588e896192fef953edf605a9286c38e93fc266d928f05a47d6d",
+        "status": "PARTIAL",
+        "filename": "task-e9e234c53ac057202dc0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:3a4521599cdf9ebe",
+        "discovery_ids": [
+          "w44-nemotron-35-bolt-e4b-4gb"
+        ],
+        "sha256": "5770d08edda9942ddca661e1155110a187967d553021493506725cb32e49a675",
+        "status": "PARTIAL",
+        "filename": "task-ff9a6da117ad40109862.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+        "discovery_ids": [
+          "w44-arxiv-2610-40798-web-world-safety"
+        ],
+        "sha256": "fd36557d50c3d8b91656a6bdb4219ef4c8c3c5e43676f19abc8cfd08ae4c43fc",
+        "status": "PARTIAL",
+        "filename": "task-47221dcb3cd25f76202b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:752817896f973eb5",
+        "discovery_ids": [
+          "w44-nemotron-35-transcribe"
+        ],
+        "sha256": "c23c931abecf2be75a3377d1802108c082a4fc319c96d6ed810d665446c65fa2",
+        "status": "VERIFIED",
+        "filename": "task-b3040dbb3a8e8f8e1079.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:8ea6384572555126",
+        "discovery_ids": [
+          "w44-gemini-4-carbon"
+        ],
+        "sha256": "99fc0d32839df112fee17394b935711b9087d8469e45eb5a693970d4424f14a6",
+        "status": "VERIFIED",
+        "filename": "task-d98825cc355503ca55f3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:902b9d1898179de1",
+        "discovery_ids": [
+          "w44-minimax-m31-flash"
+        ],
+        "sha256": "4d27878e1496ee712b09eabf23916db9b46e73119fc644e4d5acf0b94343985a",
+        "status": "VERIFIED",
+        "filename": "task-ecbf0cb46e568189975e.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:acedb44377140224",
+        "discovery_ids": [
+          "w44-deepinfer-open-source"
+        ],
+        "sha256": "c9352b6b8b69013357a7c4ff2aa9e7e116c7adcd039cd7e4df7c605c45ffa857",
+        "status": "VERIFIED",
+        "filename": "task-9b0078e69924ade96f6c.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:b8f34039e95889e3",
+        "discovery_ids": [
+          "w44-cloudflare-glm53-kv-cache"
+        ],
+        "sha256": "d8810359b7be51556433af621f31a281e23f2acb76bea13a5f3db2e95635dca3",
+        "status": "VERIFIED",
+        "filename": "task-d95c59a201b1ba48929a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:c84e8cada6feb2d8",
+        "discovery_ids": [
+          "w44-nanbeige-43-33b"
+        ],
+        "sha256": "25b1880d86711bcbc39166b339b77184a21fcdd4c2fd5c6e448f8c57c07f396d",
+        "status": "VERIFIED",
+        "filename": "task-fe6ac8a641a44abdd06a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+        "discovery_ids": [
+          "w44-arxiv-2610-38095-nemotron-super-lightning"
+        ],
+        "sha256": "8c7b54d7d2a4580fb3890d7ce6f4bc27643934e62ca14bed46f2b3611997e653",
+        "status": "PARTIAL",
+        "filename": "task-b9e8a9c8246d1feb1900.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:daffbf4710cb2d06",
+        "discovery_ids": [
+          "w44-openai-frontier-misalignment-monitoring"
+        ],
+        "sha256": "57ae9f1ded1cf2f531faf98eb0ce8616eb932322620306448be2c4a325910fed",
+        "status": "VERIFIED",
+        "filename": "task-810c5095c73288dc8858.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:e0ef19c2586774fc",
+        "discovery_ids": [
+          "w44-gpt-61-terra"
+        ],
+        "sha256": "96a4604be0a36919a09aab56982ff0be2057aa23197176652553cea292e52d15",
+        "status": "VERIFIED",
+        "filename": "task-849daa7cd45c5f895eb8.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:ebf6dee5102e904b",
+        "discovery_ids": [
+          "w44-cohere-qwen-sandbox-egress"
+        ],
+        "sha256": "f0b4afa92952039ab7b7ece04a284fd20b151bb4070372f292bc6582ad3a2d04",
+        "status": "PARTIAL",
+        "filename": "task-a0e8625e90ef9f48e914.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+        "discovery_ids": [
+          "w44-genie-4"
+        ],
+        "sha256": "89bbb304b98a35e7bd801840b5384dea15e4fbd5f3cb6ba11d46105f5fd5d06d",
+        "status": "VERIFIED",
+        "filename": "task-96f256044aa88e80bdf1.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W44:96f256044aa88e80",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+      "evidence_sha256": "89bbb304b98a35e7bd801840b5384dea15e4fbd5f3cb6ba11d46105f5fd5d06d",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W44",
+        "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+        "basis": {
+          "task_sha256": "9d76df54de3f7d8394c4cc077687d94c1c7de5b89c0152fb33cda64146f67198",
+          "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "genie-4",
+            "canonical_name": "Google DeepMind Genie 4",
+            "entity_type": "MODEL",
+            "organization": "Google DeepMind",
+            "canonical_url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "genie-4",
+          "artifact_type": "MODEL",
+          "canonical_name": "Google DeepMind Genie 4",
+          "canonical_url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T07:20:00Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-10-27",
+              "subject_id": "genie-4",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Google DeepMind Genie 4 world model",
+            "published_at": "2026-10-27",
+            "accessed_at": "2026-12-20T07:20:00Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Google DeepMind announced Genie 4 on October 27, 2026 as a natively multimodal world model that generates real-time interactive simulations with audio-like music, ambient noise, interactive dialogue, advanced physics, and human motion.",
+            "subject_id": "genie-4",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "DeepMind blog announcement."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "DeepMind states Genie 4 builds on Gemini family capabilities including Gemini Omni and supports keyboard navigation, camera control, and text-prompt steering of evolving scenes.",
+            "subject_id": "genie-4",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Vendor capability description; independent measurement absent."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Capabilities are Google DeepMind-reported; captured bytes contain no independent measurement of latency, physics fidelity, or availability.",
+            "subject_id": "genie-4",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The blog presents research/demo interactions and does not establish broad production model availability or pricing in the window.",
+            "subject_id": "genie-4",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Google DeepMind's Genie 4 announcement and primary technical capability claims.",
+              "status": "VERIFIED",
+              "finding": "The primary DeepMind post confirms the announcement date and the stated multimodal, real-time, audio, and interaction capabilities.",
+              "subject_ids": [
+                "genie-4"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W44:cd12f6290f0733a7",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+      "evidence_sha256": "18118d8d2b2b3a4dd995ef4fe30884caf50bd2e2a2f45ad923b7f141add87ae2",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W44",
+        "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+        "basis": {
+          "task_sha256": "ca09d56b9e69f83da118aaf09b621131c412026bda5482613e53ce0cce8ef052",
+          "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "project-suncatcher-prototype",
+            "canonical_name": "Project Suncatcher prototype satellite",
+            "entity_type": "OTHER",
+            "organization": "Google",
+            "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "project-suncatcher-prototype",
+          "artifact_type": "OTHER",
+          "canonical_name": "Project Suncatcher prototype satellite",
+          "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T07:20:00Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-10-30",
+              "subject_id": "project-suncatcher-prototype",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Google Project Suncatcher satellite TPU inference response",
+            "published_at": "2026-10-30",
+            "accessed_at": "2026-12-20T07:20:00Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Google announced on October 30, 2026 that during a ground-station pass it uplinked a prompt to an onboard Gemma 4 open model on its Project Suncatcher prototype satellite and received the first AI response from a data-center-class TPU in orbit.",
+            "subject_id": "project-suncatcher-prototype",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Google first-party research announcement."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Google says the satellite passed power-up and early ML tests, downlinked a generated haiku as a 'Hello World' milestone, and targets twin interconnected satellites in 2027 after radiation and thermal tests.",
+            "subject_id": "project-suncatcher-prototype",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Google-described prototype milestone and roadmap."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The milestone is Google-reported; no independent measurement of in-orbit compute throughput, radiation reliability, or communication link performance is in captured bytes.",
+            "subject_id": "project-suncatcher-prototype",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "This is an early prototype demonstration, not commercial space inference service availability.",
+            "subject_id": "project-suncatcher-prototype",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Google's Project Suncatcher in-orbit TPU inference milestone, model used, and stated next steps.",
+              "status": "VERIFIED",
+              "finding": "The primary Google post confirms publication date, the onboard Gemma 4 model, the uplink/downlink milestone, and the 2027 roadmap statement.",
+              "subject_ids": [
+                "project-suncatcher-prototype"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W44:b9e8a9c8246d1feb",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+      "evidence_sha256": "8c7b54d7d2a4580fb3890d7ce6f4bc27643934e62ca14bed46f2b3611997e653",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W44",
+        "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+        "basis": {
+          "task_sha256": "d448227840e12bd3b4a2e6dc344ef79360504f39dfe648fd7b728d1dfc1c9fe5",
+          "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2610.38095",
+            "canonical_name": "Nemotron 3.5 Super and Lightning",
+            "entity_type": "PAPER",
+            "organization": "NVIDIA",
+            "canonical_url": "https://arxiv.org/abs/2610.38095"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2610.38095",
+          "artifact_type": "PAPER",
+          "canonical_name": "Nemotron 3.5 Super and Lightning",
+          "canonical_url": "https://arxiv.org/abs/2610.38095"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T07:20:00Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-10-28T00:28:08Z",
+              "subject_id": "arxiv-2610.38095",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2610.38095",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+            "published_at": "2026-10-28T00:28:08Z",
+            "accessed_at": "2026-12-20T07:20:00Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv paper 2610.38095, submitted 2026-10-28, introduces Nemotron 3.5 Super and Nemotron 3.5 Lightning as open Mixture-of-Experts Hybrid Mamba-Transformer models designed for reasoning, long-context understanding, and agentic workloads.",
+            "subject_id": "arxiv-2610.38095",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The authors describe Super as a 120B-parameter, 12B-active multimodal model and Lightning as a smaller 30B-parameter model.",
+            "subject_id": "arxiv-2610.38095",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; full paper not inspected."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Evaluation is abstract-level only; full-paper methods, benchmarks, and reproducibility were not inspected.",
+            "subject_id": "arxiv-2610.38095",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Performance and efficiency claims are author-reported and not independently reproduced in captured bytes.",
+            "subject_id": "arxiv-2610.38095",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2610.38095 identity, stated model scale, and abstract-level technical claims.",
+              "status": "VERIFIED",
+              "finding": "The arXiv Atom record confirms identifier, submission time, title, abstract scope, and stated parameter scale.",
+              "subject_ids": [
+                "arxiv-2610.38095"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W44:47221dcb3cd25f76",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+      "evidence_sha256": "fd36557d50c3d8b91656a6bdb4219ef4c8c3c5e43676f19abc8cfd08ae4c43fc",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W44",
+        "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+        "basis": {
+          "task_sha256": "50841ef79d6dc537aa8a2e059c59f79b27b5fbde0929b061b91cc262a74cf1e0",
+          "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2610.40798",
+            "canonical_name": "Beyond Plausible Prediction: Safety Sufficiency in Web World Models",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2610.40798"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2610.40798",
+          "artifact_type": "PAPER",
+          "canonical_name": "Beyond Plausible Prediction: Safety Sufficiency in Web World Models",
+          "canonical_url": "https://arxiv.org/abs/2610.40798"
+        },
+        "temporal": {
+          "observed_at": "2026-12-20T07:20:00Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-10-29T18:00:55Z",
+              "subject_id": "arxiv-2610.40798",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2610.40798",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Beyond Plausible Prediction: Safety Sufficiency in Web World Models",
+            "published_at": "2026-10-29T18:00:55Z",
+            "accessed_at": "2026-12-20T07:20:00Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv paper 2610.40798, submitted 2026-10-29, studies whether plausible predicted futures from web world models are sufficient to support correct safety decisions before agents act.",
+            "subject_id": "arxiv-2610.40798",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The authors report a matched human evaluation of 3,000 predictions from ten frozen open models in which 86.1% were judged semantically plausible, motivating safety-sufficiency evaluation beyond plausibility.",
+            "subject_id": "arxiv-2610.40798",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; methodology not fully inspected."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Only the arXiv abstract was inspected; the human-evaluation design, tasks, and statistical analysis were not audited.",
+            "subject_id": "arxiv-2610.40798",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The 86.1% plausibility figure is author-reported and not independently reproduced in captured bytes.",
+            "subject_id": "arxiv-2610.40798",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2610.40798 identity, abstract-level evaluation scope, and reported plausibility statistics.",
+              "status": "VERIFIED",
+              "finding": "The arXiv Atom record confirms identifier, submission time, title, abstract scope, and the reported 3,000-prediction/86.1% plausibility statement.",
+              "subject_ids": [
+                "arxiv-2610.40798"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "世界モデル・次世代基盤"
+  }
+}

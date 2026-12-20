@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W44/production-profile.json",
+    "sha256": "a115cc5b59efda87eb17b960014106d02d35e297695e360196c6b68442346865"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W44/publication/v2/reader-manuscript-v2.json",
+    "sha256": "210d57afbd53caec4633c93ae71e29a28868df512a19cecd9358547956c61025"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W44/main.tex",
+    "sha256": "885ae31c86c35adcfb9831bdf296be7f6cb6f8a8d871481da103d4ab458fa90d",
+    "byte_count": 32670
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W44/main.pdf",
+    "sha256": "56b7879cb4e66a2a6c852bd9fe8a0dae57ee7ce3307f5481cbcdb4f8bf379bbb",
+    "byte_count": 289172
+  },
+  "page_count": 10,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All five approved Architecture sections are present in order and cover all ten must-cover requirements: section 1 covers frontier cyber/computer-use updates and vendor-claim separation; section 2 covers 1T-class/MoE open weights, licenses, and framework documentation; section 3 covers small multimodal, speech, diffusion-LM, and local conversational releases with deployment limits; section 4 covers world-model and in-orbit TPU milestones with prototype/abstract limits; section 5 covers inference-isolation and frontier-monitoring disclosures with self-disclosure limits.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 27-39 (P1 frontier cyber, computer use, window-edge Kimi K3.1 Pro, OpenAI Model Spec)",
+        "main.tex:section 2 lines 40-52 (P2 open-weight frontier and serving stack)",
+        "main.tex:section 3 lines 53-65 (P3 small multimodal, speech, diffusion, local conversational)",
+        "main.tex:section 4 lines 66-78 (P4 world models and space TPU inference)",
+        "main.tex:section 5 lines 79-89 (P5 serving security and monitoring)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 18 complete public @online entries with title, author, URL, and urldate fields. All 28 citation commands in main.tex reference keys defined in the bibliography, and the rendered PDF page 10 lists all 18 numbered entries without internal provenance or materiality tags.",
+      "evidence_locations": [
+        "references.bib:entries 1-18",
+        "main.tex:lines 30, 43, 56, 69, 82, 95-98 (all citation commands)",
+        "main.pdf:page 10 (rendered references and source notes)"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all five body sections and before references. It contains four substantive paragraphs that look across the whole issue, including the exact approved profile synthesis current_interpretation paragraph as paragraph 2, and closes with practical evaluation criteria and a forward-looking boundary statement.",
+      "evidence_locations": [
+        "main.tex:section 6 lines 92-99",
+        "main.tex:line 96 (exact current_interpretation paragraph)",
+        "main.pdf:page 9 (one-column closing summary)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, and 10-page PDF against the reviewed reader surface. Citing, TeX escaping, section ordering, boundary boxes, and closing summary remain semantically consistent with no dropped blocks, truncated claims, or newly introduced internal terminology; the two projected boundary items read as substantive limits without raw verification imperatives.",
+      "evidence_locations": [
+        "main.tex:lines 1-102 (full rendered source)",
+        "main.pdf:pages 1-10 (full rendered PDF text)",
+        "main.log:final pass with zero undefined-reference, citation, biblatex-rerun, box, or missing-character warnings"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all five section claim-boundary boxes preserve source-type, date, and verification limits in reader-facing prose. The scope notes distinguish primary documents from DailyX community observations, and no internal production metadata or workflow identifiers appear in the publication text.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 17-24 (scope and source boundary)",
+        "main.tex:lines 37-39 (P1 claim boundary)",
+        "main.tex:lines 50-52 (P2 claim boundary)",
+        "main.tex:lines 63-65 (P3 claim boundary)",
+        "main.tex:lines 76-78 (P4 claim boundary)",
+        "main.tex:lines 87-89 (P5 claim boundary)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states its source-specific limits: Google/OpenAI vendor-reported benchmarks and rollout timing, Mistral/model-card self-reported benchmarks and license scope, Liquid AI/NVIDIA leaderboard and dataset limits, abstract-only arXiv evaluation, Cloudflare self-disclosure and OpenAI internal-monitoring access limits. The held-back Cohere Qwen3.8-Flash-Next sandbox-egress item is not promoted anywhere in the source or PDF.",
+      "evidence_locations": [
+        "main.tex:lines 32-36 (P1 vendor claim and timing limits)",
+        "main.tex:lines 45-49 (P2 model-card, license, README limits)",
+        "main.tex:lines 58-62 (P3 efficiency, leaderboard, dataset, Preview, date limits)",
+        "main.tex:lines 71-75 (P4 prototype, demo, abstract-only limits)",
+        "main.tex:lines 84-86 (P5 self-disclosure and monitoring-limits)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The synthesized weekly carry-over disposition is that no inherited carry-over obligations remain for 2026-W44. The article does not promise unverified follow-up work; instead it preserves the date/timezone and publication-state constraints in reader-facing boundary prose and keeps the same attribution discipline for future weeks in the closing summary.",
+      "evidence_locations": [
+        "main.tex:lines 20-24 (scope notes keeping date and source boundaries explicit)",
+        "main.tex:line 98 (closing paragraph on continuing boundary discipline)",
+        "main.tex:lines 34 and 61 (Kimi K3.1 Pro and Nemotron 3.5 Bolt E4B 4GB boundary constraints)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: the frontmatter notes explicitly distinguish DailyX community observations from primary sources, section 1 records the DailyX launch-thread observation date for GPT-6.1 Terra, and section 2 attributes DailyX observation and SGLang/vLLM community comparisons without treating them as verified technical findings.",
+      "evidence_locations": [
+        "main.tex:lines 20-24 (DailyX community observations distinguished in scope notes)",
+        "main.tex:line 33 (GPT-6.1 Terra DailyX launch-thread observation date)",
+        "main.tex:line 46 (MiniMax M3.1 Flash DailyX observation date)",
+        "main.tex:line 48 (DailyX SGLang/vLLM community claim not treated as technical authority)",
+        "main.tex:line 52 (P2 boundary community-signal limit)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge items have one reader-facing home each and are not duplicated as a separate late-breaking section: Kimi K3.1 Pro appears once as frontier-window context in section 1 with its pre-window/date limitation, and Nemotron 3.5 Bolt E4B 4GB appears once as local-conversational context in section 3 with its date-only boundary.",
+      "evidence_locations": [
+        "main.tex:line 34 (Kimi K3.1 Pro single section-1 context home)",
+        "main.tex:line 61 (Nemotron 3.5 Bolt E4B 4GB single section-3 context home)",
+        "main.tex:line 39 (P1 window-boundary statement)",
+        "main.tex:line 65 (P3 date-boundary statement)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created for this issue and forward-looking constraints are not serialized as internal queue management. Items with unresolved future availability or timing (Kimi K3.1 Pro promised weights, Nemotron 3.5 Bolt E4B 4GB date-only boundary) are stated as reader-facing status and limitation context inside their sections.",
+      "evidence_locations": [
+        "main.tex:line 34 (Kimi K3.1 Pro future-weight and cutoff status)",
+        "main.tex:line 61 (Nemotron 3.5 Bolt E4B 4GB date-only status)",
+        "main.tex:line 39 and line 65 (reader-facing limitation statements)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why this week matters across all five themes, and every section deck ties its items to the current window or explicit boundary context: vendor rollout and pricing updates, 1T-class open weights, practical small/speech/diffusion releases, experimental world-model/space milestones, and production security disclosures.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 30 (section 1 deck)",
+        "main.tex:line 43 (section 2 deck)",
+        "main.tex:line 56 (section 3 deck)",
+        "main.tex:line 69 (section 4 deck)",
+        "main.tex:line 82 (section 5 deck)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-20T09:02:24Z",
+  "review_sha256": "86a0306ba5511d1a26f712eeaa95f6da5ed7ca6522725ed96d67ab19e3d09152"
+}

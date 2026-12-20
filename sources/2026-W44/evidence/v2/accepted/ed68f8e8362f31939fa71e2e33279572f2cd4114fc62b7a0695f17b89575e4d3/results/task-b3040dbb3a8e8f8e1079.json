@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:752817896f973eb5",
+  "basis": {
+    "task_sha256": "f0e3d0bc19f9b7ebbbc0f12d4ea4ed14d3b41b2ec335cc9a3a7676e385f2b629",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "nemotron-3.5-transcribe",
+      "canonical_name": "NVIDIA Nemotron 3.5 Transcribe",
+      "entity_type": "MODEL",
+      "organization": "NVIDIA",
+      "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nemotron-3.5-transcribe",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "NVIDIA Nemotron 3.5 Transcribe",
+    "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-28",
+        "subject_id": "nemotron-3.5-transcribe",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "NVIDIA Nemotron 3.5 Transcribe open speech model",
+      "published_at": "2026-10-28",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA's October 28, 2026 Hugging Face post presents Nemotron 3.5 Transcribe as an open-weight promptable model for multilingual transcription, speaker attribution, translation, and audio Q&A, alongside the open Granary v2 data pipeline.",
+      "subject_id": "nemotron-3.5-transcribe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "NVIDIA Hugging Face blog."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "NVIDIA reports about 30B total and 4B active parameters in a hybrid Mamba-Transformer MoE design, 5.33% average WER first among open-weight English ASR models, 2.8% AA-WER, and support for quantized local deployment on RTX Spark, DGX Spark, and Jetson AGX Thor.",
+      "subject_id": "nemotron-3.5-transcribe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Vendor leaderboard and performance claims."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Leaderboard rankings and benchmark metrics are NVIDIA-reported and not independently reproduced in captured bytes.",
+      "subject_id": "nemotron-3.5-transcribe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The Granary v2 dataset and fine-tuning recipes are described at summary level; detailed dataset licensing and provenance were not audited.",
+      "subject_id": "nemotron-3.5-transcribe",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Nemotron 3.5 Transcribe model identity, parameter/leaderboard claims, and open availability.",
+        "status": "VERIFIED",
+        "finding": "The primary NVIDIA post confirms publication date, open-weight availability, active/total parameter description, and stated leaderboard results.",
+        "subject_ids": [
+          "nemotron-3.5-transcribe"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-world-models-space-compute",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "1964da8271d77c9becfa4cdd60137ddf2bf7b0f8d30b5bee01b37fc21aa15f63",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w44-drafting-synthesis-authoring-20261220",
+    "generated_at": "2026-12-20T09:05:00Z",
+    "run_reference": "w44-drafting-synthesis-authoring-20261220"
+  },
+  "headline": "世界モデルと宇宙TPU推論の実験",
+  "deck": "Genie 4のインタラクティブ世界モデルとProject Suncatcherの軌道上TPU推論が中心。Nemotron 3.5 Super/Lightningと世界モデル安全性評価の論文も補助線となる。",
+  "deck_attribution_mode": "ATTRIBUTED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "genie-4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "genie-4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "project-suncatcher-prototype",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "project-suncatcher-prototype",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2610.38095",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2610.38095",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2610.40798",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2610.40798",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p4-heading",
+      "block_type": "HEADING",
+      "text": "世界シミュレーションと軌道上推論",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p4-genie",
+      "block_type": "PARAGRAPH",
+      "text": "Google DeepMindは2026年10月27日、ネイティブ・マルチモーダルの世界モデル Genie 4 を発表した。音楽のような音声、環境音、インタラクティブな会話、高度な物理、人体の動きを備えたリアルタイムのインタラクティブ・シミュレーションを生成するとされ、Gemini Omni を含む Gemini family の能力を土台に、キーボード操作、カメラ制御、進化する場面のテキストプロンプトによる誘導に対応すると説明している。ただし能力はGoogle DeepMindの報告で、取得資料には遅延、物理忠実度、提供状況の独立測定はなく、ブログは研究・デモの相互作用を示すもので、窓内の広範な本番提供や料金を確立するものではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-suncatcher",
+      "block_type": "PARAGRAPH",
+      "text": "Googleは2026年10月30日、Project Suncatcher のプロトタイプ衛星に搭載した Gemma 4 オープンモデルへ地上局のパス中にプロンプトをアップリンクし、軌道上のデータセンター級TPUから初めてAI応答を受信したと発表した。衛星は電源投入と初期の機械学習テストを通過し、生成した俳句を「Hello World」のマイルストーンとしてダウンリンクしたとされ、放射線と熱のテストを経て2027年に相互接続された2機の衛星を目指す。ただしマイルストーンはGoogleの報告で、軌道上の計算スループット、放射線信頼性、通信リンク性能の独立測定は取得資料になく、早期のプロトタイプ実証であって商用の宇宙推論サービスの提供ではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-nemotron-paper",
+      "block_type": "PARAGRAPH",
+      "text": "研究面では、arXiv 2610.38095（2026年10月28日00:28:08Z投稿）が Nemotron 3.5 Super と Nemotron 3.5 Lightning を、推論、長文脈理解、エージェント型ワークロード向けのオープンなMoE Hybrid Mamba-Transformer モデルとして提示している。著者は Super を120Bパラメータ・活性12Bのマルチモーダルモデル、Lightning をより小型の30Bパラメータモデルと説明する。ただし評価はアブストラクト水準にとどまり、論文全文の手法、ベンチマーク、再現性は確認されておらず、性能と効率の主張は著者報告で独立した再現はない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-safety-paper",
+      "block_type": "PARAGRAPH",
+      "text": "世界モデルの安全性については、arXiv 2610.40798（2026年10月29日投稿）が、web世界モデルが予測するもっともらしい未来が、エージェントの行動前の正しい安全判断に十分かを検討している。著者は10個の固定されたオープンモデルによる3,000件の予測を人手で照合評価し、86.1%が意味的にもっともらしいと判断されたと報告し、もっともらしさを超えた安全性十分性の評価が必要だと論じる。ただし確認したのはarXivアブストラクトのみで、人手評価の設計、タスク、統計分析は監査されておらず、86.1%という数値も著者報告で独立した再現はない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-note",
+      "block_type": "NOTE",
+      "text": "世界モデルと宇宙推論はいずれも実験段階の発表であり、プロトタイプ、デモ、アブストラクト水準の研究報告という境界を保つ必要がある。能力の広がりと、独立測定や商用提供の有無を分けて読むことがこの節の前提となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P4-world-models-space-compute-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: Capabilities are Google DeepMind-reported; captured bytes contain no independent measurement of latency, physics fidelity, or availability. / The blog presents research/demo interactions and does not establish broad production model availability or pricing in the window. / The milestone is Google-reported; no independent measurement of in-orbit compute throughput, radiation reliability, or communication link performance is in captured bytes. / This is an early prototype demonstration, not commercial space inference service availability. / Evaluation is abstract-level only; full-paper methods, benchmarks, and reproducibility were not inspected. / Performance and efficiency claims are author-reported and not independently reproduced in captured bytes. / Only the arXiv abstract was inspected; the human-evaluation design, tasks, and statistical analysis were not audited. / The 86.1% plausibility figure is author-reported and not independently reproduced in captured bytes.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:fb3f89559b90608c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "genie-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:0d766b05e8b15436",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "project-suncatcher-prototype",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:d44b8f23686b1c87",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.38095",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W44:415e6fe5c92183d1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2610.40798",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance world-model and in-orbit compute milestones",
+      "block_ids": [
+        "p4-genie",
+        "p4-suncatcher",
+        "p4-nemotron-paper",
+        "p4-safety-paper",
+        "p4-note",
+        "P4-world-models-space-compute-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance retain prototype/research boundaries and abstract-level paper limits",
+      "block_ids": [
+        "p4-genie",
+        "p4-suncatcher",
+        "p4-nemotron-paper",
+        "p4-safety-paper",
+        "p4-note",
+        "P4-world-models-space-compute-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "Capabilities are Google DeepMind-reported; captured bytes contain no independent measurement of latency, physics fidelity, or availability.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The blog presents research/demo interactions and does not establish broad production model availability or pricing in the window.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The milestone is Google-reported; no independent measurement of in-orbit compute throughput, radiation reliability, or communication link performance is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is an early prototype demonstration, not commercial space inference service availability.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Evaluation is abstract-level only; full-paper methods, benchmarks, and reproducibility were not inspected.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance and efficiency claims are author-reported and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Only the arXiv abstract was inspected; the human-evaluation design, tasks, and statistical analysis were not audited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The 86.1% plausibility figure is author-reported and not independently reproduced in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-world-models-space-compute-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "世界モデル・次世代基盤"
+  }
+}

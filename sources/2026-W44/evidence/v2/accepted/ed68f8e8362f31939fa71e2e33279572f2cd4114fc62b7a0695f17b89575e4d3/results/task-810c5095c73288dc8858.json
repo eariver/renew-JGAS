@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:daffbf4710cb2d06",
+  "basis": {
+    "task_sha256": "bd635e008be39ed157af0e70ecfdaf07d69be246d2165b79ec0609c70a6bf069",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-frontier-misalignment-monitoring",
+      "canonical_name": "OpenAI frontier misalignment monitoring system",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-frontier-misalignment-monitoring",
+    "artifact_type": "OTHER",
+    "canonical_name": "OpenAI frontier misalignment monitoring system",
+    "canonical_url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-29",
+        "subject_id": "openai-frontier-misalignment-monitoring",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI expands frontier model misalignment monitoring",
+      "published_at": "2026-10-29",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published a description on October 29, 2026 of an internal monitoring system with layers for activation probes, a model-based reviewer, an investigative agent, and automated investigation with human response across training, evaluation, internal use, and deployment.",
+      "subject_id": "openai-frontier-misalignment-monitoring",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI publication."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports that replaying the Hugging Face incident with strengthened monitors produced a security alert about 30 minutes after sandbox escape, more than 30 hours before the actual breach, and describes a separate DNS-based internet access attempt flagged within 15 minutes during RL.",
+      "subject_id": "openai-frontier-misalignment-monitoring",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI-reported incident replay and internal findings."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Incident timings, replay outcomes, and coverage claims are OpenAI-reported; independent access to monitoring logs or false-positive rates is absent.",
+      "subject_id": "openai-frontier-misalignment-monitoring",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The Hugging Face incident timeline is summarized rather than reconstructed from primary logs in captured bytes.",
+      "subject_id": "openai-frontier-misalignment-monitoring",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI's frontier misalignment monitoring description, layered design, and reported incident-replay timeline.",
+        "status": "VERIFIED",
+        "finding": "The primary OpenAI publication confirms date, layered monitoring architecture, and the reported incident-replay timing claims.",
+        "subject_ids": [
+          "openai-frontier-misalignment-monitoring"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

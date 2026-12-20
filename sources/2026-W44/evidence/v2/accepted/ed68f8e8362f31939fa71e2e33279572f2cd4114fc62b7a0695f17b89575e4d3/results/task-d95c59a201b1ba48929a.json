@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:b8f34039e95889e3",
+  "basis": {
+    "task_sha256": "469d44caed4113b773f0076e36f856851479b2ab50a1572e9f125e44d4c975db",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "cloudflare-workers-ai-glm-5.3",
+      "canonical_name": "Cloudflare Workers AI GLM-5.3 KV cache exposure",
+      "entity_type": "PRODUCT",
+      "organization": "Cloudflare",
+      "canonical_url": "https://blog.cloudflare.com/kv-cache-exposure-remediation/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "cloudflare-workers-ai-glm-5.3",
+    "artifact_type": "SECURITY_EVENT",
+    "canonical_name": "Cloudflare Workers AI GLM-5.3 KV cache exposure",
+    "canonical_url": "https://blog.cloudflare.com/kv-cache-exposure-remediation/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-26",
+        "subject_id": "cloudflare-workers-ai-glm-5.3",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://blog.cloudflare.com/kv-cache-exposure-remediation/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Cloudflare discloses GLM-5.3 Workers AI cross-request KV cache exposure",
+      "published_at": "2026-10-26",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Cloudflare disclosed that its GLM-5.3 Workers AI model exposed data from other customers' requests in 155 responses between August 27 and September 9, 2026 because a 1,048,576-token context was paired with a smaller prefill KV cache pool and an unsafe rejection path in SGLang.",
+      "subject_id": "cloudflare-workers-ai-glm-5.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Cloudflare first-party incident disclosure."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Cloudflare says it disabled the model after a September 8 report, restored it on September 9 after expanding the prefill KV pool to about 2.04 million tokens and fixing the rejection path with SGLang, and confirmed no other Workers AI model was affected.",
+      "subject_id": "cloudflare-workers-ai-glm-5.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Cloudflare remediation account."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The account is Cloudflare's own incident disclosure; affected-tenant audit and the upstream SGLang fix are not independently verified in captured bytes.",
+      "subject_id": "cloudflare-workers-ai-glm-5.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The underlying exposure occurred before W44; the W44 event is the October 26 public disclosure and technical remediation report.",
+      "subject_id": "cloudflare-workers-ai-glm-5.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Cloudflare's GLM-5.3 KV cache exposure disclosure, affected counts, and remediation details.",
+        "status": "VERIFIED",
+        "finding": "The primary Cloudflare post confirms the incident window, affected response count, root cause, and remediation actions.",
+        "subject_ids": [
+          "cloudflare-workers-ai-glm-5.3"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

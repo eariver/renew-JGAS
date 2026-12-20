@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:902b9d1898179de1",
+  "basis": {
+    "task_sha256": "16683c83e08c266fdfe7d5c4964a2a2f7fe650aff81b0d81ca4b800d10a25db3",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "minimax-m3.1-flash",
+      "canonical_name": "MiniMax M3.1 Flash",
+      "entity_type": "MODEL",
+      "organization": "MiniMax",
+      "canonical_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "minimax-m3.1-flash",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "MiniMax M3.1 Flash",
+    "canonical_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-24",
+        "subject_id": "minimax-m3.1-flash",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "MiniMax M3.1 Flash open weights",
+      "published_at": "2026-10-24",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Hugging Face model card describes MiniMax-M3.1-Flash as a native multimodal mixture-of-experts model for coding, agentic workflows, computer use, and cybersecurity with text, image, and video inputs and up to a 1,000,000-token context window.",
+      "subject_id": "minimax-m3.1-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "MiniMax model card; vendor-reported capability description."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model card lists approximately 428B total parameters with 23B activated per token and cites MiniMax Sparse Attention, quantization-aware training, and a DSpark speculative-decoding draft head.",
+      "subject_id": "minimax-m3.1-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "MiniMax model card architecture table."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The model card reports benchmark figures including 76.2 on BankerToolBench, 73.7% on DeepSWE v1.1, 61.7 on OSWorld V2, and 82.2 on CyberGym.",
+      "subject_id": "minimax-m3.1-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Vendor benchmark table; not independently reproduced in captured bytes."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The captured Hugging Face model card reports vendor specifications and benchmarks; no independent benchmark reproduction is present.",
+      "subject_id": "minimax-m3.1-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The page does not print an explicit release timestamp; 2026-10-24 is the DailyX observation date.",
+      "subject_id": "minimax-m3.1-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Confirm MiniMax M3.1 Flash primary model-card identity, architecture, context window, and reported benchmarks.",
+        "status": "VERIFIED",
+        "finding": "The primary model card confirms the model identity, MoE architecture, 428B/23B parameter summary, 1M context window, and the cited vendor benchmark table.",
+        "subject_ids": [
+          "minimax-m3.1-flash"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

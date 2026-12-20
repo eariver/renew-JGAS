@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "evidence_task_id": "evidence:2026-W44:2934c14f612cec32",
+  "basis": {
+    "task_sha256": "37207ace3bee58f0d8727ead3f32a4cedf488d56deefd103e1a09f326ac937a5",
+    "screening_acceptance_sha256": "da68d087620c3a340b1ec0718ecc511dbc743889fd66f31ab6a502f621cd375b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "kimi-k3.1-pro",
+      "canonical_name": "Kimi K3.1 Pro",
+      "entity_type": "MODEL",
+      "organization": "Moonshot AI",
+      "canonical_url": "https://www.kimi.com/news/kimi-k3-1-pro"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "kimi-k3.1-pro",
+    "artifact_type": "MODEL",
+    "canonical_name": "Kimi K3.1 Pro",
+    "canonical_url": "https://www.kimi.com/news/kimi-k3-1-pro"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T07:20:00Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-10-24",
+        "subject_id": "kimi-k3.1-pro",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.kimi.com/news/kimi-k3-1-pro",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Moonshot AI Kimi K3.1 Pro launch and boundary chronology",
+      "published_at": "2026-10-24",
+      "accessed_at": "2026-12-20T07:20:00Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Moonshot AI's official Kimi page dated 2026-10-24 announces Kimi K3.1 Pro as a 3-trillion-parameter-class model with a 1M-token context window and a Highspeed variant with about 2-3x output speed, available through Kimi products and API.",
+      "subject_id": "kimi-k3.1-pro",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Kimi official announcement page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The Kimi page says full model weights will be released by November 4, 2026 and reports Terminal-Bench 4.0 65.7% and Kimi Code Bench 3.0 Long-horizon 61.2%.",
+      "subject_id": "kimi-k3.1-pro",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Vendor-reported benchmarks and future availability statement."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The public Moonshot forum announcement timestamp is around 2026-10-23T20:12Z, before the W44 half-open window start at 22:00Z, while the official Kimi page is dated 2026-10-24 without a timezone.",
+      "subject_id": "kimi-k3.1-pro",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark figures are vendor-reported; full open weights were not yet available and were only promised by November 4, 2026.",
+      "subject_id": "kimi-k3.1-pro",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Kimi K3.1 Pro launch timing relative to the W44 cutoff boundary, stated capabilities, and open-weight status.",
+        "status": "UNRESOLVED",
+        "finding": "The official page and public forum posts place the launch around October 23-24 UTC, so exact cutoff inclusion and open-weight availability are unresolved.",
+        "subject_ids": [
+          "kimi-k3.1-pro"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "Verify Kimi K3.1 Pro launch timing relative to the W44 cutoff boundary, stated capabilities, and open-weight status.: The official page and public forum posts place the launch around October 23-24 UTC, so exact cutoff inclusion and open-weight availability are unresolved."
+    ],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W44/publication/v2/reader-surface-input-v2.json",
+    "sha256": "9257453740465ff392f44409374c14302341bf20e2a233bc8b422a9a4af91ef4"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The complete reader surface is projected from the approved Architecture, established Draft Results, and Profile Synthesis. Cover, deck, frontmatter, lede, scope notes, and final summary read as natural Japanese publication prose; they explain the issue scope, window, and primary-source versus community-signal boundary without exposing internal production-pipeline vocabulary or sequence-of-operations jargon. The only pre-TeX lexical scan findings were raw 'Verify ...' imperatives inside two projected claim-boundary blocks, which were normalized by removing the imperative prefix while preserving the substantive boundary text; the exact surface now passes the structured reader-surface scan with zero findings.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-computer-use:blocks",
+        "reader-surface-input-v2.json:packages:P3-small-multimodal-speech:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains four substantive paragraphs rendered after all five package bodies and before references. Paragraph 2 preserves the exact approved profile synthesis current_interpretation text; the other paragraphs look across the entire issue (frontier models, open-weight models, small/speech/diffusion models, world models and in-orbit TPU inference, and serving-security monitoring) and provide the required end-of-issue weekly synthesis with explicit limits on vendor-reported and abstract-level claims.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:final_summary.paragraphs:4",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, and author attribution boundaries, including Google/OpenAI vendor-reported figures, Mistral and model-card benchmarks without independent reproduction, Liquid AI and NVIDIA leaderboard claims, abstract-only arXiv evaluation limits, and Cloudflare/OpenAI self-disclosure limits. Date and timezone constraints for Kimi K3.1 Pro and the date-only October 23 boundary for Nemotron 3.5 Bolt E4B 4GB are explicit. Held-back Cohere Qwen3.8-Flash-Next material is absent from the surface.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-computer-use:blocks:p1-kimi",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-computer-use:blocks:P1-frontier-cyber-computer-use-boundaries",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:blocks:P2-open-weight-frontier-boundaries",
+        "reader-surface-input-v2.json:packages:P3-small-multimodal-speech:blocks:p3-bolt",
+        "reader-surface-input-v2.json:packages:P3-small-multimodal-speech:blocks:P3-small-multimodal-speech-boundaries",
+        "reader-surface-input-v2.json:packages:P4-world-models-space-compute:blocks:P4-world-models-space-compute-boundaries",
+        "reader-surface-input-v2.json:packages:P5-serving-security-monitoring:blocks:P5-serving-security-monitoring-boundaries"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 18 source records with public title, author, URL, and access-date fields only. Every deck and block citation key maps to a bibliography entry, and no held-back or NEEDS_MORE source is promoted into the reader-facing surface.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-cyber-computer-use:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-open-weight-frontier:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-small-multimodal-speech:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-world-models-space-compute:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-serving-security-monitoring:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-20T08:56:35Z",
+  "recorded_at": "2026-12-20T08:56:35Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact W44 structured reader surface reviewed before TeX materialization: reader-pipeline independence, end-of-issue closing summary completeness with exact approved interpretation text, attribution/boundary preservation, and bibliography/citation integrity all pass; no unresolved findings.",
+  "review_sha256": "1cb04c5c83a8e0d8342e2e17b8e8249bea0ecb2db8c39d32f00f65f85dd4e260"
+}

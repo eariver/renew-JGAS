@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W44",
+  "from_state": "CANDIDATES_NORMALIZED",
+  "to_state": "EVIDENCE_REVIEWED",
+  "checkpoints": [
+    "evidence",
+    "materiality",
+    "completeness"
+  ],
+  "recorded_at": "2026-12-20T07:46:00Z",
+  "implementation": {
+    "repository_commit_sha": "a68da26c4d1236ec6f57fdfe1b9982853151944d",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "edition-views-acceptance",
+      "path": "sources/2026-W44/evidence/v2/views/accepted/0a228ace6b5200ec6cf9eb2b323a8daf84eb905c5c798bd1cc11060b9380f764/edition-views-accepted.json",
+      "sha256": "364fa2b54ec51627e9209e38c9fc133ead984f9c4d80602da01379d4b9445c89"
+    },
+    {
+      "name": "evidence-acceptance",
+      "path": "sources/2026-W44/evidence/v2/accepted/ed68f8e8362f31939fa71e2e33279572f2cd4114fc62b7a0695f17b89575e4d3/evidence-accepted.json",
+      "sha256": "e26e99de7f176c473e7eff4ded17acb48d79c6f8a98585178551be681d9551c4"
+    },
+    {
+      "name": "materiality-ledger",
+      "path": "sources/2026-W44/materiality-ledger-v2.json",
+      "sha256": "867e8e20ca78c5fa5aad7c7ccb6d269ea2b2325b05dbf4b2c70fc2f15ae36844"
+    },
+    {
+      "name": "profile-completeness",
+      "path": "sources/2026-W44/profile-completeness-v2.json",
+      "sha256": "99d6690fda8a9391cd997580c1aede301558eb0279c7cf80279893f4d460ed5d"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Evidence, Edition Views, Materiality, Completeness validated through Core",
+      "result": {
+        "path": "sources/2026-W44/orchestration/v2/stage-validation/CANDIDATES_NORMALIZED-report.json",
+        "sha256": "2763abada5cd91953e09f56127fc0ce26fe6353145d0769a3409efe7144dd016"
+      }
+    }
+  ],
+  "summary": "Evidence, Edition Views, Materiality, and Completeness validated for 19 non-DROP units; completeness LIMITED with explicit residual limitations."
+}
