@@ -433,6 +433,16 @@ def _closing_summary(architecture: dict[str, Any]) -> tuple[str, str]:
     return closing["heading"], closing["placement"]
 
 
+def _reader_facing_claim_boundary(text: str) -> str:
+    """Strip raw verification-imperative prefixes from projected boundary prose."""
+    cleaned: list[str] = []
+    for part in text.split(" / "):
+        if part[:7].lower() == "verify " and part[7:].strip():
+            part = part[7:].lstrip()
+        cleaned.append(part)
+    return " / ".join(cleaned)
+
+
 def build_reader_input(
     issue_id: str,
     profile: dict[str, Any],
@@ -492,7 +502,12 @@ def build_reader_input(
                 citations = [{"discovery_id": did, "key": _key(issue_id, did)} for did in dids]
             blocks.append({
                 "block_id": result_block["block_id"], "block_type": block_type,
-                "text": result_block["text"], "attribution_mode": result_block["attribution_mode"],
+                "text": (
+                    _reader_facing_claim_boundary(result_block["text"])
+                    if block_type == "CLAIM_BOUNDARY"
+                    else result_block["text"]
+                ),
+                "attribution_mode": result_block["attribution_mode"],
                 "citations": citations,
             })
         label = plan.get("publication_extensions", {}).get("section_label")
