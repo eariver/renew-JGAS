@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:aa7b14b4c3ae69bb",
+  "basis": {
+    "task_sha256": "e649be3878bf6c8067701f15e2f3370c97f6e779d9c89ce49e33bb02e8caefcb",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer-v0.7.3",
+      "canonical_name": "FlashInfer v0.7.3",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.3"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer-v0.7.3",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer v0.7.3",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.3"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-04T05:57:12Z",
+        "subject_id": "flashinfer-v0.7.3",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.3",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.3 release",
+      "published_at": "2026-11-04T05:57:12Z",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer published v0.7.3 on November 4, 2026 with highlights including MTP and NVFP4 MLA decode on Rubin, faster expert-parallel MoE decode on Blackwell, MXFP4/NVFP4 experts on Hopper, paged recurrent state for hybrid Gated DeltaNet prefix caching, token-sparse decode for DeepSeek Sparse Attention, and a low-latency small-batch MoELayer path.",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release highlights."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release highlights describe a BatchMLAPagedAttentionWrapper cute-dsl-rubin-mtp backend for FP8 absorbed-MLA multi-token-prediction decode and an experimental CAKE backend decoding dense MLA from an NVFP4 paged latent cache in the Kimi K3 and DeepSeek-V3 geometry.",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project release notes."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Feature and speedup claims are project-reported and not independently reproduced in captured bytes.",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Hardware support spans Rubin/Blackwell/Hopper configurations; user-level stability and regression details were not audited.",
+      "subject_id": "flashinfer-v0.7.3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.3 release metadata and highlighted kernel and serving changes.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms the v0.7.3 publication timestamp and the highlighted Rubin/Blackwell/Hopper, MLA, MoE, and hybrid-model changes.",
+        "subject_ids": [
+          "flashinfer-v0.7.3"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

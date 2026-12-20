@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:0b046025bd651c01",
+  "basis": {
+    "task_sha256": "5d977b1957169e7ba00f3e9a9a3cb78c3f9b89847c466dbc1d2b30ad3f8deb50",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "sglang-v0.5.23",
+      "canonical_name": "SGLang v0.5.23",
+      "entity_type": "FRAMEWORK",
+      "organization": "SGLang",
+      "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "sglang-v0.5.23",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "SGLang v0.5.23",
+    "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02T22:14:10Z",
+        "subject_id": "sglang-v0.5.23",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "SGLang v0.5.23 release",
+      "published_at": "2026-11-02T22:14:10Z",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "SGLang published v0.5.23 on November 2, 2026 with 1,007 PRs from 257 contributors, adding model support including Muse Spark Open, MiniMax-M3.1-Flash, HY-Nomas, and diffusion models.",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release notes."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes claim DeepSeek-V4.1 improves prefill throughput up to 1.5x under load and lowers first-token latency about 28% on 32K-64K prompts on GB300; opt-in NVIDIA megakernel and AMD monokernel plugins claim up to 44% faster single-user decode on GB300 and 75% on MI350X, and Paged Experts claims up to 30x faster than CPU offload.",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project-reported release highlights and PR benchmarks."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Performance numbers are project-reported PR benchmarks and are not independently reproduced in captured bytes.",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Hardware-specific gains depend on configurations and workloads whose PR details were not audited.",
+      "subject_id": "sglang-v0.5.23",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify SGLang v0.5.23 release metadata and highlighted serving changes.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms the v0.5.23 publication timestamp, contributor count, model-support list, and highlighted serving claims.",
+        "subject_ids": [
+          "sglang-v0.5.23"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

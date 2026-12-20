@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:1a8e5d471572ec34",
+  "basis": {
+    "task_sha256": "8cc7800fc2c7a1a2c502cb543ee691fb6eefcdc1e87e2bc710cc4224729bc4b4",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "mistral-large-4-le-chonk",
+      "canonical_name": "Mistral Large 4 (Le Chonk)",
+      "entity_type": "MODEL",
+      "organization": "Mistral AI",
+      "canonical_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "mistral-large-4-le-chonk",
+    "artifact_type": "MODEL_UPDATE",
+    "canonical_name": "Mistral Large 4 (Le Chonk)",
+    "canonical_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02",
+        "subject_id": "mistral-large-4-le-chonk",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Mistral Large 4 (ML4) technical report and open-weight details",
+      "published_at": "2026-11-02",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Mistral's technical report dated November 2, 2026 describes ML4 as a 52B-active/1T-total multimodal mixture-of-experts model for reasoning and long-horizon agentic tasks, reporting 19.7% on FrontierCode 2.0, 41% on Terminal-Bench 4.0, and 50.9% on the Artificial Analysis Cyber Index.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Mistral technical report abstract and evaluation tables."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The report states calibrated NVFP4 quantization reduces the checkpoint to 606 GB while matching the FP8 reference on evaluations and enabling deployment on four GB300 GPUs, and the model card lists 128 routed experts (4 active per token), 1 shared expert, 1M context, and the Mistral Ecosystem Open-Weight License.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Mistral technical report and model card."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX W45 discussion follows the October 29, 2026 weights release and the November 2 technical report; W44 already covered the initial weights release, so W45 verification is a technical-report and boundary follow-up.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "W44/W45 chronology and DailyX observation."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Model weights were released on October 29, 2026 during W44; W45 is a technical-report and in-window discussion follow-up, not a new model launch.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark figures, quantization parity, and performance claims are Mistral-reported and not independently reproduced in captured bytes.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The license requires a separate commercial license for Model-as-a-Service operators; full license compliance terms were not audited.",
+      "subject_id": "mistral-large-4-le-chonk",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Mistral Large 4/ML4 technical report claims, architecture and quantization details, and W44/W45 chronology.",
+        "status": "VERIFIED",
+        "finding": "The captured model card and November 2, 2026 technical report confirm the architecture, quantization, license, and benchmark claims, while the weights-release date remains in W44.",
+        "subject_ids": [
+          "mistral-large-4-le-chonk"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

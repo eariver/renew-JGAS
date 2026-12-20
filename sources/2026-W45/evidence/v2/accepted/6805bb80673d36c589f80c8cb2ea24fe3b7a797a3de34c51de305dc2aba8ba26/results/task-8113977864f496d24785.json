@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+  "basis": {
+    "task_sha256": "2afbc84340d76de6ce237a72ea7da94356fab2dcfa549bb4aa390be3da820ced",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "weight-space-programming",
+      "canonical_name": "Sparks of Weight-Space Programming",
+      "entity_type": "PAPER",
+      "organization": "MIT CSAIL",
+      "canonical_url": "https://rikiyat.github.io/blog/weight-space-programming/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "weight-space-programming",
+    "artifact_type": "PAPER",
+    "canonical_name": "Sparks of Weight-Space Programming",
+    "canonical_url": "https://rikiyat.github.io/blog/weight-space-programming/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02",
+        "subject_id": "weight-space-programming",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
+      "published_at": "2026-11-02",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "MIT CSAIL authors published a blog post dated November 2, 2026 reporting that frontier LLM GPT-6 Astra can read neural-network weights directly (for example identifying a policy's training game or a small language model's training language) and write or edit weights without gradient training.",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Author blog post."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report Astra edited 0.016% of Qwen3.5-0.8B weights to raise MATH-500 from 7.9% to 48.1% under the same sampling settings and improve IFEval about 3x, and could write small game-playing networks from scratch without environment feedback.",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Author blog results; custom experimental harnesses."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The report is a research blog rather than a peer-reviewed paper; no independent replication is in captured bytes.",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Experiments are author-designed on small/controlled networks and a specific frontier model; broader generalization and safety implications are not established.",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Some numeric results and confidence labels are author-reported and not audited against code or raw logs.",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Weight-Space Programming blog claims, experiment scope, and peer-review/replication status.",
+        "status": "VERIFIED",
+        "finding": "The primary author blog confirms the November 2, 2026 publication, experimental scope, Qwen3.5-0.8B MATH-500 edit result, and stated limitations/early-research framing.",
+        "subject_ids": [
+          "weight-space-programming"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

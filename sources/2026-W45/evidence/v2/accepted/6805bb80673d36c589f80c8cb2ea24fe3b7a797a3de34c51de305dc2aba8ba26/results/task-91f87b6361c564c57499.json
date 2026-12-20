@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:531fd2f8d49f555c",
+  "basis": {
+    "task_sha256": "e8aae78a1da50d171ed3cff190c67e0fc75c490da9e84a1cdde63596cfb6acfb",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.10219",
+      "canonical_name": "AdaOffload",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.10219"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.10219",
+    "artifact_type": "PAPER",
+    "canonical_name": "AdaOffload",
+    "canonical_url": "https://arxiv.org/abs/2611.10219"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-06T21:02:37Z",
+        "subject_id": "arxiv-2611.10219",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.10219",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Multi-GPU MoE Inference with Adaptive Expert Offloading",
+      "published_at": "2026-11-06T21:02:37Z",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.10219 presents AdaOffload, a multi-GPU hybrid expert-offloading framework for MoE inference that co-designs GPU-CPU parallelism and GPU-CPU co-execution for decode and prefill with online workload observation.",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports evaluation on five platforms (L4, Pro6000, B200), varying CPU/NUMA configurations, and three frontier open-weight models (284B to 753B), with 1.9x-15.5x throughput speedups over state-of-the-art systems.",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, baselines, hardware configurations, and reproducibility artifacts were not inspected.",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speedup figures are author-reported and not independently reproduced in captured bytes.",
+      "subject_id": "arxiv-2611.10219",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.10219 identity and abstract-level method and performance claims.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms the identifier, November 6 submission date, title, AdaOffload method summary, and cited throughput range.",
+        "subject_ids": [
+          "arxiv-2611.10219"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

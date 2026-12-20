@@ -31,12 +31,14 @@ This file records run context and navigation. Read current machine facts from `s
 ## Grok/X
 
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
-- Latest Drive task-file path/reference: none recorded yet
-- Latest result disposition: none recorded yet
+- Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
+- DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json`
+- Latest result disposition: `COMPLETE_IMPORT`; `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY` (see Discovery/Screening/Evidence records)
+- Latest Drive task-file path/reference: none (DailyX repository placement mode; no `grok-task.md` run recorded)
 
 ## Deviations
 
-- None recorded at initialization.
+- Tencent Hy4 official corporate press page and system-card PDF returned HTTP 567 to direct capture; primary capture relies on the Hugging Face model card. Recorded in the primary run-ledger errors and completeness residual limitations.
 
 ## Shared Core defects
 

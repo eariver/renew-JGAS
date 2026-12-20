@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:369b25a08d7d7b5e",
+  "basis": {
+    "task_sha256": "a2bd6ac2f109f9b28446c543e2ff1cbcde01ae55c07691984260d206cd899196",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "vllm-v0.33.0",
+      "canonical_name": "vLLM v0.33.0",
+      "entity_type": "FRAMEWORK",
+      "organization": "vLLM Project",
+      "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "vllm-v0.33.0",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "vLLM v0.33.0",
+    "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02T10:10:05Z",
+        "subject_id": "vllm-v0.33.0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "vLLM v0.33.0 release (v0.33.0rc3 tag)",
+      "published_at": "2026-11-02T10:10:05Z",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "vLLM published v0.33.0 under tag v0.33.0rc3 on November 2, 2026 with 927 commits from 389 contributors, upgrading to PyTorch 2.14.0 and dropping CUDA 12.9 wheels/images in favor of CUDA 13.0.",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "GitHub release notes."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes list new models including Reflection Beam-1.0 (501B MoE, 23B active), Muse Spark Open, and Step-5 Preview, plus speculative-decoding changes such as the XPress refiner for block-diffusion drafters and an opt-in FLy lossy verification policy.",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project release highlights."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Release notes claim performance changes including DeepSeek-V4.1-Flash with DSpark on GB300 rising from 1,373 to 3,390 output tokens/second in the PR benchmark and 1.5-2x faster Kimi-K3 decode on GB300 at TP8/TP16.",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Project-reported PR benchmark claims."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The release tag is v0.33.0rc3 while the release name is v0.33.0; stability is not established by captured bytes.",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Performance figures are project-reported PR benchmarks and not independently reproduced.",
+      "subject_id": "vllm-v0.33.0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify vLLM v0.33.0 release metadata and highlighted serving changes.",
+        "status": "VERIFIED",
+        "finding": "The captured GitHub release API record confirms the publication timestamp, tag, contributor count, PyTorch/CUDA changes, model additions, and quoted benchmark claims.",
+        "subject_ids": [
+          "vllm-v0.33.0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

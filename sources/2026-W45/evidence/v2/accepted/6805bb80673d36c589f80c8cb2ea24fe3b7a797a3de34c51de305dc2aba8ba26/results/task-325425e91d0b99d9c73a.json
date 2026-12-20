@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "evidence_task_id": "evidence:2026-W45:dab464681f3b5f6b",
+  "basis": {
+    "task_sha256": "43082311e96b987dce210c9270babf72c3c835c3159b7b5f710111c43f5b4d7e",
+    "screening_acceptance_sha256": "bb225507bae7dfb3154ac0a69bd7a00e9faade32e99e9f58d3254aad7fb6866c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "gemini-api-changelog-2026-11",
+      "canonical_name": "Gemini API November 2026 changelog entries",
+      "entity_type": "API",
+      "organization": "Google",
+      "canonical_url": "https://ai.google.dev/gemini-api/docs/changelog"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gemini-api-changelog-2026-11",
+    "artifact_type": "API",
+    "canonical_name": "Gemini API November 2026 changelog entries",
+    "canonical_url": "https://ai.google.dev/gemini-api/docs/changelog"
+  },
+  "temporal": {
+    "observed_at": "2026-12-20T11:03:52Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-02",
+        "subject_id": "gemini-api-changelog-2026-11",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Gemini API deprecates Gemini 2.5 Pro and Flash; adds voice remixing",
+      "published_at": "2026-11-02",
+      "accessed_at": "2026-12-20T11:03:52Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Google's Gemini API changelog states that Gemini 2.5 Pro and Gemini 2.5 Flash are deprecated and no longer selectable in AI Studio as of November 2, 2026, with requests auto-routing on December 1, 2026 to gemini-3.8-flash and gemini-3.5-flash-lite respectively; 2.5 Pro includes breaking API changes.",
+      "subject_id": "gemini-api-changelog-2026-11",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Gemini API changelog."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The changelog also records November 4 voice remixing for Gemini 3.8 TTS, November 5 Gemini Omni 1.2 Flash GA and expanded Office/OpenDocument input support, and November 6 deprecation of gemini-embedding-2-preview routing to gemini-embedding-2.",
+      "subject_id": "gemini-api-changelog-2026-11",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Gemini API changelog dated entries."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The official changelog page was fetched on 2026-12-20 and includes later entries; verification is restricted to the dated November 2-6, 2026 sections.",
+      "subject_id": "gemini-api-changelog-2026-11",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Migration impact and model behavior parity were not independently tested in captured bytes.",
+      "subject_id": "gemini-api-changelog-2026-11",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Gemini API changelog entries for November 2-6, including model deprecations and routing dates.",
+        "status": "VERIFIED",
+        "finding": "The captured official changelog confirms the November 2-6 dated entries, deprecation/routing dates, voice-remixing addition, and embedding-preview deprecation.",
+        "subject_ids": [
+          "gemini-api-changelog-2026-11"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
