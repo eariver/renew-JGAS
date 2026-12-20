@@ -22,13 +22,13 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval. Architecture Review r1 is recorded as approved in `gates/architecture-approval.json`; publication preview remains pending.
-- Review dossiers: `reviews/architecture-r1.md` (presented for genuine Human `ARCHITECTURE_REVIEW`; Human decision APPROVED and recorded via canonical gate tooling; approval pointer in Production State).
+- Review dossiers: `reviews/architecture-r1.md` (presented for genuine Human `ARCHITECTURE_REVIEW`; Human decision APPROVED and recorded via canonical gate tooling; approval pointer in Production State), `reviews/publication-r1.md` (Publication Preview r1 dossier; Human decision pending on the exact pushed branch head).
 
 ## Publication Candidate
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
-- Phase 2A status: `VALIDATED_DRAFT` established (`next_action=stage:publication-candidate`); validated reader manuscript/quality/review/gate artifacts are under `publication/v2/`, exact source/PDF are under `surveys/weekly/2026-W45/`; no Publication Candidate has been created yet.
+- Publication Preview navigation: Candidate `publication/v2/publication-candidate-v2.json`, dossier `reviews/publication-r1.md`, and exact reviewed reader manuscript/quality/review/gate artifacts under `publication/v2/`; exact live lifecycle/Gate/Candidate facts remain in Production State and the session record.
 
 ## Grok/X
 
@@ -44,7 +44,7 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- None recorded in `2026-W45`; no new shared-Core edits/changes were made in this edition stage (W44 Core repairs remain in branch ancestry).
 
 ## Sessions
 
