@@ -22,7 +22,7 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
-- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (revised Architecture Review r2 dossier pending Human decision; no approval recorded).
+- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (genuine Human `APPROVED` recorded through `gates/reviews/architecture-r2.json` at reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`; approval snapshot `gates/reviews/approvals/architecture-r2.json`).
 
 ## Publication Candidate
 
@@ -43,6 +43,7 @@ This file records run context and navigation. Read current machine facts from `s
 ## Shared Core defects
 
 - `defects/shared-core-dailyx-intake-v1.md` (DailyX-only Weekly X Source Intake contract; separate core-maintenance repair `b70ff1e`).
+- `defects/shared-core-drafting-legacy-accepted-state-v1.md` (LEGACY accepted-state Drafting research authority; separate core-maintenance repair `ca3d40c`).
 
 ## Sessions
 

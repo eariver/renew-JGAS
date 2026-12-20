@@ -11,7 +11,7 @@
   - `sources/2026-W44/architecture-v2.json` — SHA-256 `b65106f3bf6489a3456a8b691864fc9a341fd281e7ae6b3a585d400ff4c09a69`
   - `sources/2026-W44/architecture-review-summary-v2.json` — SHA-256 `d03ec10f6b103b04be5598847fce1163733678be09620b34c6d7ceab4ddfd51e`
   - `sources/2026-W44/architecture-review-attention-v2.json` — SHA-256 `8ecb04f7997d7262c0353b211c936b1a2f0568ea72b88c51bb920ea4c6305e8a`
-- Durable review surface: the exact commit on `weekly/2026-W44-v2-work` containing these State/Gate-input bytes (see the pushed branch head and session log `execution/sessions/w44-init-20261220.md`). No Human decision for r2 is recorded in this dossier.
+- Durable review surface: the exact commit on `weekly/2026-W44-v2-work` containing these State/Gate-input bytes (see the pushed branch head and session log `execution/sessions/w44-init-20261220.md`). Human decision recorded after dossier preparation: `APPROVED` (see Human decision).
 - Revision provenance: r1 was reviewed by Human and recorded as genuine `REQUEST_CHANGES` at `sources/2026-W44/gates/reviews/architecture-r1.json` (index: `sources/2026-W44/gates/review-index.json`) with regeneration boundary `EVIDENCE_REVIEWED`; r2 was regenerated through the unchanged canonical Selection/Architecture runner and validated through Core stage validation (`EVIDENCE_REVIEWED-r2-report.json`, `SELECTION_COMPLETE-r2-report.json`, both PASS).
 
 ## Human requested changes reflected in r2
@@ -81,13 +81,13 @@ Closing summary requirement: 記事の最後に、この週の記事全体を見
 
 ## Blocking/non-blocking findings and recommendation
 
-- Blocking findings: none at the deterministic stage-contract level (both r2 stage validations passed; State is `ARCHITECTURE_ESTABLISHED`; `architecture_review` remains pending).
+- Blocking findings: none at the deterministic stage-contract level (both r2 stage validations passed; State was `ARCHITECTURE_ESTABLISHED` with `architecture_review=pending` at r2 presentation).
 - Non-blocking findings: preserve all Evidence boundaries and caveats above; keep `HOLD` Cohere out of main claims; ensure the final article ends with the mandated overall weekly closing summary.
 - Recommendation: present this exact committed Architecture r2 surface and dossier to the Human for genuine `ARCHITECTURE_REVIEW` decision. No Human decision or approval for r2 is inferred from readiness or from this recommendation.
 
 ## Human decision
 
-`PENDING` — no Human `APPROVED` or `REQUEST_CHANGES` decision has been recorded for r2. The historical r1 `REQUEST_CHANGES` decision triggered this regeneration but is not an approval of r2. Silence is not approval.
+`APPROVED` — genuine Human decision recorded through canonical Human Gate CLI on `2026-12-20T09:00:00Z` with reference `chat: 2026-12-20 Human APPROVED 2026-W44 Architecture Review r2` and reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`. Canonical record: `sources/2026-W44/gates/reviews/architecture-r2.json`; index: `sources/2026-W44/gates/review-index.json`; approval snapshot: `sources/2026-W44/gates/reviews/approvals/architecture-r2.json`. The historical r1 `REQUEST_CHANGES` decision is preserved as revision history and is not an approval of r2.
 
 ## Requested changes
 
@@ -95,8 +95,8 @@ r2 reflects the genuine Human r1 `REQUEST_CHANGES` (boundary-adjacent Kimi K3.1 
 
 ## Regeneration boundary
 
-r2 was regenerated from the Human-selected `EVIDENCE_REVIEWED` boundary: Selection (candidate matrix/selection) and Architecture were regenerated through the unchanged canonical runner from Evidence-reviewed inputs, then advanced through `SELECTION_COMPLETE` to `ARCHITECTURE_ESTABLISHED`. Future changes require a new genuine Human decision and boundary; no approval is recorded.
+r2 was regenerated from the Human-selected `EVIDENCE_REVIEWED` boundary: Selection (candidate matrix/selection) and Architecture were regenerated through the unchanged canonical runner from Evidence-reviewed inputs, then advanced through `SELECTION_COMPLETE` to `ARCHITECTURE_ESTABLISHED`. The Human `APPROVED` decision authorizes progression to Drafting/Synthesis; future changes require a new genuine Human decision and boundary.
 
 ## Shared-Core implication
 
-No Shared-Core files were modified during this revision. The earlier DailyX-only Weekly X Source Intake compatibility defect remains recorded in `execution/defects/shared-core-dailyx-intake-v1.md` and repaired separately in commit `b70ff1e`. The r2 revision exposed one edition-local cleanup anomaly in canonical `request-architecture-revision` (stale unadvanced `orchestration/v2/interactive/selection-architecture-audit.json` not removed); it was handled by deleting only that stale output before rerunning the unchanged runner, and no shared Core file or contract hash was changed.
+No Shared-Core files were modified during this revision. The earlier DailyX-only Weekly X Source Intake compatibility defect remains recorded in `execution/defects/shared-core-dailyx-intake-v1.md` and repaired separately in commit `b70ff1e`. The r2 revision exposed one edition-local cleanup anomaly in canonical `request-architecture-revision` (stale unadvanced `orchestration/v2/interactive/selection-architecture-audit.json` not removed); it was handled by deleting only that stale output before rerunning the unchanged runner, and no shared Core file or contract hash was changed. A subsequent Drafting-phase defect for LEGACY accepted-state research authority was recorded in `execution/defects/shared-core-drafting-legacy-accepted-state-v1.md` and repaired separately in commit `ca3d40c` on `main`.
