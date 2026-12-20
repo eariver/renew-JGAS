@@ -1,0 +1,763 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W45",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P5-engineering-research-agents",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "41395b1387a15bf7aca89be2e1b593f7ede42a666dcc3fdecfdb490a2afd5daa",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w45-drafting-synthesis-authoring-20261220",
+    "generated_at": "2026-12-20T11:25:36Z",
+    "run_reference": "w45-drafting-synthesis-authoring-20261220"
+  },
+  "headline": "設計・研究・開発ワークフローへ入るエージェント",
+  "deck": "OpenAIの物理世界エンジニアリング報告とWeight-Space Programming研究が主軸となり、Parametric CAD Bench v3、ML Intern Slack bot、Kimi Code CLI v2.5.0が続く。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "openai-physical-world-engineering",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "openai-physical-world-engineering",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "openai-physical-world-engineering",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "weight-space-programming",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.02659",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.02659",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "ml-intern-slack-bot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "kimi-code-cli-v2.5.0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "kimi-code-cli-v2.5.0",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p5-heading",
+      "block_type": "HEADING",
+      "text": "設計・研究・開発ワークフローへ入るエージェント",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p5-physical-engineering",
+      "block_type": "PARAGRAPH",
+      "text": "OpenAI は2026年11月3日、モデルが機械・電気工学やエンドツーエンドのシステム設計を含む物理製品の設計、シミュレーション、製造を支援する実例をまとめた報告を公開した。同社によれば、チームの2名がサイドプロジェクトとして GPT-6 Astra を使って1週間未満でデバイスを設計した一方、製造準備には複数回のレビューが必要だった。Astra は生産上の制約、公差、組立の詳細を一貫して考慮できなかったという。OpenAI はまた、ハードウェアチーム全体のモデル利用が2月以来トークン数で23倍に増え、社内モデルが BenchCAD 2.0 で平均0.875、最高推論設定の GPT-6 Astra が0.594だったと報告している。ただし利用増加、BenchCAD 2.0 のスコア、パートナーの事例は OpenAI の内部結果で独立再現はない。OpenAI 自身が製造準備性のギャップと人間レビューへの依存を認めており、この報告は生産検証ではなく初期証拠にとどまる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-weight-space",
+      "block_type": "PARAGRAPH",
+      "text": "MIT CSAIL の著者らは2026年11月2日付のブログで、フロンティア LLM の GPT-6 Astra がニューラルネットワークの重みを直接読み取り、ポリシーの訓練ゲームや小さな言語モデルの訓練言語を特定できるほか、勾配訓練なしで重みを書き換えられることを報告した。著者らによれば、Astra は Qwen3.5-0.8B の重みの0.016%を編集して、同じサンプリング設定で MATH-500 を7.9%から48.1%に上げ、IFEval を約3倍に改善し、環境フィードバックなしで小さなゲームプレイネットワークをゼロから書くこともできたという。ただしこれは査読論文ではなく研究ブログで、取得資料に独立再現はない。実験は著者設計の小規模・制御されたネットワークと特定のフロンティアモデルに対するもので、一般化や安全性への含意は確立していない。一部の数値結果と信頼度ラベルも著者報告で、コードや生ログとの突き合わせは監査されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-cad-bench",
+      "block_type": "PARAGRAPH",
+      "text": "研究評価の面では、arXiv 2611.02659 v1（2026年11月2日投稿）が Parametric CAD Bench v3 を提示している。テキストから CAD への生成30件、作成と編集30件、工学図面からの再構成40件の計100タスクからなり、エージェントは固定された FreeCAD 環境で操作し、ネイティブ CAD 成果物をプログラム検証器に提出する。要旨は、2026年9月24日時点の13のモデルエージェントシステムのスナップショットで、Claude Code と Claude Opus 5.5 の組み合わせが総合点推定61.03%、画像から CAD への平均報酬84.66%で最高だったと報告し、結果は孤立したモデル能力ではなく完全なシステムを表すと注記している。ただし確認は arXiv の要旨レベルにとどまり、論文全文、タスク定義、検証器の実装、結果物は確認されていない。結果は2026年9月24日時点のスナップショットに基づき、分離したモデル比較ではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-ml-intern",
+      "block_type": "PARAGRAPH",
+      "text": "開発者ツールでは、Hugging Face の Chat UI ドキュメントが ML Intern を、Slack からメンションまたは直接メッセージで使えるエージェントとして説明している。HuggingChat と同じエージェントを実行し、各スレッドをユーザーの Hugging Face アカウントに紐づくセッションとして扱う。ドキュメントによれば、セッションはスレッドの最大200メッセージと1リクエストあたり最大10添付ファイルを読み、Jobs やサンドボックスの前に承認を要する0ドルの計算予算から始まり、持ち込みの MCP サーバーに対応し、操作と承認はセッション所有者に限られ、他のチャンネルメンバーは返信を読める。DailyX は2026年11月5〜6日 JST に Hugging Face 公式 X の告知を観測し、モデル評価、データセット構築、ファインチューニング向けのオープンソース ML Intern Slack bot と説明されていた。ただしドキュメントページに公開日の明示はなく、2026年11月5日は DailyX による公式告知の観測に基づく。記載は意図された挙動と制限で、独立したセキュリティ・信頼性監査はなく、公式 X 投稿も直接取得されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-kimi-code",
+      "block_type": "PARAGRAPH",
+      "text": "Moonshot AI の Kimi Code CLI v2.5.0 と Kimi Code Desktop v1.3.0 は、2026年11月4日付のリリースノートで、SSH、Docker、カスタムコマンドによるリモート環境を追加した。ファイルとシェルのツールは対象側で実行され、モデルへのリクエストと認証情報はローカルマシンに残る。履歴または実行中のセッションからのフォーク、実行中の /model と /effort の切り替えにも対応する。Desktop 側は複数ディレクトリのプロジェクト管理、履歴・実行中セッションからのフォーク、ワンステップの診断書き出しを追加し、複数ディレクトリのプロジェクトでは全ソースディレクトリの Skills を統合し、グローバル全文検索は既定で無効とされる。ただしリリースノートはベンダー報告で、リモート環境のセキュリティや使いやすさの独立評価は取得資料にない。ページは2026年12月20日に取得したもので、確認は2026年11月4日付の記載に限定される。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-note",
+      "block_type": "NOTE",
+      "text": "エンジニアリング・研究エージェントは、内部結果、研究ブログ、要旨レベル論文、ベンダー文書という確度の異なる資料が並ぶ。OpenAI の製造準備性ギャップと人間レビュー依存、Weight-Space Programming の非査読・小規模実験・著者報告、CAD ベンチの要旨レベルと完全システム比較、ML Intern の文書ベースの意図記載、Kimi Code のベンダー報告とリモート実行セキュリティ未評価を分けて読み、エージェントの能力拡張を実運用の準備性と同一視しないことが要点となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P5-engineering-research-agents-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: OpenAI physical-world engineeringはOpenAI報告の内部結果で未独立再現。製造準備性のギャップと人間レビュー依存をOpenAI自身が記載し、生産検証ではなく初期証拠。 / Weight-Space Programmingは査読論文でなく研究ブログ、独立再現なし。小規模/制御されたネットワークと特定フロンティアモデルの著者設計実験で、一般化・安全含意・数値・信頼度ラベルは未監査。 / Parametric CAD Bench v3はarXiv要旨のみ確認で、完全論文・タスク定義・検証器実装・結果物は未検証。結果は2026-09-24スナップショットの完全モデルエージェント系で分離モデル比較ではない。 / ML Intern Slack botはドキュメントに公開日明示なし、2026-11-05はDailyX観測に基づく。意図された挙動・制限の記載で独立セキュリティ/信頼性監査なし。公式X投稿は直接取得せずDailyXのみ。 / Kimi Code CLI v2.5.0/Desktop v1.3.0はベンダー報告で、遠隔実行環境のセキュリティ・usabilityの独立評価なし。2026-12-20取得ページで2026-11-04記載分に限定。 / Usage growth, BenchCAD 2.0 scores, and partner examples are OpenAI-reported internal results without independent reproduction in captured bytes. / OpenAI itself notes manufacturing-readiness gaps and reliance on human review; the report is early evidence rather than production validation. / The report is a research blog rather than a peer-reviewed paper; no independent replication is in captured bytes. / Experiments are author-designed on small/controlled networks and a specific frontier model; broader generalization and safety implications are not established. / Some numeric results and confidence labels are author-reported and not audited against code or raw logs. / Abstract-level verification only; full paper, task definitions, verifier implementation, and result artifacts were not inspected. / Reported results come from a September 24, 2026 snapshot and complete model-agent systems, not isolated model comparisons. / The docs page has no explicit publication date; the November 5, 2026 date is supported by DailyX observation of the official announcement. / The documentation describes intended behavior and limits; no independent security or reliability audit is in captured bytes. / The official X post was not directly captured; only DailyX recorded it. / Release notes are vendor-reported; no independent evaluation of remote-environment security or usability is in captured bytes. / Page captured on 2026-12-20; claims are limited to the dated November 4, 2026 entries.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:adaeb995311094f9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "openai-physical-world-engineering",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:99cf42713efb7009",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "weight-space-programming",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:aa24609a053c2510",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.02659",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:f921283a5d4220fb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "ml-intern-slack-bot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W45:48ffe4409c4f7fc7",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "kimi-code-cli-v2.5.0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance OpenAI物理世界エンジニアリング報告（2026-11-03）とWeight-Space Programming研究（2026-11-02）、CADベンチ・開発者エージェント更新を整理する",
+      "block_ids": [
+        "p5-physical-engineering",
+        "p5-weight-space",
+        "p5-cad-bench",
+        "p5-ml-intern",
+        "p5-kimi-code",
+        "p5-note",
+        "P5-engineering-research-agents-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance 内部結果・研究ブログ・要旨レベル論文・ベンダー文書の確度差を保持し、製造準備性・再現性・遠隔実行セキュリティの未検証点を明記する",
+      "block_ids": [
+        "p5-physical-engineering",
+        "p5-weight-space",
+        "p5-cad-bench",
+        "p5-ml-intern",
+        "p5-kimi-code",
+        "p5-note",
+        "P5-engineering-research-agents-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "OpenAI physical-world engineeringはOpenAI報告の内部結果で未独立再現。製造準備性のギャップと人間レビュー依存をOpenAI自身が記載し、生産検証ではなく初期証拠。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Weight-Space Programmingは査読論文でなく研究ブログ、独立再現なし。小規模/制御されたネットワークと特定フロンティアモデルの著者設計実験で、一般化・安全含意・数値・信頼度ラベルは未監査。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Parametric CAD Bench v3はarXiv要旨のみ確認で、完全論文・タスク定義・検証器実装・結果物は未検証。結果は2026-09-24スナップショットの完全モデルエージェント系で分離モデル比較ではない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "ML Intern Slack botはドキュメントに公開日明示なし、2026-11-05はDailyX観測に基づく。意図された挙動・制限の記載で独立セキュリティ/信頼性監査なし。公式X投稿は直接取得せずDailyXのみ。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Kimi Code CLI v2.5.0/Desktop v1.3.0はベンダー報告で、遠隔実行環境のセキュリティ・usabilityの独立評価なし。2026-12-20取得ページで2026-11-04記載分に限定。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Usage growth, BenchCAD 2.0 scores, and partner examples are OpenAI-reported internal results without independent reproduction in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "OpenAI itself notes manufacturing-readiness gaps and reliance on human review; the report is early evidence rather than production validation.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The report is a research blog rather than a peer-reviewed paper; no independent replication is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Experiments are author-designed on small/controlled networks and a specific frontier model; broader generalization and safety implications are not established.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Some numeric results and confidence labels are author-reported and not audited against code or raw logs.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, task definitions, verifier implementation, and result artifacts were not inspected.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Reported results come from a September 24, 2026 snapshot and complete model-agent systems, not isolated model comparisons.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The docs page has no explicit publication date; the November 5, 2026 date is supported by DailyX observation of the official announcement.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The documentation describes intended behavior and limits; no independent security or reliability audit is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The official X post was not directly captured; only DailyX recorded it.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Release notes are vendor-reported; no independent evaluation of remote-environment security or usability is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Page captured on 2026-12-20; claims are limited to the dated November 4, 2026 entries.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-engineering-research-agents-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "エンジニアリング・研究エージェント"
+  }
+}
