@@ -29,15 +29,15 @@
 
 ## Human decision
 
-`PENDING` — Human decision は未記録である。この dossier の完成、State が `RELEASE_CANDIDATE` に到達したこと、機械検証の PASS のいずれも承認とみなさない。沈黙は承認ではない。Human の明示的な `APPROVED` または `REQUEST_CHANGES` のみを、提示した exact pushed commit に対して canonical Human Gate 経路で記録する。
+`APPROVED` — Human が 2026-12-20 に `2026-W44` Publication Preview r1 を承認した（review reference: `chat: 2026-12-20 Human APPROVED 2026-W44 Publication Preview r1`、reviewed_by: `Human`、reviewed_at: `2026-12-20T11:00:00Z`）。exact reviewed commit は `95c1c2d056247c533be02f2d3f1304e750b30fa1`、reviewed PDF SHA-256 は `56b7879cb4e66a2a6c852bd9fe8a0dae57ee7ce3307f5481cbcdb4f8bf379bbb`。canonical Human Gate 記録は `sources/2026-W44/gates/reviews/publication-r1.json`、approval snapshot は `sources/2026-W44/gates/publication-preview-approval.json`。
 
 ## Requested changes
 
-現時点で記録された Human requested changes はない。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-Human decision が記録されるまで該当しない。変更要求がある場合も、Human が選択した allowed regeneration boundary のみを使用し、こちらで boundary を推定・選択しない。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
