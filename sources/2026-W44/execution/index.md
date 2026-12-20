@@ -28,6 +28,7 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
+- Phase 2A status: `VALIDATED_DRAFT` established (`next_action=stage:publication-candidate`); validated reader manuscript/quality/review/gate artifacts are under `publication/v2/`, exact source/PDF are under `surveys/weekly/2026-W44/`; no Publication Candidate has been created yet.
 
 ## Grok/X
 
@@ -44,6 +45,8 @@ This file records run context and navigation. Read current machine facts from `s
 
 - `defects/shared-core-dailyx-intake-v1.md` (DailyX-only Weekly X Source Intake contract; separate core-maintenance repair `b70ff1e`).
 - `defects/shared-core-drafting-legacy-accepted-state-v1.md` (LEGACY accepted-state Drafting research authority; separate core-maintenance repair `ca3d40c`).
+- `defects/shared-core-weekly-closing-summary-keys-v1.md` (approved r2 end-of-issue closing-summary declaration keys; separate core-maintenance repair `65305c4`).
+- `defects/shared-core-weekly-claim-boundary-verify-imperative-v1.md` (raw verification imperatives projected into Weekly claim-boundary blocks; separate core-maintenance repair `8fbd6b9`).
 
 ## Sessions
 
