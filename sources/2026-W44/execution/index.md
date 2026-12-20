@@ -22,13 +22,14 @@ This file records run context and navigation. Read current machine facts from `s
 - Before the first decision, the history may be absent; absence or NOT_CONFIGURED is not approval.
 - Pending review target: follow the version-bound session/review presentation and State-bound stage artifacts; do not infer it from an old approval.
 - Active approvals: follow `human_gate_provenance` in Production State, not the newest historical approval.
-- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (genuine Human `APPROVED` recorded through `gates/reviews/architecture-r2.json` at reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`; approval snapshot `gates/reviews/approvals/architecture-r2.json`), `reviews/publication-r1.md` (Publication Preview r1 dossier; Human decision pending on the exact pushed branch head).
+- Review dossiers: `reviews/architecture-r1.md` (genuine Human `REQUEST_CHANGES` recorded through `gates/reviews/architecture-r1.json`), `reviews/architecture-r2.md` (genuine Human `APPROVED` recorded through `gates/reviews/architecture-r2.json` at reviewed commit `65b52387799d501edbbad05e1be50ef9abe8e7b4`; approval snapshot `gates/reviews/approvals/architecture-r2.json`), `reviews/publication-r1.md` (genuine Human `APPROVED` recorded through `gates/reviews/publication-r1.json` at reviewed commit `95c1c2d056247c533be02f2d3f1304e750b30fa1`; approval snapshot `gates/reviews/approvals/publication-r1.json`).
 
 ## Publication Candidate
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
 - Publication Preview navigation: Candidate `publication/v2/publication-candidate-v2.json`, dossier `reviews/publication-r1.md`, and exact reviewed reader manuscript/quality/review/gate artifacts under `publication/v2/`; exact live lifecycle/Gate/Candidate facts remain in Production State and the session record.
+- Release navigation: `publication/v2/release-manifest-v2.json`, `publication/v2/freeze-record-v2.json`, `publication/v2/merge-verification-v2.json`, `publication/v2/release-record-v2.json`, `publication/v2/core-stage-contract-v2.json`, `orchestration/v2/checkpoints/FROZEN.json`, and `reviews/release-recovery-note.md`; exact live Release state remains in Production State and the session record.
 
 ## Grok/X
 
