@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:1a10b8a65098f402",
+  "basis": {
+    "task_sha256": "51dd4db4e6c38b35badcb3781e8f8f1aaa3ab411cc6aca505a84d094c4397fee",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.28704",
+      "canonical_name": "Zero-Trust Formal Methods: AI Agents Build Verified Checkers for Untrusted Solvers",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.28704"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.28704",
+    "artifact_type": "PAPER",
+    "canonical_name": "Zero-Trust Formal Methods: AI Agents Build Verified Checkers for Untrusted Solvers",
+    "canonical_url": "https://arxiv.org/abs/2611.28704"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-21T09:58:05Z",
+        "subject_id": "arxiv-2611.28704",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.28704v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Zero-Trust Formal Methods: AI Agents Build Verified Checkers for Untrusted Solvers",
+      "published_at": "2026-11-21T09:58:05Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.28704v1 (Tobias Philipp, published 2026-11-21) proposes a zero-trust farm where AI agents build Isabelle/HOL specifications/proofs and Verus-verified Rust checkers for untrusted SAT/SMT/answer-set solvers.",
+      "subject_id": "arxiv-2611.28704",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports all 3,726 SMT queries from 20 crates certified, 15,662 answer-set proofs accepted by both Isabelle and Verus checkers, and soundness defects found in three proof checkers and five solvers.",
+      "subject_id": "arxiv-2611.28704",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and independent reproduction were not captured.",
+      "subject_id": "arxiv-2611.28704",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Security and defect claims are author-reported; peer-review status is unknown.",
+      "subject_id": "arxiv-2611.28704",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.28704 identity and abstract-reported results/limits from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom record confirms identifier 2611.28704v1, 2026-11-21T09:58:05Z publication, the zero-trust agent-built checker design, and the 3,726 SMT/15,662 answer-set/checker-and-solver defect claims.",
+        "subject_ids": [
+          "arxiv-2611.28704"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

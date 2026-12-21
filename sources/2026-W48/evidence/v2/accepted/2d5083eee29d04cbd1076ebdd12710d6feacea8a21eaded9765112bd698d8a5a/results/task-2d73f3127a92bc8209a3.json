@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:d8da8c80c5f21d25",
+  "basis": {
+    "task_sha256": "3034fc172771b811dc37f7089ebafe7382f1924acbee5018dad851881e014184",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "voxtral-speech-models",
+      "canonical_name": "Voxtral speech-to-text models (Artificial Analysis leaderboard claim)",
+      "entity_type": "MODEL_FAMILY",
+      "organization": "Mistral AI",
+      "canonical_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "voxtral-speech-models",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Voxtral speech-to-text models (Artificial Analysis leaderboard claim)",
+    "canonical_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-27",
+        "subject_id": "voxtral-speech-models",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Mistral Voxtral speech-to-text Artificial Analysis leaderboard claim",
+      "published_at": "2026-11-27",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DailyX reported on 2026-11-27 that Mistral AI posted that five Voxtral models rank in the top 40 of Artificial Analysis non-streaming speech-to-text accuracy in English, French, Japanese, Hungarian, and Turkish.",
+      "subject_id": "voxtral-speech-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-28 topic 6 (X post dated 2026-11-27 21:30 JST)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The captured Artificial Analysis speech-to-text leaderboard lists Voxtral Small/Mini Transcribe 3 and other Voxtral entries among non-streaming ASR results.",
+      "subject_id": "voxtral-speech-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Artificial Analysis speech-to-text leaderboard static capture."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The Artificial Analysis page is dynamic; static bytes do not expose per-language top-40 rankings or confirm the multilingual claim.",
+      "subject_id": "voxtral-speech-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The Mistral official X post itself was not captured; DailyX is SOCIAL-only authority.",
+      "subject_id": "voxtral-speech-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Leaderboard rankings can change after capture and depend on Artificial Analysis methodology.",
+      "subject_id": "voxtral-speech-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Voxtral entries on captured AA speech leaderboard and determine whether the multilingual top-40 claim is supported.",
+        "status": "VERIFIED",
+        "finding": "Captured Artificial Analysis leaderboard confirms Voxtral entries exist in non-streaming speech-to-text, but the specific top-40 multilingual ranking claim is not verifiable from static bytes and rests on DailyX social observation.",
+        "subject_ids": [
+          "voxtral-speech-models"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -33,15 +33,16 @@ This file records run context and navigation. Read current machine facts from `s
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
 - Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
 - Imported DailyX Raw: `external/x/dailyx/raw/2026-11-22_0700.md` through `2026-11-28_0700.md` (7 exact-byte files from `origin/main:human/x-source_intake/`); observation periods cover `2026-11-21 07:00 JST` through `2026-11-28 07:00 JST`, with the W48 cutoff at `2026-11-28 08:00 JST` boundary note recorded in session; DailyX remains `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`
-- Latest result disposition: raw import complete for initialization; no Discovery/Screening disposition yet
+- DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json` (`COMPLETE_IMPORT`, `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`); X intake manifest: `external/x/x-source-intake-v2.json` (`decision=NOT_REQUIRED`, `runs=[]`, `status=COMPLETE`)
+- Latest result disposition: Discovery 40 BASE records (`discovery-accepted-v2.json`, graph SHA-256 `928fe8b241c92c43507d7aae21fade61333a2681708f3f79859a178c61369e88`), Screening 40 decisions (`KEEP=22`, `MAYBE=2`, `INSPECT=4`, `DROP=12`; accepted result set `8a0acc4cc2ae4e72a6a7bc1e472f1de9f3322b5d0b9edcfb899dca0f525ff9ca`), Evidence 28 records (`VERIFIED=16`, `PARTIAL=11`, `NEEDS_MORE=1`; `MATERIAL=12`, `CONTEXT=15`, `HOLD=1`), Materiality Ledger 40 rows (12 MATERIAL, 15 CONTEXT, 1 HOLD, 12 EXCLUDED), Completeness `LIMITED` (current-relevance SATISFIED, technical-significance LIMITATION, carry-over LIMITATION; 12 residual limitations; closure null); State `EVIDENCE_REVIEWED`, `next_action=stage:selection`, both Human gates `pending`
 
 ## Deviations
 
-- None material at initialization; see session `sessions/w48-init-20261221.md` for the DailyX 07:00/08:00 JST cutoff boundary observation and the removed stray root `source-intake-report.json` invocation note.
+- See session `sessions/w48-init-20261221.md` for the DailyX 07:00/08:00 JST cutoff boundary observation, the removed stray root `source-intake-report.json` invocation note, two truthful HTTP 403 primary-capture failures (Axios and Business Wire; not used as factual Evidence), post-cutoff page edits/entries, and negative-space/W47 recheck handling. Primary captures: 28 URL fetches (26 HTTP 200, 2 HTTP 403) under `collectors/primary/runs/20261221T162858Z/`; Raw provenance 70/70 PASS.
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- None recorded; no shared-Core changes were made. DailyX remains `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`; Axios primary capture failure is held NEEDS_MORE/HOLD rather than promoted.
 
 ## Sessions
 
@@ -49,4 +50,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Initial execution disposition is recorded in `sessions/w48-init-20261221.md`.
+See session records and Production State. Execution disposition through Evidence is `EVIDENCE_REVIEWED` (`next_action=stage:selection`, `terminal_reason=null`, Human gates `architecture_review=pending` and `publication_preview=pending`); stopped before Selection/Architecture. Details are recorded in `sessions/w48-init-20261221.md`.

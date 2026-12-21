@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:e7370e42dfd75cc4",
+  "basis": {
+    "task_sha256": "bfb51552d8f4e032e8e42bb0fdd4883e2d12aff121b4bdde69fb9258cc378f28",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "lingbot-navi",
+      "canonical_name": "LingBot-Navi",
+      "entity_type": "MODEL",
+      "organization": "Robbyant (Ant Group)",
+      "canonical_url": "https://technology.robbyant.com/lingbot-navi"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "lingbot-navi",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "LingBot-Navi",
+    "canonical_url": "https://technology.robbyant.com/lingbot-navi"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-26",
+        "subject_id": "lingbot-navi",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://technology.robbyant.com/lingbot-navi",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Robbyant LingBot-Navi open-source spatial-memory robot navigation model",
+      "published_at": "2026-11-26",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Robbyant published LingBot-Navi with a first public release on 2026-11-26 releasing inference code, model weights, and a dataset of 511 reconstructed real-world scenes (36 test scenes).",
+      "subject_id": "lingbot-navi",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "LingBot-Navi GitHub README news/dataset sections and project page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The project describes LingBot-Navi as a spatial-memory navigation model combining 3D visual tokens, a vision-language decoder, and flow-matching trajectory decoder for grounding, localization, and route prediction, and reports subset GOAT-Bench SR 68.26%/SPL 38.26% on 36 episodes.",
+      "subject_id": "lingbot-navi",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "LingBot-Navi project page and README reference results."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Architecture and benchmark results are Robbyant-reported; no independent reproduction is in captured bytes.",
+      "subject_id": "lingbot-navi",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The README reference results use a 36-episode subset and 200 initial exploration steps, limiting generalization.",
+      "subject_id": "lingbot-navi",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The Business Wire press release capture returned HTTP 403 and was not used; code licenses were not extracted from captured bytes.",
+      "subject_id": "lingbot-navi",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify LingBot-Navi release date, spatial-memory architecture, dataset scale, and project-reported benchmark results from captured Robbyant bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured project page and GitHub README confirm the 2026-11-26 first public release, spatial-memory design, 511-scene/36-test-scene dataset, and the stated 68.26% SR/38.26% SPL subset result; independent reproduction is unavailable.",
+        "subject_ids": [
+          "lingbot-navi"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:f344dcf0e9e96839",
+  "discovery_ids": [
+    "w48-arxiv-2611-28543-weight-space-backdoors"
+  ],
+  "source_records": [
+    {
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W48-20261221T162157Z",
+      "locator": "https://arxiv.org/abs/2611.28543v1",
+      "metadata": {
+        "arxiv_id": "2611.28543v1",
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-11-20T18:00:00-05:00, 2026-11-27T18:00:00-05:00)",
+        "lane": "arxiv-research",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-21T16:21:57Z",
+      "published_at": "2026-11-21T04:00:01Z",
+      "raw_paths": [
+        "sources/2026-W48/collectors/arxiv/runs/20261221T162157Z/raw/cs-cr.atom"
+      ],
+      "source_type": "arxiv_primary",
+      "summary_text": "arXiv:2611.28543v1 (Mohammed Tanveer, 2026-11-21) studies gradient-guided sparse weight-space backdoor insertion and forensics across 18 checkpoints/14 architecture families (124M-31.3B); the abstract reports modifying ~0.0002% of Phi-2 parameters induced a marker output after 300 steps with low KL and 100% top-1 agreement on reference prompts, and a scanner classifying 4/5 backdoored artifacts with limitations on clean-model admission. Abstract-level author-reported result; full paper and code were not captured.",
+      "title": "Weight-Space Backdoors in Open-Weight LLMs: Cross-Architecture Attacks and Blind Model Forensics"
+    }
+  ],
+  "verification_targets": [
+    "Verify arXiv 2611.28543 identity and abstract-reported attack/forensics results and limits from captured Atom bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "decisions": [
+      {
+        "discovery_id": "w48-arxiv-2611-28543-weight-space-backdoors",
+        "decision": "KEEP",
+        "scope_tags": [
+          "research",
+          "security",
+          "open-weights",
+          "backdoors",
+          "arxiv"
+        ]
+      }
+    ]
+  }
+}

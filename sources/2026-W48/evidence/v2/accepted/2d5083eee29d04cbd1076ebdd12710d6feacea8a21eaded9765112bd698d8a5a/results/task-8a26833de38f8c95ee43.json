@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+  "basis": {
+    "task_sha256": "5dcf93e8b51aa07c0798221049a6d8e112c217c30490eb1d9b3cb54f58e75ce5",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "tencent-dfly2-angelspec",
+      "canonical_name": "Tencent Hunyuan AngelSpec / DFly2",
+      "entity_type": "FRAMEWORK",
+      "organization": "Tencent Hunyuan AI Infra",
+      "canonical_url": "https://github.com/Tencent/AngelSpec"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tencent-dfly2-angelspec",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Tencent Hunyuan AngelSpec / DFly2",
+    "canonical_url": "https://github.com/Tencent/AngelSpec"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-26",
+        "subject_id": "tencent-dfly2-angelspec",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/Tencent/AngelSpec",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Tencent Hunyuan AngelSpec/DFly2 speculative-decoding drafter open-source release",
+      "published_at": "2026-11-26",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Tencent Hunyuan AngelSpec README announces full open sourcing of DFly2 on 2026-11-26, including weights, training code, and a technical report, with MoE drafters for Hy4 flash, DeepSeek-V4.1-Flash, and GLM-5.3-Flash.",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "AngelSpec README Latest News entry 2026/11/26."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The README says DFly2 reuses the target model's sparse KV cache and top-k indices to keep drafting cost constant at any context length.",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "AngelSpec README DFly2 description."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Performance claims in DailyX (up to 81% higher throughput, ~4.2x speedup) were not found in the captured README and remain unverified.",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Open-source weights/training code and technical report links were not downloaded; independent benchmarks are unavailable.",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify DFly2 release date, sparse KV reuse claim, supported models, and limits of DailyX throughput claims from captured AngelSpec bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured AngelSpec repository/README confirms the 2026-11-26 DFly2 full open-source announcement, supported MoE drafters, and sparse KV-cache/top-k reuse claim; DailyX speedup numbers are not supported by captured bytes.",
+        "subject_ids": [
+          "tencent-dfly2-angelspec"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

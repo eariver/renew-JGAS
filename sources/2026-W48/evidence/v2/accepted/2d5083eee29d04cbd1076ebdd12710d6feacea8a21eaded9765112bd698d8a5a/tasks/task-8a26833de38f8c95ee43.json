@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+  "discovery_ids": [
+    "w48-tencent-dfly2-angelspec"
+  ],
+  "source_records": [
+    {
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261221T162858Z",
+      "locator": "https://github.com/Tencent/AngelSpec",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-11-28_0700.md"
+        ],
+        "issue_window": "[2026-11-20T18:00:00-05:00, 2026-11-27T18:00:00-05:00)",
+        "lane": "inference-infrastructure",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-21T16:28:58Z",
+      "published_at": "2026-11-26",
+      "raw_paths": [
+        "sources/2026-W48/collectors/primary/runs/20261221T162858Z/raw/tencent-angelspec.html",
+        "sources/2026-W48/collectors/primary/runs/20261221T162858Z/raw/tencent-angelspec-readme.html",
+        "sources/2026-W48/external/x/dailyx/raw/2026-11-28_0700.md"
+      ],
+      "source_type": "official_project_repo",
+      "summary_text": "Tencent Hunyuan's AngelSpec repository announces full open sourcing of DFly2 on 2026-11-26 (weights, training code, and technical report), with MoE drafters for Hy4 flash, DeepSeek-V4.1-Flash, and GLM-5.3-Flash; the README says DFly2 reuses the target's sparse KV cache and top-k indices to keep drafting cost constant at any context length. DailyX in-window posts claim up to 81% higher throughput/4.2x speedups; those performance numbers were not found in the captured README and remain unverified.",
+      "title": "Tencent Hunyuan AngelSpec/DFly2 speculative-decoding drafter open-source release"
+    }
+  ],
+  "verification_targets": [
+    "Verify DFly2 release date, sparse KV reuse claim, supported models, and limits of DailyX throughput claims from captured AngelSpec bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "decisions": [
+      {
+        "discovery_id": "w48-tencent-dfly2-angelspec",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "inference",
+          "speculative-decoding",
+          "open-source",
+          "tencent"
+        ]
+      }
+    ]
+  }
+}

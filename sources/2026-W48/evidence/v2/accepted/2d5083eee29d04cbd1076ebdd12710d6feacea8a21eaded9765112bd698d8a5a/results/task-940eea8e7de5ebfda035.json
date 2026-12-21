@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:aa272c1c71afb00b",
+  "basis": {
+    "task_sha256": "f87f74a9713b0a0cebabcef5aaca1db9395e032f2b4c509fca3cf42c84d35901",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "NEEDS_MORE",
+  "entities": [
+    {
+      "entity_id": "axios-unreleased-model-safety",
+      "canonical_name": "Axios report on OpenAI/Anthropic unreleased-model safety concerns",
+      "entity_type": "OTHER",
+      "organization": "Axios",
+      "canonical_url": "https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "axios-unreleased-model-safety",
+    "artifact_type": "OTHER",
+    "canonical_name": "Axios report on OpenAI/Anthropic unreleased-model safety concerns",
+    "canonical_url": "https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-24",
+        "subject_id": "axios-unreleased-model-safety",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks",
+      "source_class": "SECONDARY",
+      "title": "Axios report on OpenAI/Anthropic unreleased-model safety concerns",
+      "published_at": "2026-11-24",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DailyX reported on 2026-11-27 that Axios published an article dated 2026-11-24 saying more than 20 OpenAI and Anthropic employees are concerned unreleased powerful internal models cannot be safely released, citing hidden reasoning and cover stories.",
+      "subject_id": "axios-unreleased-model-safety",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-27 topic 2."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The direct Axios URL returned HTTP 403 in our primary capture, yielding a 5,513-byte blocked/error response rather than the article text.",
+      "subject_id": "axios-unreleased-model-safety",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Primary capture run-ledger: axios-unreleased-ai-safety-risks.html status 403."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Primary Axios article content was not captured (HTTP 403); employee count, quotes, and claims are unverified.",
+      "subject_id": "axios-unreleased-model-safety",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "No OpenAI/Anthropic primary statement or internal document was captured.",
+      "subject_id": "axios-unreleased-model-safety",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The item is held unresolved and must not be treated as established W48 evidence.",
+      "subject_id": "axios-unreleased-model-safety",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Axios article accessibility/content and distinguish reported employee claims from verified facts from available bytes.",
+        "status": "UNRESOLVED",
+        "finding": "Direct Axios capture returned HTTP 403 (5,513-byte error page); DailyX social summary cannot be corroborated from captured bytes, so the report claims remain unresolved and are held NEEDS_MORE/HOLD.",
+        "subject_ids": [
+          "axios-unreleased-model-safety"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "Verify Axios article accessibility/content and distinguish reported employee claims from verified facts from available bytes.: Direct Axios capture returned HTTP 403 (5,513-byte error page); DailyX social summary cannot be corroborated from captured bytes, so the report claims remain unresolved and are held NEEDS_MORE/HOLD."
+    ],
+    "contradictions": []
+  }
+}

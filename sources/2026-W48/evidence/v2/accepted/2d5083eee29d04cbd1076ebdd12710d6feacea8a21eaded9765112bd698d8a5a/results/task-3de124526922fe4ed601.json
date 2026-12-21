@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+  "basis": {
+    "task_sha256": "228bb243d98eed9f3bd7b6b4679ce4ac88916a472df06d82b4725cb64ed8c014",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "transformers-v5-24-0",
+      "canonical_name": "Hugging Face Transformers v5.24.0",
+      "entity_type": "FRAMEWORK",
+      "organization": "Hugging Face",
+      "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "transformers-v5-24-0",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Hugging Face Transformers v5.24.0",
+    "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-21T12:28:26Z",
+        "subject_id": "transformers-v5-24-0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Hugging Face Transformers v5.24.0 release adding Inkling 2 Mini and looped/MoE models",
+      "published_at": "2026-11-21T12:28:26Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face Transformers v5.24.0 was published on 2026-11-21 and added native model support for Inkling 2 Mini, NVIDIA Dory, HY4-VL, Meta Omnilingual ASR, Lara Mini, and SarvamMLA, among other additions.",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Transformers v5.24.0 GitHub release notes."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release details Inkling 2 Mini as 24 decoder layers with layers 6-17 looped three times, hidden size 2304, 8-of-128 experts, and NVFP4/MXFP8 layers; v5.24.1 followed on 2026-11-24 with vLLM compatibility and model/distributed fixes.",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Transformers v5.24.0 and v5.24.1 GitHub release notes."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Framework support confirms model integration, not model quality or benchmark claims.",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The release notes are project-authored; independent testing of each model integration was not captured.",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Transformers v5.24.0 release date and model additions from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API bytes confirm v5.24.0 at 2026-11-21T12:28:26Z and v5.24.1 at 2026-11-24T16:13:08Z with the listed model additions and fixes.",
+        "subject_ids": [
+          "transformers-v5-24-0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

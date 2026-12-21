@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+  "basis": {
+    "task_sha256": "c44e66df92405a3a27dac1bee9bf94385385d8733096daa8a5a679eee0b8695b",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "anthropic-messages-api-rust",
+      "canonical_name": "Anthropic Messages API Rust migration",
+      "entity_type": "API",
+      "organization": "Anthropic",
+      "canonical_url": "https://www.anthropic.com/research/migrating-api-to-rust"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "anthropic-messages-api-rust",
+    "artifact_type": "API",
+    "canonical_name": "Anthropic Messages API Rust migration",
+    "canonical_url": "https://www.anthropic.com/research/migrating-api-to-rust"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-25",
+        "subject_id": "anthropic-messages-api-rust",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Anthropic migrating Messages API from Python to Rust with Claude-agent verification",
+      "published_at": "2026-11-25",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published on 2026-11-25 how it migrated the Messages API from Python to Rust using the existing Python service as a live-traffic oracle and Claude agents to track and fix parity differences.",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Anthropic article date and migration overview."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic reports API traffic grew roughly 1,800x from early 2024 to fall 2026, Claude wrote the first core request-path version in about a week, and the Rust API uses about 70% less CPU per request and cuts median time to first token by about 20% without downtime.",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Anthropic article metrics and verification sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "CPU, latency, traffic-growth, and verification-effort figures are Anthropic-reported and were not independently measured.",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The article describes Anthropic internal process; external reproduction or other-service applicability was not verified.",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Rust migration process, reported CPU/latency figures, traffic growth, and verification claims from captured Anthropic bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Anthropic article dated 2026-11-25 confirms the Python-to-Rust migration, live-traffic oracle/Claude-agent verification process, ~1,800x traffic growth claim, ~70% CPU reduction, and ~20% median first-token improvement claim.",
+        "subject_ids": [
+          "anthropic-messages-api-rust"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

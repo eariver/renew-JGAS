@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+  "basis": {
+    "task_sha256": "1f71d92bf29fd3a7ab8aeb270b86baa5f2b92d034d6276b02eb0f7eca96e4f4c",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "gpt-6-protein-design",
+      "canonical_name": "GPT-6 intrinsic protein design",
+      "entity_type": "MODEL_FAMILY",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gpt-6-protein-design",
+    "artifact_type": "MODEL",
+    "canonical_name": "GPT-6 intrinsic protein design",
+    "canonical_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-24T13:00:00Z",
+        "subject_id": "gpt-6-protein-design",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI GPT-6 intrinsic protein-design capabilities and wet-lab binding results",
+      "published_at": "2026-11-24T13:00:00Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published on 2026-11-24 a preprint report that GPT-6 family models design new protein structures and sequences using reasoning and code without specialized biology models, with Onava performing wet-lab tests.",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI article date and key findings; preprint title cited."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports 35 of 322 minibinders (10.9%) tested positive for binding across five targets (5 PD-L1, 3 IL-7Ra, 1 TrkA, 8 VEGF-A, 18 IL-17A), 128 of 182 (70%) IL-4Ra designs showed binding signs, and 179 of 272 (66%) redesigned antibody fragments retained PD-1/PD-L1 binding.",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI laboratory experiment sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Wet-lab results are OpenAI/Onava-reported; the preprint PDF and independent review were not captured.",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Binding evidence does not establish post-binding function; specialized models still supplied sequences and selected candidates.",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "No independent replication of hit rates or comparison to specialized methods beyond page statements is available in captured bytes.",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify GPT-6 protein-design release, wet-lab counts, and preprint claims from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI article dated 2026-11-24 confirms the GPT-6 protein-design claim, Onava wet-lab validation, 35/322 binding hits, 128/182 IL-4Ra binding signs, and 179/272 retained antibody-fragment binding, with vendor/partner reporting limits.",
+        "subject_ids": [
+          "gpt-6-protein-design"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

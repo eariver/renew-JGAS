@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:f344dcf0e9e96839",
+  "basis": {
+    "task_sha256": "9db07a1f17d3e4e051aa7843e01ebcaccf89c3f57b01203c8d13d5d2462f9596",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.28543",
+      "canonical_name": "Weight-Space Backdoors in Open-Weight LLMs: Cross-Architecture Attacks and Blind Model Forensics",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.28543"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.28543",
+    "artifact_type": "PAPER",
+    "canonical_name": "Weight-Space Backdoors in Open-Weight LLMs: Cross-Architecture Attacks and Blind Model Forensics",
+    "canonical_url": "https://arxiv.org/abs/2611.28543"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-21T04:00:01Z",
+        "subject_id": "arxiv-2611.28543",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.28543v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Weight-Space Backdoors in Open-Weight LLMs: Cross-Architecture Attacks and Blind Model Forensics",
+      "published_at": "2026-11-21T04:00:01Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.28543v1 (Mohammed Tanveer, published 2026-11-21) studies gradient-guided sparse weight-space backdoor insertion and forensic triage across 18 checkpoints in 14 architecture families (124M-31.3B parameters).",
+      "subject_id": "arxiv-2611.28543",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports modifying ~0.0002% of Phi-2 parameters induced a short-marker output after 300 steps with 100% top-1 agreement on reference prompts, and a scanner classifying 4/5 backdoored artifacts while all 17 clean artifacts were SUSPICIOUS.",
+      "subject_id": "arxiv-2611.28543",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper and code unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and independent reproduction were not captured.",
+      "subject_id": "arxiv-2611.28543",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Conversion metrics and scanner behavior are author-reported; peer-review status is unknown.",
+      "subject_id": "arxiv-2611.28543",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.28543 identity and abstract-reported attack/forensics results and limits from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom record confirms identifier 2611.28543v1, 2026-11-21T04:00:01Z publication, the 18-checkpoint/14-family study, the Phi-2 0.0002% parameter/300-step marker claim, and the 4/5 scanner result with all 17 clean artifacts SUSPICIOUS.",
+        "subject_ids": [
+          "arxiv-2611.28543"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

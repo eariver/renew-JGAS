@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:4d20b77cebaa8923",
+  "basis": {
+    "task_sha256": "5c71b3e83200f2e326a367d77de52b5bb8f7bbfaea1ed9b6295daeda21176bcc",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.37711",
+      "canonical_name": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.37711"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.37711",
+    "artifact_type": "PAPER",
+    "canonical_name": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+    "canonical_url": "https://arxiv.org/abs/2611.37711"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-27T16:31:37Z",
+        "subject_id": "arxiv-2611.37711",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.37711v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+      "published_at": "2026-11-27T16:31:37Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.37711v1 (published 2026-11-27) describes SANA-Video 2.5, a 16B hybrid linear-attention model generating 5-15s 768p video with synchronized sound.",
+      "subject_id": "arxiv-2611.37711",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports a 4-step student generating a 5s 768p clip with audio in 2.9s on one GB200 (about 45x faster than the 50-step teacher) and an 8-step student generating 15s in 14.7s, with higher HPSv3 than both.",
+      "subject_id": "arxiv-2611.37711",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper and demos unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and video samples were not captured.",
+      "subject_id": "arxiv-2611.37711",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speed and quality claims are author-reported; peer-review status is unknown.",
+      "subject_id": "arxiv-2611.37711",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.37711 identity and abstract-reported model/performance claims and limits from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom record confirms identifier 2611.37711v1, 2026-11-27T16:31:37Z publication, the 16B hybrid linear-attention audio-video design, and the 2.9s/14.7s speed and 45x teacher comparison claims.",
+        "subject_ids": [
+          "arxiv-2611.37711"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

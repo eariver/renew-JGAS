@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:18e2053a4f45f127",
+  "basis": {
+    "task_sha256": "07619d4f5d1b9b3f96aec46c0e784213f4b7acb5f989311f33e0ab524a2efd7d",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "sensenova-roborsi-27b",
+      "canonical_name": "SenseNova-RoboRSI-27B",
+      "entity_type": "MODEL",
+      "organization": "SenseTime",
+      "canonical_url": "https://sensetime.com/en/news/sensenova-roborsi-27b-full-release-20261126-1138"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "sensenova-roborsi-27b",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "SenseNova-RoboRSI-27B",
+    "canonical_url": "https://sensetime.com/en/news/sensenova-roborsi-27b-full-release-20261126-1138"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-25T03:33:00Z",
+        "subject_id": "sensenova-roborsi-27b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://sensetime.com/en/news/sensenova-roborsi-27b-full-release-20261126-1138",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "SenseTime SenseNova-RoboRSI-27B open-weight embodied model full release",
+      "published_at": "2026-11-25T03:33:00Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "SenseTime announced the full release of SenseNova-RoboRSI-27B, a 27B embodied model that decides when to invoke VLA and when to use Code as Policy, with GitHub README dating availability to 2026-11-23 and code/reproduction guides dated 2026-11-26.",
+      "subject_id": "sensenova-roborsi-27b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "SenseTime news article and GitHub README news entries."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "SenseTime reports a RoboDojo average score of 34.7 (3.47x the Preview 10.0, above GPT-6-Astra in the RoboDojo team result), 9/10 block-stacking success on Piper X, and 6/10 pick-and-place success on Piper.",
+      "subject_id": "sensenova-roborsi-27b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "SenseTime news results section and GitHub README."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "All RoboDojo and real-robot success figures are SenseTime-reported; independent reproduction and full technical report were not captured.",
+      "subject_id": "sensenova-roborsi-27b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "License/weight artifact files were not captured; DailyX mentions Apache 2.0 but captured page/README do not confirm it in extracted text.",
+      "subject_id": "sensenova-roborsi-27b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Small real-robot trial counts (10 trials per task) limit statistical precision.",
+      "subject_id": "sensenova-roborsi-27b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify SenseNova-RoboRSI-27B release, architecture, license/availability signals, and vendor-reported RoboDojo/real-robot results from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured SenseTime news (datePublished 2026-11-25T03:33:00Z) and GitHub README (availability 2026-11-23, guides 2026-11-26) confirm the 27B model, VLA/Code-as-Policy design, RoboDojo 34.7 claim, and 90%/60% real-robot success claims with vendor-reporting limits.",
+        "subject_ids": [
+          "sensenova-roborsi-27b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
