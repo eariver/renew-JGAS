@@ -57,15 +57,15 @@
 
 ## Human decision
 
-`PENDING` — 本 dossier は `2026-W47` Publication Preview r1 の提示であり、Human の明示的な決定はまだ記録されていない。現在の State は `publication_preview=pending`、`human_gate_provenance.publication_preview=null` であり、沈黙・未回答・推定を承認とみなさない。Human が提示済みの exact pushed commit と exact bytes に対して明示的に承認・変更要求・却下を述べるまで、決定は `PENDING` のままとする。承認・Freeze・Release は記録していない。
+`APPROVED` — Human が 2026-12-21 に `2026-W47` Publication Preview r1 を承認した（review reference: `chat: Human APPROVED 2026-W47 Publication Preview r1 (OKです、承認します。)`、reviewed_by: `Human`、reviewed_at: `2026-12-21T15:59:54Z`）。exact reviewed commit は `c54bdd4c1134168b318153961a1fa9f7410778cd`、reviewed Candidate file SHA-256 は `228bc0c44bf114e1f08a81619a183efad526362508969611d789682a37b51d8c`、reviewed PDF SHA-256 は `9fe70b11a6ae113cbe91f1892edcd3294a55d382cb6aebb4260f7ade3a4315ce`（16 pages、370,857 bytes）。canonical Human Gate 記録は `sources/2026-W47/gates/reviews/publication-r1.json`（SHA-256 `2d7487bad68c89b685f3a992e2ec774cf1fe1636a81b868756ec5360bf1aa58b`）、approval snapshot は `sources/2026-W47/gates/publication-preview-approval.json`（SHA-256 `9996acfebe73bbc1595c5d479b30cdea8e5a9eeca059c2bca8822ebedc6a5e51`、approval_id `publication-preview:2026-W47:054e4f84cb172efec2bd`）。
 
 ## Requested changes
 
-`PENDING` — 現時点で Human requested changes は記録されていない。Human の決定待ちであり、変更要求がある場合は exact pushed commit を基準に具体的な変更範囲とともに提示される必要がある。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-`PENDING` — Human が変更を要求する場合、提示済みの exact pushed commit に含まれる source/PDF/Candidate および関連 review bytes を起点に、Human が指定する変更範囲のみを edition-local で再生成・再検証し、新しい exact commit で再提示する。承認前の現段階では regeneration boundary は確定していない。Human の明示的承認なしに承認・Freeze・Release を記録しない。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
