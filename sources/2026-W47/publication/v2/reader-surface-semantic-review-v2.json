@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W47/publication/v2/reader-surface-input-v2.json",
+    "sha256": "cbf7d9b0bbcaed18ca62913ffeeb7e334941bdbf9a7e3a847cd5460f5a87d53d"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The complete reader surface is projected from the approved Architecture, the five established Draft Packages/Results, and the established Profile Synthesis. Cover, deck, frontmatter heading, lede, five scope notes, five section headlines/decks, package prose, and final summary read as natural Japanese publication prose for an ordinary technical reader; they explain the issue scope, the 2026-11-13 18:00 to 2026-11-20 18:00 America/New_York window and cutoff, the distinction between primary-source documentation and DailyX community observations, the 07:00-08:00 JST DailyX cutoff gap, abstract-only arXiv limits, vendor/project/author reporting limits, and post-window page updates without internal production-pipeline jargon. The structured reader-surface lexical scan over the exact materialized surface reports zero findings (zero blocking and zero warning findings). The exact approved profile synthesis text is preserved as the closing synthesis paragraph as required.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:closing_synthesis",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:blocks",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:blocks",
+        "reader-surface-input-v2.json:packages:P3-agent-safety-verification:blocks",
+        "reader-surface-input-v2.json:packages:P4-science-engineering-enterprise:blocks",
+        "reader-surface-input-v2.json:packages:P5-world-models-generative-media:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains three substantive Japanese paragraphs rendered after all five section bodies and before references. Paragraph 1 preserves the exact approved profile synthesis current_interpretation text character-for-character (2,206 characters). The other two paragraphs look across all five sections: frontier model updates (OpenAI GPT-6.2 Astra/Sol, Google Gemini 4 Neon, Alibaba Qwen4-Max, Microsoft MAI Code 2/Flash and Ignite MAI models, Latent Lattice), inference and serving infrastructure (vLLM v0.34.0, TensorRT-LLM v1.3.0/v1.4.0rc4, FlashInfer v0.7.5, Hugging Face/OpenRouter routing, NariQ), safety/verification/governance (OpenAI adversarial distillation, embedded assessments with Apollo Research/METR/Transluce/Goodfire, research acceleration, Managing frontier AI risk, Codex sandbox, Hitachi PoHD, Tether, PIPETTE), industrial and enterprise AI (chip design, MedChemBench, Microsoft Ignite Azure/Microsoft IQ, Performance Factory, ChatGPT for Academic Researchers), and world models/generative media (Google Genie 4, FastFrames, Cohere Video Intelligence), with explicit limits on vendor/project/author-reported, abstract-only, prototype, design-partner, and post-window claims.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, and author attribution boundaries: OpenAI/Google/Alibaba/Microsoft-reported frontier benchmarks, pricing, availability, and safety claims; project/vendor-reported vLLM, NVIDIA TensorRT-LLM, FlashInfer, and Hugging Face/OpenRouter behavior; OpenAI-reported safety disclosures and internal evaluation figures with no independent audit and no completed embedded-assessment findings; OpenAI/AMD-reported chip-design estimates with uncaptured baseline/tool methodology; OpenAI-reported MedChemBench and Performance Factory metrics; Microsoft-reported Azure/Microsoft IQ scope; Google-reported Genie 4 capabilities and pricing; author-reported abstract-only FastFrames and NariQ results; and Hitachi prototype and Cohere design-partner limits. Pre-window, post-window, and cutoff boundaries are explicit: the DailyX observation period ends at 2026-11-21 07:00 JST, one hour before the 08:00 JST cutoff, and no 2026-11-22 corpus is used; post-window updates (Gemini 4 Neon page last updated 2026-11-23, FastFrames Atom updated 2026-11-26, Alibaba Cloud Model Studio later dates, possible later edits on Google/Microsoft/Cohere pages) are separated from in-window facts. Items lacking sufficient primary-source support for main conclusions (Artificial Analysis Coding Agent Index v2.1, ComfyUI v0.46.0, Nebius MLPerf Training v6.1, unverified social claims, pre/post-window-only topics) are excluded from main conclusions, and five arXiv items (Latent Lattice, NariQ, Tether, PIPETTE, FastFrames) are noted as abstract-level only with full papers, code, and evaluation details uncollected.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:frontmatter.scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:4",
+        "reader-surface-input-v2.json:frontmatter.scope_notes:5",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:blocks:P1-frontier-model-updates-boundaries",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:blocks:P2-inference-serving-infrastructure-boundaries",
+        "reader-surface-input-v2.json:packages:P3-agent-safety-verification:blocks:P3-agent-safety-verification-boundaries",
+        "reader-surface-input-v2.json:packages:P4-science-engineering-enterprise:blocks:P4-science-engineering-enterprise-boundaries",
+        "reader-surface-input-v2.json:packages:P5-world-models-generative-media:blocks:P5-world-models-generative-media-boundaries"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 26 source records with public title, author, URL, and urldate fields only. Every deck and block citation key maps exactly to a bibliography entry (26 defined, 26 used, zero missing or unused keys), and no excluded or unverified item is promoted into the reader-facing surface. All 26 cited discovery records have distinct identities and public URLs.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-model-updates:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-agent-safety-verification:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-science-engineering-enterprise:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-world-models-generative-media:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-21T14:31:01Z",
+  "recorded_at": "2026-12-21T14:31:01Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact W47 structured reader surface reviewed before TeX materialization: reader-pipeline independence with zero lexical findings, end-of-issue closing summary completeness with exact approved 2,206-character interpretation text, source attribution and pre/post-window/DailyX-gap boundary preservation, and bibliography/citation integrity across 26 cited public sources all pass with no unresolved findings.",
+  "review_sha256": "c82c5b947bc11aca1f6ed7bbaeb02971caba1f96c456c53061b3affb87e58dc8"
+}

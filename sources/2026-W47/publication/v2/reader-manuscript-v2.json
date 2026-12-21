@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "READER_FACING_AUTHORED",
+  "production_profile": {
+    "path": "sources/2026-W47/production-profile.json",
+    "sha256": "5754271d9c456a649a3edcecab664498e086b257e4b157ab58e261db2d606529"
+  },
+  "architecture": {
+    "path": "sources/2026-W47/architecture-v2.json",
+    "sha256": "156b4f4d8b9e2ad3d65f04e781fc1308fd34bea9f73d55363b924686a2f3a9fd"
+  },
+  "architecture_approval": {
+    "path": "sources/2026-W47/gates/architecture-approval.json",
+    "sha256": "34fba936487e40b7d4db78e6fa83bcb0507c45892de43b541ca868b408653716"
+  },
+  "primary_source": {
+    "path": "surveys/weekly/2026-W47/main.tex",
+    "sha256": "e5fc9e3a430ee9a125001109f14b46263f681efc2541d1bda23253cc0e7faa42",
+    "byte_count": 64793
+  },
+  "supporting_files": [
+    {
+      "role": "BIBLIOGRAPHY",
+      "path": "surveys/weekly/2026-W47/references.bib",
+      "sha256": "5711c96074addb0c7c4378a61ec41f6b2d1608815a68eaa95ddfd3b884f489cd",
+      "byte_count": 5822
+    },
+    {
+      "role": "STYLE",
+      "path": "surveys/weekly/2026-W47/jgaisurvey.sty",
+      "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+      "byte_count": 6569
+    }
+  ],
+  "architecture_coverage": [
+    {
+      "package_id": "P1-frontier-model-updates",
+      "requirement": "weekly:current-relevance GPT-6.2 Astra/Sol（2026-11-17）、Gemini 4 Neon（2026-11-18）、Qwen4-Max（2026-11-16）、Microsoft MAI Code 2/Flash・Ignite MAIモデル群（2026-11-17）の同時週リリースを、一次資料の日付・提供面・価格・提供主体で整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 1 'フロンティアモデル更新: GPT-6.2・Gemini・Qwen4・MAI' lines 29-42",
+        "main.tex:lines 34-37 (GPT-6.2 Astra/Sol 2026-11-17, Gemini 4 Neon 2026-11-18, Qwen4-Max 2026-11-16, Microsoft MAI Code 2/Flash and Ignite MAI models 2026-11-17)"
+      ],
+      "detail": "Section 1 presents the four same-week frontier model updates with primary-source dates, availability, pricing, and provider scope: OpenAI GPT-6.2 Astra/Sol (2026-11-17), Google Gemini 4 Neon (2026-11-18), Alibaba Qwen4-Max (2026-11-16), and Microsoft MAI Code 2/Flash plus Ignite MAI models (2026-11-17)."
+    },
+    {
+      "package_id": "P1-frontier-model-updates",
+      "requirement": "weekly:technical-significance GPT-6.2 Astraの複雑業務向け位置付けとAstra価格（$8/$0.40/$40 per million tokens）、Gemini 4 Neonの1M文脈・4 thinking levelsと$3/$15価格、Qwen4-Maxの2.4T total/71B active MoE・native vision・1M文脈・QwenCloud API、MAI Code 2/FlashのGitHub Copilot提供・7モデルIgnite familyを、各社報告として区別し独立再現の不在を明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 34-37 (pricing, context, architecture, Copilot availability)",
+        "main.tex:lines 40-42 (P1 claim boundary)"
+      ],
+      "detail": "Section 1 distinguishes vendor-reported claims: GPT-6.2 Astra complex-work positioning and $8/$0.40/$40 per million token pricing; Gemini 4 Neon 1M context, four thinking levels, and $3/$15 pricing; Qwen4-Max 2.4T total/71B active sparse MoE, native vision, 1M context, and QwenCloud API; Microsoft MAI Code 2/Flash GitHub Copilot availability and seven-model Ignite family, with explicit absence of independent reproduction."
+    },
+    {
+      "package_id": "P1-frontier-model-updates",
+      "requirement": "weekly:supporting-research Latent Lattice arXiv 2611.21608のper-layer latent streamsとperplexity改善主張をabstract-levelのPARTIAL著者報告として扱い、complete paper/code/peer reviewの不在を明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:line 38 (Latent Lattice arXiv 2611.21608 abstract-level context)",
+        "main.tex:lines 40-42 (abstract-level and author-report limits)"
+      ],
+      "detail": "Section 1 treats Latent Lattice arXiv 2611.21608 per-layer latent streams and perplexity improvement claims as abstract-level author-reported context and states that the complete paper, code, training details, peer-review status, and independent evaluation were not confirmed."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:current-relevance vLLM v0.34.0（2026-11-16T23:22:00Z）、TensorRT-LLM v1.3.0（2026-11-20T02:45:00Z）とv1.4.0rc4（2026-11-18T19:16:49Z）、FlashInfer v0.7.5（2026-11-18T23:03:58Z）、Hugging Face/OpenRouterルーティング切替（2026-11-16）をW47の推論・サービング基盤とアクセス経路の変化として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 2 '推論・サービング基盤とオープンウェイトアクセス' lines 43-56",
+        "main.tex:lines 48-51 (vLLM v0.34.0 2026-11-16T23:22:00Z, TensorRT-LLM v1.3.0 2026-11-20T02:45:00Z and v1.4.0rc4 2026-11-18T19:16:49Z, FlashInfer v0.7.5 2026-11-18T23:03:58Z, Hugging Face/OpenRouter routing switch 2026-11-16)"
+      ],
+      "detail": "Section 2 presents vLLM v0.34.0, TensorRT-LLM v1.3.0 and v1.4.0rc4, FlashInfer v0.7.5, and the Hugging Face/OpenRouter routing switch with their in-window release timestamps and access-path changes."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:technical-significance vLLMのModel Runner V1削除・KV-cache既定動作・block size 64・huggingface_hub >=2.0.0要件と高速化主張、TensorRT-LLMのRubin preview/model coverageとrc4既知問題、FlashInferのbatch-invariant拡張とハードウェア経路、Hugging Face/OpenRouterの80+ providers・600+ models・トークン互換API・カスタムプロバイダーキー破壊的変更を、未独立再現のプロジェクト/ベンダー報告として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 48-51 (framework changes and routing switch)",
+        "main.tex:lines 54-56 (P2 claim boundary)"
+      ],
+      "detail": "Section 2 details vLLM Model Runner V1 removal, default KV-cache behavior, block size 64, huggingface_hub >= 2.0.0 requirement, and speedup claims; TensorRT-LLM Rubin preview, model coverage, and known issues in v1.4.0rc4; FlashInfer batch-invariant extension and hardware paths; Hugging Face/OpenRouter 80+ providers, 600+ models, token-compatible API, and custom-provider-key breaking change, all separated as project/vendor reports without independent reproduction."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:supporting-research NariQ arXiv 2611.26157の3.0/2.5-bit parity・2.0-bit trailing主張をabstract-level PARTIAL著者報告として扱い、full paper/checkpoint/benchmark未確認と単一モデル・単一著者の限界を明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:line 52 (NariQ arXiv 2611.26157 abstract-level research)",
+        "main.tex:lines 54-56 (abstract-level, single-author, and single-model limits)"
+      ],
+      "detail": "Section 2 treats NariQ arXiv 2611.26157 3.0/2.5-bit parity and 2.0-bit trailing claims as abstract-level author-reported research and states that full paper, checkpoints, and benchmark details were not captured, with single-author reporting and only Qwen3.8-27B described in the abstract."
+    },
+    {
+      "package_id": "P3-agent-safety-verification",
+      "requirement": "weekly:current-relevance OpenAI adversarial distillation（2026-11-20）、embedded assessments（2026-11-16）、research acceleration（2026-11-18）を主要論点とし、Managing frontier AI risk（2026-11-18）、Codex sandbox（2026-11-18）、Hitachi PoHD（2026-11-17）、Tether arXiv（2026-11-19）、PIPETTE arXiv 2611.24362v2（2026-11-18、更新2026-11-20）を補助文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 3 'エージェント安全性・検証・ガバナンス' lines 57-73",
+        "main.tex:lines 62-69 (OpenAI adversarial distillation 2026-11-20, embedded assessments 2026-11-16, research acceleration 2026-11-18; Managing frontier AI risk, Codex sandbox, Hitachi PoHD, Tether, PIPETTE)"
+      ],
+      "detail": "Section 3 presents OpenAI adversarial distillation, embedded assessments, and research acceleration as main topics with dates, and Managing frontier AI risk, Codex sandbox, Hitachi PoHD, Tether arXiv 2611.25599, and PIPETTE arXiv 2611.24362v2 as supporting context."
+    },
+    {
+      "package_id": "P3-agent-safety-verification",
+      "requirement": "weekly:technical-significance adversarial distillationの層状防御と内部adaptive evaluation 54.0%→0.2%、embedded assessmentsの4評価機関・内部リソースアクセス・protocol（完了した評価結果は未掲載）、research accelerationの2-4時間タスク23%→46%・4-8時間13%→35%・median $2,400/90th $23,000・Safety and Alignment workweek 77%増をOpenAI報告として区別する。Managing frontier AI riskの三段階防御、Codex sandboxのpermission profilesと限界、Hitachi PoHDのPBI生体鍵再構成・消去、TetherのLean 4 DSLとin-scope attack 100%遮断/<5% benign FP主張、PIPETTEのmode collapse指摘とAgentDojo/ASB near-zero static attack主張も限界付きで扱う",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 62-69 (safety, evaluation, governance, prototype, and abstract-level research details)",
+        "main.tex:lines 71-73 (P3 claim boundary)"
+      ],
+      "detail": "Section 3 distinguishes OpenAI-reported adversarial-distillation layered defense and internal adaptive evaluation attack success 54.0% to 0.2%; embedded assessments with four external assessors, internal resource access, and protocol with no completed results; research acceleration 2-4 hour tasks 23% to 46%, 4-8 hour tasks 13% to 35%, median $2,400 and 90th percentile $23,000, and Safety and Alignment workweek 77% increase; plus Managing frontier AI risk three-stage defense, Codex sandbox permission profiles and limits, Hitachi PoHD biometric-key reconstruction and erasure, Tether Lean 4 DSL with in-scope attack 100% blocking and <5% benign false positives, and PIPETTE mode collapse and AgentDojo/ASB near-zero static attack claims."
+    },
+    {
+      "package_id": "P3-agent-safety-verification",
+      "requirement": "weekly:authority-limits すべてのOpenAI説明・内部評価・プロセス記述は自己申告で独立監査なし、embedded assessmentsは合意発表で評価結果なし、Codex sandboxは独立security auditでも網羅的escape解析でもないこと、Hitachi PoHDはprototypeで独立暗号監査なし、Tether/PIPETTEはabstract-level PARTIALでfull paper/proof/code/benchmark未取得であることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 62-69 (self-report, agreement, prototype, and abstract-level limits)",
+        "main.tex:lines 71-73 (P3 claim boundary)"
+      ],
+      "detail": "Section 3 explicitly states that all OpenAI explanations, internal evaluations, and process descriptions are self-reported without independent audit; embedded assessments are an agreement announcement without findings; Codex sandbox is not an independent security audit or exhaustive escape analysis; Hitachi PoHD is a prototype without independent cryptographic audit; and Tether/PIPETTE are abstract-level with full paper, proofs, code, and benchmarks not captured."
+    },
+    {
+      "package_id": "P4-science-engineering-enterprise",
+      "requirement": "weekly:current-relevance OpenAIチップ設計（2026-11-18）、MedChemBench（2026-11-20）、Microsoft Ignite 2026 Azure/Microsoft IQ（2026-11-17）、Performance Factory（2026-11-19）、ChatGPT for Academic Researchers拡大（2026-11-16）をW47の産業応用・エンタープライズ・研究エコシステムの文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 4 '産業応用とエンタープライズAI: チップ設計・科学・開発運用' lines 74-87",
+        "main.tex:lines 79-83 (OpenAI chip design 2026-11-18, MedChemBench 2026-11-20, Microsoft Ignite Azure/Microsoft IQ 2026-11-17, Performance Factory 2026-11-19, ChatGPT for Academic Researchers expansion 2026-11-16)"
+      ],
+      "detail": "Section 4 presents industrial, enterprise, and research-ecosystem applications across chip design, chemistry benchmark, Microsoft Ignite Azure/Microsoft IQ platform, performance-regression workflows, and academic researcher access expansion with in-window dates."
+    },
+    {
+      "package_id": "P4-science-engineering-enterprise",
+      "requirement": "weekly:technical-significance チップ設計のJalapeño vector unit約13%・matrix unit約10%面積削減推定、AMD GPU IP最大14% PPA改善とSynopsys検証・AMD CPU single-digit gain主張、RISC-V評価、MedChemBenchの99問題・117論文/特許・761構造・4評価要素とxhighでのGPT-6.2 Astra 84.5%対83.3%/82.0%/58.2%、Microsoft IQのWork/Fabric/Foundry/Web IQと350+ connectors、Performance Factoryの1,700+ investigations/600+ root causes/17 automated investigations per day、学術研究者の最大200,000目標・50,000新規Plus grants・20,000 pilot researchers/33 countries・1,800+調査を各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 79-83 (chip design, MedChemBench, Microsoft IQ, Performance Factory, academic researchers details)",
+        "main.tex:lines 85-87 (P4 claim boundary)"
+      ],
+      "detail": "Section 4 states as report-subject claims the Jalapeño vector unit ~13% and matrix unit ~10% area-reduction estimates, AMD GPU IP up to 14% PPA improvement with Synopsys verification and AMD CPU single-digit gain, and RISC-V evaluation; MedChemBench 99 questions, 117 papers/patents, 761 structures, four evaluation elements, and xhigh GPT-6.2 Astra 84.5% versus 83.3%/82.0%/58.2%; Microsoft IQ Work/Fabric/Foundry/Web IQ with 350+ connectors; Performance Factory 1,700+ investigations, 600+ root causes, and 17 automated investigations per day; and academic researchers up to 200,000 goal, 50,000 new Plus grants, 20,000 pilot researchers across 33 countries, and 1,800+ survey participants."
+    },
+    {
+      "package_id": "P4-science-engineering-enterprise",
+      "requirement": "weekly:authority-limits チップ設計結果のbaseline/tool/verification依存とAMD協力のpartner-reported性、MedChemBenchのOpenAI報告・linked paper未取得・99問題範囲の限定、Azure/Microsoft IQの価格・地域・governance未取得とMicrosoft報告性、Performance Factoryの内部自己報告・再現可能benchmarkでないこと、学術研究者プログラムのOpenAI定義terms・ChatGPT Plus（pilot Proと異なる）・survey主張の未独立評価を明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 79-83 (baseline, report, and program limits)",
+        "main.tex:lines 85-87 (P4 claim boundary)"
+      ],
+      "detail": "Section 4 states that chip-design results depend on baseline, tool, and verification assumptions and partner-reported AMD collaboration; MedChemBench is OpenAI-reported with linked paper unavailable and limited 99-question scope; Azure/Microsoft IQ pricing, region, and governance details were not captured and claims are Microsoft-reported; Performance Factory metrics are internal self-reports and not a reproducible benchmark; and academic program terms are OpenAI-defined, use ChatGPT Plus rather than pilot Pro, and survey claims were not independently evaluated."
+    },
+    {
+      "package_id": "P5-world-models-generative-media",
+      "requirement": "weekly:current-relevance Genie 4のProject Genie展開（2026-11-18）とGemini API GA（2026-11-19）、FastFrames arXiv 2611.23226v2（2026-11-17初回公開、2026-11-26更新）、Cohere Video Intelligence in Compass（2026-11-16）をW47のワールドモデル・生成メディア・動画検索の文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 5 'ワールドモデルと生成メディア' lines 88-99",
+        "main.tex:lines 93-95 (Genie 4 Project Genie rollout 2026-11-18 and Gemini API GA 2026-11-19, FastFrames arXiv 2611.23226v2 2026-11-17 initial and 2026-11-26 update, Cohere Video Intelligence in Compass 2026-11-16)"
+      ],
+      "detail": "Section 5 presents Google Genie 4 Project Genie rollout and Gemini API GA, FastFrames arXiv 2611.23226v2, and Cohere Video Intelligence as the world-model, generative-media, and video-search developments with their dates and boundaries."
+    },
+    {
+      "package_id": "P5-world-models-generative-media",
+      "requirement": "weekly:technical-significance Genie 4のリアルタイム環境編集・native adaptive audio・Project Genie agent・community galleryと、24 fps 16:9 steerable video+48 kHz stereo audioのWebRTC/WebSockets streaming・$1.50/1M input/$9/1M text output/$17.50/1M video output（約$0.10/sec）をGoogle報告として提示する。FastFramesの1.3B 36 ms/frame（28 RPS, single B200, nearly 8x slower baseline比較）・14B 45 ms/frame（22 RPS, 8x B200 node）主張を著者reportとして扱い、Cohereのtimestamped clip/transcript/visual description retrievalとdesign-partner募集をvendor claimとして区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 93-95 (Genie 4, FastFrames, Cohere technical claims)",
+        "main.tex:lines 97-99 (P5 claim boundary)"
+      ],
+      "detail": "Section 5 presents Google-reported Genie 4 real-time environment editing, native adaptive audio, Project Genie agent, community gallery, and 24 fps 16:9 steerable video with 48 kHz stereo audio over WebRTC/WebSockets at $1.50/1M input, $9/1M text output, and $17.50/1M video output (~$0.10/sec); author-reported FastFrames 1.3B 36 ms/frame (28 RPS, single B200, nearly 8x slower baseline) and 14B 45 ms/frame (22 RPS, 8x B200 node) claims; and vendor claims for Cohere timestamped clip, transcript, and visual-description retrieval with design-partner recruitment."
+    },
+    {
+      "package_id": "P5-world-models-generative-media",
+      "requirement": "weekly:authority-limits Genie 4のworld fidelity/interactivity/pricingはGoogle報告で独立評価なし、Project GenieはGoogle AI Ultra加入者限定で広範アクセス未確認、FastFramesはabstract-level PARTIALで完全論文/code未取得・窓後Atom更新・DailyXのApple帰属未確認、Cohereはdesign-partner段階で独立retrieval評価・benchmark・pricing・model詳細なしであることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:lines 93-95 (world fidelity, rollout, abstract-level, and design-partner limits)",
+        "main.tex:lines 97-99 (P5 claim boundary)"
+      ],
+      "detail": "Section 5 states that Genie 4 world-fidelity, interactivity, and pricing claims are Google-reported with no independent evaluation, Project Genie rollout is limited to eligible Google AI Ultra subscribers with wider access unconfirmed, FastFrames is abstract-level with full paper/code unavailable, post-window Atom update 2026-11-26, and unconfirmed DailyX Apple attribution, and Cohere Video Intelligence is an early design-partner stage with no independent retrieval evaluation, benchmark, pricing, or model details."
+    }
+  ],
+  "reader_requirements": [
+    {
+      "requirement_id": "FINAL_SYNTHESIS",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 6 '今週の総括' paragraphs 1-3 lines 102-107",
+        "main.tex:line 105 (exact approved 2,206-character current_interpretation paragraph)",
+        "main.tex:lines 106-107 (additional whole-issue synthesis paragraphs across all five sections)"
+      ],
+      "detail": "The end-of-issue section 今週の総括 appears after all five thematic sections and before references. It contains three substantive paragraphs including the exact approved profile synthesis current_interpretation as paragraph 1 and whole-issue synthesis across all five sections with explicit claim, chronology, and verification boundaries."
+    },
+    {
+      "requirement_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:frontmatter scope note line 22 (DailyX community observations distinguished from primary sources and 07:00-08:00 JST cutoff gap stated)",
+        "main.tex:line 107 (closing summary reiterates DailyX cutoff gap and no 2026-11-22 corpus)"
+      ],
+      "detail": "Community and DailyX observations are treated as discovery clues and reaction records while technical claims are grounded in primary documents; the frontmatter states the 07:00 JST observation end, the one-hour gap before the 08:00 JST cutoff, and that no 2026-11-22 post-cutoff corpus was used."
+    }
+  ],
+  "authored_by": "renew-JGAS-DeepSeek",
+  "recorded_at": "2026-12-21T14:32:51Z",
+  "manifest_sha256": "c8af7c5eba499caba0aeb2bff855e172b62cfe4799b4ee89d176dd7e94ba3b31"
+}
