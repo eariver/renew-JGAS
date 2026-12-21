@@ -3,7 +3,7 @@
   "issue_id": "2026-W48",
   "research_profile": "WEEKLY",
   "publication_profile": "WEEKLY_MAGAZINE",
-  "lifecycle_state": "DRAFT_COMPLETE",
+  "lifecycle_state": "VALIDATED_DRAFT",
   "profile": {
     "path": "sources/2026-W48/production-profile.json",
     "sha256": "1e92c7810b9f03a9de610a88a192a6953ca378e7fbab29bed7db12e9d63838ff"
@@ -34,7 +34,7 @@
     "publication_preview": null
   },
   "target_gate": "ARCHITECTURE_REVIEW",
-  "next_action": "stage:reader-publication-validation",
+  "next_action": "stage:publication-candidate",
   "terminal_reason": null,
   "exception_gate": {
     "status": "inactive",
@@ -49,7 +49,7 @@
     "selection": "passed",
     "architecture": "passed",
     "draft": "passed",
-    "validation": "pending",
+    "validation": "passed",
     "publication_preview": "pending",
     "freeze": "pending",
     "release": "pending"
@@ -85,9 +85,12 @@
     },
     "draft": {
       "path": "sources/2026-W48/orchestration/v2/checkpoints/ARCHITECTURE_ESTABLISHED.json",
-      "sha256": "a7d70a3c95bef3535d4e947b81ae2d569b7fb92a3eeddbc80f05bd820685eaa2"
+      "sha256": "7d6c9be6ccf96761dc3a15ddc5ec0eabfcca4e96ab5f39381c14542165e6b20c"
     },
-    "validation": null,
+    "validation": {
+      "path": "sources/2026-W48/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
+      "sha256": "4562161326a53bd817d98d0607fc20ef2ebac886c13d1f2e406fdc0ea0be624c"
+    },
     "publication_preview": null,
     "freeze": null,
     "release": null
@@ -138,8 +141,14 @@
     {
       "from": "ARCHITECTURE_ESTABLISHED",
       "to": "DRAFT_COMPLETE",
-      "recorded_at": "2026-12-21T23:11:37Z",
-      "repository_commit_sha": "fa03ab0f6fd6ee27417611b247ed15ca36ad86f6"
+      "recorded_at": "2026-12-21T23:23:27Z",
+      "repository_commit_sha": "0abd79c730c133c40490d08d6e7f39882b5e572a"
+    },
+    {
+      "from": "DRAFT_COMPLETE",
+      "to": "VALIDATED_DRAFT",
+      "recorded_at": "2026-12-21T23:33:11Z",
+      "repository_commit_sha": "0abd79c730c133c40490d08d6e7f39882b5e572a"
     }
   ]
 }
