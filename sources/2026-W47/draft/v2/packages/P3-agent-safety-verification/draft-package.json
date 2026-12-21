@@ -1,0 +1,2509 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P3-agent-safety-verification",
+  "basis": {
+    "production_profile_sha256": "5754271d9c456a649a3edcecab664498e086b257e4b157ab58e261db2d606529",
+    "architecture_sha256": "156b4f4d8b9e2ad3d65f04e781fc1308fd34bea9f73d55363b924686a2f3a9fd",
+    "architecture_review_summary_sha256": "75cf7fe51922c9da589b83470d8b08838ebba5c9b0971c4860abe7db4e6b66d3",
+    "architecture_approval_sha256": "34fba936487e40b7d4db78e6fa83bcb0507c45892de43b541ca868b408653716",
+    "candidate_matrix_sha256": "6e5b8ca2330e58e691347423e88dd3a7a508a831e6bc0da763de6e7ec5d6ebed",
+    "candidate_selection_sha256": "3f49c80245b08a5ad2e071483334e5164b8420997010fa3691629641a1a3f57b",
+    "evidence_acceptance_sha256": "22a57278046e0d861b7a65192c2082364ff03f4fe71f05a05a2c2547b6c681f0"
+  },
+  "package": {
+    "title": "エージェント安全性・検証・ガバナンス",
+    "purpose": "OpenAI adversarial-distillation対策の層状防御と内部adaptive evaluationの攻撃成功率（54.0%から0.2%）、Apollo Research・METR・Transluce・Goodfireとのembedded assessments開始と内部アクセス範囲・プロトコル、research accelerationの内部指標（タスク成功率・API利用額・Safety and Alignment workweek増加）を主軸に、Managing frontier AI riskの防御プロセス、Codex sandboxのpermission profileと限界、Hitachi PoHDの生体認証署名委任証明プロトタイプ、TetherのLean 4 DSL状態付きポリシーエンジン、PIPETTEのprompt-injection purple-teaming研究を補助文脈として、W47の安全性・検証・ガバナンス論点を報告主体と未独立検証の境界付きで整理する。",
+    "drafting_order": 3,
+    "primary_candidate_ids": [
+      "candidate:2026-W47:956e37937e00aa91",
+      "candidate:2026-W47:9ac83dc378599b0b",
+      "candidate:2026-W47:972585e64c907ceb"
+    ],
+    "supporting_candidate_ids": [
+      "candidate:2026-W47:da66688b3c6d920d",
+      "candidate:2026-W47:0b72a198c78904af",
+      "candidate:2026-W47:c26e346597bd904f",
+      "candidate:2026-W47:f66e8615a6d12722",
+      "candidate:2026-W47:c202b902a90454cf"
+    ],
+    "must_cover_requirements": [
+      "weekly:current-relevance OpenAI adversarial distillation（2026-11-20）、embedded assessments（2026-11-16）、research acceleration（2026-11-18）を主要論点とし、Managing frontier AI risk（2026-11-18）、Codex sandbox（2026-11-18）、Hitachi PoHD（2026-11-17）、Tether arXiv（2026-11-19）、PIPETTE arXiv 2611.24362v2（2026-11-18、更新2026-11-20）を補助文脈として整理する",
+      "weekly:technical-significance adversarial distillationの層状防御と内部adaptive evaluation 54.0%→0.2%、embedded assessmentsの4評価機関・内部リソースアクセス・protocol（完了した評価結果は未掲載）、research accelerationの2-4時間タスク23%→46%・4-8時間13%→35%・median $2,400/90th $23,000・Safety and Alignment workweek 77%増をOpenAI報告として区別する。Managing frontier AI riskの三段階防御、Codex sandboxのpermission profilesと限界、Hitachi PoHDのPBI生体鍵再構成・消去、TetherのLean 4 DSLとin-scope attack 100%遮断/<5% benign FP主張、PIPETTEのmode collapse指摘とAgentDojo/ASB near-zero static attack主張も限界付きで扱う",
+      "weekly:authority-limits すべてのOpenAI説明・内部評価・プロセス記述は自己申告で独立監査なし、embedded assessmentsは合意発表で評価結果なし、Codex sandboxは独立security auditでも網羅的escape解析でもないこと、Hitachi PoHDはprototypeで独立暗号監査なし、Tether/PIPETTEはabstract-level PARTIALでfull paper/proof/code/benchmark未取得であることを明記する"
+    ],
+    "boundaries": [
+      "OpenAIの安全開示・内部評価数値・プロセス記述・embedded-assessment protocolはOpenAI報告で独立監査されておらず、キャプチャ済みバイトに完了した評価機関の知見はない。embedded assessmentsの合意発表を実際の安全成果や評価完了の証拠として扱わない。",
+      "OpenAI research accelerationの測定・API利用額・workweek数は内部データで明示的に部分像であり、方法論・分母・タスク抽出は外部再現されていない。RSI枠組みや政策提言はOpenAIの立場で独立結論ではない。",
+      "Codex sandboxはエンジニアリング自己報告で独立security auditや網羅的escape解析ではなく、プラットフォーム強制やnetwork proxy挙動はキャプチャ済みバイトでテストされていない。",
+      "Hitachi PoHDはprototypeのみで独立暗号監査・API仕様・formal threat model・本番提供は示されていない。TetherとPIPETTEはabstract-levelのPARTIAL arXiv Evidenceであり、完全論文・Lean証明・benchmark・attack scopeは未取得、著者報告の結果は未独立再現である。",
+      "The evaluation, attack-success figures, and defense effectiveness are OpenAI-internal and not independently audited in captured bytes.",
+      "Attack success depends on red-team setup and model configuration; the page does not provide a full external reproduction protocol.",
+      "Enforcement/campaign-detection details are described at a high level only.",
+      "Agreements, access scope, and protocols are OpenAI-described; no completed assessment findings or independent reports are included in captured bytes.",
+      "Assessor independence, actual access implementation, and publication timing were not independently audited here.",
+      "Announcement predates assessment completion; results remain future work.",
+      "Measurements, task estimates, usage costs, survey responses, and workweek counts are OpenAI-internal and not independently audited in captured bytes.",
+      "The report is explicitly a partial picture; methodology, denominators, and task sampling are not externally replicated here.",
+      "RSI framing and policy recommendations are OpenAI positions, not independent conclusions.",
+      "This is a self-described safety process; no independent audit of controls or incident claims is in captured bytes.",
+      "Release-hold examples and monitoring coverage are OpenAI-reported and may change.",
+      "Policy and process statements do not establish actual safety outcomes.",
+      "The description is OpenAI engineering self-report, not an independent security audit or exhaustive escape analysis.",
+      "Platform enforcement details and network proxy behavior were not tested in captured bytes.",
+      "The post focuses on Codex sandbox design; other agent surfaces may differ.",
+      "Prototype only; security properties and PBI integration are Hitachi-reported and not independently evaluated in captured bytes.",
+      "The press release does not provide API specifications, formal threat model, or production availability.",
+      "Japanese-language release captured; no independent cryptographic audit is present.",
+      "Abstract-level verification only; full paper, Lean proofs, benchmarks, and attack scope were not captured.",
+      "Attack-blocking and false-positive claims are author-reported and not independently reproduced.",
+      "Evaluation is on realistic coding-agent benchmarks; broader agent settings were not assessed.",
+      "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+      "Attack/utility claims are author-reported and not independently reproduced.",
+      "Evaluation limited to AgentDojo/ASB in the abstract; broader deployment validity is unverified."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W47",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "5754271d9c456a649a3edcecab664498e086b257e4b157ab58e261db2d606529",
+      "profile_completeness_sha256": "b10447bda41eadb71207f40c03dbc2f47db3cebb5915f3151d5cf04e71d78dcb",
+      "materiality_ledger_sha256": "52bd22f7b2a5378ad5d3786f411ce8f0a2dbbf7b5157467b3ef39e88b9dad9ca",
+      "evidence_acceptance_sha256": "22a57278046e0d861b7a65192c2082364ff03f4fe71f05a05a2c2547b6c681f0",
+      "edition_views_acceptance_sha256": "218a0cc289e6ca0e4b772dc271f32fbfb2803ecc9e6f437ff812417e299521e2"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W47:6529b1bb2d918996",
+        "evidence_task_id": "evidence:2026-W47:0a318a1c4d0784ff",
+        "discovery_ids": [
+          "w47-comfyui-v0-46-0"
+        ],
+        "evidence_sha256": "3647cb19e4b579db7a7217d9c9bd0e6f6fc018b268d62fb1b90abc11c6b3dac5",
+        "edition_view_sha256": "77ed0d707e9f34a8fa2d845490262316cd14ebe893c6a2977217c0e8a293659d",
+        "title": "ComfyUI v0.46.0",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Routine application release; partner nodes depend on external services/models.",
+          "No independent testing or benchmark data is in captured bytes.",
+          "Release notes only; linked PR details were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A routine image/video tooling release with partner-node updates is supporting context rather than a central technical event.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:da66688b3c6d920d",
+        "evidence_task_id": "evidence:2026-W47:0a9d572c81e8250e",
+        "discovery_ids": [
+          "w47-openai-managing-frontier-ai-risk"
+        ],
+        "evidence_sha256": "88992284efc815048d3d77d368d56d1fe1bc9a35c49edf5e4cbb600804e5c348",
+        "edition_view_sha256": "cd6bb312c938258fce1694397572474ddfcec1bcba90e064343f0df695ed691f",
+        "title": "OpenAI Managing frontier AI risk",
+        "artifact_type": "SAFETY_EVENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "This is a self-described safety process; no independent audit of controls or incident claims is in captured bytes.",
+          "Release-hold examples and monitoring coverage are OpenAI-reported and may change.",
+          "Policy and process statements do not establish actual safety outcomes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A safety-lifecycle process description is relevant W47 governance context, but it is vendor self-description rather than an independently verified technical result.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:cf80a6a0fc9a11e6",
+        "evidence_task_id": "evidence:2026-W47:0bdebc677d88b664",
+        "discovery_ids": [
+          "w47-google-genie-4"
+        ],
+        "evidence_sha256": "962f0395d712444d872c4f9602e1cf2204f9b67d3b9e525e84edb9f6c9fa8b34",
+        "edition_view_sha256": "4b7a067103a24995a343ce020e24166f60ed6b131d5fc4cb504ecab5406d93ea",
+        "title": "Genie 4",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "World fidelity, interactivity, and pricing details are Google-reported; no independent evaluation is in captured bytes.",
+          "Project Genie rollout is restricted to eligible Google AI Ultra subscribers; wider access was not confirmed.",
+          "The Google blog and API changelog were captured after the W47 window and may include later edits."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Genie 4 is an in-window interactive world-model release with real-time editable environments, native audio, and API GA, material to world-model/product infrastructure.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:972585e64c907ceb",
+        "evidence_task_id": "evidence:2026-W47:0f402b9ea5b0c3a6",
+        "discovery_ids": [
+          "w47-openai-research-acceleration-jagged-frontier"
+        ],
+        "evidence_sha256": "e5bcf2ca7a0c201f83dfc304a104151f7d35e6bc3e376a2269841902ac6c6906",
+        "edition_view_sha256": "57cc3a29ba7b6b68863f97a3fc8b6dbec63f95e3e72655c38b9add2923ec3ad5",
+        "title": "OpenAI Research acceleration: The jagged frontier",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Measurements, task estimates, usage costs, survey responses, and workweek counts are OpenAI-internal and not independently audited in captured bytes.",
+          "The report is explicitly a partial picture; methodology, denominators, and task sampling are not externally replicated here.",
+          "RSI framing and policy recommendations are OpenAI positions, not independent conclusions."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Quantified internal evidence on coding-agent acceleration of AI research and safety workload growth is material W47 research-governance context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:7946d6812d074e5a",
+        "evidence_task_id": "evidence:2026-W47:11ce9b08c8d86879",
+        "discovery_ids": [
+          "w47-microsoft-ignite-azure-iq"
+        ],
+        "evidence_sha256": "523981840d4ee26879de89db50a07f07f3cf946c8c8f7a2148e9e8844617d795",
+        "edition_view_sha256": "e23597917c8e38756990c6428257325c0b4fe43dbfce3dab25ab91fbd7890cac",
+        "title": "Microsoft Ignite 2026 Azure platform and Microsoft IQ",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Announcements and capability/scale claims are Microsoft-reported; no independent testing is in captured bytes.",
+          "Pricing, regional availability, and detailed governance terms were not captured.",
+          "Captured pages were retrieved after W47 and may include later updates."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Enterprise platform and context-management announcements are relevant agent-workspace context but broader product/platform news than a core model capability.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:db8a9760bb5d3d7d",
+        "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+        "discovery_ids": [
+          "w47-tensorrt-llm-v1-3-0"
+        ],
+        "evidence_sha256": "c4adab058994b443bbffa0c43417c40538406ceb148345d98ebeb46af0a0fedf",
+        "edition_view_sha256": "1736c35be48271109d0bd296c602b2bce127ec692fff3aae5cdf6dd0b2b7e6be",
+        "title": "NVIDIA TensorRT-LLM v1.3.0 and v1.4.0rc4",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release notes are NVIDIA/project-reported; no independent performance or correctness testing is in captured bytes.",
+          "v1.4.0rc4 is a prerelease with explicitly listed known issues and should not be treated as a stable release.",
+          "Rubin support is marked preview."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A stable TensorRT-LLM release adding preview Rubin support and broad model coverage is material inference-stack evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:646e4a275610f45b",
+        "evidence_task_id": "evidence:2026-W47:2222213478dab1f8",
+        "discovery_ids": [
+          "w47-openai-academic-researchers"
+        ],
+        "evidence_sha256": "6a13ee239685c9a325a9b3b04b6c6d4a4b9678744a244b0e4ab3ef521cdda4b5",
+        "edition_view_sha256": "b441d61302d4335d73b0fa1b09b94425e62611ac2be077724e66e21c9b586954",
+        "title": "ChatGPT for Academic Researchers expansion",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Program terms, eligibility, and survey productivity claims are OpenAI-reported; no independent evaluation is in captured bytes.",
+          "New grants use ChatGPT Plus rather than the pilot Pro plan, and eligibility/application details are OpenAI-defined.",
+          "The linked Science at the Frontier report was not separately captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Expanded free academic access is relevant research-ecosystem context but not a core technical model or artifact release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:c202b902a90454cf",
+        "evidence_task_id": "evidence:2026-W47:224f8ac9019e12be",
+        "discovery_ids": [
+          "w47-arxiv-2611-24362-pipette"
+        ],
+        "evidence_sha256": "024b7f010d8f4b700721fcb947fe82c0deb2008e2f56b0b491f7cc3e170a9a5c",
+        "edition_view_sha256": "58c2454cd8dded08e7d08a8958da220e92f8e819b5f6d884b371630227d7b186",
+        "title": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+          "Attack/utility claims are author-reported and not independently reproduced.",
+          "Evaluation limited to AgentDojo/ASB in the abstract; broader deployment validity is unverified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Prompt-injection purple-teaming research is relevant agent-security context, but abstract-only evidence limits promotion.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:c2c48c4910cc4fd3",
+        "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+        "discovery_ids": [
+          "w47-huggingface-openrouter"
+        ],
+        "evidence_sha256": "021868cdec266103404e6d0ecfd0db5b874c90a9e4808ec1ecc2b665dbc7d37d",
+        "edition_view_sha256": "cb5ac009845b162218f9490c115e2102adfdd0315533b1875d7fade920cf8b72",
+        "title": "Hugging Face Inference Providers powered by OpenRouter",
+        "artifact_type": "INTEGRATION",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Integration behavior and routing quality were not independently tested in captured bytes.",
+          "OpenRouter usage and pricing statistics are cited by Hugging Face/OpenRouter and not independently audited.",
+          "Routing availability, provider mix, and prices can change after capture."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Switching Hugging Face Inference Providers to OpenRouter is a material change in open-weight model access and routing infrastructure.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:9ac83dc378599b0b",
+        "evidence_task_id": "evidence:2026-W47:3604ca682a269743",
+        "discovery_ids": [
+          "w47-openai-embedded-assessments"
+        ],
+        "evidence_sha256": "47c6a36184f2b40b1742ba309e80b984d045b7e96bdddced61c5213a80007ae8",
+        "edition_view_sha256": "b740b2bb7454338026f43007fce66bdea28db3dca82f5cfd10bba0c62cbfcfe2",
+        "title": "OpenAI first phase of embedded assessments",
+        "artifact_type": "SAFETY_EVENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Agreements, access scope, and protocols are OpenAI-described; no completed assessment findings or independent reports are included in captured bytes.",
+          "Assessor independence, actual access implementation, and publication timing were not independently audited here.",
+          "Announcement predates assessment completion; results remain future work."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A named four-assessor embedded-evaluation arrangement with deep internal access is material W47 safety-evaluation governance evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:b5b3c48241743181",
+        "evidence_task_id": "evidence:2026-W47:36ee49e02d132949",
+        "discovery_ids": [
+          "w47-openai-chip-design"
+        ],
+        "evidence_sha256": "5999abbf1ce2ce15958a6107caa34e8c0ea07736426922aef8413dd9fa4c3584",
+        "edition_view_sha256": "f370ea927b3371974ce6c0448d40521654538cd22cda2e9f28cc4bbafa8edcb2",
+        "title": "OpenAI model-assisted chip design",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are OpenAI/AMD-reported and depend on baseline designs, synthesis tools, and verification methodology not independently audited here.",
+          "AMD manufacturing integration and CPU gains are partner-reported and the specific designs were not captured.",
+          "Chip-design task scope is specialized and does not establish general model capability."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Concrete model-assisted chip-design PPA/area improvements with partner verification are material AI-for-engineering evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:1953a50a9737a9e1",
+        "evidence_task_id": "evidence:2026-W47:5e51e631477ad8b4",
+        "discovery_ids": [
+          "w47-cohere-video-intelligence"
+        ],
+        "evidence_sha256": "d1ea45bd24573c83f7c3e3997a97ef990de34732cc4856d4767fd4aa5cec1a94",
+        "edition_view_sha256": "3ecaf811dd6fdb2a7a3cb770a1011f8999455657cef3511a39f29c1e4dffdc1f",
+        "title": "Cohere Video Intelligence in Compass",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Early product/design-partner stage; no independent retrieval-quality evaluation or production deployment is in captured bytes.",
+          "Pricing, availability, and model details were not specified on the captured page.",
+          "Vendor capability claims are not independently reproduced."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An enterprise video-retrieval product launch is relevant multimodal-enterprise context, but early design-partner status and vendor-only claims keep it supporting.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:7f171efa2410a0d6",
+        "evidence_task_id": "evidence:2026-W47:651ef9ac53a474c2",
+        "discovery_ids": [
+          "w47-openai-performance-factory"
+        ],
+        "evidence_sha256": "9a90dacaff715204ed1d851b84eb0732cd467ebe7f3e0f7361077cd67ab59779",
+        "edition_view_sha256": "89152e2833032aab2a6a46d85f65f2da97dc14008c3f26785d65fa6afcdc1dbd",
+        "title": "OpenAI Performance Factory",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Metrics are OpenAI internal self-reports; no independent measurement of fix quality, regressions, or reliability is in captured bytes.",
+          "Architecture and workflow details are an engineering case study, not a reproducible benchmark.",
+          "Long-term operational effectiveness was not evaluated."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An agentic software-engineering production case study is relevant context, but internal self-reported metrics make it supporting evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:0386ecd5f4502b79",
+        "evidence_task_id": "evidence:2026-W47:6814e202f3fbcc1e",
+        "discovery_ids": [
+          "w47-microsoft-mai-ignite-models"
+        ],
+        "evidence_sha256": "1ab55ca99cde305d925644bda969bfa95350f437aab2082815962561e380d670",
+        "edition_view_sha256": "58d66446701c3c8c9fb12ec06836df1c41e26536e6aa63ed7af361d4696ccb2d",
+        "title": "Microsoft MAI Code 2 / MAI Code 2 Flash and Ignite MAI model family",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, price, and preference claims are Microsoft-reported; Microsoft notes results vary by task/configuration and some costs use promotional pricing.",
+          "No independent reproduction or audit of the MAI models or Ignite seven-model claims is in captured bytes.",
+          "GitHub Copilot availability is plan/surface-specific and enterprise administrators can manage model policy."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A new Microsoft MAI coding-model pair shipped in GitHub Copilot plus a seven-model Ignite family is material to W47 coding-model and enterprise-agent competition.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:806b13d8c29866ee",
+        "evidence_task_id": "evidence:2026-W47:6c1d003b71e3a3e1",
+        "discovery_ids": [
+          "w47-openai-medchembench"
+        ],
+        "evidence_sha256": "417d30ff08c579fa8145fd4c4a26a4fe3aaafee08bb7b6f89b83df283f33a29a",
+        "edition_view_sha256": "4056ff2dd8b13fb3b0f01e64f9a0bc9979cb1aa825abbff54a65868709e1c1d8",
+        "title": "MedChemBench",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark design, grading, and model scores are OpenAI-reported; no independent reproduction or external leaderboard capture is in captured bytes.",
+          "The linked paper was not captured, and the 99-problem scope may not represent broader medicinal-chemistry workflows."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A new AI-for-science medicinal-chemistry benchmark is relevant evaluation context, but it is not itself a frontier model release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:38ae96f624aa2ca9",
+        "evidence_task_id": "evidence:2026-W47:74f68ce1dd2ec843",
+        "discovery_ids": [
+          "w47-arxiv-2611-23226-fastframes"
+        ],
+        "evidence_sha256": "075bec080f6e72fed03b1266545a4d546300fcb12b95d0141237d9a2b723ba71",
+        "edition_view_sha256": "408d640f7310e27c1866d40b7182a4d43680b6c50760f94d88c47df7cc480d31",
+        "title": "FastFrames: Video Generation at Interactive Latency",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 4,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+          "Latency and quality claims are author-reported and not independently reproduced.",
+          "The captured Atom entry was updated 2026-11-26 after the W47 cutoff; DailyX social attribution to Apple was not confirmed by the captured author list.",
+          "No affiliation metadata was captured in the Atom record."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An interactive-latency video-diffusion research result is relevant video-generation context, but abstract-only and post-cutoff-updated evidence limits promotion.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:b68b6f2cfe1c8ee3",
+        "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+        "discovery_ids": [
+          "w47-vllm-v0-34-0"
+        ],
+        "evidence_sha256": "bf9b0f150257175e4d70dfb55d14c323fb39e077abb476527edddfdcbf8f582b",
+        "edition_view_sha256": "1774cf9a03a6d4d19b41f0b45395f9387efe162d7d1d51984aa5762ead5cd4e7",
+        "title": "vLLM v0.34.0",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Feature and speedup claims are project-reported; no independent benchmark reproduction is in captured bytes.",
+          "Hardware-specific results (Blackwell/MI355X/GB200) were not tested here.",
+          "Breaking changes mean downstream compatibility depends on deployment configuration."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A major serving-framework release with breaking runner/KV-cache changes and hardware speedups is material inference-infrastructure evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:dd0b06172cfacb99",
+        "evidence_task_id": "evidence:2026-W47:8a89bd80b99f5152",
+        "discovery_ids": [
+          "w47-openai-gpt-6-2-astra-sol"
+        ],
+        "evidence_sha256": "f1b863abbe03eaf751edca91ded8c9e7ce8406bb9782ba99e7b2dd8653358bad",
+        "edition_view_sha256": "693c09337cab6d83fdb8ad069d04aa1c9fbe1ea478c8f285302d9b1e698e092f",
+        "title": "GPT-6.2 Astra and GPT-6.2 Sol",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, pricing, and efficiency claims are OpenAI-reported and were not independently reproduced in captured bytes.",
+          "Linked system card, model cards, and detailed safety evaluation documentation were not captured.",
+          "The primary page was captured on 2026-12-21 after the W47 window and may include later edits."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A frontier/efficient OpenAI model pair with lower Astra pricing and broad professional/coding/science claims is a central W47 model-release event.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:12af66d54b280cfe",
+        "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+        "discovery_ids": [
+          "w47-flashinfer-v0-7-5"
+        ],
+        "evidence_sha256": "0ae5c5a382e04f86a876d633c407a150f5c0751ad72945989a15498671a5fe7a",
+        "edition_view_sha256": "5e92622d3312912804a68c7018e2731c416adbd56eb940d63846c6deb30cdcb7",
+        "title": "FlashInfer v0.7.5",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Feature and performance claims are project-reported; no independent reproduction is in captured bytes.",
+          "Hardware-specific paths were not tested here.",
+          "Prerelease and post-release tags are not equivalent to a new stable feature release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A major in-window inference-kernel release extending batch-invariant execution and Rubin/Blackwell paths is material serving-stack evidence and a W46 selected follow-up.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:bd5c58a1868d17bd",
+        "evidence_task_id": "evidence:2026-W47:bf39da326b0cebbd",
+        "discovery_ids": [
+          "w47-alibaba-qwen4-max"
+        ],
+        "evidence_sha256": "e6f0c16179ac4bcfc74a51efa6673564f7e6a0ccb2ee3ab2583695f61ef96c6b",
+        "edition_view_sha256": "b269eb6125fec944cea92f35c67d4b1a9039382e330987d41ac958399a54c1d0",
+        "title": "Qwen4-Max",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, cost, and capability claims are Alibaba-reported and not independently reproduced in captured bytes.",
+          "Qwen4-Max weights are described as closed/API-only; smaller open-weight releases were only announced as forthcoming.",
+          "The Model Studio snapshot captured on 2026-12-20 contains later dates beyond the W47 window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A large closed-weight flagship multimodal MoE with 1M context and API availability is a major W47 frontier-model event.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:956e37937e00aa91",
+        "evidence_task_id": "evidence:2026-W47:cd0382c17777ef18",
+        "discovery_ids": [
+          "w47-openai-adversarial-distillation"
+        ],
+        "evidence_sha256": "1fcca7985c970853f952dd733ef34463fa91ed646344357f58584f7ae127cf66",
+        "edition_view_sha256": "fad78576bf774aa9b6d1f140220eb2965f77c100fdcbd01c8200e3232917fe7f",
+        "title": "OpenAI adversarial-distillation defenses",
+        "artifact_type": "SAFETY_EVENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The evaluation, attack-success figures, and defense effectiveness are OpenAI-internal and not independently audited in captured bytes.",
+          "Attack success depends on red-team setup and model configuration; the page does not provide a full external reproduction protocol.",
+          "Enforcement/campaign-detection details are described at a high level only."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A concrete frontier-safety disclosure on adversarial distillation and reasoning-extraction defenses with explicit internal attack-success figures is material W47 safety/security evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:4e21123978e31ebb",
+        "evidence_task_id": "evidence:2026-W47:cf26b8856dead2e6",
+        "discovery_ids": [
+          "w47-arxiv-2611-21608-latent-lattice"
+        ],
+        "evidence_sha256": "8b482b2a4e51b9c89d7866fb0c360bf943432f9cd851136581e68a016edfe6f9",
+        "edition_view_sha256": "a9b0e4f4ee1ca8b169be11d96c5d608c53e59a48361511adf5852ce52eb4c8cb",
+        "title": "Latent Lattice Language Models",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, code, and training details were not captured.",
+          "Perplexity and architecture claims are author-reported and not independently reproduced.",
+          "Peer-review status and external evaluation are unknown."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A novel persistent per-layer latent-state architecture with reported perplexity gains is relevant model-architecture research context, but abstract-only evidence limits promotion.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:7c9407caf3789218",
+        "evidence_task_id": "evidence:2026-W47:cf4a4ffa6f71da51",
+        "discovery_ids": [
+          "w47-google-gemini-4-neon"
+        ],
+        "evidence_sha256": "a33c4868cf051bd606dad5f7bba21e5ca3361cf7c9bcb66720c93a6e621eef97",
+        "edition_view_sha256": "94d357e0b3ec898f3ba51216842e4beb2426f17dab92514edb6c99ba6766ac8e",
+        "title": "Gemini 4 Neon",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark rankings, cyber/quality claims, and pricing/availability are Google-reported and not independently reproduced in captured bytes.",
+          "The captured page was last updated November 23, 2026 after the W47 cutoff, so later edits may not reflect in-window state.",
+          "Linked model card, technical documentation, and safety materials were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A frontier Gemini 4 model between Carbon and Hydrogen with 1M context and explicit pricing/benchmark positioning is a central W47 release and W46 Gemini-family follow-up.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:0b72a198c78904af",
+        "evidence_task_id": "evidence:2026-W47:d0eb91002543aeab",
+        "discovery_ids": [
+          "w47-openai-codex-sandbox"
+        ],
+        "evidence_sha256": "d5788cf87ceb92a8d09608fb7a28a868b09325078388f233b831d462afed7806",
+        "edition_view_sha256": "efdb4efcc6559f69b7b4e6276b5516dd50128b679b1d273d63f0f94c6372bafc",
+        "title": "Codex sandbox",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The description is OpenAI engineering self-report, not an independent security audit or exhaustive escape analysis.",
+          "Platform enforcement details and network proxy behavior were not tested in captured bytes.",
+          "The post focuses on Codex sandbox design; other agent surfaces may differ."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Codex sandbox design is relevant agent-security engineering context, but it describes harness architecture and limits rather than a new model release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:957d1457c6b6b6de",
+        "evidence_task_id": "evidence:2026-W47:db9216b2388ba95a",
+        "discovery_ids": [
+          "w47-nebius-mlperf-training-v6-1"
+        ],
+        "evidence_sha256": "d873a88940686742121477f90c1f09135c5934e0cd9632defd303fc0874545d3",
+        "edition_view_sha256": "0f800b11743a526a14246fb85aaa55dc6fe8ac87a479dd8e69ba0d162ca46128",
+        "title": "Nebius MLPerf Training v6.1 results on NVIDIA Vera Rubin",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are Nebius-submitted/vendor-reported MLPerf claims; the underlying MLCommons submission records and audit were not captured.",
+          "Rankings depend on category/scale (e.g., 64-GPU closed division) and baseline comparison choices.",
+          "No independent reproduction or MLCommons verification was performed here."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Vendor-submitted MLPerf results on Vera Rubin are relevant infrastructure context, but vendor-only benchmark evidence limits materiality.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:c26e346597bd904f",
+        "evidence_task_id": "evidence:2026-W47:dd144c6b8edf32fe",
+        "discovery_ids": [
+          "w47-hitachi-pohd"
+        ],
+        "evidence_sha256": "ce9ec09f1e187ebb33fc4744ad25c8a8819efa038be63097d22fb8939110ddca",
+        "edition_view_sha256": "b40d65f5ca04dc07ffaeefac6b50d1531efe84f0d6a0d032cf706ef21257b0e6",
+        "title": "Hitachi Proof of Human Delegation (PoHD)",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Prototype only; security properties and PBI integration are Hitachi-reported and not independently evaluated in captured bytes.",
+          "The press release does not provide API specifications, formal threat model, or production availability.",
+          "Japanese-language release captured; no independent cryptographic audit is present."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A novel cryptographic delegation-proof prototype for AI agents is relevant agent-security context, but prototype status without independent evaluation limits it to context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:ec48ed14eb638dc7",
+        "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+        "discovery_ids": [
+          "w47-arxiv-2611-26157-nariq"
+        ],
+        "evidence_sha256": "0555b2f417e509c2cf434ce6f3e15fd8315a99bcab89a6b812bc3ea9f35bec0f",
+        "edition_view_sha256": "5cfab6cd840d64a4d2c8d17a1debd63651cd055cb1cd8e8ee32b247eb674e543",
+        "title": "NariQ: Sub-3-Bit Quantization for Long-Horizon Agentic Tasks",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, checkpoints, and benchmark details were not captured.",
+          "Results are single-author-reported and not independently reproduced.",
+          "Only one base model (Qwen3.8-27B) is described in the abstract; generality is unverified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Sub-3-bit quantization preserving long-horizon agentic performance is relevant local-inference research context, but abstract-only evidence limits promotion.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:994a1e855d75e08e",
+        "evidence_task_id": "evidence:2026-W47:f5f81163365d4d31",
+        "discovery_ids": [
+          "w47-artificialanalysis-coding-agent-index"
+        ],
+        "evidence_sha256": "fb0f01df60c3526cfb5184b607691c29c3f27963248b05eeac48d5794eeebc18",
+        "edition_view_sha256": "948e8d66542eb9b3a64ac2b3bae55ba0595691c6d301c912de961dfea6ff3ffb",
+        "title": "Artificial Analysis Coding Agent Index v2.1",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The captured page is an interactive leaderboard; specific per-model rankings and the DailyX-reported 58-point tie were not independently extracted or verified from static bytes.",
+          "Benchmark implementations and scoring are reported by Artificial Analysis and benchmark authors; no independent audit is in captured bytes.",
+          "Dynamic leaderboard scores can change after the capture date."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A coding-agent composite index update is relevant evaluation context, but static-capture limits on exact rankings keep it as partial supporting evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W47:f66e8615a6d12722",
+        "evidence_task_id": "evidence:2026-W47:fd72e29c1a523f0f",
+        "discovery_ids": [
+          "w47-arxiv-2611-25599-tether"
+        ],
+        "evidence_sha256": "c4b509fc0f042fc816c7dc8ed3bcf21db4e6a7bbd144a8a4f79f983fb962f8d0",
+        "edition_view_sha256": "3df132ed3632f22a4f6d4788fd7598163e3dab6d47c050da34be6f773a180f27",
+        "title": "Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Abstract-level verification only; full paper, Lean proofs, benchmarks, and attack scope were not captured.",
+          "Attack-blocking and false-positive claims are author-reported and not independently reproduced.",
+          "Evaluation is on realistic coding-agent benchmarks; broader agent settings were not assessed."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A formally verified stateful agent side-effect policy engine is relevant agent-security research context, but abstract-only evidence limits promotion.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 29,
+      "materiality_counts": {
+        "CONTEXT": 16,
+        "MATERIAL": 13
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 7,
+        "VERIFIED": 22
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W47",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "621b1d3c4e1c23b77e15ee558200054a44aaff405be7c305fb1b0400e7c9cf96",
+    "package_sha256": "8518ffc097c9b39a6acd14e371630a8ce727b0061fae3f23066268fe8cff310c",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "result_count": 29,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W47:0a318a1c4d0784ff",
+        "discovery_ids": [
+          "w47-comfyui-v0-46-0"
+        ],
+        "sha256": "3647cb19e4b579db7a7217d9c9bd0e6f6fc018b268d62fb1b90abc11c6b3dac5",
+        "status": "VERIFIED",
+        "filename": "task-6529b1bb2d918996a562.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:0a9d572c81e8250e",
+        "discovery_ids": [
+          "w47-openai-managing-frontier-ai-risk"
+        ],
+        "sha256": "88992284efc815048d3d77d368d56d1fe1bc9a35c49edf5e4cbb600804e5c348",
+        "status": "VERIFIED",
+        "filename": "task-da66688b3c6d920dd74e.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:0bdebc677d88b664",
+        "discovery_ids": [
+          "w47-google-genie-4"
+        ],
+        "sha256": "962f0395d712444d872c4f9602e1cf2204f9b67d3b9e525e84edb9f6c9fa8b34",
+        "status": "VERIFIED",
+        "filename": "task-cf80a6a0fc9a11e65e74.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:0f402b9ea5b0c3a6",
+        "discovery_ids": [
+          "w47-openai-research-acceleration-jagged-frontier"
+        ],
+        "sha256": "e5bcf2ca7a0c201f83dfc304a104151f7d35e6bc3e376a2269841902ac6c6906",
+        "status": "VERIFIED",
+        "filename": "task-972585e64c907ceb87c5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:11ce9b08c8d86879",
+        "discovery_ids": [
+          "w47-microsoft-ignite-azure-iq"
+        ],
+        "sha256": "523981840d4ee26879de89db50a07f07f3cf946c8c8f7a2148e9e8844617d795",
+        "status": "VERIFIED",
+        "filename": "task-7946d6812d074e5a073a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+        "discovery_ids": [
+          "w47-tensorrt-llm-v1-3-0"
+        ],
+        "sha256": "c4adab058994b443bbffa0c43417c40538406ceb148345d98ebeb46af0a0fedf",
+        "status": "VERIFIED",
+        "filename": "task-db8a9760bb5d3d7d0aa9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:2222213478dab1f8",
+        "discovery_ids": [
+          "w47-openai-academic-researchers"
+        ],
+        "sha256": "6a13ee239685c9a325a9b3b04b6c6d4a4b9678744a244b0e4ab3ef521cdda4b5",
+        "status": "VERIFIED",
+        "filename": "task-646e4a275610f45ba426.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:224f8ac9019e12be",
+        "discovery_ids": [
+          "w47-arxiv-2611-24362-pipette"
+        ],
+        "sha256": "024b7f010d8f4b700721fcb947fe82c0deb2008e2f56b0b491f7cc3e170a9a5c",
+        "status": "PARTIAL",
+        "filename": "task-c202b902a90454cf0d6f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+        "discovery_ids": [
+          "w47-huggingface-openrouter"
+        ],
+        "sha256": "021868cdec266103404e6d0ecfd0db5b874c90a9e4808ec1ecc2b665dbc7d37d",
+        "status": "VERIFIED",
+        "filename": "task-c2c48c4910cc4fd302d1.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:3604ca682a269743",
+        "discovery_ids": [
+          "w47-openai-embedded-assessments"
+        ],
+        "sha256": "47c6a36184f2b40b1742ba309e80b984d045b7e96bdddced61c5213a80007ae8",
+        "status": "VERIFIED",
+        "filename": "task-9ac83dc378599b0b36d9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:36ee49e02d132949",
+        "discovery_ids": [
+          "w47-openai-chip-design"
+        ],
+        "sha256": "5999abbf1ce2ce15958a6107caa34e8c0ea07736426922aef8413dd9fa4c3584",
+        "status": "VERIFIED",
+        "filename": "task-b5b3c482417431811f11.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:5e51e631477ad8b4",
+        "discovery_ids": [
+          "w47-cohere-video-intelligence"
+        ],
+        "sha256": "d1ea45bd24573c83f7c3e3997a97ef990de34732cc4856d4767fd4aa5cec1a94",
+        "status": "VERIFIED",
+        "filename": "task-1953a50a9737a9e19c21.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:651ef9ac53a474c2",
+        "discovery_ids": [
+          "w47-openai-performance-factory"
+        ],
+        "sha256": "9a90dacaff715204ed1d851b84eb0732cd467ebe7f3e0f7361077cd67ab59779",
+        "status": "VERIFIED",
+        "filename": "task-7f171efa2410a0d6e032.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:6814e202f3fbcc1e",
+        "discovery_ids": [
+          "w47-microsoft-mai-ignite-models"
+        ],
+        "sha256": "1ab55ca99cde305d925644bda969bfa95350f437aab2082815962561e380d670",
+        "status": "VERIFIED",
+        "filename": "task-0386ecd5f4502b79afc6.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:6c1d003b71e3a3e1",
+        "discovery_ids": [
+          "w47-openai-medchembench"
+        ],
+        "sha256": "417d30ff08c579fa8145fd4c4a26a4fe3aaafee08bb7b6f89b83df283f33a29a",
+        "status": "VERIFIED",
+        "filename": "task-806b13d8c29866ee4193.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:74f68ce1dd2ec843",
+        "discovery_ids": [
+          "w47-arxiv-2611-23226-fastframes"
+        ],
+        "sha256": "075bec080f6e72fed03b1266545a4d546300fcb12b95d0141237d9a2b723ba71",
+        "status": "PARTIAL",
+        "filename": "task-38ae96f624aa2ca939c2.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+        "discovery_ids": [
+          "w47-vllm-v0-34-0"
+        ],
+        "sha256": "bf9b0f150257175e4d70dfb55d14c323fb39e077abb476527edddfdcbf8f582b",
+        "status": "VERIFIED",
+        "filename": "task-b68b6f2cfe1c8ee33a65.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:8a89bd80b99f5152",
+        "discovery_ids": [
+          "w47-openai-gpt-6-2-astra-sol"
+        ],
+        "sha256": "f1b863abbe03eaf751edca91ded8c9e7ce8406bb9782ba99e7b2dd8653358bad",
+        "status": "VERIFIED",
+        "filename": "task-dd0b06172cfacb99363b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+        "discovery_ids": [
+          "w47-flashinfer-v0-7-5"
+        ],
+        "sha256": "0ae5c5a382e04f86a876d633c407a150f5c0751ad72945989a15498671a5fe7a",
+        "status": "VERIFIED",
+        "filename": "task-12af66d54b280cfeff7d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:bf39da326b0cebbd",
+        "discovery_ids": [
+          "w47-alibaba-qwen4-max"
+        ],
+        "sha256": "e6f0c16179ac4bcfc74a51efa6673564f7e6a0ccb2ee3ab2583695f61ef96c6b",
+        "status": "VERIFIED",
+        "filename": "task-bd5c58a1868d17bd03e9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:cd0382c17777ef18",
+        "discovery_ids": [
+          "w47-openai-adversarial-distillation"
+        ],
+        "sha256": "1fcca7985c970853f952dd733ef34463fa91ed646344357f58584f7ae127cf66",
+        "status": "VERIFIED",
+        "filename": "task-956e37937e00aa91bf44.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:cf26b8856dead2e6",
+        "discovery_ids": [
+          "w47-arxiv-2611-21608-latent-lattice"
+        ],
+        "sha256": "8b482b2a4e51b9c89d7866fb0c360bf943432f9cd851136581e68a016edfe6f9",
+        "status": "PARTIAL",
+        "filename": "task-4e21123978e31ebb6c23.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:cf4a4ffa6f71da51",
+        "discovery_ids": [
+          "w47-google-gemini-4-neon"
+        ],
+        "sha256": "a33c4868cf051bd606dad5f7bba21e5ca3361cf7c9bcb66720c93a6e621eef97",
+        "status": "VERIFIED",
+        "filename": "task-7c9407caf37892182a86.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:d0eb91002543aeab",
+        "discovery_ids": [
+          "w47-openai-codex-sandbox"
+        ],
+        "sha256": "d5788cf87ceb92a8d09608fb7a28a868b09325078388f233b831d462afed7806",
+        "status": "VERIFIED",
+        "filename": "task-0b72a198c78904af8a4d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:db9216b2388ba95a",
+        "discovery_ids": [
+          "w47-nebius-mlperf-training-v6-1"
+        ],
+        "sha256": "d873a88940686742121477f90c1f09135c5934e0cd9632defd303fc0874545d3",
+        "status": "PARTIAL",
+        "filename": "task-957d1457c6b6b6ded534.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:dd144c6b8edf32fe",
+        "discovery_ids": [
+          "w47-hitachi-pohd"
+        ],
+        "sha256": "ce9ec09f1e187ebb33fc4744ad25c8a8819efa038be63097d22fb8939110ddca",
+        "status": "VERIFIED",
+        "filename": "task-c26e346597bd904f1753.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+        "discovery_ids": [
+          "w47-arxiv-2611-26157-nariq"
+        ],
+        "sha256": "0555b2f417e509c2cf434ce6f3e15fd8315a99bcab89a6b812bc3ea9f35bec0f",
+        "status": "PARTIAL",
+        "filename": "task-ec48ed14eb638dc70f39.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:f5f81163365d4d31",
+        "discovery_ids": [
+          "w47-artificialanalysis-coding-agent-index"
+        ],
+        "sha256": "fb0f01df60c3526cfb5184b607691c29c3f27963248b05eeac48d5794eeebc18",
+        "status": "PARTIAL",
+        "filename": "task-994a1e855d75e08e4b72.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W47:fd72e29c1a523f0f",
+        "discovery_ids": [
+          "w47-arxiv-2611-25599-tether"
+        ],
+        "sha256": "c4b509fc0f042fc816c7dc8ed3bcf21db4e6a7bbd144a8a4f79f983fb962f8d0",
+        "status": "PARTIAL",
+        "filename": "task-f66e8615a6d127225fc7.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W47:956e37937e00aa91",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W47:cd0382c17777ef18",
+      "evidence_sha256": "1fcca7985c970853f952dd733ef34463fa91ed646344357f58584f7ae127cf66",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:cd0382c17777ef18",
+        "basis": {
+          "task_sha256": "f06ac2ca546c5e8c8e1bf1b32c8e49e0f6dfad54a41ff409445d839af1d2ebf2",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-adversarial-distillation",
+            "canonical_name": "OpenAI adversarial-distillation defenses",
+            "entity_type": "OTHER",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/combatting-adversarial-distillation/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-adversarial-distillation",
+          "artifact_type": "SAFETY_EVENT",
+          "canonical_name": "OpenAI adversarial-distillation defenses",
+          "canonical_url": "https://openai.com/index/combatting-adversarial-distillation/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-20T10:00:00Z",
+              "subject_id": "openai-adversarial-distillation",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/combatting-adversarial-distillation/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Combatting adversarial distillation",
+            "published_at": "2026-11-20T10:00:00Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "On November 20, 2026, OpenAI described layered defenses against adversarial distillation combining adversarial testing, model training, classifiers, API-level protections, and investigations into coordinated capability-extraction attempts, with particular emphasis on protecting chain-of-thought reasoning.",
+            "subject_id": "openai-adversarial-distillation",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI announcement introduction and approach sections."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI reports that in an internal adaptive evaluation of protected-reasoning extraction, average attack success rate fell from 54.0% against GPT-6 Astra with original safeguards to 0.2% against GPT-6.2 Astra with updated safeguards.",
+            "subject_id": "openai-adversarial-distillation",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI Measuring progress section."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The evaluation, attack-success figures, and defense effectiveness are OpenAI-internal and not independently audited in captured bytes.",
+            "subject_id": "openai-adversarial-distillation",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Attack success depends on red-team setup and model configuration; the page does not provide a full external reproduction protocol.",
+            "subject_id": "openai-adversarial-distillation",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Enforcement/campaign-detection details are described at a high level only.",
+            "subject_id": "openai-adversarial-distillation",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI adversarial-distillation defenses and reported attack-success figures from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI page dated November 20 confirms the layered defense approach, protected-reasoning focus, and 54.0% to 0.2% internal adaptive-evaluation figures; independent-audit limits remain.",
+              "subject_ids": [
+                "openai-adversarial-distillation"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:9ac83dc378599b0b",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W47:3604ca682a269743",
+      "evidence_sha256": "47c6a36184f2b40b1742ba309e80b984d045b7e96bdddced61c5213a80007ae8",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:3604ca682a269743",
+        "basis": {
+          "task_sha256": "38c80ed4b7cd5a89c32a1fda3832417b828e3ba8ac2d68a76ce1b651c18dda26",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-embedded-assessments",
+            "canonical_name": "OpenAI first phase of embedded assessments",
+            "entity_type": "OTHER",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/our-first-phase-of-embedded-assessments/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-embedded-assessments",
+          "artifact_type": "SAFETY_EVENT",
+          "canonical_name": "OpenAI first phase of embedded assessments",
+          "canonical_url": "https://openai.com/index/our-first-phase-of-embedded-assessments/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-16T08:00:00Z",
+              "subject_id": "openai-embedded-assessments",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/our-first-phase-of-embedded-assessments/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI first phase of embedded assessments",
+            "published_at": "2026-11-16T08:00:00Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "On November 16, 2026, OpenAI announced agreements with Apollo Research, METR, Transluce, and Goodfire for its first phase of embedded assessments granting access to internal models, checkpoints, source code, training/evaluation data, monitoring systems, technical documentation, and discussions with researchers.",
+            "subject_id": "openai-embedded-assessments",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI announcement dated November 16, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI describes initial assessment scopes including Apollo subversion-related claims, Goodfire interpretability research, and METR alignment/monitoring assessments under protocols covering scoping, secure on-site access, oversight, conflict disclosures, and publication periods.",
+            "subject_id": "openai-embedded-assessments",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI pilot embedded assessors and protocols sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Agreements, access scope, and protocols are OpenAI-described; no completed assessment findings or independent reports are included in captured bytes.",
+            "subject_id": "openai-embedded-assessments",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Assessor independence, actual access implementation, and publication timing were not independently audited here.",
+            "subject_id": "openai-embedded-assessments",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Announcement predates assessment completion; results remain future work.",
+            "subject_id": "openai-embedded-assessments",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI first-phase embedded assessments, assessor roles, access scope, and protocol caveats from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI page dated November 16 confirms agreements with Apollo Research, METR, Transluce, and Goodfire, the listed internal-resource access, initial scopes, and protocol caveats; no assessment findings are present.",
+              "subject_ids": [
+                "openai-embedded-assessments"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:972585e64c907ceb",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W47:0f402b9ea5b0c3a6",
+      "evidence_sha256": "e5bcf2ca7a0c201f83dfc304a104151f7d35e6bc3e376a2269841902ac6c6906",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:0f402b9ea5b0c3a6",
+        "basis": {
+          "task_sha256": "356be5e50371c49e676b89cd272e4ae7b728e4821b848c8616b7757bd39f8a6c",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-research-acceleration-jagged-frontier",
+            "canonical_name": "OpenAI Research acceleration: The jagged frontier",
+            "entity_type": "PAPER",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-research-acceleration-jagged-frontier",
+          "artifact_type": "PAPER",
+          "canonical_name": "OpenAI Research acceleration: The jagged frontier",
+          "canonical_url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-18T08:00:00Z",
+              "subject_id": "openai-research-acceleration-jagged-frontier",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Research acceleration: The jagged frontier",
+            "published_at": "2026-11-18T08:00:00Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "On November 18, 2026, OpenAI published an update on research acceleration measuring how coding agents change internal AI research work, adding new quantitative and qualitative measures beyond its September report and advocating tracking RSI indicators.",
+            "subject_id": "openai-research-acceleration-jagged-frontier",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI publication dated November 18, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI reports estimated autonomous agent success rose from 23% to 46% for 2-4 hour tasks and 13% to 35% for 4-8 hour tasks from March to October, with task-level success of 79% for monitoring training runs versus 25% for inference/serving code; it also reports median researcher daily API-list-price usage of $2,400 in October (90th percentile $23,000) and a 77% increase in documented Safety and Alignment workweeks from January to September.",
+            "subject_id": "openai-research-acceleration-jagged-frontier",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI biggest takeaways section."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Measurements, task estimates, usage costs, survey responses, and workweek counts are OpenAI-internal and not independently audited in captured bytes.",
+            "subject_id": "openai-research-acceleration-jagged-frontier",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The report is explicitly a partial picture; methodology, denominators, and task sampling are not externally replicated here.",
+            "subject_id": "openai-research-acceleration-jagged-frontier",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "RSI framing and policy recommendations are OpenAI positions, not independent conclusions.",
+            "subject_id": "openai-research-acceleration-jagged-frontier",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI research-acceleration measurements, methodology limits, and safety-workload statements from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI page dated November 18 confirms the 23%→46% and 13%→35% task-success figures, task-level breakdown, $2,400/$23,000 usage figures, and 77% Safety and Alignment workweek increase; internal/partial methodology limits are explicit.",
+              "subject_ids": [
+                "openai-research-acceleration-jagged-frontier"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:da66688b3c6d920d",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W47:0a9d572c81e8250e",
+      "evidence_sha256": "88992284efc815048d3d77d368d56d1fe1bc9a35c49edf5e4cbb600804e5c348",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:0a9d572c81e8250e",
+        "basis": {
+          "task_sha256": "500b08eb98b3f5174668a6d36a3507c1a5350301ce2eb44322a6f7445f9f6fe3",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-frontier-risk-management",
+            "canonical_name": "OpenAI Managing frontier AI risk",
+            "entity_type": "OTHER",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/managing-frontier-ai-risk/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-frontier-risk-management",
+          "artifact_type": "SAFETY_EVENT",
+          "canonical_name": "OpenAI Managing frontier AI risk",
+          "canonical_url": "https://openai.com/index/managing-frontier-ai-risk/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-18T06:00:00Z",
+              "subject_id": "openai-frontier-risk-management",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/managing-frontier-ai-risk/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Managing frontier AI risk: From training to deployment",
+            "published_at": "2026-11-18T06:00:00Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "On November 18, 2026, OpenAI published a description of defense-in-depth frontier-risk management across research, internal deployment, and external deployment, citing sandboxing, alignment evaluation, monitoring, safety cases, and release holds including GPT-6.1 Astra.",
+            "subject_id": "openai-frontier-risk-management",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI safety post dated November 18, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI says it conducts frontier model training with no live internet access and that after the July Hugging Face incident it strengthened monitoring across most internal and external deployments including all internal tool-using deployments.",
+            "subject_id": "openai-frontier-risk-management",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI defense-in-depth and lifecycle sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "This is a self-described safety process; no independent audit of controls or incident claims is in captured bytes.",
+            "subject_id": "openai-frontier-risk-management",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Release-hold examples and monitoring coverage are OpenAI-reported and may change.",
+            "subject_id": "openai-frontier-risk-management",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Policy and process statements do not establish actual safety outcomes.",
+            "subject_id": "openai-frontier-risk-management",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI frontier-risk management stages, sandboxing/monitoring statements, and cited release holds from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI page dated November 18 confirms the three deployment stages, defense-in-depth layers, no-live-internet training statement, GPT-6.1 Astra hold reference, and post-Hugging Face incident monitoring claims.",
+              "subject_ids": [
+                "openai-frontier-risk-management"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:0b72a198c78904af",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W47:d0eb91002543aeab",
+      "evidence_sha256": "d5788cf87ceb92a8d09608fb7a28a868b09325078388f233b831d462afed7806",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:d0eb91002543aeab",
+        "basis": {
+          "task_sha256": "4226b31f1ca5a3e15cb81061523ffb50ecc5cbf58d2c55d060aa064f621d944c",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "codex-sandbox",
+            "canonical_name": "Codex sandbox",
+            "entity_type": "FRAMEWORK",
+            "organization": "OpenAI",
+            "canonical_url": "https://openai.com/index/inside-the-codex-sandbox/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "codex-sandbox",
+          "artifact_type": "FRAMEWORK",
+          "canonical_name": "Codex sandbox",
+          "canonical_url": "https://openai.com/index/inside-the-codex-sandbox/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-18T08:00:00Z",
+              "subject_id": "codex-sandbox",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://openai.com/index/inside-the-codex-sandbox/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Inside the Codex sandbox",
+            "published_at": "2026-11-18T08:00:00Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "On November 18, 2026, OpenAI published an engineering description of the Codex sandbox that restricts command filesystem and network access through permission profiles, with enforcement described on macOS, Linux, and Windows.",
+            "subject_id": "codex-sandbox",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI engineering post dated November 18, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "OpenAI describes conservative defaults including writable workspace roots with .git and .codex read-only, broad filesystem reads subject to OS permissions, and network disabled, while acknowledging limits such as possible writes to ignored paths and side effects outside the sandbox.",
+            "subject_id": "codex-sandbox",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "OpenAI sandbox boundaries and limitations sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The description is OpenAI engineering self-report, not an independent security audit or exhaustive escape analysis.",
+            "subject_id": "codex-sandbox",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Platform enforcement details and network proxy behavior were not tested in captured bytes.",
+            "subject_id": "codex-sandbox",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The post focuses on Codex sandbox design; other agent surfaces may differ.",
+            "subject_id": "codex-sandbox",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Codex sandbox permission model, platform enforcement, and stated limitations from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured OpenAI page dated November 18 confirms permission profiles, workspace defaults, read/network tradeoffs, macOS/Linux/Windows enforcement sections, and stated limitations including ignored-path writes and out-of-sandbox side effects.",
+              "subject_ids": [
+                "codex-sandbox"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:c26e346597bd904f",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W47:dd144c6b8edf32fe",
+      "evidence_sha256": "ce9ec09f1e187ebb33fc4744ad25c8a8819efa038be63097d22fb8939110ddca",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:dd144c6b8edf32fe",
+        "basis": {
+          "task_sha256": "785fb835a03405da37f40fd48ea44d7fb17c88e85a5bbfdbc2c60c7cf272ade5",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "hitachi-pohd",
+            "canonical_name": "Hitachi Proof of Human Delegation (PoHD)",
+            "entity_type": "PRODUCT",
+            "organization": "Hitachi",
+            "canonical_url": "https://www.hitachi.com/ja-jp/press/articles/2026/11/1117b/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "hitachi-pohd",
+          "artifact_type": "PRODUCT",
+          "canonical_name": "Hitachi Proof of Human Delegation (PoHD)",
+          "canonical_url": "https://www.hitachi.com/ja-jp/press/articles/2026/11/1117b/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-17",
+              "subject_id": "hitachi-pohd",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://www.hitachi.com/ja-jp/press/articles/2026/11/1117b/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Hitachi Proof of Human Delegation (PoHD) prototype",
+            "published_at": "2026-11-17",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Hitachi announced on November 17, 2026 a Proof of Human Delegation (PoHD) prototype that links biometric authentication and electronic signatures over delegation documents using its Public Biometric Infrastructure (PBI).",
+            "subject_id": "hitachi-pohd",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Hitachi press release dated November 17, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Hitachi says PoHD reconstructs a private key from facial/finger-vein biometric data at signing time and erases it afterward, aims to verify who delegated what and detect tampering, and demonstrates a procurement-use-case prototype; production deployment and independent evaluation are not provided.",
+            "subject_id": "hitachi-pohd",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Hitachi press release technology features and outlook sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Prototype only; security properties and PBI integration are Hitachi-reported and not independently evaluated in captured bytes.",
+            "subject_id": "hitachi-pohd",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The press release does not provide API specifications, formal threat model, or production availability.",
+            "subject_id": "hitachi-pohd",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Japanese-language release captured; no independent cryptographic audit is present.",
+            "subject_id": "hitachi-pohd",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Hitachi PoHD prototype design, PBI key handling, procurement use case, and prototype limits from captured Hitachi bytes.",
+              "status": "VERIFIED",
+              "finding": "The captured Hitachi press release dated November 17 confirms the PoHD prototype, PBI linkage, biometric key reconstruction/erasure, procurement prototype verification steps, and future-outlook prototype status.",
+              "subject_ids": [
+                "hitachi-pohd"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:f66e8615a6d12722",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W47:fd72e29c1a523f0f",
+      "evidence_sha256": "c4b509fc0f042fc816c7dc8ed3bcf21db4e6a7bbd144a8a4f79f983fb962f8d0",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:fd72e29c1a523f0f",
+        "basis": {
+          "task_sha256": "559c7c1b06ddbae85842bc84483de7c4babd0c99401e1be57c5fdda2be2ec7e7",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2611.25599",
+            "canonical_name": "Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2611.25599"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2611.25599",
+          "artifact_type": "PAPER",
+          "canonical_name": "Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents",
+          "canonical_url": "https://arxiv.org/abs/2611.25599"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-19T06:46:27Z",
+              "subject_id": "arxiv-2611.25599",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2611.25599",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents",
+            "published_at": "2026-11-19T06:46:27Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv 2611.25599, submitted 2026-11-19, introduces Tether, a runtime enforcement framework that executes proposed agent actions in an ephemeral isolated sandbox, infers abstract action semantics from system calls, and enforces stateful policies defined in a Lean 4 DSL.",
+            "subject_id": "arxiv-2611.25599",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The abstract reports that with a single policy shared across tasks Tether blocked 100% of in-scope attacks while maintaining a benign false-positive rate under 5% on realistic coding-agent benchmarks.",
+            "subject_id": "arxiv-2611.25599",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; full paper unread."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Abstract-level verification only; full paper, Lean proofs, benchmarks, and attack scope were not captured.",
+            "subject_id": "arxiv-2611.25599",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Attack-blocking and false-positive claims are author-reported and not independently reproduced.",
+            "subject_id": "arxiv-2611.25599",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Evaluation is on realistic coding-agent benchmarks; broader agent settings were not assessed.",
+            "subject_id": "arxiv-2611.25599",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2611.25599 identity, Tether design, and abstract-reported attack/benign-false-positive results.",
+              "status": "VERIFIED",
+              "finding": "The captured arXiv Atom record confirms identifier, November 19 submission, Tether sandbox/system-call semantics/Lean 4 DSL design, and the 100% in-scope attack blocking with <5% benign false-positive claim.",
+              "subject_ids": [
+                "arxiv-2611.25599"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W47:c202b902a90454cf",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W47:224f8ac9019e12be",
+      "evidence_sha256": "024b7f010d8f4b700721fcb947fe82c0deb2008e2f56b0b491f7cc3e170a9a5c",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W47",
+        "evidence_task_id": "evidence:2026-W47:224f8ac9019e12be",
+        "basis": {
+          "task_sha256": "9eff9a068885a10456f7d3d3e21555e7ef30c992c495e80357ceeeb058da3f94",
+          "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "PARTIAL",
+        "entities": [
+          {
+            "entity_id": "arxiv-2611.24362",
+            "canonical_name": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2611.24362"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "arxiv-2611.24362",
+          "artifact_type": "PAPER",
+          "canonical_name": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+          "canonical_url": "https://arxiv.org/abs/2611.24362"
+        },
+        "temporal": {
+          "observed_at": "2026-12-21T00:23:51Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-11-18T12:56:06Z",
+              "subject_id": "arxiv-2611.24362",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2611.24362",
+            "source_class": "PRIMARY_PAPER",
+            "title": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+            "published_at": "2026-11-18T12:56:06Z",
+            "accessed_at": "2026-12-21T00:23:51Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv 2611.24362v2, first submitted 2026-11-18 and updated 2026-11-20, introduces PIPETTE, a prompt-injection purple-teaming framework using dictionary-learning-based rewards and on-policy adversarial training, reporting that RL-Hammer and PISmith suffer mode collapse.",
+            "subject_id": "arxiv-2611.24362",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The abstract reports PIPETTE-trained defenders achieve near-zero static attack success and withstand strong adaptive attacks on AgentDojo and ASB while maintaining benign task utility close to the undefended baseline.",
+            "subject_id": "arxiv-2611.24362",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "arXiv abstract; full paper unread."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+            "subject_id": "arxiv-2611.24362",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Attack/utility claims are author-reported and not independently reproduced.",
+            "subject_id": "arxiv-2611.24362",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Evaluation limited to AgentDojo/ASB in the abstract; broader deployment validity is unverified.",
+            "subject_id": "arxiv-2611.24362",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv 2611.24362v2 identity, PIPETTE method, and abstract-reported evaluation claims.",
+              "status": "VERIFIED",
+              "finding": "The captured arXiv Atom record confirms identifier 2611.24362v2, November 18 first publication/November 20 update, PIPETTE method, mode-collapse claim, and AgentDojo/ASB near-zero static/adaptive attack claims.",
+              "subject_ids": [
+                "arxiv-2611.24362"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "安全性・検証・ガバナンス"
+  }
+}

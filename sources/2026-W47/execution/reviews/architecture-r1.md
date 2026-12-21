@@ -25,15 +25,15 @@
 
 ## Human decision
 
-`PENDING` — Human `ARCHITECTURE_REVIEW` decision はまだ記録されていない。Production State は `human_gates.architecture_review=pending`、`human_gates.publication_preview=pending`、`human_gate_provenance.architecture_review=null`、`human_gate_provenance.publication_preview=null` を示し、`terminal_reason=HUMAN_GATE_REACHED` で Human Gate に停止している。本 dossier は判断材料の提示のみであり、APPROVED/REQUEST_CHANGES のいずれも推定・捏造・記録していない。Human の明示的判断後に canonical Human Gate tooling で記録する。
+`APPROVED` — Human は 2026-W47 Architecture Review r1 を chat で genuine に承認した（「承認します、続行してください。」）。canonical `scripts/survey_human_gate_v2.py record-architecture-approval` で reviewed commit `fe09be0047f136320f3bf917663923fcdab08f0e`（reviewed State SHA-256 `febd0284c15a338d4407b5ee82dedbc8a12eb80b9ee2599f77f80ba713fa1b22`、3 Gate inputs は上記 exact hashes）に対し `reviewed_at=2026-12-21T14:04:09Z`、`reviewed_by=Human`、`review_reference=chat: Human APPROVED 2026-W47 Architecture Review r1 (承認します、続行してください。)` として記録した。`gates/architecture-approval.json`（SHA-256 `34fba936487e40b7d4db78e6fa83bcb0507c45892de43b541ca868b408653716`）、review record `gates/reviews/architecture-r1.json`（SHA-256 `3a8b8edfe39d62e759da7f63728fced34316fb8f050f3f4a3fc23997377396e3`）、approval snapshot `gates/reviews/approvals/architecture-r1.json`（SHA-256 `34fba936487e40b7d4db78e6fa83bcb0507c45892de43b541ca868b408653716`）、`gates/review-index.json`（SHA-256 `ccf49ec1ff710fa487a2442a09c4835dde045b924296b7f465cc8f1e9cbce68e`）を確認した。State は `lifecycle_state=ARCHITECTURE_ESTABLISHED`、`human_gates.architecture_review=approved`、`human_gates.publication_preview=pending`、`human_gate_provenance.architecture_review` が上記 approval を指し、`human_gate_provenance.publication_preview=null`、`next_action=stage:drafting-synthesis`、`terminal_reason=null` を示す。Publication Preview の承認は記録・推測していない。
 
 ## Requested changes
 
-Human decision が `PENDING` のため、`requested_changes` は未記録・未適用である。変更要求がないとはみなさない。Human が `REQUEST_CHANGES` を返した場合は、Human が選択した regeneration boundary と変更要求を canonical tooling で記録し、本 dossier の決定を事後推測で置換しない。
+承認時点の `requested_changes` は `null`（変更要求なし）。承認済み Gate inputs の bytes は変更されていない。W44-W46 の Human editorial rules は承認を流用せず、forward-looking な編集制約としてのみ適用する。
 
 ## Regeneration boundary
 
-Human decision が `PENDING` のため、regeneration boundary は未選択・未確定である。現時点で selected regeneration boundary はなく、本 dossier も boundary を選択・提示しない。変更要求があった場合に Human が指定する境界を待つ。
+`APPROVED` decision のため regeneration boundary は該当なし（`regeneration_boundary=null`）。選択済みの再生成境界はなく、本 dossier も boundary を選択しない。下流の Drafting/Synthesis は承認済み Architecture の exact bytes に対して進行し、Publication Preview は別個の Human Gate として pending のままである。
 
 ## Shared-Core implication
 
