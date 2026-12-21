@@ -1,0 +1,808 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P1-frontier-looped-open-weight-models",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "6a5b46346d2fe0a9dd61482988d5d8659010aa1172adf830eb5acfee13355206",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w48-drafting-synthesis-rerun-20261221",
+    "generated_at": "2026-12-21T23:10:44Z",
+    "run_reference": "w48-drafting-synthesis-rerun-20261221"
+  },
+  "headline": "ループ型Transformerとフロンティア・オープンウェイトモデル",
+  "deck": "Z.ai GLM-5.4とThinking Machines Inkling 2 Miniがループ型TransformerとオープンウェイトMoEの実装を前景化させ、Transformers v5.24.0のネイティブ対応とループ型Transformer研究が補助線となった。性能・監視可能性の主張は各報告主体による自己報告である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "transformers-v5-24-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.35712",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.35712",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.38273",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.38273",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p1-heading",
+      "block_type": "HEADING",
+      "text": "ループ型Transformerとフロンティア・オープンウェイトモデル",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p1-glm-5-4",
+      "block_type": "PARAGRAPH",
+      "text": "Z.aiはドキュメントでGLM-5.4を最新のフラッグシップモデルと位置付け、GLM-5のベースモデルの28層を2回反復するLoop Transformerを採用した最初のモデルで、約750Bスケール、1Mトークン文脈を持つと記述している。ドキュメントはgated progressive updates、KVキャッシュとsparse attentionの最適化にも触れ、2T-3Tパラメータ級モデルに匹敵する知能水準、一部ベンチマークでの平均出力10-14%短縮、70-200 tokens/sのサービングレートを主張する。ただし性能・知能水準・スループット・一般コーディングの主張はZ.ai報告で、独立ベンチマークや硬いベンチマーク表はキャプチャ済みバイトになく、DailyXは公開ベンチマークがないことへのコミュニティ批判も報じている。正確な公開日時もキャプチャ済みバイトになく、DailyXは2026-11-23頃の公開と2026-11-27の窓内議論を報じ、ドキュメントのdateModifiedは2026-12-02（W48 cutoff後）であるため、窓後更新をW48時点の確定事実として扱わない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-inkling-2-mini",
+      "block_type": "PARAGRAPH",
+      "text": "Thinking Machinesは2026-11-20にオープンウェイトのInkling 2 Miniを公開した。26.4B total/3.4B activeのMixture-of-Expertsモデルで、middle layersをトークンあたり3回ループし、ローカルデバイス向けに約20GBのフットプリントを持つとされる。この公開はW48 window開始前であり、窓内ではDailyXでの議論とTransformers v5.24.0（2026-11-21）によるネイティブ対応が接点となる。Thinking Machinesは、100B未満のオープンウェイトモデルでDeepSWE v1.1が48.2%、Vals Index v2.2が46.5%と報告し、ループ型計算が監視可能性（monitorability）に与える含意にも言及する。ただしベンチマークと監視可能性の主張はThinking Machines報告で独立再現されておらず、完全なmodel cardやweightsもキャプチャされていない。Transformers対応はアーキテクチャ項目を確認するもので、モデル品質やベンチマークを保証しない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-transformers-v5-24",
+      "block_type": "PARAGRAPH",
+      "text": "Hugging Face Transformers v5.24.0は2026-11-21T12:28:26Zに公開され、Inkling 2 Miniのネイティブモデル対応を追加した。リリースノートはInkling 2 Miniを24 decoder layers、layers 6-17を3回ループ、hidden size 2304、8-of-128 experts、NVFP4/MXFP8 layersと記載しており、ループ型アーキテクチャを独立したフレームワークのリリースで裏付ける。同じリリースはNVIDIA Dory、HY4-VL、Meta Omnilingual ASR、Lara Mini、SarvamMLAなども追加し、v5.24.1は2026-11-24T16:13:08ZにvLLM互換性とモデル/分散修正を公開した。ただしリリースノートはプロジェクト作成で、各モデル統合の独立テストはキャプチャされておらず、対応はモデル品質やベンチマーク主張を保証しない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-looped-survey",
+      "block_type": "PARAGRAPH",
+      "text": "補助文脈として、arXiv 2611.35712「Looped Transformers: Architecture, Training, and Inference」はループ型Transformerをアーキテクチャ・学習・推論の軸で分析する。v1は2026-11-26T07:53:52Zに公開され、キャプチャしたv2は2026-11-30T18:22:46Z更新（W48 cutoff後）で、窓内版はv1である。要旨は、パラメータ共有の利点が資源制約と評価指標に依存し、再帰計算の削減が必ずしも実用的な効率改善につながらないと述べる。確認はabstract-levelのみのPARTIALで、完全論文・コード・独立評価は未取得、文献整理は著者報告であり査読状況も不明である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-weight-rewriting",
+      "block_type": "PARAGRAPH",
+      "text": "同じく補助文脈として、arXiv 2611.38273「Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting」（Jiajun Fanら、v1 2026-11-27T20:49:18Z公開）は、フロンティア言語モデルのエージェントがループ型Transformerの失敗モードを診断し、サンドボックス内で重みを書き換える手法を提案する。事前学習・事後学習・プロンプトチューニングを必要としないとされる。要旨は、製造したOuroループ型Transformerが深さとともにスケールし、held-out数学で相対利得が3ループの6%から16ループの72%へ拡大したと報告する（単一ローカルGPU使用）。ただしabstract-levelのPARTIAL確認で、完全論文・コード・独立再現はなく、深さスケーリングの利得は著者報告、査読状況は不明である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、GLM-5.4とInkling 2 Miniをループ型アーキテクチャのモデル実装として軸に置き、Transformers v5.24.0のフレームワーク統合と2件のabstract-level研究を補助線として整理した。共通する論点は、ループ型計算がモデル規模・文脈・ローカル実装の制約を動かす一方、性能・知能水準・監視可能性・深さスケーリングの主張がZ.ai/Thinking Machinesや著者の自己報告に留まり、独立ベンチマーク・完全論文・コードがキャプチャ済みバイトにない点である。Inkling 2 Miniは窓前2026-11-20公開で窓内のDailyX議論とTransformers対応が接点であり、GLM-5.4はDailyXが2026-11-23頃の公開を報じる一方でdocsが2026-12-02に更新されるなど、年代境界を明示して読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P1-frontier-looped-open-weight-models-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: GLM-5.4の正確な公開日時はキャプチャ済みバイトになく、DailyXは2026-11-23頃の公開と2026-11-27の窓内議論を報じ、docsページは2026-12-02（W48 cutoff後）に更新されている。窓後更新をW48時点の確定事実として扱わず、性能・知能水準・スループット・一般コーディング主張はZ.ai報告で独立再現・独立ベンチマークがない。 / Inkling 2 Miniの初回公開は2026-11-20でW48 window開始前（2026-11-20T18:00:00-05:00より前）であり、窓内のDailyX議論とTransformers v5.24.0（2026-11-21）によるネイティブ対応を根拠に、窓前リリースであることを明示した境界付き文脈として扱う。W48窓内の新規リリースとして一般化しない。 / Inkling 2 Miniのベンチマーク・監視可能性主張はThinking Machines報告で独立再現されておらず、完全なmodel card/weightsも未取得。Transformers v5.24.0の対応はモデル統合の事実であり、モデル品質やベンチマークを保証しない。 / arXiv 2611.35712は窓内v1、キャプチャはv2（2026-11-30更新）でabstract-levelのみ、arXiv 2611.38273もabstract-levelで完全論文・コード・査読状況は未確認、両者の主張は著者報告で未独立再現である。 / Exact release timestamp is not in captured bytes; DailyX reports release around 2026-11-23 and docs page was modified 2026-12-02 after the W48 cutoff. / Performance, intelligence-level, throughput, and generalized-coding claims are Z.ai-reported and not independently verified. / No independent benchmarks or hard benchmark table were captured, and DailyX noted community criticism of no published benchmarks. / Release occurred on 2026-11-20 before the W48 window start; DailyX discussion and Transformers support fall in-window. / Benchmark and monitorability claims are Thinking Machines-reported and were not independently reproduced from captured bytes. / The full model card/weights were not captured; Transformers support confirms architecture fields only. / Framework support confirms model integration, not model quality or benchmark claims. / The release notes are project-authored; independent testing of each model integration was not captured. / Abstract-level verification only; full paper and any code were not captured. / Version 2 was updated 2026-11-30 after the W48 cutoff; in-window version was v1. / Literature synthesis is author-reported with no independent assessment. / Abstract-level verification only; full paper and code were not captured. / Depth-scaling gains are author-reported and limited to reported benchmarks; peer-review status is unknown.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "glm-5-4",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "inkling-2-mini",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:459335939be1295b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers-v5-24-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:897ee559863f938d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.35712",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:48c5d856f845c34d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.38273",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance GLM-5.4（2026-11-23頃、docs dateModified 2026-12-02）とInkling 2 Mini（初回公開2026-11-20、窓内DailyX議論・Transformers v5.24.0対応2026-11-21）をW48のループ型モデル/フロンティア・オープンウェイト更新として、窓前・窓後境界を明示して整理する",
+      "block_ids": [
+        "p1-glm-5-4",
+        "p1-inkling-2-mini",
+        "p1-transformers-v5-24",
+        "p1-looped-survey",
+        "p1-weight-rewriting",
+        "p1-synthesis-note",
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance GLM-5.4のGLM-5ベース28層を2回反復するLoop Transformer（約750Bスケール、1M文脈）・gated progressive updates・KVキャッシュ/sparse attention最適化・2T-3T級知能水準主張・70-200 tokens/s主張と、Inkling 2 Miniの26.4B total/3.4B active MoE・middle layers 3回ループ・約20GBフットプリント・DeepSWE v1.1 48.2%/Vals Index v2.2 46.5%主張を、Z.ai/Thinking Machines報告として区別し独立再現の不在を明記する",
+      "block_ids": [
+        "p1-glm-5-4",
+        "p1-inkling-2-mini",
+        "p1-transformers-v5-24",
+        "p1-looped-survey",
+        "p1-weight-rewriting",
+        "p1-synthesis-note",
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research Transformers v5.24.0（2026-11-21、Inkling 2 Miniの24 decoder layers・layers 6-17を3回ループ・hidden size 2304・8-of-128 expertsのネイティブ対応、v5.24.1の修正）をフレームワーク統合の事実として扱い、arXiv 2611.35712（v2更新2026-11-30、窓内はv1）とarXiv 2611.38273のループ型Transformer研究主張をabstract-level PARTIAL著者報告として限界付きで補う",
+      "block_ids": [
+        "p1-glm-5-4",
+        "p1-inkling-2-mini",
+        "p1-transformers-v5-24",
+        "p1-looped-survey",
+        "p1-weight-rewriting",
+        "p1-synthesis-note",
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits GLM-5.4の性能・知能水準・スループット・一般コーディング主張はZ.ai報告で独立ベンチマーク未取得、Inkling 2 Miniのベンチマーク/監視可能性主張はThinking Machines報告で完全model card/weights未取得、Transformers対応は品質主張を確証せず、abstract-only研究は完全論文/コード/査読未確認であることを明記する",
+      "block_ids": [
+        "p1-glm-5-4",
+        "p1-inkling-2-mini",
+        "p1-transformers-v5-24",
+        "p1-looped-survey",
+        "p1-weight-rewriting",
+        "p1-synthesis-note",
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "GLM-5.4の正確な公開日時はキャプチャ済みバイトになく、DailyXは2026-11-23頃の公開と2026-11-27の窓内議論を報じ、docsページは2026-12-02（W48 cutoff後）に更新されている。窓後更新をW48時点の確定事実として扱わず、性能・知能水準・スループット・一般コーディング主張はZ.ai報告で独立再現・独立ベンチマークがない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Inkling 2 Miniの初回公開は2026-11-20でW48 window開始前（2026-11-20T18:00:00-05:00より前）であり、窓内のDailyX議論とTransformers v5.24.0（2026-11-21）によるネイティブ対応を根拠に、窓前リリースであることを明示した境界付き文脈として扱う。W48窓内の新規リリースとして一般化しない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Inkling 2 Miniのベンチマーク・監視可能性主張はThinking Machines報告で独立再現されておらず、完全なmodel card/weightsも未取得。Transformers v5.24.0の対応はモデル統合の事実であり、モデル品質やベンチマークを保証しない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "arXiv 2611.35712は窓内v1、キャプチャはv2（2026-11-30更新）でabstract-levelのみ、arXiv 2611.38273もabstract-levelで完全論文・コード・査読状況は未確認、両者の主張は著者報告で未独立再現である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Exact release timestamp is not in captured bytes; DailyX reports release around 2026-11-23 and docs page was modified 2026-12-02 after the W48 cutoff.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance, intelligence-level, throughput, and generalized-coding claims are Z.ai-reported and not independently verified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "No independent benchmarks or hard benchmark table were captured, and DailyX noted community criticism of no published benchmarks.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Release occurred on 2026-11-20 before the W48 window start; DailyX discussion and Transformers support fall in-window.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Benchmark and monitorability claims are Thinking Machines-reported and were not independently reproduced from captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The full model card/weights were not captured; Transformers support confirms architecture fields only.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Framework support confirms model integration, not model quality or benchmark claims.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The release notes are project-authored; independent testing of each model integration was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper and any code were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Version 2 was updated 2026-11-30 after the W48 cutoff; in-window version was v1.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Literature synthesis is author-reported with no independent assessment.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper and code were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Depth-scaling gains are author-reported and limited to reported benchmarks; peer-review status is unknown.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-looped-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "ループ型モデル・フロンティア"
+  }
+}
