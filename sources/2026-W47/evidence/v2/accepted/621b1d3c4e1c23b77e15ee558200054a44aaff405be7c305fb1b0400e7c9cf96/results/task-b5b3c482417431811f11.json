@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:36ee49e02d132949",
+  "basis": {
+    "task_sha256": "f89b3481c19121018a6a24e3cc6ca7c21ebc8ea8e193b1a7800683e170005f1e",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-chip-design",
+      "canonical_name": "OpenAI model-assisted chip design",
+      "entity_type": "PAPER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/advancing-chip-design-with-our-models/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-chip-design",
+    "artifact_type": "PAPER",
+    "canonical_name": "OpenAI model-assisted chip design",
+    "canonical_url": "https://openai.com/index/advancing-chip-design-with-our-models/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T00:00:00Z",
+        "subject_id": "openai-chip-design",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/advancing-chip-design-with-our-models/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Advancing chip design with OpenAI models",
+      "published_at": "2026-11-18T00:00:00Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 18, 2026, OpenAI published an account of using its models for chip-design improvements on its Jalapeño inference chip, AMD GPU IP, and two open-source 32-bit RISC-V cores.",
+      "subject_id": "openai-chip-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI publication dated November 18, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI estimates model-proposed changes reduced standard-cell area by about 13% in Jalapeño's vector unit and 10% in its matrix unit, reports up to 14% PPA improvement with AMD on flagship GPU IP verified with Synopsys tools, and says AMD verified single-digit PPA gains on key blocks of an upcoming CPU.",
+      "subject_id": "openai-chip-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Jalapeño, AMD collaboration, and RISC-V sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Results are OpenAI/AMD-reported and depend on baseline designs, synthesis tools, and verification methodology not independently audited here.",
+      "subject_id": "openai-chip-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "AMD manufacturing integration and CPU gains are partner-reported and the specific designs were not captured.",
+      "subject_id": "openai-chip-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Chip-design task scope is specialized and does not establish general model capability.",
+      "subject_id": "openai-chip-design",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI chip-design improvements and AMD collaboration claims and limits from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page dated November 18 confirms the Jalapeño area-reduction estimates, up-to-14% AMD GPU IP PPA claim, Synopsys verification statement, AMD CPU single-digit gain claim, and RISC-V evaluation description.",
+        "subject_ids": [
+          "openai-chip-design"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

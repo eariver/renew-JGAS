@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:f5f81163365d4d31",
+  "basis": {
+    "task_sha256": "a0965cae4817b7da2163961142f1adc2b635855aa452c4e04bfb673aea5fdb4b",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "artificialanalysis-coding-agent-index",
+      "canonical_name": "Artificial Analysis Coding Agent Index v2.1",
+      "entity_type": "BENCHMARK",
+      "organization": "Artificial Analysis",
+      "canonical_url": "https://artificialanalysis.ai/agents/coding-agents"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "artificialanalysis-coding-agent-index",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Artificial Analysis Coding Agent Index v2.1",
+    "canonical_url": "https://artificialanalysis.ai/agents/coding-agents"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-14",
+        "subject_id": "artificialanalysis-coding-agent-index",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Artificial Analysis Coding Agent Index v2.1",
+      "published_at": "2026-11-14",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Artificial Analysis's Coding Agent page documents the Coding Agent Index v2.1 as a composite of FrontierCode-AA 2.0 (132 tasks, by Cognition, implemented by Artificial Analysis), Terminal-Bench 4.1 (66 tasks, by Laude Institute), and SWE-Atlas-QnA-AA (124 tasks, by Scale AI with grading adjusted by Artificial Analysis), averaging three attempts per task with equal benchmark weight.",
+      "subject_id": "artificialanalysis-coding-agent-index",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Artificial Analysis Coding Agent page methodology text."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The captured page is an interactive leaderboard exposing model/agent filters (19 of 64 models) and warns that the index should be read with per-eval breakdowns because similar index values can reflect different repository/terminal/rubric strengths.",
+      "subject_id": "artificialanalysis-coding-agent-index",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Artificial Analysis Coding Agent page explanatory notes."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The captured page is an interactive leaderboard; specific per-model rankings and the DailyX-reported 58-point tie were not independently extracted or verified from static bytes.",
+      "subject_id": "artificialanalysis-coding-agent-index",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark implementations and scoring are reported by Artificial Analysis and benchmark authors; no independent audit is in captured bytes.",
+      "subject_id": "artificialanalysis-coding-agent-index",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Dynamic leaderboard scores can change after the capture date.",
+      "subject_id": "artificialanalysis-coding-agent-index",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Artificial Analysis Coding Agent Index v2.1 composition, task counts, and limits of static-page evidence.",
+        "status": "VERIFIED",
+        "finding": "The captured page confirms the v2.1 composite of FrontierCode-AA 2.0 (132 tasks), Terminal-Bench 4.1 (66 tasks), and SWE-Atlas-QnA-AA (124 tasks), three attempts per task, equal weighting, and interactive-leaderboard caveats; exact rankings remain unverified.",
+        "subject_ids": [
+          "artificialanalysis-coding-agent-index"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

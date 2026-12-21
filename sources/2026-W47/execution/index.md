@@ -32,17 +32,18 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
 - Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
+- DailyX provenance: `external/x/dailyx/dailyx-source-provenance-v0.1.json` (`COMPLETE_IMPORT`, `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`); X intake manifest: `external/x/x-source-intake-v2.json` (`decision=NOT_REQUIRED`, `runs=[]`, `status=COMPLETE`)
 - Imported DailyX Raw: `external/x/dailyx/raw/2026-11-15_0700.md` through `2026-11-21_0700.md` (7 exact-byte files); observation periods cover `2026-11-14 07:00 JST` through `2026-11-21 07:00 JST`, with the W47 cutoff at `2026-11-21 08:00 JST` boundary note recorded in session
-- Latest result disposition: raw import only; `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY` (Discovery/Screening not started)
+- Latest result disposition: Discovery 40 records (`discovery-accepted-v2.json`, graph SHA-256 `7d31f32b93bd7a9b6c24bbedb76680b50f7b8692127f35b4e0ec217c96dbccdd`), Screening 40 decisions (`KEEP=18`, `MAYBE=10`, `INSPECT=1`, `DROP=11`; accepted result set `a48d916740c5af3a14e486888467c6c7ef8ea42fac2f0af0572a195069b68bb3`), Evidence 29 records (`VERIFIED=22`, `PARTIAL=7`; `MATERIAL=13`, `CONTEXT=16`), Materiality Ledger 40 rows (13 MATERIAL, 16 CONTEXT, 11 EXCLUDED), Completeness `LIMITED` (3 obligations SATISFIED, 9 residual limitations, closure null), State `EVIDENCE_REVIEWED` (`next_action=stage:selection`, both Human gates pending); stopped before Selection/Architecture
 - Latest Drive task-file path/reference: none (DailyX repository placement mode; no `grok-task.md` run recorded)
 
 ## Deviations
 
-- None recorded at initialization.
+- No shared-Core edits. Observation: DailyX 07:00 JST observation window ends one hour before W47 08:00 JST cutoff (no Nov 22 corpus used); captured pages include post-window updates/recheck dates (Gemini 4 Neon page updated 2026-11-23, FastFrames Atom updated 2026-11-26, DeepMind Mass Spec page dated 2026-11-25 post-cutoff and unused, Liquid AI d1 2026-10-07 pre-window, Runway 2026-11-11 and Mistral 2026-11-05 rechecks); Artificial Analysis leaderboard exact scores unverified (PARTIAL/CONTEXT). See session `sessions/w47-init-20261220.md` for details.
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- None recorded; no shared-Core changes were made in this edition stage.
 
 ## Sessions
 
@@ -50,4 +51,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Initial execution disposition is recorded in `sessions/w47-init-20261220.md`.
+See session records and Production State. Current lifecycle is `EVIDENCE_REVIEWED` with `next_action=stage:selection`; stopped before Selection/Architecture/Human Gate. Details and all validation results are recorded in `sessions/w47-init-20261220.md`.

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:db9216b2388ba95a",
+  "basis": {
+    "task_sha256": "1b482711a5a0f863e48f97d3e0dfa68100281ccde11bccf15d821ee70e76e97f",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "nebius-mlperf-training-v6-1",
+      "canonical_name": "Nebius MLPerf Training v6.1 results on NVIDIA Vera Rubin",
+      "entity_type": "BENCHMARK",
+      "organization": "Nebius",
+      "canonical_url": "https://nebius.com/blog/posts/mlperf-training-v6-1-results"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nebius-mlperf-training-v6-1",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Nebius MLPerf Training v6.1 results on NVIDIA Vera Rubin",
+    "canonical_url": "https://nebius.com/blog/posts/mlperf-training-v6-1-results"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-16",
+        "subject_id": "nebius-mlperf-training-v6-1",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://nebius.com/blog/posts/mlperf-training-v6-1-results",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Nebius MLPerf Training v6.1 results on NVIDIA Vera Rubin",
+      "published_at": "2026-11-16",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 16, 2026, Nebius published MLPerf Training v6.1 results on two 16-node/64-GPU NVIDIA platforms (Vera Rubin NVL72 and GB300 NVL72) for gpt-oss 20B pre-training and Qwen3.5-397B GRPO post-training.",
+      "subject_id": "nebius-mlperf-training-v6-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Nebius blog dated November 16, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Nebius reports 11.21 minutes for gpt-oss 20B and 24.82 minutes for Qwen3.5-397B GRPO on 64 Vera Rubin GPUs (claiming fastest single-rack Vera Rubin results), and 18.24/37.01 minutes on 64 GB300 GPUs, a reported 39%/33% training-time reduction vs GB300 at matched scale.",
+      "subject_id": "nebius-mlperf-training-v6-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Nebius blog results table and analysis."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Results are Nebius-submitted/vendor-reported MLPerf claims; the underlying MLCommons submission records and audit were not captured.",
+      "subject_id": "nebius-mlperf-training-v6-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Rankings depend on category/scale (e.g., 64-GPU closed division) and baseline comparison choices.",
+      "subject_id": "nebius-mlperf-training-v6-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "No independent reproduction or MLCommons verification was performed here.",
+      "subject_id": "nebius-mlperf-training-v6-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Nebius MLPerf Training v6.1 submission numbers, systems, and vendor-reported scope from captured Nebius bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured Nebius blog dated November 16 confirms the systems, workloads, 11.21/24.82 and 18.24/37.01 minute figures, 39%/33% comparative claims, and referenced MLCommons submission entries; independent MLCommons records remain uncaptured.",
+        "subject_ids": [
+          "nebius-mlperf-training-v6-1"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

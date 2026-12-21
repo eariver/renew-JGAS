@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+  "basis": {
+    "task_sha256": "5a086d3dfc2b660dc7abe65a3482a5fe0cb6c41759f24aec7d9c53737a590639",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer-v0-7-5",
+      "canonical_name": "FlashInfer v0.7.5",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer project",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.5"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer-v0-7-5",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer v0.7.5",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.5"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T23:03:58Z",
+        "subject_id": "flashinfer-v0-7-5",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.5",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.5 release",
+      "published_at": "2026-11-18T23:03:58Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer v0.7.5 was published on 2026-11-18T23:03:58Z, with in-window prereleases v0.7.5rc2 (2026-11-16) and v0.7.5rc3 (2026-11-17), and post-release v0.7.5.post1 and v0.7.6rc1 on 2026-11-20.",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON for FlashInfer."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "v0.7.5 highlights describe DeepSeek-V4.1 sparse MLA decode, MXFP8-output batched GEMM and Qwen3.8 MoE shapes on Rubin, expansion of batch-invariant mode to attention/block-scale FP8 GEMM/BF16 MoE/sampling log-probabilities on Blackwell and Rubin, and additional Blackwell/Hopper/SM120 NVFP4 and speculative paths.",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "FlashInfer v0.7.5 release notes highlights."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Feature and performance claims are project-reported; no independent reproduction is in captured bytes.",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Hardware-specific paths were not tested here.",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Prerelease and post-release tags are not equivalent to a new stable feature release.",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.5 feature list, release dates, and in-window prerelease/post-release context from captured release JSON.",
+        "status": "VERIFIED",
+        "finding": "The captured FlashInfer release JSON confirms v0.7.5 publication time, v0.7.5rc2 (2026-11-16) and v0.7.5rc3 (2026-11-17) prereleases, v0.7.5.post1 and v0.7.6rc1 publication on 2026-11-20, and the v0.7.5 highlights text.",
+        "subject_ids": [
+          "flashinfer-v0-7-5"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

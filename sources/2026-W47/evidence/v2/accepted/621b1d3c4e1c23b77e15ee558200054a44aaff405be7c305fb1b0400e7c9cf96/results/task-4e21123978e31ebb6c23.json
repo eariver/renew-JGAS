@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:cf26b8856dead2e6",
+  "basis": {
+    "task_sha256": "f8b7bbc24deff89471dbffed067f68450bad1834da86cc5972468c7014d4c46f",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.21608",
+      "canonical_name": "Latent Lattice Language Models",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.21608"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.21608",
+    "artifact_type": "PAPER",
+    "canonical_name": "Latent Lattice Language Models",
+    "canonical_url": "https://arxiv.org/abs/2611.21608"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-16T18:59:38Z",
+        "subject_id": "arxiv-2611.21608",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.21608",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Latent Lattice Language Models",
+      "published_at": "2026-11-16T18:59:38Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.21608, submitted 2026-11-16, introduces Latent Lattice Language Models, adding per-layer horizontal latent streams that run recurrently over time alongside the vertical residual stream and condition attention, KV-cache writes, MLP computation, and decoding.",
+      "subject_id": "arxiv-2611.21608",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports a 406M-parameter Lattice model trained on 20B FineWeb-Edu tokens lowers validation perplexity from 15.41 to 14.40 versus a parameter-matched Transformer, to 13.61 with hyper-connections and input residuals (versus 14.22), and improves perplexity across Gated DeltaNet, Mamba-2, Triadic GDN, and GDN-Mamba-2 hybrids.",
+      "subject_id": "arxiv-2611.21608",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and training details were not captured.",
+      "subject_id": "arxiv-2611.21608",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Perplexity and architecture claims are author-reported and not independently reproduced.",
+      "subject_id": "arxiv-2611.21608",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Peer-review status and external evaluation are unknown.",
+      "subject_id": "arxiv-2611.21608",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.21608 identity, Latent Lattice design, and abstract-reported perplexity results.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms the identifier, November 16 submission timestamp, Latent Lattice design, and the stated perplexity figures across Transformer and hybrid variants.",
+        "subject_ids": [
+          "arxiv-2611.21608"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

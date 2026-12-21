@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:bf39da326b0cebbd",
+  "basis": {
+    "task_sha256": "901cac966ef5a55eaebf64e02b3dbd3e9cfcf93acf1255c213025f5e41c82a4c",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "qwen4-max",
+      "canonical_name": "Qwen4-Max",
+      "entity_type": "MODEL",
+      "organization": "Alibaba",
+      "canonical_url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen4-max",
+    "artifact_type": "MODEL",
+    "canonical_name": "Qwen4-Max",
+    "canonical_url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-16",
+        "subject_id": "qwen4-max",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Alibaba Qwen4-Max release",
+      "published_at": "2026-11-16",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Alibaba published on November 16, 2026 the release of Qwen4-Max, describing a sparse MoE model with 2.4 trillion total parameters, 71 billion activated per token, native vision, a 1M-token context window, and API availability via QwenCloud Token Plan/API.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Alibaba Cloud blog release and product details."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Alibaba reports Qwen4-Max uses 35% fewer tokens and about 60% lower average cost per task than Qwen3.8-Max on internal Work360 at High effort, ranked 6th on Code Arena, and says smaller open-weight Qwen4 models will be released soon.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Alibaba Cloud blog benchmark and availability sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Alibaba Cloud Model Studio lifecycle data lists qwen4-max on 2026-11-16 with global availability and a 2026-11-20 Virginia deployment entry.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Model Studio newly-released-models snapshot."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark, cost, and capability claims are Alibaba-reported and not independently reproduced in captured bytes.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Qwen4-Max weights are described as closed/API-only; smaller open-weight releases were only announced as forthcoming.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The Model Studio snapshot captured on 2026-12-20 contains later dates beyond the W47 window.",
+      "subject_id": "qwen4-max",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Qwen4-Max architecture, availability, pricing, and vendor benchmark claims from captured Alibaba/Model Studio bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured Alibaba Cloud blog confirms the November 16, 2026 release, 2.4T/71B MoE architecture, native vision, 1M context, QwenCloud availability, Work360/Code Arena claims, and forthcoming smaller open-weight models; Model Studio lists 2026-11-16 global and 2026-11-20 Virginia entries.",
+        "subject_ids": [
+          "qwen4-max"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

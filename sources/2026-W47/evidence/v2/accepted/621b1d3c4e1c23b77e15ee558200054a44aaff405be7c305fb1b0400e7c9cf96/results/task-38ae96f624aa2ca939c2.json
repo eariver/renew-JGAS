@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:74f68ce1dd2ec843",
+  "basis": {
+    "task_sha256": "4304b81fd0aead462530141aa74a00a2c90541cfd9719105e0cda8242456ca4f",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.23226",
+      "canonical_name": "FastFrames: Video Generation at Interactive Latency",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.23226"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.23226",
+    "artifact_type": "PAPER",
+    "canonical_name": "FastFrames: Video Generation at Interactive Latency",
+    "canonical_url": "https://arxiv.org/abs/2611.23226"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-17T18:59:13Z",
+        "subject_id": "arxiv-2611.23226",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.23226",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FastFrames: Video Generation at Interactive Latency",
+      "published_at": "2026-11-17T18:59:13Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.23226v2, first published 2026-11-17, introduces FastFrames, fast autoregressive video diffusion models that replace heavy VAE decoding and KV-cache update components with lightweight alternatives.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports a 1.3B variant at 36 ms per frame (28 RPS) on a single B200 GPU matching a quality baseline nearly 8x slower, and a 14B variant at 45 ms per frame (22 RPS) on an 8x B200 node.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Latency and quality claims are author-reported and not independently reproduced.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The captured Atom entry was updated 2026-11-26 after the W47 cutoff; DailyX social attribution to Apple was not confirmed by the captured author list.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-4",
+      "text": "No affiliation metadata was captured in the Atom record.",
+      "subject_id": "arxiv-2611.23226",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.23226v2 identity, FastFrames latency claims, and post-cutoff update/attribution limits.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms identifier 2611.23226v2, November 17 first publication, November 26 update, FastFrames method, and 36 ms/28 RPS and 45 ms/22 RPS latency claims; DailyX Apple attribution is not supported by captured author metadata.",
+        "subject_ids": [
+          "arxiv-2611.23226"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
