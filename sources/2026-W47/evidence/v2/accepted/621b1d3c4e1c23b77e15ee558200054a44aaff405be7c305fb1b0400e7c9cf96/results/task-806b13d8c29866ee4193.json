@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:6c1d003b71e3a3e1",
+  "basis": {
+    "task_sha256": "45a896cfa862a1cd484f523009251b67e10796a05b17a207a060d9deabd7b87a",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "medchembench",
+      "canonical_name": "MedChemBench",
+      "entity_type": "BENCHMARK",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/introducing-medchembench/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "medchembench",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "MedChemBench",
+    "canonical_url": "https://openai.com/index/introducing-medchembench/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-20T00:00:00Z",
+        "subject_id": "medchembench",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/introducing-medchembench/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI MedChemBench medicinal-chemistry benchmark",
+      "published_at": "2026-11-20T00:00:00Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 20, 2026, OpenAI introduced MedChemBench, a benchmark of 99 problems drawn from 117 papers and patents and 761 distinct molecular structures that evaluates molecular structure reconstruction, scientific reasoning, compound ranking/selection, and property prediction.",
+      "subject_id": "medchembench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI announcement dated November 20, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports that at the xhigh reasoning setting GPT-6.2 Astra earned 84.5% of available credit, compared with 83.3% for GPT-6 Astra, 82.0% for GPT-6.1 Sol, and 58.2% for GPT-5.6 Sol.",
+      "subject_id": "medchembench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI MedChemBench results paragraph."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark design, grading, and model scores are OpenAI-reported; no independent reproduction or external leaderboard capture is in captured bytes.",
+      "subject_id": "medchembench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The linked paper was not captured, and the 99-problem scope may not represent broader medicinal-chemistry workflows.",
+      "subject_id": "medchembench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify MedChemBench structure, provenance, grading components, and reported model scores from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page confirms the November 20 announcement, 99 problems, 117 papers/patents, 761 structures, four evaluated components, and the reported 84.5%/83.3%/82.0%/58.2% scores.",
+        "subject_ids": [
+          "medchembench"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

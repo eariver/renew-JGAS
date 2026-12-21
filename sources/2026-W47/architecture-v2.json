@@ -1,0 +1,278 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PROPOSED",
+  "basis": {
+    "production_profile_sha256": "5754271d9c456a649a3edcecab664498e086b257e4b157ab58e261db2d606529",
+    "profile_completeness_sha256": "b10447bda41eadb71207f40c03dbc2f47db3cebb5915f3151d5cf04e71d78dcb",
+    "materiality_ledger_sha256": "52bd22f7b2a5378ad5d3786f411ce8f0a2dbbf7b5157467b3ef39e88b9dad9ca",
+    "candidate_matrix_sha256": "6e5b8ca2330e58e691347423e88dd3a7a508a831e6bc0da763de6e7ec5d6ebed",
+    "candidate_selection_sha256": "3f49c80245b08a5ad2e071483334e5164b8420997010fa3691629641a1a3f57b"
+  },
+  "editorial_thesis": "2026-W47は、OpenAI GPT-6.2 Astra/Sol、Google Gemini 4 Neon、Alibaba Qwen4-Max、Microsoft MAI Code 2/Flash・Ignite MAIモデル群が同じ週にフロンティア・効率・企業コーディングのモデル更新を重ねた週である。推論・サービング基盤ではvLLM v0.34.0、TensorRT-LLM v1.3.0（Rubinプレビュー）とv1.4.0rc4、FlashInfer v0.7.5が更新され、Hugging Face Inference ProvidersのOpenRouterルーティング切替がオープンウェイトモデルのアクセス経路を変えた。安全性・検証ではOpenAIのadversarial distillation対策、Apollo Research・METR・Transluce・Goodfireとのembedded assessments開始、research accelerationに関する内部指標が、エージェントの能力拡張と監査・評価・外部検証の不確実性を同時に前景化した。産業応用ではOpenAIのチップ設計支援（AMD協力・EDA検証を含むベンダー報告）、MedChemBench、Microsoft IgniteのAzure/Microsoft IQ、Performance Factory、学術研究者向けアクセス拡大が、科学・エンジニアリング・企業実務での適用文脈を補った。ワールドモデルと生成メディアではGoogle Genie 4のProject Genie展開とGemini API GA、FastFramesの対話レイテンシ動画拡散モデル研究、Cohere Video Intelligenceの設計パートナー募集が、リアルタイム生成と動画検索の論点を提示した。これらはいずれもベンダー・プロジェクト・著者による報告やプレプリント要旨が中心で、独立再現・外部監査・リンク先のカード類は限定的である。HOLD/INSPECT項目や未検証のsocial claimを本論の主要結論へ昇格させず、記事末尾には全5パッケージを横断して今週の技術変化と実務への含意をまとめる「今週の総括」を必ず置く。",
+  "architecture_goals": [
+    "フロンティアモデル4件（GPT-6.2 Astra/Sol、Gemini 4 Neon、Qwen4-Max、Microsoft MAI Code 2/Flash・Ignite MAIモデル群）の提供範囲・価格・能力主張を、一次事実とベンダー報告の区別を保って整理し、Latent Latticeのアーキテクチャ研究を要旨限界付きで補助線にする",
+    "推論・サービング基盤（vLLM v0.34.0、TensorRT-LLM v1.3.0/v1.4.0rc4、FlashInfer v0.7.5、Hugging Face/OpenRouter）の破壊的変更・既定動作・ハードウェア対応・ルーティング変更を、プロジェクト報告と未独立再現の区別を保って提示し、NariQの量子化研究を要旨限界付きで補う",
+    "安全性・検証・ガバナンス（OpenAI adversarial distillation、embedded assessments、research acceleration、frontier-risk管理、Codex sandbox、Hitachi PoHD、Tether、PIPETTE）を、内部評価・ベンダー自己申告・プロトタイプ・abstract-only研究の別を保持して整理する",
+    "産業応用とエンタープライズ（OpenAIチップ設計、MedChemBench、Microsoft Ignite Azure/Microsoft IQ、Performance Factory、学術研究者アクセス拡大）を、ベンダー/自社報告・検証方法限界・対象範囲の限定付きで提示する",
+    "ワールドモデルと生成メディア（Genie 4のProject Genie/API GA、FastFrames、Cohere Video Intelligence）を、Google/著者/ベンダー報告と年代・提供範囲・未独立検証の境界付きで扱う",
+    "HOLD/INSPECT項目と未検証のsocial claim、PARTIAL Evidenceの未確認主張を本論の主要結論へ昇格させず、各パッケージのboundariesとCompletenessのresidual limitationsを保持する",
+    "記事末尾に全5パッケージを横断して今週の技術変化と実務への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "page_plan": {
+    "target_pages": 18,
+    "max_pages": 24,
+    "notes": "5パッケージ構成（P1フロンティアモデル更新、P2推論・サービング基盤とオープンウェイトアクセス、P3エージェント安全性・検証・ガバナンス、P4産業応用とエンタープライズAI、P5ワールドモデルと生成メディア）。一次資料で確認できた事実・ベンダー/プロジェクト/著者報告・abstract-only研究・プロトタイプ・内部評価を明確に分離し、紙幅はP1約4ページ、P2約4ページ、P3約4ページ、P4約3ページ、P5約2ページを目安に、cover/contents/chronology/referencesと必須の「今週の総括」を18ページtarget（soft）・24ページmaximumの枠内で配分する。HOLD/INSPECT項目と未検証のsocial claimを本文の主要結論にせず、各パッケージの自動union済みEvidence boundariesを保持する。記事最後には、この週の全5パッケージを見通した「今週の総括」（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-model-updates",
+      "title": "フロンティアモデル更新: GPT-6.2・Gemini・Qwen4・MAI",
+      "purpose": "OpenAI GPT-6.2 Astra/Solの複雑な専門業務向け・日常向けモデル対とAstra価格変更、Google Gemini 4 Neonの1M文脈・4段階thinking・価格・提供面、Alibaba Qwen4-Maxの2.4T/71B sparse MoE・native vision・1M文脈・QwenCloud API、Microsoft MAI Code 2/FlashのGitHub Copilot提供とIgnite MAI 7モデル群を主軸に、W47同時週のフロンティア・企業コーディングモデル更新を一次資料の日付・提供範囲・価格・ベンダー報告の境界付きで整理する。Latent Latticeのアーキテクチャ研究をabstract-levelの補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W47:dd0b06172cfacb99",
+        "candidate:2026-W47:7c9407caf3789218",
+        "candidate:2026-W47:bd5c58a1868d17bd",
+        "candidate:2026-W47:0386ecd5f4502b79"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W47:4e21123978e31ebb"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance GPT-6.2 Astra/Sol（2026-11-17）、Gemini 4 Neon（2026-11-18）、Qwen4-Max（2026-11-16）、Microsoft MAI Code 2/Flash・Ignite MAIモデル群（2026-11-17）の同時週リリースを、一次資料の日付・提供面・価格・提供主体で整理する",
+        "weekly:technical-significance GPT-6.2 Astraの複雑業務向け位置付けとAstra価格（$8/$0.40/$40 per million tokens）、Gemini 4 Neonの1M文脈・4 thinking levelsと$3/$15価格、Qwen4-Maxの2.4T total/71B active MoE・native vision・1M文脈・QwenCloud API、MAI Code 2/FlashのGitHub Copilot提供・7モデルIgnite familyを、各社報告として区別し独立再現の不在を明記する",
+        "weekly:supporting-research Latent Lattice arXiv 2611.21608のper-layer latent streamsとperplexity改善主張をabstract-levelのPARTIAL著者報告として扱い、complete paper/code/peer reviewの不在を明記する"
+      ],
+      "boundaries": [
+        "フロンティアモデルのベンチマーク・速度・価格・提供範囲・安全性/アラインメント主張はいずれもベンダー報告で、キャプチャ済み一次バイトに独立再現はない。",
+        "Gemini 4 Neonのキャプチャページは2026-11-23最終更新（窓後）を含み、Qwen4-MaxのModel Studioスナップショットは窓後の日付を含む。これらをW47時点の確定事実として扱わない。",
+        "Gemini 4 NeonはW46で扱ったGemini 4 Carbon/Hydrogenの窓内後続リリースであり、窓前carry-overではない。GPT-6.2 Astra/Sol、Qwen4-Max、Microsoft MAI familyの主張もキャプチャ済みバイトの範囲に限定する。",
+        "Latent Lattice arXiv 2611.21608はabstract-levelのPARTIAL Evidenceであり、完全論文・コード・学習詳細・査読状況は未確認、perplexity主張は著者報告で未独立再現である。",
+        "Benchmark, pricing, and efficiency claims are OpenAI-reported and were not independently reproduced in captured bytes.",
+        "Linked system card, model cards, and detailed safety evaluation documentation were not captured.",
+        "The primary page was captured on 2026-12-21 after the W47 window and may include later edits.",
+        "Benchmark rankings, cyber/quality claims, and pricing/availability are Google-reported and not independently reproduced in captured bytes.",
+        "The captured page was last updated November 23, 2026 after the W47 cutoff, so later edits may not reflect in-window state.",
+        "Linked model card, technical documentation, and safety materials were not captured.",
+        "Benchmark, cost, and capability claims are Alibaba-reported and not independently reproduced in captured bytes.",
+        "Qwen4-Max weights are described as closed/API-only; smaller open-weight releases were only announced as forthcoming.",
+        "The Model Studio snapshot captured on 2026-12-20 contains later dates beyond the W47 window.",
+        "Benchmark, price, and preference claims are Microsoft-reported; Microsoft notes results vary by task/configuration and some costs use promotional pricing.",
+        "No independent reproduction or audit of the MAI models or Ignite seven-model claims is in captured bytes.",
+        "GitHub Copilot availability is plan/surface-specific and enterprise administrators can manage model policy.",
+        "Abstract-level verification only; full paper, code, and training details were not captured.",
+        "Perplexity and architecture claims are author-reported and not independently reproduced.",
+        "Peer-review status and external evaluation are unknown."
+      ],
+      "drafting_order": 1,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "フロンティアモデル更新"
+      }
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "title": "推論・サービング基盤とオープンウェイトアクセス",
+      "purpose": "vLLM v0.34.0のModel Runner V1削除・KV-cache既定動作・block size 64等の破壊的変更、NVIDIA TensorRT-LLM v1.3.0のRubinプレビュー対応とv1.4.0rc4の既知問題、FlashInfer v0.7.5のbatch-invariant実行拡張・Rubin/Blackwell経路、Hugging Face Inference ProvidersのOpenRouterルーティング切替と互換API・カスタムキー破壊的変更を主軸に、W47の推論・サービング基盤とオープンウェイトモデルアクセスの変化をプロジェクト/ベンダー報告の境界付きで整理する。NariQのsub-3-bit量子化研究をabstract-levelの補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W47:b68b6f2cfe1c8ee3",
+        "candidate:2026-W47:db8a9760bb5d3d7d",
+        "candidate:2026-W47:12af66d54b280cfe",
+        "candidate:2026-W47:c2c48c4910cc4fd3"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W47:ec48ed14eb638dc7"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance vLLM v0.34.0（2026-11-16T23:22:00Z）、TensorRT-LLM v1.3.0（2026-11-20T02:45:00Z）とv1.4.0rc4（2026-11-18T19:16:49Z）、FlashInfer v0.7.5（2026-11-18T23:03:58Z）、Hugging Face/OpenRouterルーティング切替（2026-11-16）をW47の推論・サービング基盤とアクセス経路の変化として整理する",
+        "weekly:technical-significance vLLMのModel Runner V1削除・KV-cache既定動作・block size 64・huggingface_hub >=2.0.0要件と高速化主張、TensorRT-LLMのRubin preview/model coverageとrc4既知問題、FlashInferのbatch-invariant拡張とハードウェア経路、Hugging Face/OpenRouterの80+ providers・600+ models・トークン互換API・カスタムプロバイダーキー破壊的変更を、未独立再現のプロジェクト/ベンダー報告として区別する",
+        "weekly:supporting-research NariQ arXiv 2611.26157の3.0/2.5-bit parity・2.0-bit trailing主張をabstract-level PARTIAL著者報告として扱い、full paper/checkpoint/benchmark未確認と単一モデル・単一著者の限界を明記する"
+      ],
+      "boundaries": [
+        "vLLM、TensorRT-LLM、FlashInfer、Hugging Face/OpenRouterの機能・性能・価格・共有率・ルーティング主張はプロジェクト/ベンダー報告で、キャプチャ済みバイトに独立再現や独立監査はない。ハードウェア固有の挙動は未検証である。",
+        "vLLM v0.34.0は破壊的変更を含むため下流のデプロイ設定依存を明記する。TensorRT-LLM v1.4.0rc4は既知問題付きのプレリリースで安定版として扱わず、Rubin対応はプレビューである。FlashInferのv0.7.5rc2/rc3やpost1/v0.7.6rc1は安定版v0.7.5と区別する。",
+        "Hugging Face/OpenRouterのカスタムプロバイダーキーは破壊的変更で、open-weight token share・平均価格などの数値はベンダー引用統計で未独立監査である。",
+        "NariQ arXiv 2611.26157はabstract-levelのPARTIAL Evidenceであり、完全論文・checkpoint・benchmark詳細は未取得、結果は単一著者報告で未独立再現、abstractで記述されるベースモデルはQwen3.8-27Bのみで一般性は未検証である。",
+        "Feature and speedup claims are project-reported; no independent benchmark reproduction is in captured bytes.",
+        "Hardware-specific results (Blackwell/MI355X/GB200) were not tested here.",
+        "Breaking changes mean downstream compatibility depends on deployment configuration.",
+        "Release notes are NVIDIA/project-reported; no independent performance or correctness testing is in captured bytes.",
+        "v1.4.0rc4 is a prerelease with explicitly listed known issues and should not be treated as a stable release.",
+        "Rubin support is marked preview.",
+        "Feature and performance claims are project-reported; no independent reproduction is in captured bytes.",
+        "Hardware-specific paths were not tested here.",
+        "Prerelease and post-release tags are not equivalent to a new stable feature release.",
+        "Integration behavior and routing quality were not independently tested in captured bytes.",
+        "OpenRouter usage and pricing statistics are cited by Hugging Face/OpenRouter and not independently audited.",
+        "Routing availability, provider mix, and prices can change after capture.",
+        "Abstract-level verification only; full paper, checkpoints, and benchmark details were not captured.",
+        "Results are single-author-reported and not independently reproduced.",
+        "Only one base model (Qwen3.8-27B) is described in the abstract; generality is unverified."
+      ],
+      "drafting_order": 2,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "推論・サービング基盤"
+      }
+    },
+    {
+      "package_id": "P3-agent-safety-verification",
+      "title": "エージェント安全性・検証・ガバナンス",
+      "purpose": "OpenAI adversarial-distillation対策の層状防御と内部adaptive evaluationの攻撃成功率（54.0%から0.2%）、Apollo Research・METR・Transluce・Goodfireとのembedded assessments開始と内部アクセス範囲・プロトコル、research accelerationの内部指標（タスク成功率・API利用額・Safety and Alignment workweek増加）を主軸に、Managing frontier AI riskの防御プロセス、Codex sandboxのpermission profileと限界、Hitachi PoHDの生体認証署名委任証明プロトタイプ、TetherのLean 4 DSL状態付きポリシーエンジン、PIPETTEのprompt-injection purple-teaming研究を補助文脈として、W47の安全性・検証・ガバナンス論点を報告主体と未独立検証の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W47:956e37937e00aa91",
+        "candidate:2026-W47:9ac83dc378599b0b",
+        "candidate:2026-W47:972585e64c907ceb"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W47:da66688b3c6d920d",
+        "candidate:2026-W47:0b72a198c78904af",
+        "candidate:2026-W47:c26e346597bd904f",
+        "candidate:2026-W47:f66e8615a6d12722",
+        "candidate:2026-W47:c202b902a90454cf"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance OpenAI adversarial distillation（2026-11-20）、embedded assessments（2026-11-16）、research acceleration（2026-11-18）を主要論点とし、Managing frontier AI risk（2026-11-18）、Codex sandbox（2026-11-18）、Hitachi PoHD（2026-11-17）、Tether arXiv（2026-11-19）、PIPETTE arXiv 2611.24362v2（2026-11-18、更新2026-11-20）を補助文脈として整理する",
+        "weekly:technical-significance adversarial distillationの層状防御と内部adaptive evaluation 54.0%→0.2%、embedded assessmentsの4評価機関・内部リソースアクセス・protocol（完了した評価結果は未掲載）、research accelerationの2-4時間タスク23%→46%・4-8時間13%→35%・median $2,400/90th $23,000・Safety and Alignment workweek 77%増をOpenAI報告として区別する。Managing frontier AI riskの三段階防御、Codex sandboxのpermission profilesと限界、Hitachi PoHDのPBI生体鍵再構成・消去、TetherのLean 4 DSLとin-scope attack 100%遮断/<5% benign FP主張、PIPETTEのmode collapse指摘とAgentDojo/ASB near-zero static attack主張も限界付きで扱う",
+        "weekly:authority-limits すべてのOpenAI説明・内部評価・プロセス記述は自己申告で独立監査なし、embedded assessmentsは合意発表で評価結果なし、Codex sandboxは独立security auditでも網羅的escape解析でもないこと、Hitachi PoHDはprototypeで独立暗号監査なし、Tether/PIPETTEはabstract-level PARTIALでfull paper/proof/code/benchmark未取得であることを明記する"
+      ],
+      "boundaries": [
+        "OpenAIの安全開示・内部評価数値・プロセス記述・embedded-assessment protocolはOpenAI報告で独立監査されておらず、キャプチャ済みバイトに完了した評価機関の知見はない。embedded assessmentsの合意発表を実際の安全成果や評価完了の証拠として扱わない。",
+        "OpenAI research accelerationの測定・API利用額・workweek数は内部データで明示的に部分像であり、方法論・分母・タスク抽出は外部再現されていない。RSI枠組みや政策提言はOpenAIの立場で独立結論ではない。",
+        "Codex sandboxはエンジニアリング自己報告で独立security auditや網羅的escape解析ではなく、プラットフォーム強制やnetwork proxy挙動はキャプチャ済みバイトでテストされていない。",
+        "Hitachi PoHDはprototypeのみで独立暗号監査・API仕様・formal threat model・本番提供は示されていない。TetherとPIPETTEはabstract-levelのPARTIAL arXiv Evidenceであり、完全論文・Lean証明・benchmark・attack scopeは未取得、著者報告の結果は未独立再現である。",
+        "The evaluation, attack-success figures, and defense effectiveness are OpenAI-internal and not independently audited in captured bytes.",
+        "Attack success depends on red-team setup and model configuration; the page does not provide a full external reproduction protocol.",
+        "Enforcement/campaign-detection details are described at a high level only.",
+        "Agreements, access scope, and protocols are OpenAI-described; no completed assessment findings or independent reports are included in captured bytes.",
+        "Assessor independence, actual access implementation, and publication timing were not independently audited here.",
+        "Announcement predates assessment completion; results remain future work.",
+        "Measurements, task estimates, usage costs, survey responses, and workweek counts are OpenAI-internal and not independently audited in captured bytes.",
+        "The report is explicitly a partial picture; methodology, denominators, and task sampling are not externally replicated here.",
+        "RSI framing and policy recommendations are OpenAI positions, not independent conclusions.",
+        "This is a self-described safety process; no independent audit of controls or incident claims is in captured bytes.",
+        "Release-hold examples and monitoring coverage are OpenAI-reported and may change.",
+        "Policy and process statements do not establish actual safety outcomes.",
+        "The description is OpenAI engineering self-report, not an independent security audit or exhaustive escape analysis.",
+        "Platform enforcement details and network proxy behavior were not tested in captured bytes.",
+        "The post focuses on Codex sandbox design; other agent surfaces may differ.",
+        "Prototype only; security properties and PBI integration are Hitachi-reported and not independently evaluated in captured bytes.",
+        "The press release does not provide API specifications, formal threat model, or production availability.",
+        "Japanese-language release captured; no independent cryptographic audit is present.",
+        "Abstract-level verification only; full paper, Lean proofs, benchmarks, and attack scope were not captured.",
+        "Attack-blocking and false-positive claims are author-reported and not independently reproduced.",
+        "Evaluation is on realistic coding-agent benchmarks; broader agent settings were not assessed.",
+        "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+        "Attack/utility claims are author-reported and not independently reproduced.",
+        "Evaluation limited to AgentDojo/ASB in the abstract; broader deployment validity is unverified."
+      ],
+      "drafting_order": 3,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "安全性・検証・ガバナンス"
+      }
+    },
+    {
+      "package_id": "P4-science-engineering-enterprise",
+      "title": "産業応用とエンタープライズAI: チップ設計・科学・開発運用",
+      "purpose": "OpenAIモデルによるチップ設計支援（Jalapeño推論チップのvector/matrix unit面積推定削減、AMD GPU IPでの最大14% PPA改善とSynopsysツール検証、RISC-Vコア評価）、MedChemBenchの医薬化学推論ベンチマーク（99問題・117論文/特許・761構造・報告スコア）、Microsoft Ignite 2026のAzure更新とMicrosoft IQエンタープライズ文脈管理（Work/Fabric/Foundry/Web IQ・350+ connectors）、OpenAI Performance FactoryのCodex回帰調査ワークフロー、ChatGPT for Academic Researchersのアクセス拡大を、W47の産業応用・科学・エンジニアリング・研究エコシステムの文脈としてベンダー/自社報告の限界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W47:b5b3c48241743181"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W47:806b13d8c29866ee",
+        "candidate:2026-W47:7946d6812d074e5a",
+        "candidate:2026-W47:7f171efa2410a0d6",
+        "candidate:2026-W47:646e4a275610f45b"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance OpenAIチップ設計（2026-11-18）、MedChemBench（2026-11-20）、Microsoft Ignite 2026 Azure/Microsoft IQ（2026-11-17）、Performance Factory（2026-11-19）、ChatGPT for Academic Researchers拡大（2026-11-16）をW47の産業応用・エンタープライズ・研究エコシステムの文脈として整理する",
+        "weekly:technical-significance チップ設計のJalapeño vector unit約13%・matrix unit約10%面積削減推定、AMD GPU IP最大14% PPA改善とSynopsys検証・AMD CPU single-digit gain主張、RISC-V評価、MedChemBenchの99問題・117論文/特許・761構造・4評価要素とxhighでのGPT-6.2 Astra 84.5%対83.3%/82.0%/58.2%、Microsoft IQのWork/Fabric/Foundry/Web IQと350+ connectors、Performance Factoryの1,700+ investigations/600+ root causes/17 automated investigations per day、学術研究者の最大200,000目標・50,000新規Plus grants・20,000 pilot researchers/33 countries・1,800+調査を各報告主体の主張として区別する",
+        "weekly:authority-limits チップ設計結果のbaseline/tool/verification依存とAMD協力のpartner-reported性、MedChemBenchのOpenAI報告・linked paper未取得・99問題範囲の限定、Azure/Microsoft IQの価格・地域・governance未取得とMicrosoft報告性、Performance Factoryの内部自己報告・再現可能benchmarkでないこと、学術研究者プログラムのOpenAI定義terms・ChatGPT Plus（pilot Proと異なる）・survey主張の未独立評価を明記する"
+      ],
+      "boundaries": [
+        "チップ設計の面積・PPA結果はOpenAI/AMD報告の推定値で、baseline設計・synthesis tools・verification methodologyは独立監査されていない。AMDの製造統合やCPU gainは協力企業報告で具体的設計は未取得であり、チップ設計タスクの専門性は一般的なモデル能力を確立しない。",
+        "MedChemBenchの設計・grading・モデルスコアはOpenAI報告で独立再現や外部leaderboardはキャプチャ済みバイトになく、linked paperは未取得で99問題の範囲は広範な医薬化学ワークフローを代表しない可能性がある。",
+        "Microsoft IgniteのAzure/Microsoft IQ発表・規模主張・価格・地域提供・詳細なgovernance条件はMicrosoft報告でキャプチャ済みバイトに独立テストはなく、後日更新を含む可能性がある。",
+        "Performance FactoryのmetricsとChatGPT for Academic Researchersのプログラム・survey主張はOpenAIの内部自己報告で独立評価はなく、Performance Factoryは再現可能なbenchmarkではなく、学術研究者向け新grantはpilotのProではなくChatGPT Plusを用いる。",
+        "Results are OpenAI/AMD-reported and depend on baseline designs, synthesis tools, and verification methodology not independently audited here.",
+        "AMD manufacturing integration and CPU gains are partner-reported and the specific designs were not captured.",
+        "Chip-design task scope is specialized and does not establish general model capability.",
+        "Benchmark design, grading, and model scores are OpenAI-reported; no independent reproduction or external leaderboard capture is in captured bytes.",
+        "The linked paper was not captured, and the 99-problem scope may not represent broader medicinal-chemistry workflows.",
+        "Announcements and capability/scale claims are Microsoft-reported; no independent testing is in captured bytes.",
+        "Pricing, regional availability, and detailed governance terms were not captured.",
+        "Captured pages were retrieved after W47 and may include later updates.",
+        "Metrics are OpenAI internal self-reports; no independent measurement of fix quality, regressions, or reliability is in captured bytes.",
+        "Architecture and workflow details are an engineering case study, not a reproducible benchmark.",
+        "Long-term operational effectiveness was not evaluated.",
+        "Program terms, eligibility, and survey productivity claims are OpenAI-reported; no independent evaluation is in captured bytes.",
+        "New grants use ChatGPT Plus rather than the pilot Pro plan, and eligibility/application details are OpenAI-defined.",
+        "The linked Science at the Frontier report was not separately captured."
+      ],
+      "drafting_order": 4,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "産業応用・エンタープライズ"
+      }
+    },
+    {
+      "package_id": "P5-world-models-generative-media",
+      "title": "ワールドモデルと生成メディア",
+      "purpose": "Google Genie 4のProject Genie展開（2026-11-18、対象Google AI Ultra加入者向け、リアルタイムなプロンプトベース環境編集・native adaptive audio・Project Genie agent・community gallery）とGemini API GA（2026-11-19、Interactions API、steerable 24 fps 16:9 videoと48 kHz stereo audioのWebRTC/WebSockets streaming、token/video pricing）を主軸に、FastFramesの対話レイテンシ動画拡散モデル研究（abstract-level、2026-11-17初回公開・2026-11-26更新）とCohere Video Intelligence in Compass（2026-11-16、timestamped video retrieval、design-partner stage）を補助文脈として、W47のワールドモデル・リアルタイム生成・動画検索の変化を報告主体と年代・提供範囲の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W47:cf80a6a0fc9a11e6"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W47:38ae96f624aa2ca9",
+        "candidate:2026-W47:1953a50a9737a9e1"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Genie 4のProject Genie展開（2026-11-18）とGemini API GA（2026-11-19）、FastFrames arXiv 2611.23226v2（2026-11-17初回公開、2026-11-26更新）、Cohere Video Intelligence in Compass（2026-11-16）をW47のワールドモデル・生成メディア・動画検索の文脈として整理する",
+        "weekly:technical-significance Genie 4のリアルタイム環境編集・native adaptive audio・Project Genie agent・community galleryと、24 fps 16:9 steerable video+48 kHz stereo audioのWebRTC/WebSockets streaming・$1.50/1M input/$9/1M text output/$17.50/1M video output（約$0.10/sec）をGoogle報告として提示する。FastFramesの1.3B 36 ms/frame（28 RPS, single B200, nearly 8x slower baseline比較）・14B 45 ms/frame（22 RPS, 8x B200 node）主張を著者reportとして扱い、Cohereのtimestamped clip/transcript/visual description retrievalとdesign-partner募集をvendor claimとして区別する",
+        "weekly:authority-limits Genie 4のworld fidelity/interactivity/pricingはGoogle報告で独立評価なし、Project GenieはGoogle AI Ultra加入者限定で広範アクセス未確認、FastFramesはabstract-level PARTIALで完全論文/code未取得・窓後Atom更新・DailyXのApple帰属未確認、Cohereはdesign-partner段階で独立retrieval評価・benchmark・pricing・model詳細なしであることを明記する"
+      ],
+      "boundaries": [
+        "Genie 4のworld fidelity・interactivity・audio・streaming・pricing主張はGoogle報告で独立評価はなく、Project Genieの展開は対象Google AI Ultra加入者に限定され広範アクセスは未確認である。Google blogとAPI changelogはW47後に取得され後日更新を含む可能性がある。",
+        "FastFrames arXiv 2611.23226v2はabstract-levelのPARTIAL Evidenceで、完全論文・コード・評価詳細は未取得、latency/quality主張は著者報告で未独立再現である。Atom entryはW47 cutoff後の2026-11-26に更新され、DailyXによるApple帰属はキャプチャ済み著者metadataで確認されていない。",
+        "Cohere Video Intelligenceは早期design-partner段階でvendor capability主張のみが確認でき、独立したretrieval品質評価・benchmark・pricing・本番導入・model詳細はキャプチャ済みバイトにない。",
+        "World fidelity, interactivity, and pricing details are Google-reported; no independent evaluation is in captured bytes.",
+        "Project Genie rollout is restricted to eligible Google AI Ultra subscribers; wider access was not confirmed.",
+        "The Google blog and API changelog were captured after the W47 window and may include later edits.",
+        "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+        "Latency and quality claims are author-reported and not independently reproduced.",
+        "The captured Atom entry was updated 2026-11-26 after the W47 cutoff; DailyX social attribution to Apple was not confirmed by the captured author list.",
+        "No affiliation metadata was captured in the Atom record.",
+        "Early product/design-partner stage; no independent retrieval-quality evaluation or production deployment is in captured bytes.",
+        "Pricing, availability, and model details were not specified on the captured page.",
+        "Vendor capability claims are not independently reproduced."
+      ],
+      "drafting_order": 5,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "ワールドモデル・生成メディア"
+      }
+    }
+  ],
+  "selected_exceptions": [],
+  "profile_extensions": {
+    "weekly_closing_summary": {
+      "required": true,
+      "source": "profile_synthesis.current_interpretation"
+    }
+  },
+  "publication_extensions": {
+    "closing_summary": {
+      "required": true,
+      "heading": "今週の総括",
+      "placement": "after_body_before_references"
+    }
+  },
+  "human_review": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_reference": null
+  }
+}

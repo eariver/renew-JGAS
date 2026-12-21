@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:d0eb91002543aeab",
+  "basis": {
+    "task_sha256": "4226b31f1ca5a3e15cb81061523ffb50ecc5cbf58d2c55d060aa064f621d944c",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "codex-sandbox",
+      "canonical_name": "Codex sandbox",
+      "entity_type": "FRAMEWORK",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/inside-the-codex-sandbox/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "codex-sandbox",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Codex sandbox",
+    "canonical_url": "https://openai.com/index/inside-the-codex-sandbox/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T08:00:00Z",
+        "subject_id": "codex-sandbox",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/inside-the-codex-sandbox/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Inside the Codex sandbox",
+      "published_at": "2026-11-18T08:00:00Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 18, 2026, OpenAI published an engineering description of the Codex sandbox that restricts command filesystem and network access through permission profiles, with enforcement described on macOS, Linux, and Windows.",
+      "subject_id": "codex-sandbox",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI engineering post dated November 18, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI describes conservative defaults including writable workspace roots with .git and .codex read-only, broad filesystem reads subject to OS permissions, and network disabled, while acknowledging limits such as possible writes to ignored paths and side effects outside the sandbox.",
+      "subject_id": "codex-sandbox",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI sandbox boundaries and limitations sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The description is OpenAI engineering self-report, not an independent security audit or exhaustive escape analysis.",
+      "subject_id": "codex-sandbox",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Platform enforcement details and network proxy behavior were not tested in captured bytes.",
+      "subject_id": "codex-sandbox",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The post focuses on Codex sandbox design; other agent surfaces may differ.",
+      "subject_id": "codex-sandbox",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Codex sandbox permission model, platform enforcement, and stated limitations from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page dated November 18 confirms permission profiles, workspace defaults, read/network tradeoffs, macOS/Linux/Windows enforcement sections, and stated limitations including ignored-path writes and out-of-sandbox side effects.",
+        "subject_ids": [
+          "codex-sandbox"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

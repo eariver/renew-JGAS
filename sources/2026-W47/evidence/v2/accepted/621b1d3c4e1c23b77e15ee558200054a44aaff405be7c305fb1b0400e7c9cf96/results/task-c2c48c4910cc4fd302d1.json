@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+  "basis": {
+    "task_sha256": "ea6cff1545e182cb6f7296c1af354242794f0f43a7e75ba38a33302bd78818bd",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "hf-openrouter-routing",
+      "canonical_name": "Hugging Face Inference Providers powered by OpenRouter",
+      "entity_type": "PRODUCT",
+      "organization": "Hugging Face / OpenRouter",
+      "canonical_url": "https://huggingface.co/blog/openrouter"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "hf-openrouter-routing",
+    "artifact_type": "INTEGRATION",
+    "canonical_name": "Hugging Face Inference Providers powered by OpenRouter",
+    "canonical_url": "https://huggingface.co/blog/openrouter"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-16",
+        "subject_id": "hf-openrouter-routing",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/blog/openrouter",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Hugging Face and OpenRouter open-weight inference routing integration",
+      "published_at": "2026-11-16",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 16, 2026, Hugging Face announced it switched Inference Providers routing to OpenRouter so open-weight models served by providers can be called with a Hugging Face token through OpenAI Chat Completions/Responses and Anthropic Messages APIs.",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face blog dated November 16, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The post cites OpenRouter routing across 80+ providers and 600+ models, reports open-weight models were 71.7% of OpenRouter tokens at end-September 2026 after peaking at 77.5% in July, cites average prices of $0.28/$1.62 vs $1.27/$6.36 per million input/output tokens, and notes custom provider keys are a breaking change.",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face blog usage, pricing, and breaking-change sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Integration behavior and routing quality were not independently tested in captured bytes.",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "OpenRouter usage and pricing statistics are cited by Hugging Face/OpenRouter and not independently audited.",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Routing availability, provider mix, and prices can change after capture.",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Hugging Face OpenRouter routing integration, provider scale, and cited usage/pricing claims from captured Hugging Face bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured Hugging Face page dated November 16 confirms the inference-provider routing switch, token compatibility, 80+ providers/600+ models, 71.7%/77.5% open-weight share figures, pricing comparison, and custom-provider-key breaking change.",
+        "subject_ids": [
+          "hf-openrouter-routing"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

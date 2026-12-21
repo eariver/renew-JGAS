@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:cd0382c17777ef18",
+  "basis": {
+    "task_sha256": "f06ac2ca546c5e8c8e1bf1b32c8e49e0f6dfad54a41ff409445d839af1d2ebf2",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-adversarial-distillation",
+      "canonical_name": "OpenAI adversarial-distillation defenses",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/combatting-adversarial-distillation/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-adversarial-distillation",
+    "artifact_type": "SAFETY_EVENT",
+    "canonical_name": "OpenAI adversarial-distillation defenses",
+    "canonical_url": "https://openai.com/index/combatting-adversarial-distillation/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-20T10:00:00Z",
+        "subject_id": "openai-adversarial-distillation",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/combatting-adversarial-distillation/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Combatting adversarial distillation",
+      "published_at": "2026-11-20T10:00:00Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 20, 2026, OpenAI described layered defenses against adversarial distillation combining adversarial testing, model training, classifiers, API-level protections, and investigations into coordinated capability-extraction attempts, with particular emphasis on protecting chain-of-thought reasoning.",
+      "subject_id": "openai-adversarial-distillation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI announcement introduction and approach sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports that in an internal adaptive evaluation of protected-reasoning extraction, average attack success rate fell from 54.0% against GPT-6 Astra with original safeguards to 0.2% against GPT-6.2 Astra with updated safeguards.",
+      "subject_id": "openai-adversarial-distillation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Measuring progress section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The evaluation, attack-success figures, and defense effectiveness are OpenAI-internal and not independently audited in captured bytes.",
+      "subject_id": "openai-adversarial-distillation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Attack success depends on red-team setup and model configuration; the page does not provide a full external reproduction protocol.",
+      "subject_id": "openai-adversarial-distillation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Enforcement/campaign-detection details are described at a high level only.",
+      "subject_id": "openai-adversarial-distillation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI adversarial-distillation defenses and reported attack-success figures from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page dated November 20 confirms the layered defense approach, protected-reasoning focus, and 54.0% to 0.2% internal adaptive-evaluation figures; independent-audit limits remain.",
+        "subject_ids": [
+          "openai-adversarial-distillation"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "draft_version": "v1.0",
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w47-drafting-synthesis-layout-correction3-20261221",
+    "generated_at": "2026-12-21T14:30:09Z",
+    "run_reference": "w47-drafting-synthesis-layout-correction3-20261221"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-model-updates",
+      "headline": "フロンティアモデル更新: GPT-6.2・Gemini・Qwen4・MAI",
+      "deck": "OpenAI GPT-6.2 Astra/Sol、Google Gemini 4 Neon、Alibaba Qwen4-Max、Microsoft MAI Code 2/Flash・Ignite MAIモデル群が同じ週にフロンティア・効率・企業コーディングのモデル更新を重ねた。Latent Latticeのアーキテクチャ研究を要旨限界付きの補助文脈として添える。",
+      "deck_discovery_ids": [
+        "w47-openai-gpt-6-2-astra-sol",
+        "w47-google-gemini-4-neon",
+        "w47-alibaba-qwen4-max",
+        "w47-microsoft-mai-ignite-models",
+        "w47-arxiv-2611-21608-latent-lattice"
+      ],
+      "blocks": [
+        {
+          "block_id": "p1-heading",
+          "block_type": "HEADING",
+          "text": "フロンティアモデル更新: GPT-6.2・Gemini・Qwen4・MAI",
+          "ref_mode": "NONE",
+          "discovery_ids": []
+        },
+        {
+          "block_id": "p1-gpt-6-2",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月17日、複雑な専門業務向けのGPT-6.2 Astraと日常業務向けのGPT-6.2 Solを発表した。両モデルはより少ない出力トークンでより良い結果を出すと説明されている。OpenAIの報告では、GPT-6.2 AstraのAPIトークン価格はGPT-6 Astra比で20%低い入力100万トークンあたり8ドル、キャッシュ入力100万トークンあたり0.40ドル、出力100万トークンあたり40ドルで、GPT-6.2 SolはGPT-6.1 Solの価格を維持する。ベンチマークではAgents' Last Exam、Terminal-Bench-Science 0.1、Vals Science Index、FrontierCode 2.0、Harvey LAB-AA v1.1、社内GDPval v2での改善が主張され、GPT-6.2 AstraはAgents' Last ExamでGPT-6 Astraより5.2ポイント高くコストは3分の1未満、GPT-6.2 SolはFrontierCode 2.0でAstraから0.5ポイント以内に迫りコストは約5分の1とされる。ただしベンチマーク・価格・効率の主張はすべてOpenAI報告で取得資料に独立再現はなく、リンク先のSystem Card・モデルカード・詳細な安全性評価文書は未取得であり、一次ページもW47窓後の2026年12月21日に取得され後日の編集を含む可能性がある。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-gpt-6-2-astra-sol"
+          ]
+        },
+        {
+          "block_id": "p1-gemini-4-neon",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026年11月18日、ソフトウェアエンジニアリング・知識労働・科学ワークフローでの高速なエンドツーエンド完了を狙うフロンティア級モデルとしてGemini 4 Neonを公開した。取得ページの最終更新は2026年11月23日（W47窓後）である。Googleの報告では、価格は入力100万トークンあたり3ドル（キャッシュ入力0.15ドル）、出力100万トークンあたり15ドル、1Mトークン文脈、low/medium/high/xhighの4段階thinking、Artificial Analysis Intelligence Indexのxhighでスコア61（3位）、Vals Indexで2位とされ、Gemini API、AI Studio、Gemini for business、Antigravity、Geminiアプリを通じて展開される。Googleは本番向けコード、低コストのサイバー防御、信頼できる実行を位置付け、社内Antigravityテストで最小の捏造率を記録したとも主張する。ただしベンチマーク順位・サイバー/品質主張・価格/提供面はGoogle報告で独立再現はなく、モデルカード・技術文書・安全性資料も未取得である。Gemini 4 NeonはW46で扱ったGemini 4 Carbon/Hydrogenの窓内後続リリースであり、窓前carry-overではないが、窓後の更新内容をW47時点の確定事実として扱わない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-google-gemini-4-neon"
+          ]
+        },
+        {
+          "block_id": "p1-qwen4-max",
+          "block_type": "PARAGRAPH",
+          "text": "Alibabaは2026年11月16日、Qwen4-Maxを発表した。総パラメータ2.4兆、トークンあたり710億を活性化するsparse MoE、native vision、1Mトークン文脈を持ち、QwenCloudのToken Plan/APIで提供されると説明されている。Alibabaの報告では、社内Work360のHigh effortでQwen3.8-Max比で35%少ないトークンと約60%低いタスクあたり平均コストを実現し、Code Arenaで6位とされ、小型のオープンウェイトQwen4モデルも近日公開予定とされる。Alibaba Cloud Model Studioのライフサイクル情報はqwen4-maxを2026年11月16日付でグローバル提供、2026年11月20日付でVirginia展開の項目とともに記載している。ただしベンチマーク・コスト・能力の主張はAlibaba報告で独立再現はなく、Qwen4-Maxの重みはclosed/API-onlyと説明され、小型オープンウェイトは近日公開の告知に留まり、2026年12月20日取得のModel StudioスナップショットはW47窓後の日付を含む。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-alibaba-qwen4-max"
+          ]
+        },
+        {
+          "block_id": "p1-microsoft-mai",
+          "block_type": "PARAGRAPH",
+          "text": "Microsoftは2026年11月17日、日常的な企業コーディング向けにMAI Code 2とMAI Code 2 Flashを発表し、GitHubも記載されたプランとサーフェスでGitHub Copilotから利用可能になったと告知した。Microsoftの報告では、DeepSWE 1.1、Terminal Bench 2.1、SWE-Atlas、FrontierCode v1.1で平均して、MAI Code 2はGPT-6.1 Solの性能の98%をコスト40%で、Claude Opus 5.5の性能の96%をコスト5%で提供するとされる一方、基礎科学や非常に長期的なエージェント作業にはまだ調整されていないと注記している。別のMicrosoft Ignite発表では、MAI Code 2、Code 2 Flash、Cyber 2 Flash、Image 2.7、Realtime 1、Dragon Copilot Transcribeモデル、Decision 1.1の7つの新MAIモデルが価格・性能主張付きで列挙された。ただしベンチマーク・価格・選好の主張はMicrosoft報告でタスクや設定により結果が変動し一部コストはプロモーション価格であり、MAIモデルとIgniteの7モデル主張を独立再現・監査した資料は取得バイトになく、GitHub Copilotでの提供はプラン/サーフェス依存で企業管理者がモデルポリシーを管理できる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-microsoft-mai-ignite-models"
+          ]
+        },
+        {
+          "block_id": "p1-latent-lattice",
+          "block_type": "PARAGRAPH",
+          "text": "補助文脈として、arXiv 2611.21608（2026年11月16日投稿）はLatent Lattice Language Modelsを提案する。層ごとの水平latent streamを時間方向に反復させ、垂直なresidual streamと並行してattention、KV-cache書き込み、MLP計算、デコードを条件付けるアーキテクチャとされる。要旨では、20B FineWeb-Eduトークンで学習した406MパラメータのLatticeモデルが、パラメータ一致Transformer比で検証perplexityを15.41から14.40へ、hyper-connectionsとinput residuals併用で13.61（比較14.22）へ下げ、Gated DeltaNet、Mamba-2、Triadic GDN、GDN-Mamba-2ハイブリッドでもperplexityを改善したと報告している。ただし確認はabstract-levelのPARTIAL Evidenceに限られ、完全論文・コード・学習詳細は未取得で、perplexity・アーキテクチャ主張は著者報告であり独立再現はなく、査読状況や外部評価も不明である。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-arxiv-2611-21608-latent-lattice"
+          ]
+        },
+        {
+          "block_id": "p1-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、同時週のフロンティアモデル更新を提供範囲・価格・能力主張・研究文脈の違いとして整理した。OpenAIは複雑業務向けAstraと日常向けSolの価格・効率、GoogleはGemini 4 Neonの1M文脈・4段階thinking・低コストcyber防御、AlibabaはQwen4-Maxの2.4T/71B sparse MoE・native vision・closed API、MicrosoftはMAI Code 2/FlashのGitHub Copilot提供と7モデルIgnite familyを前面に出している。共通する論点は、能力・価格・提供面の主張が各社の自己報告であり、キャプチャ済み一次バイトに独立再現や監査がない点、そしてGemini 4 Neonの2026年11月23日更新やModel Studioの窓後日付のように後続更新を含む点である。Latent Latticeはモデルアーキテクチャ研究の要旨限界付き補助線であり、主要な性能結論を支える独立検証ではない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-gpt-6-2-astra-sol",
+            "w47-google-gemini-4-neon",
+            "w47-alibaba-qwen4-max",
+            "w47-microsoft-mai-ignite-models",
+            "w47-arxiv-2611-21608-latent-lattice"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "headline": "推論・サービング基盤とオープンウェイトアクセス",
+      "deck": "vLLM v0.34.0、TensorRT-LLM、FlashInfer v0.7.5、Hugging Face/OpenRouterの更新が、破壊的変更・既定動作・ハードウェア対応・ルーティング経路を変えた。NariQのsub-3-bit量子化研究を要旨限界付きの補助文脈として添える。",
+      "deck_discovery_ids": [
+        "w47-vllm-v0-34-0",
+        "w47-tensorrt-llm-v1-3-0",
+        "w47-flashinfer-v0-7-5",
+        "w47-huggingface-openrouter",
+        "w47-arxiv-2611-26157-nariq"
+      ],
+      "blocks": [
+        {
+          "block_id": "p2-heading",
+          "block_type": "HEADING",
+          "text": "推論・サービング基盤とオープンウェイトアクセス",
+          "ref_mode": "NONE",
+          "discovery_ids": []
+        },
+        {
+          "block_id": "p2-vllm",
+          "block_type": "PARAGRAPH",
+          "text": "vLLM v0.34.0は2026年11月16日23:22:00Zに公開された。リリースノートは412貢献者による1,061コミット、10の新モデル、Model Runner V1の削除、既定のblock size 64、huggingface_hub >= 2.0.0要件を報告している。プロジェクトの報告では、無料のpost-warmupメモリからの拡張可能なKV-cacheサイジングが既定で有効になり設定からgpu_memory_utilizationを外すよう助言され、Blackwellで最大1.95倍のdecode、GLM-5.3-Flashで1.6倍のスループット、長いプロンプトのTTFTで1.24〜1.40倍の高速化が主張されている。ただし機能・高速化はプロジェクト報告でキャプチャ済みバイトに独立ベンチマーク再現はなく、Blackwell/MI355X/GB200のハードウェア固有結果は未テストであり、破壊的変更を含むため下流の互換性はデプロイ設定に依存する。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-vllm-v0-34-0"
+          ]
+        },
+        {
+          "block_id": "p2-tensorrt-llm",
+          "block_type": "PARAGRAPH",
+          "text": "NVIDIA TensorRT-LLM v1.3.0は2026年11月20日02:45:00Zに、v1.4.0rc4は2026年11月18日19:16:49Zに公開された。v1.3.0はプレビューのNVIDIA Rubin（SM107）対応をVera Rubinで検証したとし、DeepSeek-V4、Kimi K3、Qwen3.5/3.6/3.8、MiniMax-M3、GLM-5/5.2を含むモデルカバレッジを挙げる。v1.4.0rc4のプレリリースノートは、B300でのDeepSeek-R1 FP4 disaggregated serving、FlashInfer 0.7.3を使うGLM-5.2 NVFP4 SM103 TP8、B300でのKimi K3 NVFP4 KV、Kimi K3 DSpark warmup、Qwen3.8-Flash-Next FP8初期化などの既知問題と、追加のモデル・量子化ターゲットを列挙している。ただしリリースノートはNVIDIA/プロジェクト報告で独立した性能・正確性テストは取得資料になく、v1.4.0rc4は既知問題付きプレリリースとして安定版と区別し、Rubin対応はプレビュー扱いである。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-tensorrt-llm-v1-3-0"
+          ]
+        },
+        {
+          "block_id": "p2-flashinfer",
+          "block_type": "PARAGRAPH",
+          "text": "FlashInfer v0.7.5は2026年11月18日23:03:58Zに公開された。窓内にはプレリリースv0.7.5rc2（2026年11月16日）とv0.7.5rc3（2026年11月17日）があり、2026年11月20日にはpost-releaseのv0.7.5.post1とv0.7.6rc1が公開された。プロジェクトのハイライトは、RubinでのDeepSeek-V4.1 sparse MLA decode、MXFP8出力batched GEMMとQwen3.8 MoE形状、Blackwell/Rubinでのattention・block-scale FP8 GEMM・BF16 MoE・sampling log-probabilitiesへのbatch-invariantモード拡張、Blackwell/Hopper/SM120向けNVFP4と投機的経路の追加を挙げる。ただし機能・性能主張はプロジェクト報告で独立再現はなく、ハードウェア固有経路は未テストであり、プレリリースやpost-releaseタグを新たな安定版機能リリースと同一視しない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-flashinfer-v0-7-5"
+          ]
+        },
+        {
+          "block_id": "p2-hf-openrouter",
+          "block_type": "PARAGRAPH",
+          "text": "Hugging Faceは2026年11月16日、Inference ProvidersのルーティングをOpenRouterへ切り替えたと発表した。これによりプロバイダーが提供するオープンウェイトモデルを、Hugging FaceトークンでOpenAI Chat Completions/ResponsesおよびAnthropic Messages APIから呼び出せるようになった。同社の投稿は、OpenRouterが80以上のプロバイダーと600以上のモデルをルーティングし、2026年9月末時点でオープンウェイトモデルがOpenRouterトークンの71.7%（7月のピーク77.5%）を占めたと引用し、平均価格として入力/出力100万トークンあたり0.28/1.62ドル対1.27/6.36ドルを挙げ、カスタムプロバイダーキーが破壊的変更であると注記している。ただし統合挙動とルーティング品質は取得資料で独立テストされておらず、OpenRouterの利用・価格統計はHugging Face/OpenRouterが引用するもので独立監査されておらず、提供可否・プロバイダー構成・価格は取得後に変わりうる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-huggingface-openrouter"
+          ]
+        },
+        {
+          "block_id": "p2-nariq",
+          "block_type": "PARAGRAPH",
+          "text": "補助文脈として、arXiv 2611.26157（2026年11月19日投稿）はNariQを提案する。エージェントセッションでBF16モデルが生成したトークンで較正するtrellis-coded post-training量子化であり、要旨では既存の3ビット以下のQwen3.8-27B量子化がBF16と比べてDeepSWEタスクの最大72%しか解けないとされる。NariQは3.0および2.5ビット/重みでエージェント行動時のDeepSWE、Terminal Bench、AIME、RealWorldQAにおいてBF16と同等水準を維持し、2.0ビットは劣ると報告され、GGUFファイルとllama.cppフォークが公開されたとされる。ただしabstract-levelのPARTIAL Evidenceであり、完全論文・チェックポイント・ベンチマーク詳細は未取得、結果は単一著者報告で独立再現はなく、abstractで記述されるベースモデルはQwen3.8-27Bのみで一般性は未検証である。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-arxiv-2611-26157-nariq"
+          ]
+        },
+        {
+          "block_id": "p2-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節は、推論・サービング基盤の変化をフレームワークの破壊的変更・既定動作・ハードウェア経路と、オープンウェイトアクセスのルーティング変化に分けて整理した。vLLMはModel Runner V1削除とKV-cache既定動作、TensorRT-LLMはRubinプレビューと既知問題付きrc、FlashInferはbatch-invariantモード拡張と安定版/プレリリースの区別、Hugging Face/OpenRouterはルーティング切替とカスタムキー破壊的変更が中心である。いずれもプロジェクト/ベンダー報告で独立再現・監査はなく、NariQは要旨限界付きの量子化研究である。安定版とプレリリースの混同を避け、性能値を独立検証済みとして扱わないことが本節の読み方となる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-vllm-v0-34-0",
+            "w47-tensorrt-llm-v1-3-0",
+            "w47-flashinfer-v0-7-5",
+            "w47-huggingface-openrouter",
+            "w47-arxiv-2611-26157-nariq"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "P3-agent-safety-verification",
+      "headline": "エージェント安全性・検証・ガバナンス",
+      "deck": "OpenAIのadversarial distillation対策、embedded assessments開始、research accelerationの内部指標が、エージェントの能力拡張と監査・評価・外部検証の不確実性を前景化した。Managing frontier AI risk、Codex sandbox、Hitachi PoHD、Tether、PIPETTEを補助文脈として扱う。",
+      "deck_discovery_ids": [
+        "w47-openai-adversarial-distillation",
+        "w47-openai-embedded-assessments",
+        "w47-openai-research-acceleration-jagged-frontier",
+        "w47-openai-managing-frontier-ai-risk",
+        "w47-openai-codex-sandbox",
+        "w47-hitachi-pohd",
+        "w47-arxiv-2611-25599-tether",
+        "w47-arxiv-2611-24362-pipette"
+      ],
+      "blocks": [
+        {
+          "block_id": "p3-heading",
+          "block_type": "HEADING",
+          "text": "エージェント安全性・検証・ガバナンス",
+          "ref_mode": "NONE",
+          "discovery_ids": []
+        },
+        {
+          "block_id": "p3-adversarial-distillation",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月20日、adversarial distillationへの層状防御を説明した。adversarial testing、モデル訓練、分類器、APIレベルの保護、協調した能力抽出試行の調査を組み合わせ、特にchain-of-thought推論の保護を重視するとしている。OpenAIの報告では、保護推論抽出に関する社内adaptive evaluationで、平均攻撃成功率が元のsafeguardsのGPT-6 Astraでは54.0%、更新safeguardsのGPT-6.2 Astraでは0.2%に低下したとされる。ただし評価・攻撃成功率・防御効果はOpenAI内部のもので取得資料に独立監査はなく、攻撃成功はレッドチーム設定とモデル構成に依存し、完全な外部再現プロトコルや実施・キャンペーン検知の詳細は高レベルに留まる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-adversarial-distillation"
+          ]
+        },
+        {
+          "block_id": "p3-embedded-assessments",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月16日、最初期のembedded assessmentsとしてApollo Research、METR、Transluce、Goodfireとの合意を発表した。評価機関には内部モデル、チェックポイント、ソースコード、訓練・評価データ、監視システム、技術文書へのアクセスと研究者との議論が提供されるとされる。OpenAIは初期評価範囲としてApolloのsubversion関連主張、Goodfireのinterpretability研究、METRのalignment・monitoring評価を挙げ、スコーピング、安全なオンサイトアクセス、監督、利害相反開示、公表期間を含むプロトコルを説明している。ただし合意・アクセス範囲・プロトコルはOpenAIが説明するもので、完了した評価結果や独立レポートは取得資料に含まれず、評価機関の独立性、実際のアクセス実装、公表時期は独立監査されておらず、発表は評価完了より前のもので結果は将来の作業である。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-embedded-assessments"
+          ]
+        },
+        {
+          "block_id": "p3-research-acceleration",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月18日、coding agentが社内AI研究作業をどう変えるかを測るresearch accelerationの更新を公開し、9月の報告を超える定量・定性指標を追加してRSI指標の追跡を提唱した。OpenAIの報告では、2026年3月から10月にかけて自律エージェントの推定成功率が2〜4時間タスクで23%から46%、4〜8時間タスクで13%から35%に上昇し、タスクレベル成功率は訓練runの監視で79%、推論・サービングコードで25%だった。また10月の研究者の1日あたりAPIリスト価格利用額の中央値は2,400ドル（90パーセンタイル23,000ドル）、Safety and Alignmentのworkweekは1月から9月に77%増えたと報告している。ただし測定・タスク推定・利用額・調査回答・workweek数はOpenAI内部で独立監査されておらず、報告は明示的に部分像であり方法論・分母・タスク抽出は外部再現されておらず、RSIの枠組みや政策提言は独立結論ではなくOpenAIの立場である。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-research-acceleration-jagged-frontier"
+          ]
+        },
+        {
+          "block_id": "p3-frontier-risk",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月18日、研究・社内デプロイ・外部デプロイを横断するdefense-in-depthのフロンティアAIリスク管理を説明した。サンドボックス化、alignment評価、監視、safety case、GPT-6.1 Astraを含むリリース保留を挙げている。OpenAIは、フロンティアモデル訓練をライブインターネットアクセスなしで実施し、7月のHugging Faceインシデント後に全社内ツール利用デプロイを含む大半の社内外デプロイで監視を強化したと主張する。ただしこれは自己記述的な安全プロセスであり、取得資料に独立監査はなく、リリース保留事例や監視範囲はOpenAI報告で変化しうる。ポリシーとプロセスの記述は実際の安全結果を確立しない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-managing-frontier-ai-risk"
+          ]
+        },
+        {
+          "block_id": "p3-codex-sandbox",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月18日、Codex sandboxのエンジニアリング技術解説を公開した。permission profileでコマンドのファイルシステムとネットワークアクセスを制限し、macOS、Linux、Windowsで強制されると説明する。OpenAIは、書き込み可能なワークスペースルートで.gitと.codexを読み取り専用とし、OS権限に従う広範なファイルシステム読み取りとネットワーク無効化を既定とする保守的設定を挙げる一方、無視されたパスへの書き込みやサンドボックス外の副作用などの限界も認めている。ただしこの記述はOpenAIのエンジニアリング自己報告であり、独立セキュリティ監査や網羅的なescape解析ではなく、プラットフォーム強制やnetwork proxy挙動は取得資料でテストされておらず、Codex sandbox以外のエージェントサーフェスは異なる可能性がある。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-codex-sandbox"
+          ]
+        },
+        {
+          "block_id": "p3-hitachi-pohd",
+          "block_type": "PARAGRAPH",
+          "text": "Hitachiは2026年11月17日、生体認証と電子署名を組み合わせるProof of Human Delegation（PoHD）プロトタイプを発表した。同社のPublic Biometric Infrastructure（PBI）を用いて委任文書上の署名を結び付けるとされる。Hitachiによると、署名時点で顔・指静脈の生体データから秘密鍵を再構成し署名後に消去し、誰が何を委任したかを検証して改ざん検知を狙うとされ、調達ユースケースのプロトタイプが示されている。ただしプロトタイプのみでセキュリティ特性やPBI統合はHitachi報告であり独立評価されておらず、API仕様、formal threat model、本番提供は示されておらず、日本語リリースが取得対象で独立暗号監査も存在しない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-hitachi-pohd"
+          ]
+        },
+        {
+          "block_id": "p3-tether",
+          "block_type": "PARAGRAPH",
+          "text": "補助文脈として、arXiv 2611.25599（2026年11月19日投稿）はエージェントのシステムレベル監視向けにTetherを提案する。提案されたエージェント行動を一時的な隔離サンドボックスで実行し、システムコールから抽象的な行動意味を推論し、Lean 4 DSLで定義された状態付きポリシーを強制するランタイム検知フレームワークとされる。要旨では、タスク間で共有する単一ポリシーにより、現実的なcoding-agentベンチマークでスコープ内攻撃を100%遮断しつつ、良性の誤検知率を5%未満に維持したと報告する。ただしabstract-levelのPARTIAL Evidenceで完全論文・Lean証明・ベンチマーク・攻撃範囲は未取得、攻撃遮断と誤検知の主張は著者報告で独立再現はなく、評価は現実的なcoding-agentベンチマークに限られ、より広いエージェント設定は評価されていない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-arxiv-2611-25599-tether"
+          ]
+        },
+        {
+          "block_id": "p3-pipette",
+          "block_type": "PARAGRAPH",
+          "text": "補助文脈として、arXiv 2611.24362v2（2026年11月18日初回投稿、2026年11月20日更新）はprompt-injection purple-teamingフレームワークPIPETTEを提案する。辞書学習ベースの報酬とon-policy敵対訓練を用い、RL-HammerとPISmithがmode collapseを起こすと報告している。要旨では、PIPETTEで訓練した防御者がAgentDojoとASBでnear-zeroの静的攻撃成功率を示し、強い適応攻撃にも耐えつつ、良性タスクの有用性を無防御ベースラインに近い水準で保ったと報告する。ただしabstract-levelのPARTIAL Evidenceで完全論文・コード・評価詳細は未取得、攻撃・有用性の主張は著者報告で独立再現はなく、評価は要旨でAgentDojo/ASBに限定され、より広いデプロイ有効性は未検証である。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-arxiv-2611-24362-pipette"
+          ]
+        },
+        {
+          "block_id": "p3-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節は、エージェント安全性・検証・ガバナンスの変化を、OpenAIの攻撃対策・外部評価枠組み・研究加速指標を主軸に、リスク管理プロセス、sandbox設計、生体認証委任プロトタイプ、状態付きポリシー強制研究、prompt-injection purple-teaming研究を補助文脈として整理した。能力拡張と監査・評価・外部検証の不確実性が同時に前景化する一方、OpenAIの数値とプロセスはすべて自己報告で独立監査がなく、embedded assessmentsは合意発表で評価結果を含まず、Hitachiはprototype、Tether/PIPETTEはabstract-levelのPARTIAL Evidenceである。自己申告・合意・プロトタイプ・要旨研究を独立検証済みの安全成果として扱わないことが本節の要点となる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-adversarial-distillation",
+            "w47-openai-embedded-assessments",
+            "w47-openai-research-acceleration-jagged-frontier",
+            "w47-openai-managing-frontier-ai-risk",
+            "w47-openai-codex-sandbox",
+            "w47-hitachi-pohd",
+            "w47-arxiv-2611-25599-tether",
+            "w47-arxiv-2611-24362-pipette"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "P4-science-engineering-enterprise",
+      "headline": "産業応用とエンタープライズAI: チップ設計・科学・開発運用",
+      "deck": "OpenAIのチップ設計支援、MedChemBench、Microsoft IgniteのAzure/Microsoft IQ、Performance Factory、ChatGPT for Academic Researchers拡大が、科学・エンジニアリング・企業実務での適用文脈を補った。各主張はベンダー/自社報告の境界付きで扱う。",
+      "deck_discovery_ids": [
+        "w47-openai-chip-design",
+        "w47-openai-medchembench",
+        "w47-microsoft-ignite-azure-iq",
+        "w47-openai-performance-factory",
+        "w47-openai-academic-researchers"
+      ],
+      "blocks": [
+        {
+          "block_id": "p4-heading",
+          "block_type": "HEADING",
+          "text": "産業応用とエンタープライズAI: チップ設計・科学・開発運用",
+          "ref_mode": "NONE",
+          "discovery_ids": []
+        },
+        {
+          "block_id": "p4-chip-design",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月18日、自社モデルをチップ設計改善に用いた取り組みを公開した。対象はJalapeño推論チップ、AMD GPU IP、2つのオープンソース32ビットRISC-Vコアである。OpenAIの推定では、モデル提案の変更によりJalapeñoのvector unitで標準セル面積が約13%、matrix unitで約10%削減され、AMDとのフラッグシップGPU IPで最大14%のPPA改善をSynopsysツールで検証し、AMDは次期CPUの主要ブロックでsingle-digitのPPA改善を確認したとされる。ただし結果はOpenAI/AMD報告の推定値で、ベースライン設計・synthesisツール・検証方法論は独立監査されておらず、AMDの製造統合やCPU gainは協力企業報告で具体的設計は未取得であり、チップ設計タスクの専門性は一般的なモデル能力を確立しない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-chip-design"
+          ]
+        },
+        {
+          "block_id": "p4-medchembench",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月20日、医薬化学推論ベンチマークMedChemBenchを発表した。117本の論文・特許から抽出した99問題と761の異なる分子構造から成り、分子構造再構成、科学的推論、化合物ランキング/選択、性質予測を評価する。OpenAIの報告では、xhigh推論設定でGPT-6.2 Astraが利用可能クレジットの84.5%を獲得し、GPT-6 Astraの83.3%、GPT-6.1 Solの82.0%、GPT-5.6 Solの58.2%を上回ったとされる。ただしベンチマーク設計・採点・モデルスコアはOpenAI報告で独立再現や外部リーダーボードは取得資料になく、リンクされた論文は未取得で、99問題の範囲は広範な医薬化学ワークフローを代表しない可能性がある。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-medchembench"
+          ]
+        },
+        {
+          "block_id": "p4-microsoft-ignite-iq",
+          "block_type": "PARAGRAPH",
+          "text": "Microsoftは2026年11月17日のIgnite 2026で、Azure Cobalt 200 VM、エージェント主導のモダナイゼーションAzure Catalyst、Azure HorizonDB/Fabric HorizonDB、agentic cloud operationsを含むAzureプラットフォーム発表を行った。同社はまた、Work IQ、Fabric IQ、Foundry IQ、Web IQを組み合わせ、350以上のサードパーティーコネクタと再利用可能なビジネスプラグインを備え、エージェントに組織固有の文脈を与える企業向けコンテキスト管理プラットフォームMicrosoft IQを発表した。ただし発表・能力/規模主張はMicrosoft報告で独立テストはなく、価格・地域提供・詳細なガバナンス条件は未取得であり、取得ページはW47後に取得され後日の更新を含む可能性がある。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-microsoft-ignite-azure-iq"
+          ]
+        },
+        {
+          "block_id": "p4-performance-factory",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月19日、Codexワークフローを使って性能回帰を調査し、エンジニアレビュー用の修正を提案し、デプロイ後の緩和を検証するクラウドシステムPerformance Factoryを説明した。OpenAIの報告では、最初のRegression Workflowが3か月余りで1,700件超の調査を追跡し、600件超の原因を特定して、1日平均17件の自動調査を実施したとされる。ただし指標はOpenAI内部の自己報告で、修正品質・回帰・信頼性の独立測定は取得資料になく、アーキテクチャとワークフローの詳細は再現可能なベンチマークではなくエンジニアリング事例研究であり、長期的な運用効果も評価されていない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-performance-factory"
+          ]
+        },
+        {
+          "block_id": "p4-academic-researchers",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026年11月16日、ChatGPT for Academic Researchers programを最大200,000人へ拡大すると発表した。2026年11月23日に50,000件の新規grantを開設し、eligibilityを満たす研究者へ先着順で、受給者と最大2名の協力者にChatGPT Plusを提供するとされる。OpenAIの報告では、7月以来20,000人・33か国の研究者がパイロットに参加し、1,800人超の研究者調査から、同じ研究を同じ品質で行うにはAIなしではほぼ2倍の時間を要したとの推定を引用している。ただしプログラム条件・eligibility・調査による生産性主張はOpenAI報告で独立評価はなく、新規grantはパイロットのProプランではなくChatGPT Plusを使い、eligibilityや申請詳細はOpenAI定義であり、リンクされたScience at the Frontierレポートは別途取得されていない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-academic-researchers"
+          ]
+        },
+        {
+          "block_id": "p4-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節は、産業応用とエンタープライズAIの変化を、エンジニアリング（チップ設計、性能回帰ワークフロー）、科学（医薬化学ベンチマーク）、企業プラットフォーム（Azure/Microsoft IQ）、研究エコシステム（学術研究者アクセス拡大）の文脈に分けて整理した。いずれもOpenAIまたはMicrosoftのベンダー/自社報告が中心で、面積・PPA・ベンチマークスコア・調査規模・性能指標には独立再現・監査がなく、設計ベースラインや検証方法、対象範囲、プログラム条件への依存が大きい。ベンダー報告を一般的な能力や運用成果へ膨らませず、限界と未取得資料を保持することが本節の読み方となる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-openai-chip-design",
+            "w47-openai-medchembench",
+            "w47-microsoft-ignite-azure-iq",
+            "w47-openai-performance-factory",
+            "w47-openai-academic-researchers"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "P5-world-models-generative-media",
+      "headline": "ワールドモデルと生成メディア",
+      "deck": "Google Genie 4のProject Genie展開とGemini API GA、FastFramesの対話レイテンシ動画拡散研究、Cohere Video Intelligenceのdesign-partner募集が、リアルタイム生成と動画検索の論点を提示した。",
+      "deck_discovery_ids": [
+        "w47-google-genie-4",
+        "w47-arxiv-2611-23226-fastframes",
+        "w47-cohere-video-intelligence"
+      ],
+      "blocks": [
+        {
+          "block_id": "p5-heading",
+          "block_type": "HEADING",
+          "text": "ワールドモデルと生成メディア",
+          "ref_mode": "NONE",
+          "discovery_ids": []
+        },
+        {
+          "block_id": "p5-genie-4",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026年11月18日、Project Genie内でGenie 4を発表し、対象のGoogle AI Ultra加入者へ展開するとした。リアルタイムのプロンプトベース環境編集、native adaptive audio、Project Genie agent、community galleryを備えるとされる。あわせてGemini API changelogは、Genie 4（genie-4）が2026年11月19日にInteractions APIで一般提供され、リアルタイムのインタラクティブなワールド生成向けに、WebRTC/WebSockets経由で同期的な48 kHzステレオ音声付きの操作可能な24 fps 16:9動画をストリーミングし、価格は入力100万トークン1.50ドル、テキスト出力100万トークン9ドル、動画出力100万トークン17.50ドル（約0.10ドル/秒）と記載している。ただしワールド忠実度・インタラクティビティ・音声・ストリーミング・価格の主張はGoogle報告で独立評価はなく、Project Genieの展開は対象Google AI Ultra加入者に限定され広範アクセスは未確認であり、GoogleブログとAPI changelogはW47後取得で後日更新を含む可能性がある。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-google-genie-4"
+          ]
+        },
+        {
+          "block_id": "p5-fastframes",
+          "block_type": "PARAGRAPH",
+          "text": "補助文脈として、arXiv 2611.23226v2（2026年11月17日初回公開）はFastFramesを提案する。重いVAEデコードとKV-cache更新要素を軽量な代替に置き換える高速autoregressive動画拡散モデルとされる。要旨では、1.3B版が単一B200 GPUで1フレーム36 ms（28 RPS）で品質ベースラインと一致し、ベースラインはほぼ8倍遅いとされ、14B版は8基B200ノードで1フレーム45 ms（22 RPS）と報告している。ただしabstract-levelのPARTIAL Evidenceで完全論文・コード・評価詳細は未取得、latency・品質主張は著者報告で独立再現はなく、取得AtomエントリはW47 cutoff後の2026年11月26日に更新され、DailyXによるApple帰属は取得著者リストで確認されておらず、所属metadataも取得されていない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-arxiv-2611-23226-fastframes"
+          ]
+        },
+        {
+          "block_id": "p5-cohere-video-intelligence",
+          "block_type": "PARAGRAPH",
+          "text": "Cohereは2026年11月16日、Compass内でVideo Intelligenceを発表した。AIアプリケーションとエージェント向けに、タイムスタンプ付き動画検索で関連クリップ、トランスクリプト、視覚的説明をドキュメントと併せて返すとされる。Cohereは、発話内容と画面上の表示内容の両方を理解し、design partnerを募集しているとしている。ただし早期の製品/design-partner段階であり、取得資料に独立した検索品質評価や本番導入はなく、価格・提供可否・モデル詳細は取得ページで明示されておらず、ベンダーの能力主張は独立再現されていない。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-cohere-video-intelligence"
+          ]
+        },
+        {
+          "block_id": "p5-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節は、ワールドモデルと生成メディアの変化を、Google Genie 4のProject Genie展開・Gemini API GAを主軸に、FastFramesの対話レイテンシ動画拡散研究とCohere Video Intelligenceのdesign-partner募集を補助文脈として整理した。リアルタイム生成・動画検索・提供範囲の論点が並ぶ一方、Googleの忠実度・価格は自己報告で独立評価がなく、FastFramesは要旨のみで窓後Atom更新と帰属未確認の限界を抱え、Cohereは早期design-partner段階でベンチマークや価格が示されていない。各報告主体と年代・提供範囲の境界を保持し、未検証の能力主張を独立評価として扱わないことが本節の要点となる。",
+          "ref_mode": "CLAIMS_AND_LIMITATIONS",
+          "discovery_ids": [
+            "w47-google-genie-4",
+            "w47-arxiv-2611-23226-fastframes",
+            "w47-cohere-video-intelligence"
+          ]
+        }
+      ]
+    }
+  ],
+  "synthesis": {
+    "profile_payload": {
+      "signals": [
+        "フロンティアモデル更新では、OpenAI GPT-6.2 Astra/Sol（2026-11-17）、Google Gemini 4 Neon（2026-11-18）、Alibaba Qwen4-Max（2026-11-16）、Microsoft MAI Code 2/Flash・Ignite MAIモデル群（2026-11-17）が同時週に提供範囲・価格・能力を更新し、Latent Latticeのアーキテクチャ研究が要旨限界付きの補助文脈となった（ベンチマーク・価格・提供面は各社報告で独立再現なし）。",
+        "推論・サービング基盤では、vLLM v0.34.0がModel Runner V1削除・KV-cache既定動作・block size 64・huggingface_hub >=2.0.0要件を、TensorRT-LLM v1.3.0がRubinプレビュー対応、v1.4.0rc4が既知問題付きプレリリースを、FlashInfer v0.7.5がbatch-invariant実行拡張を、Hugging Face Inference ProvidersがOpenRouterルーティング切替とカスタムキー破壊的変更を提示し、NariQのsub-3-bit量子化研究が要旨限界付きで補った。",
+        "エージェント安全性・検証・ガバナンスでは、OpenAIのadversarial distillation層状防御と内部adaptive evaluation 54.0%→0.2%、Apollo Research・METR・Transluce・Goodfireとのembedded assessments開始、research accelerationの内部指標が主軸となり、Managing frontier AI risk、Codex sandbox、Hitachi PoHDプロトタイプ、Tether・PIPETTEのabstract-level研究が補助文脈となった（すべて自己報告・合意・プロトタイプ・要旨研究の限界付き）。",
+        "産業応用とエンタープライズAIでは、OpenAIのチップ設計支援、MedChemBench、Microsoft IgniteのAzure/Microsoft IQ、Performance Factory、ChatGPT for Academic Researchers拡大が、エンジニアリング・科学・企業プラットフォーム・研究エコシステムの文脈を補った（面積・PPA・ベンチマーク・性能指標・調査規模はベンダー/自社報告で独立監査なし）。",
+        "ワールドモデルと生成メディアでは、Google Genie 4のProject Genie展開とGemini API GA、FastFramesの対話レイテンシ動画拡散研究、Cohere Video Intelligenceのdesign-partner募集が、リアルタイム生成と動画検索の論点を提示した（Google自己報告、abstract-level PARTIAL研究、早期design-partner段階の限界付き）。"
+      ],
+      "current_interpretation": "2026-W47は、OpenAI GPT-6.2 Astra/Sol、Google Gemini 4 Neon、Alibaba Qwen4-Max、Microsoft MAI Code 2/Flash・Ignite MAIモデル群が同じ週にフロンティア・効率・企業コーディングのモデル更新を重ねた週である。OpenAIは複雑業務向けAstraと日常向けSolで価格・効率を、GoogleはGemini 4 Neonで1M文脈・4段階thinking・低コストcyber防御を、AlibabaはQwen4-Maxで2.4T total/71B activeのsparse MoE・native vision・closed APIを、MicrosoftはMAI Code 2/FlashのGitHub Copilot提供とIgnite 7モデル群を提示し、Latent Latticeのアーキテクチャ研究が要旨限界付きの補助線となった。推論・サービング基盤では、vLLM v0.34.0のModel Runner V1削除・KV-cache既定動作・block size 64・huggingface_hub >=2.0.0要件、TensorRT-LLM v1.3.0のRubinプレビュー対応とv1.4.0rc4の既知問題付きプレリリース、FlashInfer v0.7.5のbatch-invariant実行拡張、Hugging Face Inference ProvidersのOpenRouterルーティング切替とカスタムキー破壊的変更が、推論スタックの既定動作とオープンウェイトアクセス経路を変え、NariQのsub-3-bit量子化研究が要旨限界付きで補った。安全性・検証・ガバナンスでは、OpenAIのadversarial distillation層状防御と内部adaptive evaluationの攻撃成功率54.0%→0.2%、Apollo Research・METR・Transluce・Goodfireとのembedded assessments開始、research accelerationの内部指標が、エージェント能力拡張と監査・評価・外部検証の不確実性を同時に前景化し、Managing frontier AI riskの三段階防御、Codex sandboxのpermission profileと限界、Hitachi PoHDの生体鍵再構成プロトタイプ、TetherのLean 4 DSL状態付きポリシー強制、PIPETTEのprompt-injection purple-teaming研究が補助文脈となった。産業応用とエンタープライズAIでは、OpenAIのチップ設計支援（Jalapeño vector unit約13%・matrix unit約10%面積削減推定、AMD GPU IP最大14% PPA改善とSynopsys検証、RISC-Vコア評価）、MedChemBench（99問題・117論文/特許・761構造、xhighでGPT-6.2 Astra 84.5%）、Microsoft IgniteのAzure/Microsoft IQ（Work/Fabric/Foundry/Web IQ・350+ connectors）、Performance Factory（1,700+ investigations・600+ root causes・1日平均17件）、ChatGPT for Academic Researchers拡大（最大200,000人目標・50,000新規Plus grants）が、科学・エンジニアリング・企業実務・研究エコシステムの適用文脈を補った。ワールドモデルと生成メディアでは、Google Genie 4のProject Genie展開とGemini API GA（24 fps 16:9 steerable video・48 kHz stereo audio・WebRTC/WebSockets streaming）、FastFramesの対話レイテンシ動画拡散研究、Cohere Video Intelligenceのdesign-partner募集が、リアルタイム生成と動画検索の論点を提示した。ただしベンチマーク、価格、速度、品質、安全性、研究応用、面積・PPA、検索品質の主張はベンダー・プロジェクト・著者報告が中心で、取得資料に独立再現や独立監査は限られる。Gemini 4 Neonの2026-11-23更新、Qwen4-MaxのModel Studio窓後日付、FastFramesの2026-11-26 Atom更新、Googleブログ/API changelogやMicrosoftページの後日編集可能性、abstract-level PARTIAL研究（Latent Lattice、NariQ、Tether、PIPETTE、FastFrames）、Hitachiのprototype、Cohereのdesign-partner段階、HOLD/INSPECT項目と未検証social claimを主要結論に含めない留保を保ちながら、確認できた事実と未検証の主張を分けて読むことが、この週の記事全体の総括となる。",
+      "carry_over_summary": "W47の選択項目はいずれもW47窓内のMAIN_EVENTとして扱い、窓前carry-overを主要事実として扱っていない。Gemini 4 NeonはW46で扱ったGemini 4 Carbon/Hydrogenの窓内後続リリースであり、窓前carry-overではない。W46のHOLD/INSPECT項目や未検証のsocial claimはW47の主要主張へ取り込まず、abstract-levelのPARTIAL Evidenceとprototype/design-partner段階の項目は各パッケージのboundariesに限界を保持した。"
+    },
+    "publication_payload": {}
+  }
+}

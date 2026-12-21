@@ -1,0 +1,163 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W47/production-profile.json",
+    "sha256": "5754271d9c456a649a3edcecab664498e086b257e4b157ab58e261db2d606529"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W47/publication/v2/reader-manuscript-v2.json",
+    "sha256": "94652b641a57d2a338a1f109bba853d94d6e6aeeee9e8f017177e24f8760cae3"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W47/main.tex",
+    "sha256": "e5fc9e3a430ee9a125001109f14b46263f681efc2541d1bda23253cc0e7faa42",
+    "byte_count": 64793
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W47/main.pdf",
+    "sha256": "9fe70b11a6ae113cbe91f1892edcd3294a55d382cb6aebb4260f7ade3a4315ce",
+    "byte_count": 370857
+  },
+  "page_count": 16,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All five approved Architecture sections are present in order and cover all fifteen must-cover requirements: section 1 covers OpenAI GPT-6.2 Astra/Sol, Google Gemini 4 Neon, Alibaba Qwen4-Max, and Microsoft MAI Code 2/Flash plus Ignite MAI models with dates, availability, pricing, vendor-claim separation, and Latent Lattice abstract-level boundaries; section 2 covers vLLM v0.34.0, TensorRT-LLM v1.3.0/v1.4.0rc4, FlashInfer v0.7.5, Hugging Face/OpenRouter routing switch, and abstract-level NariQ with project/vendor claim separation and prerelease/hardware boundaries; section 3 covers OpenAI adversarial distillation, embedded assessments, research acceleration, Managing frontier AI risk, Codex sandbox, Hitachi PoHD, Tether, and PIPETTE with self-report/agreement/prototype/abstract-level limits; section 4 covers OpenAI chip design, MedChemBench, Microsoft Ignite Azure/Microsoft IQ, Performance Factory, and ChatGPT for Academic Researchers with report-subject and uncaptured-document limits; section 5 covers Google Genie 4, FastFrames, and Cohere Video Intelligence with Google/author/vendor boundaries and post-window Atom update.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 29-42",
+        "main.tex:section 2 lines 43-56",
+        "main.tex:section 3 lines 57-73",
+        "main.tex:section 4 lines 74-87",
+        "main.tex:section 5 lines 88-99",
+        "main.pdf:pages 3-12 (sections 1-5)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 26 complete public @online entries with title, author, URL, and urldate fields. All 26 citation keys defined in the bibliography are cited by the 36 citation commands in main.tex with no missing or extra keys; the rendered PDF pages 15-16 list all 26 numbered entries without internal provenance or materiality tags.",
+      "evidence_locations": [
+        "references.bib:entries 1-26",
+        "main.tex:lines 32,34-38,46,48-53,60,62-70,77,79-84,91,93-96,105-107 (all citation commands)",
+        "main.pdf:pages 15-16 (References / Source Notes with 26 numbered entries)"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all five body sections and before references. It contains three substantive Japanese paragraphs that look across the whole issue: paragraph 1 preserves the exact approved profile synthesis current_interpretation character-for-character (2,206 characters), and the following two paragraphs synthesize frontier model updates, inference and serving infrastructure, safety/verification/governance, industrial and enterprise AI, and world models/generative media with explicit claim, chronology, DailyX-gap, abstract-only, and post-window limitations. The three paragraphs render in one-column pages 13-14 without clipping or empty filler pages.",
+      "evidence_locations": [
+        "main.tex:section 6 lines 102-107",
+        "main.tex:line 105 (exact approved current_interpretation paragraph)",
+        "main.tex:lines 106-107 (additional whole-issue synthesis paragraphs)",
+        "main.pdf:pages 13-14 (one-column closing summary)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, and 16-page PDF against the reviewed reader surface. Citing, TeX escaping, section ordering, concise two-line section headings with clean kicker spacing, deck wrapping, claim-boundary boxes, and closing summary remain semantically consistent with no dropped blocks, truncated claims, or newly introduced internal terminology; the final main.log has no undefined-reference, citation, biblatex-rerun, overfull/underfull box, or missing-character warnings.",
+      "evidence_locations": [
+        "main.tex:lines 1-111 (full rendered source)",
+        "main.pdf:pages 1-16 (full rendered PDF text and rendered page review)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W47/publication/v2/tex-build-logs/r1/04-lualatex.log (final build log)"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all five section claim-boundary boxes preserve source-type, date, and verification limits in reader-facing prose. The scope notes distinguish primary documents from DailyX community observations, state the 07:00-08:00 JST cutoff gap and no 2026-11-22 corpus, state the W47 window and pre/post-window boundaries, state that five arXiv items are abstract-level only, and explain that items lacking sufficient primary-source support are not main conclusions; no internal production metadata or workflow identifiers are introduced outside the mandated exact synthesis wording.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 20-26 (scope and source boundary)",
+        "main.tex:lines 22-25 (DailyX gap, abstract-only, non-promotion, and post-window notes)",
+        "main.tex:lines 40-42 (P1 claim boundary)",
+        "main.tex:lines 54-56 (P2 claim boundary)",
+        "main.tex:lines 71-73 (P3 claim boundary)",
+        "main.tex:lines 85-87 (P4 claim boundary)",
+        "main.tex:lines 97-99 (P5 claim boundary)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states its source-specific limits: vendor-reported frontier benchmarks/pricing/availability and uncaptured System Card/model cards; project/vendor-reported vLLM, TensorRT-LLM, FlashInfer, and Hugging Face/OpenRouter behavior with no independent reproduction and prerelease/hardware boundaries; OpenAI-reported internal safety evaluations with no independent audit, embedded-assessment agreement without completed findings, Codex sandbox self-report, Hitachi prototype, and abstract-level Tether/PIPETTE; OpenAI/AMD-reported chip-design estimates with uncaptured baseline/tool methodology, MedChemBench external reproduction/linked paper limits, Microsoft-reported Azure/Microsoft IQ scope, Performance Factory internal metrics, and academic program terms; and Google-reported Genie 4 claims, abstract-level FastFrames with post-window Atom update, and early design-partner Cohere Video Intelligence. Items lacking sufficient primary-source support for main conclusions are not promoted as main conclusions.",
+      "evidence_locations": [
+        "main.tex:lines 34-42 (P1 vendor/author claims and boundaries)",
+        "main.tex:lines 48-56 (P2 project/vendor claims and prerelease/abstract limits)",
+        "main.tex:lines 62-73 (P3 self-report/agreement/prototype/abstract limits)",
+        "main.tex:lines 79-87 (P4 report-subject and uncaptured-document limits)",
+        "main.tex:lines 93-99 (P5 Google/author/vendor and post-window limits)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The frontmatter states that W46 carry-over review targets were rechecked and that items without a new primary signal are not included in W47 main conclusions. The article treats Gemini 4 Neon as an in-window follow-up to W46 Gemini 4 Carbon/Hydrogen rather than a pre-window carry-over, treats FlashInfer v0.7.5 as a fresh W47 release, and keeps W46 hold/inspection outcomes out of W47 conclusions; released W44-W46 artifacts and prior-line states are not reused as W47 authority.",
+      "evidence_locations": [
+        "main.tex:line 24 (W46 carry-over recheck and non-promotion note)",
+        "main.tex:line 35 (Gemini 4 Neon W46 follow-up boundary)",
+        "main.tex:line 50 (FlashInfer v0.7.5 fresh W47 release)",
+        "main.tex:line 105 (closing summary exact interpretation W46 follow-up mention)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: frontmatter line 22 explicitly distinguishes DailyX community observations from primary sources and states the one-hour cutoff gap; line 107 reiterates the DailyX observation end, 07:00-08:00 JST gap, and no 2026-11-22 corpus. Technical claims in all five sections are grounded in captured primary documents, and no DailyX social claim is promoted as a verified technical fact.",
+      "evidence_locations": [
+        "main.tex:line 22 (DailyX community observations distinguished and cutoff gap)",
+        "main.tex:line 107 (closing summary DailyX gap and no post-cutoff corpus)",
+        "main.tex:lines 34-38,48-52,62-69,79-83,93-95 (primary-document grounding across sections)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge and post-window items have one reader-facing substantive home each and are not duplicated as a separate late-breaking section: Gemini 4 Neon post-window page update and Model Studio later dates are boundary notes inside section 1; FastFrames post-window Atom update is a boundary note inside section 5; all selected W47 events are treated as in-window MAIN_EVENT items with chronological boundaries. Items lacking sufficient primary-source support for main conclusions are not promoted, and no duplicate boundary section is created.",
+      "evidence_locations": [
+        "main.tex:lines 23-25 (window/abstract/post-window/non-promotion scope notes)",
+        "main.tex:lines 35,41 (Gemini 4 Neon and Model Studio boundary notes in section 1)",
+        "main.tex:lines 94,98 (FastFrames Atom boundary note in section 5)",
+        "main.tex:line 107 (closing summary boundary recap)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created and forward-looking constraints are not serialized as internal queue management. Items with unresolved future availability, timing, or testing status (Gemini 4 Neon post-window page update, Model Studio later dates, uncaptured model cards/System Cards, abstract-only arXiv papers, FastFrames post-window Atom update, Hitachi prototype, Cohere design-partner stage, Microsoft/Google page edit possibility) are stated as reader-facing status and limitation context inside their thematic sections, and the closing summary ends with a forward-looking verification posture.",
+      "evidence_locations": [
+        "main.tex:lines 23-25 (scope limitations and post-window notes)",
+        "main.tex:lines 34-42 (frontier post-window and model-card limits)",
+        "main.tex:lines 48-56 (serving/prerelease/abstract limits)",
+        "main.tex:lines 62-73 (safety self-report/prototype/abstract limits)",
+        "main.tex:lines 79-87 (industrial report/uncaptured limits)",
+        "main.tex:lines 93-99 (world-model post-window/design-partner limits)",
+        "main.tex:line 107 (forward-looking verification posture)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why this week matters across all five themes, and every section deck ties its items to the current window or explicit boundary context: frontier model updates, inference and serving infrastructure with open-weight access, agent safety/verification/governance, industrial and enterprise AI, and world models/generative media.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 32 (section 1 deck)",
+        "main.tex:line 46 (section 2 deck)",
+        "main.tex:line 60 (section 3 deck)",
+        "main.tex:line 77 (section 4 deck)",
+        "main.tex:line 91 (section 5 deck)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-21T14:33:53Z",
+  "review_sha256": "2f908de0a09020e0e044331b623b3236ac6108f43666048d07483c708da0f339"
+}

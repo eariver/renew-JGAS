@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:0a318a1c4d0784ff",
+  "basis": {
+    "task_sha256": "819e563953c13d45613cebf2a2caac8ab29f79440d3e6f718611dd6cec96fc60",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "comfyui-v0-46-0",
+      "canonical_name": "ComfyUI v0.46.0",
+      "entity_type": "FRAMEWORK",
+      "organization": "Comfy Org",
+      "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "comfyui-v0-46-0",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "ComfyUI v0.46.0",
+    "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T22:55:32Z",
+        "subject_id": "comfyui-v0-46-0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "ComfyUI v0.46.0 release",
+      "published_at": "2026-11-18T22:55:32Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "ComfyUI v0.46.0 was published on 2026-11-18T22:55:32Z; release notes list partner-node additions for LTX (AlphaGen, SDR to HDR, Reframe, Upscale), MiniMax H3 Image, Wan/Krea routing changes, workflow templates v0.11.106, and workflow/video fixes.",
+      "subject_id": "comfyui-v0-46-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON for ComfyUI."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release notes describe partner-node and workflow-template updates and fixes rather than core architecture changes, and include no benchmark claims.",
+      "subject_id": "comfyui-v0-46-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "ComfyUI v0.46.0 release notes What's Changed list."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Routine application release; partner nodes depend on external services/models.",
+      "subject_id": "comfyui-v0-46-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "No independent testing or benchmark data is in captured bytes.",
+      "subject_id": "comfyui-v0-46-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Release notes only; linked PR details were not captured.",
+      "subject_id": "comfyui-v0-46-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ComfyUI v0.46.0 changes and partner nodes from captured release JSON.",
+        "status": "VERIFIED",
+        "finding": "The captured ComfyUI release JSON confirms publication time, partner-node additions for LTX/MiniMax/Wan/Krea-related changes, workflow template update, and fixes.",
+        "subject_ids": [
+          "comfyui-v0-46-0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

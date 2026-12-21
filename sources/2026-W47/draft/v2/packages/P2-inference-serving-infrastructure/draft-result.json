@@ -1,0 +1,812 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P2-inference-serving-infrastructure",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "4417f76caac9b7dd1076ae826981c7c651394a682bc6e9fe1b3f00534ce38fbd",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w47-drafting-synthesis-layout-correction3-20261221",
+    "generated_at": "2026-12-21T14:30:09Z",
+    "run_reference": "w47-drafting-synthesis-layout-correction3-20261221"
+  },
+  "headline": "推論・サービング基盤とオープンウェイトアクセス",
+  "deck": "vLLM v0.34.0、TensorRT-LLM、FlashInfer v0.7.5、Hugging Face/OpenRouterの更新が、破壊的変更・既定動作・ハードウェア対応・ルーティング経路を変えた。NariQのsub-3-bit量子化研究を要旨限界付きの補助文脈として添える。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "vllm-v0-34-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "vllm-v0-34-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "tensorrt-llm-v1-3-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "tensorrt-llm-v1-3-0",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashinfer-v0-7-5",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "hf-openrouter-routing",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.26157",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.26157",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p2-heading",
+      "block_type": "HEADING",
+      "text": "推論・サービング基盤とオープンウェイトアクセス",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p2-vllm",
+      "block_type": "PARAGRAPH",
+      "text": "vLLM v0.34.0は2026年11月16日23:22:00Zに公開された。リリースノートは412貢献者による1,061コミット、10の新モデル、Model Runner V1の削除、既定のblock size 64、huggingface_hub >= 2.0.0要件を報告している。プロジェクトの報告では、無料のpost-warmupメモリからの拡張可能なKV-cacheサイジングが既定で有効になり設定からgpu_memory_utilizationを外すよう助言され、Blackwellで最大1.95倍のdecode、GLM-5.3-Flashで1.6倍のスループット、長いプロンプトのTTFTで1.24〜1.40倍の高速化が主張されている。ただし機能・高速化はプロジェクト報告でキャプチャ済みバイトに独立ベンチマーク再現はなく、Blackwell/MI355X/GB200のハードウェア固有結果は未テストであり、破壊的変更を含むため下流の互換性はデプロイ設定に依存する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-tensorrt-llm",
+      "block_type": "PARAGRAPH",
+      "text": "NVIDIA TensorRT-LLM v1.3.0は2026年11月20日02:45:00Zに、v1.4.0rc4は2026年11月18日19:16:49Zに公開された。v1.3.0はプレビューのNVIDIA Rubin（SM107）対応をVera Rubinで検証したとし、DeepSeek-V4、Kimi K3、Qwen3.5/3.6/3.8、MiniMax-M3、GLM-5/5.2を含むモデルカバレッジを挙げる。v1.4.0rc4のプレリリースノートは、B300でのDeepSeek-R1 FP4 disaggregated serving、FlashInfer 0.7.3を使うGLM-5.2 NVFP4 SM103 TP8、B300でのKimi K3 NVFP4 KV、Kimi K3 DSpark warmup、Qwen3.8-Flash-Next FP8初期化などの既知問題と、追加のモデル・量子化ターゲットを列挙している。ただしリリースノートはNVIDIA/プロジェクト報告で独立した性能・正確性テストは取得資料になく、v1.4.0rc4は既知問題付きプレリリースとして安定版と区別し、Rubin対応はプレビュー扱いである。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-flashinfer",
+      "block_type": "PARAGRAPH",
+      "text": "FlashInfer v0.7.5は2026年11月18日23:03:58Zに公開された。窓内にはプレリリースv0.7.5rc2（2026年11月16日）とv0.7.5rc3（2026年11月17日）があり、2026年11月20日にはpost-releaseのv0.7.5.post1とv0.7.6rc1が公開された。プロジェクトのハイライトは、RubinでのDeepSeek-V4.1 sparse MLA decode、MXFP8出力batched GEMMとQwen3.8 MoE形状、Blackwell/Rubinでのattention・block-scale FP8 GEMM・BF16 MoE・sampling log-probabilitiesへのbatch-invariantモード拡張、Blackwell/Hopper/SM120向けNVFP4と投機的経路の追加を挙げる。ただし機能・性能主張はプロジェクト報告で独立再現はなく、ハードウェア固有経路は未テストであり、プレリリースやpost-releaseタグを新たな安定版機能リリースと同一視しない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-hf-openrouter",
+      "block_type": "PARAGRAPH",
+      "text": "Hugging Faceは2026年11月16日、Inference ProvidersのルーティングをOpenRouterへ切り替えたと発表した。これによりプロバイダーが提供するオープンウェイトモデルを、Hugging FaceトークンでOpenAI Chat Completions/ResponsesおよびAnthropic Messages APIから呼び出せるようになった。同社の投稿は、OpenRouterが80以上のプロバイダーと600以上のモデルをルーティングし、2026年9月末時点でオープンウェイトモデルがOpenRouterトークンの71.7%（7月のピーク77.5%）を占めたと引用し、平均価格として入力/出力100万トークンあたり0.28/1.62ドル対1.27/6.36ドルを挙げ、カスタムプロバイダーキーが破壊的変更であると注記している。ただし統合挙動とルーティング品質は取得資料で独立テストされておらず、OpenRouterの利用・価格統計はHugging Face/OpenRouterが引用するもので独立監査されておらず、提供可否・プロバイダー構成・価格は取得後に変わりうる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-nariq",
+      "block_type": "PARAGRAPH",
+      "text": "補助文脈として、arXiv 2611.26157（2026年11月19日投稿）はNariQを提案する。エージェントセッションでBF16モデルが生成したトークンで較正するtrellis-coded post-training量子化であり、要旨では既存の3ビット以下のQwen3.8-27B量子化がBF16と比べてDeepSWEタスクの最大72%しか解けないとされる。NariQは3.0および2.5ビット/重みでエージェント行動時のDeepSWE、Terminal Bench、AIME、RealWorldQAにおいてBF16と同等水準を維持し、2.0ビットは劣ると報告され、GGUFファイルとllama.cppフォークが公開されたとされる。ただしabstract-levelのPARTIAL Evidenceであり、完全論文・チェックポイント・ベンチマーク詳細は未取得、結果は単一著者報告で独立再現はなく、abstractで記述されるベースモデルはQwen3.8-27Bのみで一般性は未検証である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節は、推論・サービング基盤の変化をフレームワークの破壊的変更・既定動作・ハードウェア経路と、オープンウェイトアクセスのルーティング変化に分けて整理した。vLLMはModel Runner V1削除とKV-cache既定動作、TensorRT-LLMはRubinプレビューと既知問題付きrc、FlashInferはbatch-invariantモード拡張と安定版/プレリリースの区別、Hugging Face/OpenRouterはルーティング切替とカスタムキー破壊的変更が中心である。いずれもプロジェクト/ベンダー報告で独立再現・監査はなく、NariQは要旨限界付きの量子化研究である。安定版とプレリリースの混同を避け、性能値を独立検証済みとして扱わないことが本節の読み方となる。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P2-inference-serving-infrastructure-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: vLLM、TensorRT-LLM、FlashInfer、Hugging Face/OpenRouterの機能・性能・価格・共有率・ルーティング主張はプロジェクト/ベンダー報告で、キャプチャ済みバイトに独立再現や独立監査はない。ハードウェア固有の挙動は未検証である。 / vLLM v0.34.0は破壊的変更を含むため下流のデプロイ設定依存を明記する。TensorRT-LLM v1.4.0rc4は既知問題付きのプレリリースで安定版として扱わず、Rubin対応はプレビューである。FlashInferのv0.7.5rc2/rc3やpost1/v0.7.6rc1は安定版v0.7.5と区別する。 / Hugging Face/OpenRouterのカスタムプロバイダーキーは破壊的変更で、open-weight token share・平均価格などの数値はベンダー引用統計で未独立監査である。 / NariQ arXiv 2611.26157はabstract-levelのPARTIAL Evidenceであり、完全論文・checkpoint・benchmark詳細は未取得、結果は単一著者報告で未独立再現、abstractで記述されるベースモデルはQwen3.8-27Bのみで一般性は未検証である。 / Feature and speedup claims are project-reported; no independent benchmark reproduction is in captured bytes. / Hardware-specific results (Blackwell/MI355X/GB200) were not tested here. / Breaking changes mean downstream compatibility depends on deployment configuration. / Release notes are NVIDIA/project-reported; no independent performance or correctness testing is in captured bytes. / v1.4.0rc4 is a prerelease with explicitly listed known issues and should not be treated as a stable release. / Rubin support is marked preview. / Feature and performance claims are project-reported; no independent reproduction is in captured bytes. / Hardware-specific paths were not tested here. / Prerelease and post-release tags are not equivalent to a new stable feature release. / Integration behavior and routing quality were not independently tested in captured bytes. / OpenRouter usage and pricing statistics are cited by Hugging Face/OpenRouter and not independently audited. / Routing availability, provider mix, and prices can change after capture. / Abstract-level verification only; full paper, checkpoints, and benchmark details were not captured. / Results are single-author-reported and not independently reproduced. / Only one base model (Qwen3.8-27B) is described in the abstract; generality is unverified.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:75d8dd3bfef06bfb",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "vllm-v0-34-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:21bb959c8f8e742c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "tensorrt-llm-v1-3-0",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:8fe692e1af63ce9f",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashinfer-v0-7-5",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:2c72266964e61337",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "hf-openrouter-routing",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W47:eba4573e73ea30be",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "arxiv-2611.26157",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance vLLM v0.34.0（2026-11-16T23:22:00Z）、TensorRT-LLM v1.3.0（2026-11-20T02:45:00Z）とv1.4.0rc4（2026-11-18T19:16:49Z）、FlashInfer v0.7.5（2026-11-18T23:03:58Z）、Hugging Face/OpenRouterルーティング切替（2026-11-16）をW47の推論・サービング基盤とアクセス経路の変化として整理する",
+      "block_ids": [
+        "p2-vllm",
+        "p2-tensorrt-llm",
+        "p2-flashinfer",
+        "p2-hf-openrouter",
+        "p2-nariq",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance vLLMのModel Runner V1削除・KV-cache既定動作・block size 64・huggingface_hub >=2.0.0要件と高速化主張、TensorRT-LLMのRubin preview/model coverageとrc4既知問題、FlashInferのbatch-invariant拡張とハードウェア経路、Hugging Face/OpenRouterの80+ providers・600+ models・トークン互換API・カスタムプロバイダーキー破壊的変更を、未独立再現のプロジェクト/ベンダー報告として区別する",
+      "block_ids": [
+        "p2-vllm",
+        "p2-tensorrt-llm",
+        "p2-flashinfer",
+        "p2-hf-openrouter",
+        "p2-nariq",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research NariQ arXiv 2611.26157の3.0/2.5-bit parity・2.0-bit trailing主張をabstract-level PARTIAL著者報告として扱い、full paper/checkpoint/benchmark未確認と単一モデル・単一著者の限界を明記する",
+      "block_ids": [
+        "p2-vllm",
+        "p2-tensorrt-llm",
+        "p2-flashinfer",
+        "p2-hf-openrouter",
+        "p2-nariq",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "vLLM、TensorRT-LLM、FlashInfer、Hugging Face/OpenRouterの機能・性能・価格・共有率・ルーティング主張はプロジェクト/ベンダー報告で、キャプチャ済みバイトに独立再現や独立監査はない。ハードウェア固有の挙動は未検証である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "vLLM v0.34.0は破壊的変更を含むため下流のデプロイ設定依存を明記する。TensorRT-LLM v1.4.0rc4は既知問題付きのプレリリースで安定版として扱わず、Rubin対応はプレビューである。FlashInferのv0.7.5rc2/rc3やpost1/v0.7.6rc1は安定版v0.7.5と区別する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hugging Face/OpenRouterのカスタムプロバイダーキーは破壊的変更で、open-weight token share・平均価格などの数値はベンダー引用統計で未独立監査である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "NariQ arXiv 2611.26157はabstract-levelのPARTIAL Evidenceであり、完全論文・checkpoint・benchmark詳細は未取得、結果は単一著者報告で未独立再現、abstractで記述されるベースモデルはQwen3.8-27Bのみで一般性は未検証である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Feature and speedup claims are project-reported; no independent benchmark reproduction is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hardware-specific results (Blackwell/MI355X/GB200) were not tested here.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Breaking changes mean downstream compatibility depends on deployment configuration.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Release notes are NVIDIA/project-reported; no independent performance or correctness testing is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "v1.4.0rc4 is a prerelease with explicitly listed known issues and should not be treated as a stable release.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Rubin support is marked preview.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Feature and performance claims are project-reported; no independent reproduction is in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Hardware-specific paths were not tested here.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Prerelease and post-release tags are not equivalent to a new stable feature release.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Integration behavior and routing quality were not independently tested in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "OpenRouter usage and pricing statistics are cited by Hugging Face/OpenRouter and not independently audited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Routing availability, provider mix, and prices can change after capture.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper, checkpoints, and benchmark details were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Results are single-author-reported and not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Only one base model (Qwen3.8-27B) is described in the abstract; generality is unverified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "推論・サービング基盤"
+  }
+}

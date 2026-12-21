@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:224f8ac9019e12be",
+  "basis": {
+    "task_sha256": "9eff9a068885a10456f7d3d3e21555e7ef30c992c495e80357ceeeb058da3f94",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.24362",
+      "canonical_name": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.24362"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.24362",
+    "artifact_type": "PAPER",
+    "canonical_name": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+    "canonical_url": "https://arxiv.org/abs/2611.24362"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T12:56:06Z",
+        "subject_id": "arxiv-2611.24362",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.24362",
+      "source_class": "PRIMARY_PAPER",
+      "title": "PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents",
+      "published_at": "2026-11-18T12:56:06Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.24362v2, first submitted 2026-11-18 and updated 2026-11-20, introduces PIPETTE, a prompt-injection purple-teaming framework using dictionary-learning-based rewards and on-policy adversarial training, reporting that RL-Hammer and PISmith suffer mode collapse.",
+      "subject_id": "arxiv-2611.24362",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports PIPETTE-trained defenders achieve near-zero static attack success and withstand strong adaptive attacks on AgentDojo and ASB while maintaining benign task utility close to the undefended baseline.",
+      "subject_id": "arxiv-2611.24362",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper, code, and evaluation details were not captured.",
+      "subject_id": "arxiv-2611.24362",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Attack/utility claims are author-reported and not independently reproduced.",
+      "subject_id": "arxiv-2611.24362",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Evaluation limited to AgentDojo/ASB in the abstract; broader deployment validity is unverified.",
+      "subject_id": "arxiv-2611.24362",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.24362v2 identity, PIPETTE method, and abstract-reported evaluation claims.",
+        "status": "VERIFIED",
+        "finding": "The captured arXiv Atom record confirms identifier 2611.24362v2, November 18 first publication/November 20 update, PIPETTE method, mode-collapse claim, and AgentDojo/ASB near-zero static/adaptive attack claims.",
+        "subject_ids": [
+          "arxiv-2611.24362"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

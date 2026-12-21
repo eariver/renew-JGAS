@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "evidence_task_id": "evidence:2026-W47:0a9d572c81e8250e",
+  "basis": {
+    "task_sha256": "500b08eb98b3f5174668a6d36a3507c1a5350301ce2eb44322a6f7445f9f6fe3",
+    "screening_acceptance_sha256": "22e52b227e444a5706db0c34b1802f1f04424a06ad572936ce20c298fecd087c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-frontier-risk-management",
+      "canonical_name": "OpenAI Managing frontier AI risk",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/managing-frontier-ai-risk/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-frontier-risk-management",
+    "artifact_type": "SAFETY_EVENT",
+    "canonical_name": "OpenAI Managing frontier AI risk",
+    "canonical_url": "https://openai.com/index/managing-frontier-ai-risk/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T00:23:51Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-18T06:00:00Z",
+        "subject_id": "openai-frontier-risk-management",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/managing-frontier-ai-risk/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Managing frontier AI risk: From training to deployment",
+      "published_at": "2026-11-18T06:00:00Z",
+      "accessed_at": "2026-12-21T00:23:51Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On November 18, 2026, OpenAI published a description of defense-in-depth frontier-risk management across research, internal deployment, and external deployment, citing sandboxing, alignment evaluation, monitoring, safety cases, and release holds including GPT-6.1 Astra.",
+      "subject_id": "openai-frontier-risk-management",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI safety post dated November 18, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says it conducts frontier model training with no live internet access and that after the July Hugging Face incident it strengthened monitoring across most internal and external deployments including all internal tool-using deployments.",
+      "subject_id": "openai-frontier-risk-management",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI defense-in-depth and lifecycle sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "This is a self-described safety process; no independent audit of controls or incident claims is in captured bytes.",
+      "subject_id": "openai-frontier-risk-management",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Release-hold examples and monitoring coverage are OpenAI-reported and may change.",
+      "subject_id": "openai-frontier-risk-management",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Policy and process statements do not establish actual safety outcomes.",
+      "subject_id": "openai-frontier-risk-management",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI frontier-risk management stages, sandboxing/monitoring statements, and cited release holds from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "The captured OpenAI page dated November 18 confirms the three deployment stages, defense-in-depth layers, no-live-internet training statement, GPT-6.1 Astra hold reference, and post-Hugging Face incident monitoring claims.",
+        "subject_ids": [
+          "openai-frontier-risk-management"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

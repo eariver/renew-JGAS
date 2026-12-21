@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W47",
+  "from_state": "DRAFT_COMPLETE",
+  "to_state": "VALIDATED_DRAFT",
+  "checkpoints": [
+    "validation"
+  ],
+  "recorded_at": "2026-12-21T14:34:34Z",
+  "implementation": {
+    "repository_commit_sha": "823aec9f1cca625bd2ecc62c00fdf6e50c9940f5",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-pdf",
+      "path": "surveys/weekly/2026-W47/main.pdf",
+      "sha256": "9fe70b11a6ae113cbe91f1892edcd3294a55d382cb6aebb4260f7ade3a4315ce"
+    },
+    {
+      "name": "quality-regression-bundle",
+      "path": "sources/2026-W47/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "8f9926306eb1ad378add8c0f6a9d9d991ab1d1b9596e83023f4b4af33df692d4"
+    },
+    {
+      "name": "reader-manuscript",
+      "path": "sources/2026-W47/publication/v2/reader-manuscript-v2.json",
+      "sha256": "94652b641a57d2a338a1f109bba853d94d6e6aeeee9e8f017177e24f8760cae3"
+    },
+    {
+      "name": "reader-surface-gate",
+      "path": "sources/2026-W47/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "35ac7e1dbacf0bac6e541fb9d1f376972792efaf81aeb876bd50bd352f6a216e"
+    },
+    {
+      "name": "semantic-review",
+      "path": "sources/2026-W47/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "50542117bb3c796cb9533de6970c0bcf19eb0aab5d1f0eab814f4c9b5d100096"
+    },
+    {
+      "name": "validated-source",
+      "path": "surveys/weekly/2026-W47/main.tex",
+      "sha256": "e5fc9e3a430ee9a125001109f14b46263f681efc2541d1bda23253cc0e7faa42"
+    },
+    {
+      "name": "visual-review",
+      "path": "sources/2026-W47/publication/v2/visual-review-v2.json",
+      "sha256": "858216180badd39d5d78752be0e01ffff5e05cc50e4fc812053dffced1e66d2a"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; validated Weekly reader manuscript/source, real LuaLaTeX PDF (16 pages, 370,857 bytes, clean log), deterministic quality bundle, semantic-editorial and visual reviews, and reader-surface gate bindings verified through Core; edition-local corrections fixed the P3 non-Japanese glyph, P2 deck overfull line, and P1 headline two-line layout without altering approved Architecture, facts, boundaries, or exact approved 2,206-character current_interpretation; P1/P2/P3/P4/P5 all approved content and boundaries preserved",
+      "result": {
+        "path": "sources/2026-W47/orchestration/v2/stage-validation/DRAFT_COMPLETE-report.json",
+        "sha256": "3c034d5218d304398b1c59d03871ff002b11b975292fb53e87bb7c845a6d1292"
+      }
+    }
+  ],
+  "summary": "W47 reader-publication validation complete to VALIDATED_DRAFT: exact source, real 16-page LuaLaTeX/Biber PDF, deterministic QA bundle, semantic-editorial and visual reviews, and reader-surface gate PASS; stopped before Publication Candidate and PUBLICATION_PREVIEW approval"
+}
