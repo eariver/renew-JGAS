@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "from_state": "VALIDATED_DRAFT",
+  "to_state": "RELEASE_CANDIDATE",
+  "checkpoints": [],
+  "recorded_at": "2026-12-26T06:40:24Z",
+  "implementation": {
+    "repository_commit_sha": "8c27ffe276b9cd199f5d7a0157c026659314aa64",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-candidate",
+      "path": "sources/2026-W49/publication/v2/publication-candidate-v2.json",
+      "sha256": "74598d93465b353fce221e36a9737129c4a4e1266bb7690d96d16386d9ed8098"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes for VALIDATED_DRAFT -> RELEASE_CANDIDATE: validated Publication Candidate sources/2026-W49/publication/v2/publication-candidate-v2.json SHA-256 74598d93465b353fce221e36a9737129c4a4e1266bb7690d96d16386d9ed8098 (status READY_FOR_PUBLICATION_PREVIEW, candidate_sha256 fb236b706f3e5614115dce92c9b73c3a0381ac463dd1a6aedb04d620d4bcc34b) binds exact reader manuscript SHA-256 865a62def84224385905e6c1c9908873f07256bbaf63217065b9d649d5a5522d, source surveys/weekly/2026-W49/main.tex SHA-256 94c6f27f4de3fb484fb62e5274212b9fde05ffa529e63bd7e1c93d183969f982, PDF surveys/weekly/2026-W49/main.pdf SHA-256 d73a249b52f4df0583e18ad5c55db9b5931e014225865b52e29716424ea57c3f (17 pages, 387,641 bytes verified by pypdf), quality bundle SHA-256 c621d6a7f3909313d42827f2796e7bd601cc68b6fb3eea74545d308de906da79, semantic-editorial review SHA-256 9e1f0bdf8f65d88ff41a48b68732c5dc37a07b07a6b5ff3e0f82277464290180, and visual review SHA-256 c0b70f6a684174d92c31f100ede2d5aef626aae23dc4fb9de0f33d05b46e8ef4; validated reader-surface gate and approved Architecture remain intact.",
+      "result": {
+        "path": "sources/2026-W49/orchestration/v2/stage-validation/VALIDATED_DRAFT-report.json",
+        "sha256": "82d4a3cb5cab6621798cea484520e47fff9797088b38259a80458190ec07d16a"
+      }
+    }
+  ],
+  "summary": "Stage validation PASS for VALIDATED_DRAFT -> RELEASE_CANDIDATE: exact Publication Candidate READY_FOR_PUBLICATION_PREVIEW binds validated 17-page/387,641-byte PDF, reader manuscript, deterministic QA bundle, semantic-editorial and visual reviews under approved Architecture; Publication Preview remains pending for Human decision."
+}
