@@ -34,15 +34,15 @@
 
 ## Human decision
 
-`PENDING` — Human の `PUBLICATION_PREVIEW` 判断はまだ記録されていない。Production State は `lifecycle_state=RELEASE_CANDIDATE`、`human_gates.publication_preview=pending`、`human_gate_provenance.publication_preview=null`、`next_action=PUBLICATION_PREVIEW`、`terminal_reason=HUMAN_GATE_REACHED` を示す。承認・変更要求・却下のいずれも推定・捏造していない。沈黙を承認とみなさない。Human は上記 exact Candidate/PDF bytes と提示 commit に対して明示的に判断する必要がある。
+`APPROVED` — Human が 2026-12-26 に `2026-W49` Publication Preview r1 を承認した（review reference: `chat: Human APPROVED 2026-W49 Publication Preview r1 (OKです、承認します。)`、reviewed_by: `Human`、reviewed_at: `2026-12-26T08:51:31Z`）。exact reviewed commit は `f7e0deb17cc038304e65fcd8fc6dd9c0ad85c1a5`、reviewed State SHA-256 は `63571a08d40dd427d99fe8bd15d98ff7b03971766ee8bec633c5fd7ba190f48e`、reviewed Candidate file SHA-256 は `74598d93465b353fce221e36a9737129c4a4e1266bb7690d96d16386d9ed8098`、reviewed PDF SHA-256 は `d73a249b52f4df0583e18ad5c55db9b5931e014225865b52e29716424ea57c3f`（17 pages、387,641 bytes）。canonical Human Gate 記録は `sources/2026-W49/gates/reviews/publication-r1.json`（SHA-256 `ab526163c0953bf9380df00eee472cd99dd67cbedd618462143bcc8ee91c7ef0`）、approval snapshot は `sources/2026-W49/gates/publication-preview-approval.json`（SHA-256 `ac601d0f9c2909d1cf034a06241f47e6938fabad315feb3b1803112feada0d9b`、approval_id `publication-preview:2026-W49:490a92a7409435c77344`）。
 
 ## Requested changes
 
-Human decision が `PENDING` のため、現時点で確定した `requested_changes` はない。変更要求が提示された場合のみ、Human が示す exact の変更内容と regeneration boundary を canonical Human Gate tooling で記録する。本 dossier 作成時に変更要求を推定・捏造していない。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-`PENDING` のため regeneration boundary は未選択である。現時点で再生成境界を推定・選択しない。State は `RELEASE_CANDIDATE` で `PUBLICATION_PREVIEW` の Human Gate に停止したままとし、Freeze/Release へ進めない。本 phase では approval、Freeze、Release のいずれも記録していない。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
