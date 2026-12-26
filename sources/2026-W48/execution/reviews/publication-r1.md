@@ -58,15 +58,15 @@
 
 ## Human decision
 
-`PENDING` — Human による `2026-W48` Publication Preview r1 の明示的決定はまだ記録されていない。`human_gate_provenance.publication_preview=null`、Production State の `human_gates.publication_preview=pending`。沈黙、不存在、旧承認、作業者推奨を承認とみなさない。Human が上記 durable review surface の exact pushed commit に含まれる exact bytes をレビューし、明示的に `APPROVED` / `REQUEST_CHANGES` / `REJECTED` を提示するまで `PENDING` を維持する。承認、Freeze、Release は記録していない。
+`APPROVED` — Human が 2026-12-26 に `2026-W48` Publication Preview r1 を承認した（review reference: `chat: Human APPROVED 2026-W48 Publication Preview r1 (承認します)`、reviewed_by: `Human`、reviewed_at: `2026-12-26T04:26:39Z`）。exact reviewed commit は `5e9b1141437949c483f1c6013e0987e1c21e7e27`、reviewed Candidate file SHA-256 は `4503c065efb4da78d0d31a3bc0e432bd053068d89376305ddeb40eaefaeb0156`、reviewed PDF SHA-256 は `3748101d75bd572f0ec6a40bc75b9597100990a2f5741cb54a032d6b9596f225`（15 pages、346,044 bytes）。canonical Human Gate 記録は `sources/2026-W48/gates/reviews/publication-r1.json`（SHA-256 `f1267389ac7873c3968947a4f6658772ca7cdc964b2664a776ac5b09240a302d`）、approval snapshot は `sources/2026-W48/gates/publication-preview-approval.json`（SHA-256 `c78344245ae1ca3471fafc080dfc65c98fc2aeda82cf1e88c0a569d1f58e9dc2`、approval_id `publication-preview:2026-W48:6fb236f78682983dc9b6`）。
 
 ## Requested changes
 
-なし（現時点で Human からの変更要求は記録されていない）。Human decision が `PENDING` のため、変更不要の確定や承認前提の扱いはしない。Human の決定と requested changes は決定後に記録する。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-Publication Preview r1 は提示した exact source / PDF / Candidate bytes に SHA-bind されている。変更要求または差し替えが生じた場合は、Human が選択した regeneration boundary に従い、新しい exact-byte Candidate/PDF/review を canonical に生成する。提示済み Candidate/PDF/source/review bytes を in-place で書き換えない。Publication Preview 承認後の Freeze・Release は、承認された exact bytes の deterministic sequence に限られる。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
