@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W49/publication/v2/reader-surface-input-v2.json",
+    "sha256": "fe01545f447d32fe9d29c2e0220277d5e06dc60183029173f9b427a8dee9c060"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The structured reader surface is projected independently from the approved 2026-W49 Architecture, the five established Draft Packages/Results, and the established Profile Synthesis. Cover, deck, frontmatter heading/lede, five scope notes, five package headlines/decks, package prose, claim-boundary blocks, and the closing summary read as natural Japanese publication prose for an ordinary technical reader; they state the 2026-11-27 18:00 to 2026-12-04 18:00 America/New_York window and cutoff, distinguish primary-source documentation from DailyX community observations, explain the DailyX 07:00-08:00 JST cutoff gap and unused 2026-12-06 corpus, separate report-subject and abstract-level limits, and do not require internal production-pipeline knowledge. The structured reader-surface lexical scan over the exact materialized surface reports zero findings (zero blocking and zero warning findings). The exact approved profile synthesis text is preserved as the closing synthesis paragraph.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:closing_synthesis",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-weight-models:blocks",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:blocks",
+        "reader-surface-input-v2.json:packages:P3-multimodal-audio-vision:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-health:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains three substantive Japanese paragraphs rendered after all five section bodies and before references. Paragraph 1 preserves the exact approved profile synthesis current_interpretation character-for-character (4,897 characters across its internal paragraph breaks). Paragraph 2 synthesizes all five sections: frontier/open-weight models (Amazon Ergo, Alibaba Qwen4-35B-A3B, Transformers v5.25.0/v5.25.1/v5.26.0, pre-window GigaChat 4 708B-A41B), inference/serving infrastructure (Fujitsu Kozuchi PHOTON 35B A3B, SGLang v1.0.0, FlashInfer, Amazon Bedrock Gateway preview, KVSeal, PickPack), multimodal/audio/image (Google Gemini 4 Live/Live Translate, Mistral Clipstral, Microsoft MAI-Transcribe-2.5, NVIDIA Nemotron-Labs-Image-30B-A3B), AI for science/health (Google MedGemma 2, Google DeepMind CellGemma), and safety/security/governance (Anthropic lattice cryptography, PQC joint statement, Anthropic internal adversarial-review excerpts, Dario Amodei Part 2, OpenAI people control and alignment measurement, asynchronous agentic poisoning, ARC-AGI agents). Paragraph 3 adds practical verification implications across all five areas, report-subject limits, abstract-level arXiv/README limits, pre-window/window-boundary and DailyX cutoff-gap boundaries, post-window updates, HTTP 429/403 capture fallbacks, exclusion of insufficiently supported items from main conclusions, and W49 technical-significance/carry-over completeness limitations.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, author, employee, company, and academic-partner attribution boundaries: Amazon-reported Ergo benchmarks/pricing/availability and custom non-OSI license; vendor/project-reported Qwen4 parameter counts, benchmarks, day-0 support and post-cutoff 2026-12-07 MTP note; project-authored Transformers release notes as integration rather than quality proof; Sber-reported pre-window GigaChat 4 specifications; Fujitsu-reported B300-environment throughput/benchmark figures, HTTP 429/Vercel challenge on the official global site, and same-release Nikkei Press Room PDF fallback; project-reported SGLang/FlashInfer/Bedrock Gateway preview results; abstract-level-only KVSeal and PickPack; Google-reported Gemini 4 Live/Live Translate metrics and preview/tiered availability; Mistral-reported Clipstral benchmarks and 1.2B/1.24B approximate figures; Microsoft-reported MAI-Transcribe-2.5 public-preview claims; NVIDIA-reported Image-30B-A3B results with non-commercial research license and unreleased VisualCreation harness/VisionCode; Google/Google DeepMind and academic-partner-reported MedGemma 2/CellGemma clinical and wet-lab claims with developer-model and unverified-applicability limits; and author/employee/company-reported lattice cryptography, PQC statement, review excerpts, and policy/measurement essays, with abstract/title/contents/README-only confidence and asymptotic/impractical ML-KEM/ML-DSA significance. Chronology and negative-space boundaries are explicit: GigaChat 4 release 2026-11-26 before window start with in-window DailyX 2026-11-30 discussion; DailyX observation through 2026-12-05 07:00 JST with a 07:00-08:00 JST gap before the 08:00 JST cutoff and no 2026-12-06 corpus; post-window captures 2026-12-26 and post-window updates (Qwen4 2026-12-07, arXiv 2612.07885v2 2026-12-09, MiniMax M4 dynamic Artificial Analysis values, Cogentic README 2026-12-02 entries); and items with insufficient primary documentation (NVIDIA Israel AI factories, NVIDIA Nemotron 4, Telegram Dictator, MiniMax M4, Cogentic papers recheck), excluded topics (OpenAI Foundation Frontier for All, Google Labs Pillowfort, December model-release rumors, Weight2Shell claim, OpenAI revenue-metric report, OpenAI/Apple trade-secret countersuit), unverified social claims, and W48 carry-over rechecks are not promoted into main conclusions; W49 technical-significance and carry-over limitations remain explicit.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover:deck",
+        "reader-surface-input-v2.json:frontmatter:lede",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:4",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:5",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-weight-models:blocks",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:blocks",
+        "reader-surface-input-v2.json:packages:P3-multimodal-audio-vision:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-health:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 24 source records with only public title, author, URL, and urldate fields. Every deck and block citation key maps exactly to a bibliography entry (24 defined keys, 24 used keys, zero missing or unused keys), and no excluded or unverified item is promoted into the reader-facing surface. All 24 cited discovery records have distinct identities and public URLs across the five sections.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-weight-models:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-inference-serving-infrastructure:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-multimodal-audio-vision:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-health:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-26T06:27:40Z",
+  "recorded_at": "2026-12-26T06:27:40Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact 2026-W49 structured reader surface reviewed before TeX materialization: reader-pipeline independence with zero lexical findings, end-of-issue closing summary completeness with the exact approved 4,897-character current_interpretation plus two substantive whole-issue paragraphs, source attribution and chronology/scope boundary preservation, and bibliography/citation integrity across 24 cited public sources all pass with no unresolved findings.",
+  "review_sha256": "a15a0f3ea5355898219e92d917631d7da217cc41d2bd758565a6b7b472d20e0f"
+}

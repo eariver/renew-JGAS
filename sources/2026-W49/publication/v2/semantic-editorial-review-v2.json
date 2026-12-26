@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W49/production-profile.json",
+    "sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W49/publication/v2/reader-manuscript-v2.json",
+    "sha256": "865a62def84224385905e6c1c9908873f07256bbaf63217065b9d649d5a5522d"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W49/main.tex",
+    "sha256": "94c6f27f4de3fb484fb62e5274212b9fde05ffa529e63bd7e1c93d183969f982",
+    "byte_count": 69029
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W49/main.pdf",
+    "sha256": "d73a249b52f4df0583e18ad5c55db9b5931e014225865b52e29716424ea57c3f",
+    "byte_count": 387641
+  },
+  "page_count": 17,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All five approved 2026-W49 Architecture sections appear in order and cover all nineteen must-cover requirements: Section 1 covers Amazon Ergo, Alibaba Qwen4-35B-A3B, Transformers v5.25.0/v5.25.1/v5.26.0, and pre-window GigaChat 4 708B-A41B with dates, custom-license/parameter boundaries and report-subject limits; Section 2 covers Fujitsu Kozuchi PHOTON 35B A3B, SGLang v1.0.0, FlashInfer v0.7.7rc1/v0.7.6.post1, Amazon Bedrock Gateway preview, KVSeal and PickPack with hardware-condition, HTTP 429/Vercel fallback, preview and abstract-level boundaries; Section 3 covers Gemini 4 Live/Live Translate, Mistral Clipstral, Microsoft MAI-Transcribe-2.5 and NVIDIA Nemotron-Labs-Image-30B-A3B with preview/license/unreleased-component boundaries; Section 4 covers MedGemma 2 and CellGemma with developer-model, unverified-applicability and report-subject limits; Section 5 covers Anthropic lattice cryptography, PQC joint statement, Anthropic adversarial-review excerpts, Dario Amodei Part 2, OpenAI people control/alignment measurement, and arXiv asynchronous agentic poisoning/ARC-AGI agents with abstract/README-only, employee/company self-report, policy-proposal and post-cutoff v2 boundaries.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 29-41",
+        "main.tex:section 2 lines 42-56",
+        "main.tex:section 3 lines 57-69",
+        "main.tex:section 4 lines 70-80",
+        "main.tex:section 5 lines 81-97",
+        "main.pdf:pages 3-12 (sections 1-5)"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all five sections and before references. It contains three substantive Japanese paragraphs. Paragraph 1 preserves the exact approved Profile Synthesis current_interpretation character-for-character (4,897 characters across six internal paragraphs; only TeX escaping of percent/underscore/ampersand-like characters applied). Paragraphs 2-3 synthesize all five packages with key figures, dates, report subjects and explicit verification/chronology/scope limits. The three paragraphs render in one-column pages 13-15 without clipping or empty filler pages; page 15 contains the ending of paragraph 3 and page 17 contains the final references.",
+      "evidence_locations": [
+        "main.tex:section 6 lines 100-115",
+        "main.tex:lines 103-113 (exact approved 4,897-character current_interpretation across internal paragraph breaks)",
+        "main.tex:lines 114-115 (two additional whole-issue synthesis paragraphs)",
+        "main.pdf:pages 13-15 (one-column closing summary)",
+        "main.tex:line 100 (section heading 今週の総括)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, 17-page PDF and final build logs against the reviewed structured reader surface. TeX escaping, section ordering, section headings/kickers, bold decks, citation placement, claim-boundary boxes and closing summary remain semantically consistent with no dropped blocks, truncated claims, or newly introduced internal terminology. Final main.log contains zero undefined-reference, undefined-citation, biblatex-rerun, overfull/underfull hbox, or missing-character warnings. The exact generated source SHA-256 94c6f27f4de3fb484fb62e5274212b9fde05ffa529e63bd7e1c93d183969f982 and PDF SHA-256 d73a249b52f4df0583e18ad5c55db9b5931e014225865b52e29716424ea57c3f were verified after the final build.",
+      "evidence_locations": [
+        "main.tex:lines 1-119 (full rendered source)",
+        "main.pdf:pages 1-17 (full rendered PDF text and page images)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W49/publication/v2/tex-build-logs/r1/04-lualatex.log (final build log)",
+        "main.pdf.sha256:d73a249b52f4df0583e18ad5c55db9b5931e014225865b52e29716424ea57c3f"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all five section claim-boundary boxes preserve source-type, date and verification limits in reader-facing prose. Scope notes state the 2026-11-27 18:00 to 2026-12-04 18:00 America/New_York half-open window; pre-window GigaChat 4 2026-11-26 boundary with in-window DailyX 2026-11-30 discussion; the distinction between primary documents and DailyX community observations; the DailyX 07:00-08:00 JST cutoff gap with no 2026-12-06 corpus; vendor/project/author/employee/company/academic-partner attribution limits; abstract-level arXiv four items (2611.40469, 2612.01902, 2612.06851, 2612.07885) and abstract/title/contents/README-only Anthropic lattice/Lean bounds; excluded insufficiently documented items (NVIDIA Israel AI factories, NVIDIA Nemotron 4, Telegram Dictator, MiniMax M4, Cogentic papers recheck) and excluded topics; W48 carry-over rechecks; W49 technical-significance/carry-over limitations; post-window captures/updates (2026-12-26 captures, Qwen4 2026-12-07 MTP note, arXiv 2612.07885v2 2026-12-09 update, MiniMax M4 dynamic Artificial Analysis values, Cogentic README 2026-12-02 entries); and HTTP 429/Vercel challenge and HTTP 403 capture fallbacks. No internal production metadata or workflow identifiers are introduced in reader-facing prose.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 20-26 (scope and source boundary)",
+        "main.tex:lines 39-41 (section 1 claim boundary)",
+        "main.tex:lines 54-56 (section 2 claim boundary)",
+        "main.tex:lines 67-69 (section 3 claim boundary)",
+        "main.tex:lines 78-80 (section 4 claim boundary)",
+        "main.tex:lines 95-97 (section 5 claim boundary)",
+        "main.pdf:page 2 (scope boundary box)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states source-specific limits: Section 1 states Amazon-reported Ergo benchmarks/throughput/pricing/availability and custom non-OSI license, Qwen4 auxiliary parameter counts and vendor/project benchmark/day-0 claims, Sber-only pre-window GigaChat 4 specifications, and Transformers integration not guaranteeing model quality; Section 2 states Fujitsu B300-environment measurements with HTTP 429/Vercel official-site fallback and incomplete weight/license details, project-reported SGLang/FlashInfer claims, prerelease/changelog-only limits, Amazon Bedrock Gateway preview/pricing/GA uncertainty, and abstract-only KVSeal/PickPack; Section 3 states Google-reported Gemini latency/quality and preview/tiered limits, Mistral-reported approximate 1.2B/1.24B and benchmark claims, Microsoft-reported public-preview accuracy/ranking limits, and NVIDIA-reported non-commercial license/unreleased components/4x H100 example; Section 4 states Google-reported clinical/performance claims, MedGemma 2 not a regulated clinical device, and CellGemma wet-lab claims not independently reproduced; Section 5 states abstract/title/contents/README-only lattice/Lean evidence, author-reported proof novelty/correctness and asymptotic/impractical ML-KEM/ML-DSA significance, policy-only PQC statement, employee self-assessment review excerpts, CEO/company policy proposals without independent verification, and abstract/Atom-only arXiv items with no reproduction.",
+      "evidence_locations": [
+        "main.tex:lines 34-41 (section 1 authority limits)",
+        "main.tex:lines 47-56 (section 2 authority limits)",
+        "main.tex:lines 62-69 (section 3 authority limits)",
+        "main.tex:lines 75-80 (section 4 authority limits)",
+        "main.tex:lines 86-97 (section 5 authority limits)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 24 complete public @online entries with title, author, URL and urldate fields. All 24 citation keys defined in the bibliography are cited by the 34 \\cite commands in main.tex with no missing or unused keys; the rendered PDF pages 16-17 list all 24 numbered entries, with page 17 containing entries 21-24, without internal provenance or materiality tags.",
+      "evidence_locations": [
+        "references.bib:entries 1-24",
+        "main.tex:citation commands via lines 32,34,35,36,37,39,41,45,47,48,49,50,51,53,54,55,56,60,62,63,64,65,67,69,73,75,76,78,79,80,84,86,87,88,89,90,91,92,93,94,95,96,97,103,105,107,109,111,113,114,115",
+        "main.pdf:pages 16-17 (References / Source Notes with 24 numbered entries)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: frontmatter line 22 distinguishes DailyX community observations from primary sources and explains the 07:00-08:00 JST gap before the 2026-12-05 08:00 JST cutoff with no 2026-12-06 corpus; closing paragraph 3 on line 115 reiterates the observation limit and verification posture. Technical claims across all five sections are grounded in captured primary documents, and no DailyX social claim is promoted as verified technical fact.",
+      "evidence_locations": [
+        "main.tex:line 22 (DailyX community boundary and cutoff gap)",
+        "main.tex:line 115 (closing summary DailyX limit)",
+        "main.tex:lines 34-95 (primary-document grounding across sections 1-5)",
+        "main.pdf:page 2 (scope notes)",
+        "main.pdf:page 15 (closing summary)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why 2026-W49 matters across all five themes, and each section deck ties its items to the current window or explicit pre-window/abstract-level boundary context: frontier/open-weight models and framework integration; inference/serving infrastructure and compute; multimodal/audio/image generation; AI for science and healthcare/drug discovery; and AI safety/cryptography/security/governance.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 32 (section 1 deck)",
+        "main.tex:line 45 (section 2 deck)",
+        "main.tex:line 60 (section 3 deck)",
+        "main.tex:line 73 (section 4 deck)",
+        "main.tex:line 84 (section 5 deck)",
+        "main.pdf:pages 1-2 and section openings"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge and post-window items have one reader-facing home each and no separate late-breaking section is created: pre-window GigaChat 4 release 2026-11-26 and Qwen4 post-cutoff 2026-12-07 MTP note are handled inside Section 1; cutoff-edge SGLang v1.0.0 2026-12-04T22:25:32Z is inside Section 2; arXiv 2612.07885v2 2026-12-09 update is inside Section 5; post-window capture/update facts are confined to the frontmatter scope note and closing summary with explicit separation from W49 facts.",
+      "evidence_locations": [
+        "main.tex:line 21 (window and pre-window boundary)",
+        "main.tex:lines 24-25 (excluded topics and post-window updates)",
+        "main.tex:lines 34-41 (section 1 GigaChat/Qwen4 boundaries)",
+        "main.tex:line 48 (cutoff-edge SGLang)",
+        "main.tex:lines 86-97 (section 5 arXiv v2 update)",
+        "main.tex:lines 100-115 (closing summary boundary recap)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created and forward-looking constraints are not serialized as internal queue management. Unresolved future availability, pricing, GA, licensing, testing or updating statuses are stated as reader-facing limitation context inside the relevant thematic sections, and the closing summary ends with a forward-looking verification posture without promising unpublished items.",
+      "evidence_locations": [
+        "main.tex:lines 23-25 (scope limitations and post-window updates)",
+        "main.tex:lines 34-41 (section 1 boundaries)",
+        "main.tex:lines 47-56 (section 2 boundaries)",
+        "main.tex:lines 62-69 (section 3 boundaries)",
+        "main.tex:lines 75-80 (section 4 boundaries)",
+        "main.tex:lines 86-97 (section 5 boundaries)",
+        "main.tex:line 115 (forward-looking verification posture)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The frontmatter states W48 carry-over targets were rechecked and items without a new primary signal are not included in W49 main conclusions. W49 treats FlashInfer v0.7.7rc1/v0.7.6.post1, Transformers v5.25.0/v5.25.1/v5.26.0 and SGLang v1.0.0 as fresh in-window follow-ups, keeps Cogentic README 2026-12-02 entries and W48 unresolved items bounded as excluded context, and does not reuse released W44-W48 artifacts or prior-line states/approvals as W49 authority; technical-significance and carry-over limitations are retained.",
+      "evidence_locations": [
+        "main.tex:line 24 (W48 carry-over recheck and non-promotion)",
+        "main.tex:line 25 (Cogentic README post-window boundary)",
+        "main.tex:lines 36,48-49 (fresh W49 framework/SGLang/FlashInfer follow-ups)",
+        "main.tex:lines 95-97 (P5 exclusions and limits)",
+        "main.tex:line 115 (closing summary carry-over/completeness limit)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-26T06:32:47Z",
+  "review_sha256": "b4a4a36c632ff54817e674cc98ba270bf98ac42dfefe2e673c6235a98769a8ff"
+}
