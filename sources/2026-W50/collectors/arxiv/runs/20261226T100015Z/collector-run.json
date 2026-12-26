@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-W50",
+  "run_id": "arxiv-api-2026-W50-20261226T100015Z",
+  "stage": "paper-discovery",
+  "collector": {
+    "id": "arxiv-api",
+    "provider": "arXiv",
+    "model": null,
+    "prompt_id": null,
+    "prompt_version": null,
+    "prompt_hash": null
+  },
+  "time": {
+    "started_at": null,
+    "completed_at": "2026-12-26T10:00:15Z",
+    "observed_at": "2026-12-26T10:00:15Z",
+    "collection_window_start": "2026-12-04T18:00:00-05:00",
+    "collection_window_end": "2026-12-11T18:00:00-05:00",
+    "editorial_cutoff": "2026-12-11T18:00:00-05:00"
+  },
+  "inputs": [
+    "config/source-intake.json",
+    "weekly plan"
+  ],
+  "outputs": [
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-ai.atom",
+      "sha256": "5150146f185e3bfd0c5c7bc9f5a7645faaa29acdc5f3664efd60565ce6c1ec89",
+      "bytes": 3984982
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-cl.atom",
+      "sha256": "916a5ddd9981393854777fb1fe1bf025b4ebf1f220bcc8a21ab6bf0a2193510d",
+      "bytes": 1479678
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-lg.atom",
+      "sha256": "6a8a7564b928bd90f88bfef3a9107f7878b140f26a63a93446ce3f7889957423",
+      "bytes": 3565474
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-cv.atom",
+      "sha256": "12e4a25d526d1579c1424db2955af2256f70a143461bf76045d767d870f8978c",
+      "bytes": 3376305
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-dc.atom",
+      "sha256": "594deb8fa9b1aaff30477ce597c9603b116feadba9b45f19505c6916c4ac36f2",
+      "bytes": 411731
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-cr.atom",
+      "sha256": "7c4449c93350c932df70c4f27ef032a8c5a2b33b708395b695b429cac8c29b7f",
+      "bytes": 785794
+    },
+    {
+      "path": "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/summary.json",
+      "sha256": "ce70b966d7037557e68740721fc74926dd69667481fbd4aa56c1d3b2ad270b69",
+      "bytes": 9150510
+    }
+  ],
+  "tool_access": [
+    "HTTPS GET https://export.arxiv.org/api/query"
+  ],
+  "status": "success",
+  "notes": [
+    "Raw Atom responses are preserved unchanged; summary.json is collector-derived metadata for later screening.",
+    "Transient arXiv HTTP 429/5xx and transport timeout failures use configured conservative retry/backoff before the query is marked failed."
+  ]
+}
