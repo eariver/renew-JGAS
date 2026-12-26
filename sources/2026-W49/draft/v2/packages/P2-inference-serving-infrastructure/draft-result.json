@@ -1,0 +1,849 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P2-inference-serving-infrastructure",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "fa0a47a9d1c77f8e3ade169ce43aa26ddface25e7c4e83fb6bb174ba8f0ec2ff",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w49-drafting-synthesis-20261226",
+    "generated_at": "2026-12-26T06:16:06Z",
+    "run_reference": "w49-drafting-synthesis-20261226"
+  },
+  "headline": "推論・サービング基盤と計算インフラ",
+  "deck": "Fujitsu Kozuchi PHOTON 35B A3BとSGLang v1.0.0が推論・サービング基盤の主軸となり、FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、長文脈KV-cache/疎注意研究のKVSeal・PickPackが補助文脈となった。性能・ベンチマーク・提供主張は各ベンダー/プロジェクト/著者の報告で、独立再現は限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "amazon-bedrock-gateway",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "amazon-bedrock-gateway",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.40469",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.40469",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p2-heading",
+      "block_type": "HEADING",
+      "text": "推論・サービング基盤と計算インフラ",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p2-fujitsu-photon",
+      "block_type": "PARAGRAPH",
+      "text": "Fujitsuは2026-12-04、Transformerベースのオープンウェイトモデルを階層構造へ変換して推論計算量・メモリを削減する「Kozuchi PHOTON」アーキテクチャと、ゼロから構築した「Fujitsu Kozuchi PHOTON 35B A3B」を発表した。同社は約1M-tokenの長文で約10xのスループットを報告し、特定の4x NVIDIA B300ノード、agent的な15:1の入出力比、90% KV-hitの仮定でLaguna S 2.1が11.4x、Inkling 2 Smallが9.3xとした。35Bモデルは26ベンチマークの幾何平均56.5%でGemma 4 26B A4Bの37.6%を上回り（21/26勝）、最大8.3xのスループットとされる。2026-12-04に顧客PoCを開始し、プライベート環境向けのMulti LLM Orchestratorも開発したと述べる。ただし公式のglobal.fujitsu URLは英語・日本語ともHTTP 429/Vercel challengeで応答したため、同一公式リリースのPDFをNikkei Press Room経由で取得して検証した。スループット/ベンチマークは特定のPRIMERGY/NVIDIA B300環境でのFujitsu測定で独立再現はなく、パラメータ活性、重み公開/ライセンス、他ハードウェアへの一般化は取得バイトで完全には確認できない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-sglang",
+      "block_type": "PARAGRAPH",
+      "text": "SGLangプロジェクトは2026-12-04T22:25:32Z、W49 cutoff（2026-12-04T18:00:00-05:00 = 23:00Z）の直前にv1.0.0を公開した。0.5系列を1.x系へ統合するmajor versionで、非対応設定のより厳格な拒否、Rust製sgl-router 0.1.0とexperimental Rust frontend server、非推奨optionの削除、admin-route key要件を導入する。リリースはDeepSeek-V4.1-Flash PD on GB300でGPUあたり最大59%のスループット向上、長いshared prefixで最大49%速いfirst token、Kimi-K3.1-ProやERNIE-5.5-Flashを含む12新モデル、Cambricon MLU/T-HEAD Zhenwu PPU対応、Paged ExpertsによるDeepSeek-V4-Flashの16GB consumer GPU/62GB RAM動作を報告する。ただしスループット、互換性、メモリ主張はプロジェクト報告で独立再現はなく、major versionのため0.5からの起動コマンド変更・挙動変更が必要になり得る。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-flashinfer",
+      "block_type": "PARAGRAPH",
+      "text": "FlashInferは2026-12-03T06:00:41Zにprereleaseのv0.7.7rc1を、2026-12-04T01:34:05Zにv0.7.6.post1を公開した。v0.7.6.post1のリリース本文はv0.7.6へのfull-changelogリンクのみである。v0.7.7rc1のノートは、batch-invariant sampling/kernelの作業、FA3 HopperのFP16/BF16数値誤差修正、TRTLLM経路でのNemotron clamped-sqrelu、autotunerのre-ranking、MoE-EP kernelの再編、GDN/cuDNNのテスト修正、NVLink all-to-allのmemory-clobber修正、non-causal batch-invariant attentionなど多数のPRを列挙する。これらはW48で扱ったv0.7.6のfollow-upだが、prereleaseかつchangelog中心の記述であり、機能・修正の実挙動や性能は独立benchmarkされていない。上流stackとの互換性もversionに依存する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-bedrock-gateway",
+      "block_type": "PARAGRAPH",
+      "text": "Amazonは2026-12-01、Amazon Bedrock Gatewayのpreviewを公表した。AIリクエストの中央ガバナンス、モデル呼び出し前に執行されるper-user/groupのdollar budget、最適なモデルへ振り分けるsmart routingを説明する。Amazonは、family内で最も高機能なモデルを常時使う場合と比べて同等の応答品質を最大50%低いコストで得られる早期結果を報告し、Bedrockのアクティブ顧客が300,000超と述べる。ただしこれらはpreview段階のAmazon報告・早期結果であり、コスト削減やルーティング品質の独立benchmarkは取得されていない。価格、一般提供時期、対応モデルの詳細も取得バイトで完全には示されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-kvseal",
+      "block_type": "PARAGRAPH",
+      "text": "補助研究として、arXiv:2611.40469v1「KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches」（2026-11-30T05:24:20Z公開）は、KVキャッシュの常駐形式そのものをlossless圧縮するページ形式を提案する。集中したBF16 KV指数を利用し、固定長コードと有界のescape storage、オンラインのページ圧縮を組み合わせ、元のK/Vビットをすべて保持したままKVメモリを削減し、非圧縮・lossyベースライン比で長文脈サービングの容量/スループットを改善すると要旨は報告する。ただし確認はabstract-levelのみのPARTIALで、完全論文・実装・serving benchmarkは取得されておらず、メモリ/スループットの数値は著者報告で独立再現されていない。本節の主要結論ではなく補助文脈として扱う。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-pickpack",
+      "block_type": "PARAGRAPH",
+      "text": "同じく補助研究として、arXiv:2612.01902v1「PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention」（2026-12-01T14:25:23Z公開）は、単一のFlashAttentionパス内で合成可能な2つのtraining-free operator（PackとPackCache）を提案する。文脈を数百万トークンへ拡張する際のout-of-distributionな文脈埋め込みと二次的注意コストに対処する設計で、要旨は長文脈ベンチマークでベースライン比の大きな高速化と精度/スループット改善を報告し、実装のopen-source化を予告する。ただしabstract-levelのみのPARTIAL確認で、完全論文・実装・benchmark詳細は取得されておらず、性能・精度主張は著者報告に留まる。KVSealと同様、本節では主要結論とは切り離した補助文脈である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、Fujitsu Kozuchi PHOTON 35B A3Bの階層変換アーキテクチャと35Bモデル、SGLang v1.0.0のmajor version更新を主軸に、FlashInferのprerelease、Bedrock Gatewayのpreview、KVSealとPickPackのabstract-level研究を補助線として整理した。推論・サービング基盤では、長文脈スループット、ルーティング/予算統制、KV-cache圧縮、疎注意といった効率化の方向が並ぶが、Fujitsuは特定B300環境のベンダー測定、SGLang/FlashInferはプロジェクト報告、Bedrock Gatewayはpreviewの早期結果、KVSeal/PickPackはabstract-onlyの著者報告であり、独立再現の不在を共通の境界として読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P2-inference-serving-infrastructure-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。 / SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。 / FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。 / Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。 / arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。 / The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room. / Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured. / Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes. / Throughput, compatibility and memory claims are project-reported and were not independently reproduced. / The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5. / v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked. / This is a W48-selected follow-up; integration and upstream stack compatibility vary by version. / Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured. / The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified. / Only the abstract was verified; full paper, implementation and serving benchmarks were not captured. / Memory/throughput claims are author-reported and not independently reproduced. / Only the abstract was verified; full paper, implementation and benchmark details were not captured. / Performance and accuracy claims are author-reported and not independently reproduced.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "fujitsu-photon-35b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "sglang",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-bedrock-gateway",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.40469",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2612.01902",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance Fujitsu Kozuchi PHOTON 35B A3B（2026-12-04）とSGLang v1.0.0（2026-12-04T22:25:32Z、cutoff直前）をW49の主要推論・サービング更新として扱い、FlashInfer v0.7.7rc1（2026-12-03）/v0.7.6.post1（2026-12-04）、Amazon Bedrock Gateway preview（2026-12-01）、arXiv KVSeal（2611.40469v1、2026-11-30T05:24:20Z）・PickPack（2612.01902v1、2026-12-01T14:25:23Z）を補助文脈として整理する",
+      "block_ids": [
+        "p2-fujitsu-photon",
+        "p2-sglang",
+        "p2-flashinfer",
+        "p2-bedrock-gateway",
+        "p2-kvseal",
+        "p2-pickpack",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance Fujitsu PHOTONのtransformerオープンウェイトモデルの階層変換・35B A3Bモデル・顧客PoC開始（2026-12-04）・Multi LLM Orchestratorと、Fujitsu報告の~10x長文スループット（Laguna S 2.1 11.4x、Inkling 2 Small 9.3x、4x NVIDIA B300 node・15:1入出力・90% KV-hit仮定）、26ベンチマーク幾何平均56.5% vs Gemma 4 26B A4B 37.6%（21/26勝）、最大8.3xスループット、SGLang v1.0.0の0.5系列統合・Rust sgl-router 0.1.0/experimental Rust frontend・非対応設定の厳格拒否・非推奨option削除・admin-route key要件・DeepSeek-V4.1-Flash PD on GB300で最大59% throughput/GPU・long shared prefixesで最大49% faster first tokens・12新モデル・Cambricon MLU/T-HEAD Zhenwu PPU・DeepSeek-V4-Flashの16GB consumer GPU/62GB RAM Paged Expertsを各報告主体の主張として区別する",
+      "block_ids": [
+        "p2-fujitsu-photon",
+        "p2-sglang",
+        "p2-flashinfer",
+        "p2-bedrock-gateway",
+        "p2-kvseal",
+        "p2-pickpack",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research FlashInfer v0.7.7rc1のbatch-invariant sampling/kernel、FA3 Hopper FP16/BF16数値誤差修正、Nemotron clamped-sqrelu TRTLLM、autotuner re-ranking、MoE-EP kernel再編、GDN/cuDNN修正、NVLink all-to-all memory-clobber修正、non-causal batch-invariant attentionと、v0.7.6.post1のchangelog linkのみの本文、Amazon Bedrock Gatewayの中央ガバナンス・モデル呼出前のper-user/group dollar budget執行・smart routing・Amazon報告の最大50%低コスト主張、KVSealのBF16指数集中を利用したlossless resident KV-cache page format、PickPackのPack/PackCache training-free sparse-attention operatorsとsingle FlashAttention passをabstract/preview/project文脈として扱う",
+      "block_ids": [
+        "p2-fujitsu-photon",
+        "p2-sglang",
+        "p2-flashinfer",
+        "p2-bedrock-gateway",
+        "p2-kvseal",
+        "p2-pickpack",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits Fujitsuはofficial URLがHTTP 429/Vercel challenge（英語・日本語）で同一公式リリースPDFをNikkei Press Room経由で取得、数値は特定PRIMERGY/NVIDIA B300環境のベンダー測定で独立再現なし、weight公開/ライセンス/パラメータ活性の詳細未確認、SGLangはproject-reportedで独立再現なし・0.5からのlaunch-command変更リスク、FlashInferはprerelease/changelog-onlyで独立benchmarkなし・W48 v0.7.6のfollow-up、Bedrock Gatewayはpreview/早期結果/Amazon報告で価格・GA・対応モデル詳細未確認、KVSeal/PickPackはabstract-only PARTIALで完全論文/コード/独立再現なしであることを明記する",
+      "block_ids": [
+        "p2-fujitsu-photon",
+        "p2-sglang",
+        "p2-flashinfer",
+        "p2-bedrock-gateway",
+        "p2-kvseal",
+        "p2-pickpack",
+        "p2-synthesis-note",
+        "P2-inference-serving-infrastructure-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Only the abstract was verified; full paper, implementation and serving benchmarks were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Memory/throughput claims are author-reported and not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance and accuracy claims are author-reported and not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-infrastructure-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "推論・サービング・インフラ"
+  }
+}

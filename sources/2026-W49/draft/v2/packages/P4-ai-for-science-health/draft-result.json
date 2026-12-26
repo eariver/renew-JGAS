@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-ai-for-science-health",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "3c19ffd84f38ae64199378ebb5c48003e44ecc036b08f8e884bf89953b7f9dcf",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w49-drafting-synthesis-20261226",
+    "generated_at": "2026-12-26T06:16:06Z",
+    "run_reference": "w49-drafting-synthesis-20261226"
+  },
+  "headline": "AI for scienceと医療・創薬モデル",
+  "deck": "GoogleのMedGemma 2（Gemma 4ベースの26B MoE/4B active・on-device E4B医療モデル）とGoogle DeepMindのCellGemma（Gemma 4 E4Bベース・564M+細胞状態で学習したApache 2.0オープンモデル）が、AI for scienceと医療・創薬のオープンウェイトモデルとして並んだ。臨床・wet-lab検証と性能主張はGoogle/学術パートナー報告で、独立再現や規制臨床デバイスとしての検証は限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p4-heading",
+      "block_type": "HEADING",
+      "text": "AI for scienceと医療・創薬モデル",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p4-medgemma2",
+      "block_type": "PARAGRAPH",
+      "text": "Googleは2026-12-03、Gemma 4をベースとする医療向けオープンモデル「MedGemma 2」を発表した。MedGemma 2 26BはMoEで1トークンあたり4Bパラメータを活性化し、on-device展開向けのMedGemma 2 E4Bを併せて提供する。native tool use、画像/テキストのマルチモーダル入力、clinical-guideline groundingを備え、Hugging Face、LiteRT-LM、llama.cpp、Ollama、Unsloth、MLX、Google Cloudで利用可能とされる。Googleは前世代MedGemmaが1,000万回超ダウンロードされ、1,000超の派生モデルを生んだと報告する。ただし臨床性能、普及、ベンチマークの主張はGoogleの自己報告で、独立した臨床検証と正確なライセンス詳細は取得バイトで完全には確認できない。本モデルはdeveloper foundation modelであり、規制された臨床デバイスではなく、展開ガバナンスや責任の境界は取得バイトの外にある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-cellgemma",
+      "block_type": "PARAGRAPH",
+      "text": "Google DeepMindは2026-12-01、Gemma 4 E4Bアーキテクチャをベースに564M超の細胞状態で学習したオープンモデル「CellGemma」を発表した。Hugging FaceとGoogle AI StudioでApache 2.0の重みを公開し、化学医薬品、免疫シグナルタンパク質、CRISPR遺伝子摂動、遺伝子変化の組み合わせを含むreal-world patient treatmentsという4種の生物学的介入に対する細胞応答を予測する。Googleは、単一のmodern workstation GPUで大規模virtual screenを実行できること、学術パートナーとのwet-lab検証としてCAR-T免疫療法への耐性腫瘍細胞の感作などを報告する。ただし性能とwet-lab検証の主張はGoogle DeepMindおよび学術パートナーの報告で独立再現されておらず、blogは完全なmodel cardやbenchmark監査ではなく例示に留まるため、生物学的・臨床的適用性は取得バイトからは未検証である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、MedGemma 2とCellGemmaをW49のAI for science・医療・創薬オープンモデルとして整理した。共通するのはGemma 4系のオープンウェイトを医療・生物学へ展開し、ツール利用や臨床ガイドライン接地、細胞応答予測、単一GPUでのvirtual screenといった実利用可能性を打ち出す点である。一方で、臨床性能・普及・wet-lab検証はGoogle/学術パートナーの自己報告で独立再現がなく、MedGemma 2は規制臨床デバイスではなく、CellGemmaの生物学的・臨床的適用性も完全なmodel card/benchmark監査に基づかない。オープンウェイトの提供範囲と検証の限界を分けて読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P4-ai-for-science-health-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。 / CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。 / 両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。 / Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured. / The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes. / Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced. / The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "medgemma-2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "cellgemma",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+      "block_ids": [
+        "p4-medgemma2",
+        "p4-cellgemma",
+        "p4-synthesis-note",
+        "P4-ai-for-science-health-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+      "block_ids": [
+        "p4-medgemma2",
+        "p4-cellgemma",
+        "p4-synthesis-note",
+        "P4-ai-for-science-health-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する",
+      "block_ids": [
+        "p4-medgemma2",
+        "p4-cellgemma",
+        "p4-synthesis-note",
+        "P4-ai-for-science-health-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-for-science-health-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "AI for science・医療"
+  }
+}
