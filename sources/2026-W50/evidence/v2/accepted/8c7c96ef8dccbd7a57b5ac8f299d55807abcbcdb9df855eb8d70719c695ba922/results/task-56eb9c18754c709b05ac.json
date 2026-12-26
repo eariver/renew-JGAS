@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:1d17a4e7ec0e8fda",
+  "basis": {
+    "task_sha256": "a20992896dc8908c0fe25061a846432383d4c48337853e5c470c72042e05b587",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "vllm",
+      "canonical_name": "vLLM",
+      "entity_type": "FRAMEWORK",
+      "organization": "vLLM project",
+      "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "vllm",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "vLLM",
+    "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-08T11:07:57Z",
+        "subject_id": "vllm",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "vLLM v0.35.0 serving-framework release",
+      "published_at": "2026-12-08T11:07:57Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "vLLM published v0.35.0 on 2026-12-08T11:07:57Z with 1709 commits from 571 contributors (193 new).",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release JSON for vllm-project/vllm tag v0.35.0."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes list new model support including Kimi K3.1 Pro, Tencent HY4/HY4 Flash, Thinking Machines Inkling 2 Small/Mini, NVIDIA Nemotron Shortcut and Nemotron Labs Diffusion 3B/8B, DeepSeek-V4.1 on A100/H100, plus Python 3.14/CUDA 13.2/ROCm 10.1 images.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured vLLM v0.35.0 release body highlights."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The release notes report multiple NVIDIA decode/prefill speedups (e.g. GLM-5.3-Flash, MiniMax-M3.1-Flash, Qwen4Exp Blackwell FP8 QSA) with project-reported percentages.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured vLLM v0.35.0 release body speedups section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes and performance percentages are project-reported; independent benchmarks were not captured.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Model support means integration in vLLM, not validated model quality.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Capture of GitHub release JSON was made 2026-12-26 after the window; later release-note edits would not be separated.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify vLLM v0.35.0 date, commit/contributor counts, model additions, Python/CUDA/ROCm changes and reported speedups from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release JSON confirms the 2026-12-08 v0.35.0 publication, commit/contributor counts, model additions, platform changes and project-reported speedup claims.",
+        "subject_ids": [
+          "vllm"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:3827382568b9a01c",
+  "discovery_ids": [
+    "w50-cohere-transcribe-2-0"
+  ],
+  "source_records": [
+    {
+      "source_type": "arxiv_primary",
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W50-20261226T100015Z",
+      "observed_at": "2026-12-26T10:00:15Z",
+      "title": "Cohere Transcribe 2.0 open ASR models (arXiv:2612.19230) and Transformers Cohere ASR v2 support",
+      "locator": "https://arxiv.org/abs/2612.19230",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/cohere-transcribe-2-0-arxiv.html",
+        "sources/2026-W50/collectors/github-releases/runs/20261226T100217Z/raw/huggingface__transformers.json",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-cl.atom",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-09_0700.md"
+      ],
+      "published_at": "2026-12-11T17:32:40Z",
+      "summary_text": "arXiv:2612.19230 was submitted 2026-12-11T17:32:40Z and introduces cohere-transcribe-2.0, two open ASR models with 2B and 0.5B parameters supporting 14 languages under Apache 2.0. The authors report the 2B model ranks first among open models (third overall) on the Open ASR Leaderboard and leads Far-field ASR, with word-level timestamps from the same forward pass at 10 ms resolution via encoder upsampling from 80 ms, standalone forced alignment, and 4.3x/6.6x throughput versus the fastest competing open model with word timestamps in vLLM. Transformers v5.27.0 (2026-12-07) added Cohere ASR v2 (2.15B and 0.45B sizes, 14 languages, optional language detection, verbatim/clean modes, word timestamps). The DailyX 2026-12-09 file mentions Cohere Transcribe 2.0 as an outside-window announcement; the in-window technical report and framework integration are captured. Leaderboard, latency and throughput claims are author/project-reported.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-09_0700.md"
+        ],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "speech-recognition",
+        "technical_evidence_accepted": false,
+        "arxiv_id": "2612.19230v1",
+        "license": "Apache 2.0",
+        "models": [
+          "cohere-transcribe-2.0 (2B)",
+          "cohere-transcribe-2.0 (0.5B)"
+        ]
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Cohere Transcribe 2.0 arXiv date, 2B/0.5B/14-language/Apache-2.0 specs, timestamp/throughput claims and Transformers integration from captured arXiv/GitHub bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-cohere-transcribe-2-0",
+        "decision": "KEEP",
+        "scope_tags": [
+          "models",
+          "speech",
+          "asr",
+          "open-weights",
+          "cohere"
+        ]
+      }
+    ]
+  }
+}

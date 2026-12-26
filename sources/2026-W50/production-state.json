@@ -3,7 +3,7 @@
   "issue_id": "2026-W50",
   "research_profile": "WEEKLY",
   "publication_profile": "WEEKLY_MAGAZINE",
-  "lifecycle_state": "ISSUE_INITIALIZED",
+  "lifecycle_state": "EVIDENCE_REVIEWED",
   "profile": {
     "path": "sources/2026-W50/production-profile.json",
     "sha256": "8c0c7a50d9431ab92f5b4aaeda5ca670b7a5fc120bfbc9975aded0b98da6d5ee"
@@ -31,18 +31,18 @@
     "publication_preview": null
   },
   "target_gate": "ARCHITECTURE_REVIEW",
-  "next_action": "stage:discovery",
+  "next_action": "stage:selection",
   "terminal_reason": null,
   "exception_gate": {
     "status": "inactive",
     "reason": null
   },
   "machine_checkpoints": {
-    "discovery": "pending",
-    "screening": "pending",
-    "evidence": "pending",
-    "materiality": "pending",
-    "completeness": "pending",
+    "discovery": "passed",
+    "screening": "passed",
+    "evidence": "passed",
+    "materiality": "passed",
+    "completeness": "passed",
     "selection": "pending",
     "architecture": "pending",
     "draft": "pending",
@@ -52,11 +52,26 @@
     "release": "pending"
   },
   "checkpoint_provenance": {
-    "discovery": null,
-    "screening": null,
-    "evidence": null,
-    "materiality": null,
-    "completeness": null,
+    "discovery": {
+      "path": "sources/2026-W50/orchestration/v2/checkpoints/ISSUE_INITIALIZED.json",
+      "sha256": "42f18be1f7fb86ee2969207bf7d8cd13b940454da5254191b42bedb415d79ec1"
+    },
+    "screening": {
+      "path": "sources/2026-W50/orchestration/v2/checkpoints/DISCOVERY_COLLECTED.json",
+      "sha256": "51b6369a236855ad904387dfed7bdb0233db4b333c3e8f0f81f405cd31b9910b"
+    },
+    "evidence": {
+      "path": "sources/2026-W50/orchestration/v2/checkpoints/CANDIDATES_NORMALIZED.json",
+      "sha256": "fef92d951be8870888cfd776213c0bdc1bbf68cb6fa9a255bf602df1a74c6664"
+    },
+    "materiality": {
+      "path": "sources/2026-W50/orchestration/v2/checkpoints/CANDIDATES_NORMALIZED.json",
+      "sha256": "fef92d951be8870888cfd776213c0bdc1bbf68cb6fa9a255bf602df1a74c6664"
+    },
+    "completeness": {
+      "path": "sources/2026-W50/orchestration/v2/checkpoints/CANDIDATES_NORMALIZED.json",
+      "sha256": "fef92d951be8870888cfd776213c0bdc1bbf68cb6fa9a255bf602df1a74c6664"
+    },
     "selection": null,
     "architecture": null,
     "draft": null,
@@ -77,6 +92,24 @@
       "to": "ISSUE_INITIALIZED",
       "recorded_at": "2026-12-26T09:59:21Z",
       "repository_commit_sha": "cf6fb5455670d99fdffc2e942af8be50262a0237"
+    },
+    {
+      "from": "ISSUE_INITIALIZED",
+      "to": "DISCOVERY_COLLECTED",
+      "recorded_at": "2026-12-26T10:18:10Z",
+      "repository_commit_sha": "c384f8041c8074cf2fb295be683f78f9fa35eda3"
+    },
+    {
+      "from": "DISCOVERY_COLLECTED",
+      "to": "CANDIDATES_NORMALIZED",
+      "recorded_at": "2026-12-26T10:18:41Z",
+      "repository_commit_sha": "c384f8041c8074cf2fb295be683f78f9fa35eda3"
+    },
+    {
+      "from": "CANDIDATES_NORMALIZED",
+      "to": "EVIDENCE_REVIEWED",
+      "recorded_at": "2026-12-26T10:22:53Z",
+      "repository_commit_sha": "c384f8041c8074cf2fb295be683f78f9fa35eda3"
     }
   ]
 }

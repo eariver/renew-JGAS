@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:4618132ad04a3c02",
+  "basis": {
+    "task_sha256": "7853690edfba2aa62fd14585d700f1bb98f2a9aa76d813df7ea925c9a02c667a",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "fm-pochi-32b",
+      "canonical_name": "FM-Pochi-32B",
+      "entity_type": "MODEL",
+      "organization": "FM-Pochi authors",
+      "canonical_url": "https://arxiv.org/abs/2612.17241"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "fm-pochi-32b",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "FM-Pochi-32B",
+    "canonical_url": "https://arxiv.org/abs/2612.17241"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10T18:21:41Z",
+        "subject_id": "fm-pochi-32b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.17241",
+      "source_class": "PRIMARY_PAPER",
+      "title": "FM-Pochi-32B: fully open 32B IMO-medalist math reasoning model (arXiv:2612.17241)",
+      "published_at": "2026-12-10T18:21:41Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.17241 was submitted 2026-12-10T18:21:41Z and presents FM-Pochi-32B, a fully open 32B model built on Olmo-3.1-32B-Think that releases weights, training data, code and intermediate checkpoints.",
+      "subject_id": "fm-pochi-32b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.17241."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report 21/42 points on IMO26 problems (full credit on Problems 1, 4 and 5; above the 16/42 Bronze threshold) and a human-expert-verified 28/42 on IMO 2025 (Silver equivalent), using supervised fine-tuning, multi-agent on-policy full-vocabulary distillation and proof search.",
+      "subject_id": "fm-pochi-32b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.17241."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the arXiv abstract/abs page was captured; the full paper, released data/checkpoints and evaluation artifacts were not audited.",
+      "subject_id": "fm-pochi-32b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The IMO scores and \"first fully open IMO-medalist\" claim are author-reported with expert assessment; independent reproduction was not captured.",
+      "subject_id": "fm-pochi-32b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Model quality is scoped to math competition tasks; broader capabilities are not established.",
+      "subject_id": "fm-pochi-32b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FM-Pochi-32B arXiv date, fully open 32B/Olmo-3.1 basis, IMO26 21/42 and expert-verified IMO25 28/42 claims from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/Atom confirm the 2026-12-10 submission, 32B/Olmo-3.1 basis, fully open release claim and reported IMO26/IMO25 scores; full artifacts and independent verification were not captured.",
+        "subject_ids": [
+          "fm-pochi-32b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

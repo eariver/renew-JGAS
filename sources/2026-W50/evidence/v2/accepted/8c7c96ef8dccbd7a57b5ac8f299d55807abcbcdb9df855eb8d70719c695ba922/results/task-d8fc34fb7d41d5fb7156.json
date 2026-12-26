@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:2bab6a6ba79da56f",
+  "basis": {
+    "task_sha256": "00f0c456a1e02198c8b6e6aeb0db64842e59dae3094c814b3e14d67efe957802",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "midjourney-v9",
+      "canonical_name": "Midjourney V9",
+      "entity_type": "MODEL",
+      "organization": "Midjourney",
+      "canonical_url": "https://www.midjourney.com/updates/version-9"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "midjourney-v9",
+    "artifact_type": "MODEL",
+    "canonical_name": "Midjourney V9",
+    "canonical_url": "https://www.midjourney.com/updates/version-9"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-09",
+        "subject_id": "midjourney-v9",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.midjourney.com/updates/version-9",
+      "source_class": "SOCIAL",
+      "title": "Midjourney V9 image model release (official page capture HTTP 403; DailyX observation only)",
+      "published_at": "2026-12-09",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DailyX 2026-12-11 reports Midjourney V9 with live-image previews, a 4K upscaler, a new edit model, typography improvements and thinking mode, with in-window user test posts and an official post just before the DailyX observation window.",
+      "subject_id": "midjourney-v9",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DailyX 2026-12-11_0700.md topic 3."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The official midjourney.com/updates/version-9 capture on 2026-12-26 returned HTTP 403 with a Cloudflare/JavaScript shell, so the official feature list and release date could not be verified from primary bytes.",
+      "subject_id": "midjourney-v9",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured primary run run-ledger entry and raw midjourney-v9.html status 403 (5,453 bytes)."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Official primary page returned HTTP 403; feature list and 2026-12-09 date are DailyX/community-reported only.",
+      "subject_id": "midjourney-v9",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "No official model card or legitimate mirror was captured; no independent image-quality evaluation exists in captured bytes.",
+      "subject_id": "midjourney-v9",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "In-window user test posts and comparative claims are social observations, not verified benchmarks.",
+      "subject_id": "midjourney-v9",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Midjourney V9 official release date/features and in-window discussion status from captured HTTP 403 capture and DailyX bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured primary run confirms HTTP 403 on the official Midjourney Version 9 page, while DailyX 2026-12-11 contains the V9 feature/release discussion; official primary verification remains unavailable.",
+        "subject_ids": [
+          "midjourney-v9"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

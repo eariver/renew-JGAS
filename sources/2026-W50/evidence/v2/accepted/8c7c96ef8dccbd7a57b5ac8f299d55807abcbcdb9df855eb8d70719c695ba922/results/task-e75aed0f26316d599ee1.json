@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:4502ae380be71bf7",
+  "basis": {
+    "task_sha256": "71dce58e62d7b0bc7070845ac4e63965b187ab4d555248e1d8481437e3773963",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "tree-msa",
+      "canonical_name": "Tree-MSA",
+      "entity_type": "FRAMEWORK",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.16864"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tree-msa",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Tree-MSA",
+    "canonical_url": "https://arxiv.org/abs/2612.16864"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10T14:50:17Z",
+        "subject_id": "tree-msa",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.16864",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Tree-MSA prefix-sharing training system for agent RL with MiniMax Sparse Attention (arXiv:2612.16864)",
+      "published_at": "2026-12-10T14:50:17Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.16864 was submitted 2026-12-10T14:50:17Z and presents Tree-MSA, a prefix-sharing training system for long-context agent RL with MiniMax Sparse Attention that packs block-aligned prefix trees into fixed-capacity inputs and recovers equivalent gradients from one forward/backward pass.",
+      "subject_id": "tree-msa",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.16864."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report prefix sharing reduces training tokens by 25-83%, accelerates 192K-context agent RL on MiniMax-M3.1 by 1.31x (up to 1.77x per step) while matching reward curves, and delivers 1.4x-2.5x per-step speedups in large-scale MiniMax-M4 post-training at up to 1M context.",
+      "subject_id": "tree-msa",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.16864."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the arXiv abstract/abs page was captured; code, training traces and speedup measurements were not independently audited.",
+      "subject_id": "tree-msa",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speedup/token claims are author-reported and tied to MiniMax MSA/M3.1/M4 stacks; applicability to other architectures was not verified.",
+      "subject_id": "tree-msa",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The system is a training/infrastructure contribution rather than a released model.",
+      "subject_id": "tree-msa",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Tree-MSA arXiv date, prefix-tree/MSA design and 25-83% token / 1.31x-2.5x speedup claims from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/Atom confirm the 2026-12-10 submission, Tree-MSA prefix-tree/MSA design and reported 25-83% token reduction and 1.31x-2.5x speedup claims; artifacts were not captured.",
+        "subject_ids": [
+          "tree-msa"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

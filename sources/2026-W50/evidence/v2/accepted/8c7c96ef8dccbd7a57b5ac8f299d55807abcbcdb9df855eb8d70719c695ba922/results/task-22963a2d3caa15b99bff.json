@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:a57c57c4c4e80644",
+  "basis": {
+    "task_sha256": "d1cc822adb6164321b7c2b19e462136aad47387977e5474020a4125b47bee456",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "anthropic-risk-report-updates",
+      "canonical_name": "Anthropic August 2026 Risk Report updates (December 10, 2026)",
+      "entity_type": "OTHER",
+      "organization": "Anthropic",
+      "canonical_url": "https://www.anthropic.com/news/risk-report-updates"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "anthropic-risk-report-updates",
+    "artifact_type": "SAFETY_EVENT",
+    "canonical_name": "Anthropic August 2026 Risk Report updates (December 10, 2026)",
+    "canonical_url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10",
+        "subject_id": "anthropic-risk-report-updates",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Anthropic updates August 2026 Risk Report assessments for misalignment and automated AI R&D",
+      "published_at": "2026-12-10",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published two updates to its August 2026 Risk Report on 2026-12-10, assessing catastrophic misalignment risk as \"low\" but increased since August (from \"very low\" evidence, previously rated \"low\" as a precaution) and saying the update is not based on an internal incident or specific alignment-behavior observation.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic risk-report-updates page, alignment section."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic says its current best model (\"Model 7\") is substantially more capable than the models covered by the August report, making confidence harder, and changes its automated AI R&D risk assessment from \"low\" to \"uncertain\" (not confidently low, while \"medium\"/\"high\" would be an overstatement), citing security as a central reason while stating AI R&D is not fully automated.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic risk-report-updates page, automated R&D and Model 7 sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Anthropic describes added risk assessments before pretraining/external deployment, model-weight security work and alignment/agent-security mitigations, while stating its evidence leaves room for a range of views and partly relies on subjective judgments.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic risk-report-updates page, mitigations and uncertainty paragraphs."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "These are Anthropic self-reported governance assessments and internal model descriptions; no external audit or Model 7 details/weights were captured.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The page refers to separate Alignment Risk Update and Automated R&D update documents that were not captured.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The page captured on 2026-12-26 may include post-window related-article changes, though the update is dated 2026-12-10.",
+      "subject_id": "anthropic-risk-report-updates",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Anthropic's 2026-12-10 Risk Report updates: misalignment low-from-very-low, automated R&D uncertain-from-low, Model 7 context, no-incident statement and mitigations from captured Anthropic bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Anthropic bytes confirm the 2026-12-10 Risk Report update, misalignment low/increased-from-very-low wording, automated R&D uncertain-from-low wording, no-incident statement, Model 7 context attributed to latest internal models and listed mitigations.",
+        "subject_ids": [
+          "anthropic-risk-report-updates"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

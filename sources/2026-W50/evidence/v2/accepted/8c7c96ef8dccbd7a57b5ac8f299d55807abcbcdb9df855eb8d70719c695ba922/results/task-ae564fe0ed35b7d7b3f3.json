@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:78a23c3a8dd9307c",
+  "basis": {
+    "task_sha256": "7c75df4072a95ef16d63b0241d8e10bc702f200928dc581d2a9535c5396acb8d",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "pocketrl",
+      "canonical_name": "PocketRL",
+      "entity_type": "FRAMEWORK",
+      "organization": "DualverseAI",
+      "canonical_url": "https://github.com/dualverse-ai/pocketrl"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "pocketrl",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "PocketRL",
+    "canonical_url": "https://github.com/dualverse-ai/pocketrl"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-27T19:41:29Z",
+        "subject_id": "pocketrl",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/dualverse-ai/pocketrl",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "PocketRL single-RTX-5090 RL training renewed in W50 DailyX (W48/W49 recheck)",
+      "published_at": "2026-11-27T19:41:29Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "PocketRL GitHub release v0.1.0 was published 2026-11-27T19:41:29Z and arXiv:2611.37942 was submitted 2026-11-27T18:58:10Z, both before the W50 window; the repository is Apache-2.0.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured PocketRL GitHub repository, releases API JSON and arXiv abs page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release/paper describe ActGRA gradient compression and 16-bit weights with a rounding remainder reducing 7B RLVR persistent memory from 113 GiB to 18 GiB and training Qwen2.5-Math-7B on one RTX 5090 in 7.3 h for $4.71, and mention 27B training on four RTX 5090s.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured PocketRL GitHub release v0.1.0 body, repository README and arXiv abstract/pages."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "W50 DailyX 2026-12-06 renews discussion of PocketRL (including a claimed human researcher reproduction and math-task scope), whereas W49 rechecks had found no W49 signal; this W50 signal is renewed community observation of a pre-window artifact, not a new W50 release.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DailyX 2026-12-06_0700.md topic 4 and W49 recheck provenance."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "PocketRL release and paper are pre-window (2026-11-27); W50 has renewed DailyX discussion but no new code/release version captured.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Memory/time/cost and model-quality claims are author/project-reported and on math tasks; independent reproduction was not captured in repository bytes.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "DailyX reproduction/benchmark discussion is social observation only.",
+      "subject_id": "pocketrl",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify PocketRL v0.1.0/arXiv dates, ActGRA/rounding-remainder memory and single-RTX-5090 cost claims, and W50 DailyX renewed-signal status from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured repo/release/arXiv bytes confirm pre-window 2026-11-27 PocketRL v0.1.0/arXiv v1, Apache-2.0 license and reported memory/cost claims; DailyX 2026-12-06 confirms the renewed W50 community signal.",
+        "subject_ids": [
+          "pocketrl"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:6fba5ecafae1bac4",
+  "basis": {
+    "task_sha256": "280630831fd2ce537389896f717a8ba33e50ae851ed66afbfb6c7b7c6462ea86",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "mini-frontier-lab",
+      "canonical_name": "Mini-Frontier-Lab",
+      "entity_type": "BENCHMARK",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.17333"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "mini-frontier-lab",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Mini-Frontier-Lab",
+    "canonical_url": "https://arxiv.org/abs/2612.17333"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10T18:59:30Z",
+        "subject_id": "mini-frontier-lab",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.17333",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Mini-Frontier-Lab benchmark for agents automating AI research (arXiv:2612.17333)",
+      "published_at": "2026-12-10T18:59:30Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.17333 was submitted 2026-12-10T18:59:30Z and introduces Mini-Frontier-Lab (MFL), a benchmark of 29 long-horizon open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node.",
+      "subject_id": "mini-frontier-lab",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.17333."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The benchmark uses chain-of-environments (carrying deliverables between tasks) and an expert-set frontier bar; in the full-loop setting five tasks cover pre-training, mid-training, SFT, RL and RLHF. The authors report the best of 8 frontier models reaches the frontier bar at 3.4% pass@1.",
+      "subject_id": "mini-frontier-lab",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.17333."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the arXiv abstract/abs page was captured; benchmark code/environment and per-model results were not audited.",
+      "subject_id": "mini-frontier-lab",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The 3.4% result is author-reported on their benchmark definition; independent reproduction was not captured.",
+      "subject_id": "mini-frontier-lab",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Benchmark construction choices (29 tasks, 8-GPU node, chain-of-environments) may strongly shape difficulty.",
+      "subject_id": "mini-frontier-lab",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Mini-Frontier-Lab arXiv date, 29-task/8-GPU chain-of-environments design and 3.4% best-of-8 pass@1 claim from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/Atom confirm the 2026-12-10 submission, 29-task/8-GPU chain-of-environments benchmark and reported 3.4% best-of-8 pass@1 claim; full benchmark artifacts were not captured.",
+        "subject_ids": [
+          "mini-frontier-lab"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

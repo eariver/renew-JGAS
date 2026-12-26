@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:8be7c4c35d7a558d",
+  "basis": {
+    "task_sha256": "2ab167b943c946c85771e0c4973e1dcdd34ed79926fb46eee083ceea7b152d9d",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "qwen4-35b-a3b",
+      "canonical_name": "Qwen4-35B-A3B",
+      "entity_type": "MODEL",
+      "organization": "Alibaba Qwen",
+      "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen4-35b-a3b",
+    "artifact_type": "MODEL_UPDATE",
+    "canonical_name": "Qwen4-35B-A3B",
+    "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-07",
+        "subject_id": "qwen4-35b-a3b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Qwen4-35B-A3B in-window model-card MTP update and local inference reports (W49 selected follow-up)",
+      "published_at": "2026-12-07",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "A fresh W50 capture of the Qwen4-35B-A3B Hugging Face model card contains an update note dated 2026/12/07 stating the Multi-Token Prediction (MTP) module was updated to improve generation speed while the main model weights remain unchanged and output quality should be unaffected.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Qwen/Qwen4-35B-A3B model card update note."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Qwen4-35B-A3B was released before the W50 window on 2026-12-04 and was a W49 selected item; the W50 in-window material is the model-card update and renewed DailyX discussion.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "W49 authority plus captured W50 model-card update note and DailyX 2026-12-06/07."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX 2026-12-06/07 reports community local-inference measurements (e.g. RTX 3090, H100, GTX 1080 Ti throughput) and adapter/loop-improvement claims, but these are social/unverified and the named llama.cpp fork was not captured.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DailyX 2026-12-06_0700.md and 2026-12-07_0700.md topics/other-notable sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Base Qwen4-35B-A3B release is pre-window (2026-12-04); only the 2026-12-07 MTP model-card update and discussion are in-window, so chronology is explicitly bounded.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "DailyX throughput/benchmark figures and adapter claims are social-only and unverified; the llama.cpp fork/model chart was not captured.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The model card update claims speed improvement and unchanged weights/quality but independent benchmarks were not captured.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Qwen4-35B-A3B 2026-12-07 MTP update note/unchanged weights and DailyX local-inference reports, preserving pre-window release chronology from captured HF/DailyX bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W50 model-card bytes confirm the 2026/12/07 MTP speed update note and unchanged main weights; DailyX 2026-12-06/07 confirms renewed discussion while local benchmark figures remain social-only.",
+        "subject_ids": [
+          "qwen4-35b-a3b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

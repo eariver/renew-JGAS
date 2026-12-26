@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:819cffa2c3619005",
+  "basis": {
+    "task_sha256": "5b58afb013c80d7d5df46c462e92ab1886dd9ebf46d3d1ca555d0390a1ed18d7",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "comfyui",
+      "canonical_name": "ComfyUI",
+      "entity_type": "FRAMEWORK",
+      "organization": "Comfy-Org",
+      "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "comfyui",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "ComfyUI",
+    "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-09T20:37:32Z",
+        "subject_id": "comfyui",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "ComfyUI v0.48.0 release with Ideogram 4.6 and attention features",
+      "published_at": "2026-12-09T20:37:32Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "ComfyUI published v0.48.0 on 2026-12-09T20:37:32Z.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release JSON for Comfy-Org/ComfyUI tag v0.48.0."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release highlights include Ideogram 4.6 support, Spark attention on NVIDIA and AMD via the Model Sparse Attention node, Fast PAN2, 38-layer YuE2 finetune support, Direct3D-V3, frontend UX improvements, partner-node updates and Dynamic VRAM KV cache changes.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured ComfyUI v0.48.0 release body highlights."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are project-reported; independent UI/feature testing was not captured.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Model support means workflow integration, not model quality.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Capture made 2026-12-26 after the window; later edits were not separated.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ComfyUI v0.48.0 date and highlighted features including Ideogram 4.6 and Spark attention from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release JSON confirms the 2026-12-09 v0.48.0 release and highlighted Ideogram 4.6/Spark attention/Fast PAN2/frontend/VRAM changes.",
+        "subject_ids": [
+          "comfyui"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+  "basis": {
+    "task_sha256": "7247b37c2efd011c92c6288b70dbe884d5f501dc568ba89d4217c910d193bb35",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "gemini-agent-minis",
+      "canonical_name": "Gemini agent and minis in Google Workspace",
+      "entity_type": "AGENT",
+      "organization": "Google",
+      "canonical_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gemini-agent-minis",
+    "artifact_type": "AGENT",
+    "canonical_name": "Gemini agent and minis in Google Workspace",
+    "canonical_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-09",
+        "subject_id": "gemini-agent-minis",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Google expands Gemini agent globally and introduces Workspace minis",
+      "published_at": "2026-12-09",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Google announced global expansion of the Gemini agent for business on 2026-12-09, integrating it into Google Workspace apps (Gmail, Chat, Docs, Sheets, Slides, Drive) and connecting enterprise tools via MCP.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google CEO blog and Google Workspace blog posts."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Google introduced specialized coworker agents called minis: personal minis operate under the individual Workspace identity, while team minis each receive their own verified Workspace account, email address (name@agents.yourcompany.com), Drive/Calendar/cloud computer and zero default access to private data, with HITL/HOTL controls, isolated sandboxes and an admin console.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google Workspace blog minis and governance sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Administrators can also include Anthropic Claude Opus 5.5 and Claude Sonnet 5.5 alongside Gemini 4 models today, with OpenAI models rolling out in preview; rollout is phased and excludes some plans/accounts.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google CEO blog model-choice paragraph and Workspace rollout/exclusions section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Capability, accuracy/latency/token-saving figures and rollout timing are Google-reported; independent enterprise evaluation was not captured.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The Google Workspace blog displays December 10, 2026 while its structured published date is 2026-12-09; Google Cloud/Workspace posts differ on personal-mini timing.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Security/governance properties are Google-reported and not independently audited.",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Gemini agent global/Workspace expansion, personal vs team mini identities, model choices including Claude/OpenAI, MCP/security controls and rollout limits from captured Google bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Google blog and Workspace blog confirm the 2026-12-09 global expansion, Workspace integration, personal/team mini identity model, MCP connectors, admin/model choice including Claude/OpenAI and phased rollout limits.",
+        "subject_ids": [
+          "gemini-agent-minis"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:cc3b1f2f142b7dd8",
+  "discovery_ids": [
+    "w50-toolhammer"
+  ],
+  "source_records": [
+    {
+      "source_type": "arxiv_primary",
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W50-20261226T100015Z",
+      "observed_at": "2026-12-26T10:00:15Z",
+      "title": "ToolHammer: Rowhammer hijacking of agentic AI tool calls (arXiv:2612.19419)",
+      "locator": "https://arxiv.org/abs/2612.19419",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/toolhammer-arxiv.html",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-cr.atom",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-ai.atom"
+      ],
+      "published_at": "2026-12-11T21:34:22Z",
+      "summary_text": "arXiv:2612.19419 was submitted 2026-12-11T21:34:22Z and proposes ToolHammer, a Rowhammer attack that flips one bit in a tool endpoint hostname in host memory to redirect calls to an attacker-registered domain. In a web-search tool-call case study the attacker domain alters engine results before relaying them; across three frameworks, two models and four benchmarks the authors report attacker-chosen answers on 90.2% of targeted tasks and attacker code execution on 72.6% while task accuracy stays near clean level. Only arXiv abstract/Atom and abs page were captured; this is an author-reported research attack, not an independently verified deployed exploit.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "agent-security",
+        "technical_evidence_accepted": false,
+        "arxiv_id": "2612.19419v1",
+        "attack": "ToolHammer/Rowhammer"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify ToolHammer arXiv date, Rowhammer endpoint-hostname attack and 90.2%/72.6% outcome claims from captured arXiv bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-toolhammer",
+        "decision": "KEEP",
+        "scope_tags": [
+          "security",
+          "agents",
+          "rowhammer",
+          "arxiv",
+          "tool-calling"
+        ]
+      }
+    ]
+  }
+}

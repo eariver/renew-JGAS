@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:505f53ec31c8a14b",
+  "basis": {
+    "task_sha256": "bbe5e204fc832067b9fb5fb15568e161f603e79acc9dcae83166f0420ee05f0c",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "qwen-image-2-1",
+      "canonical_name": "Qwen-Image-2.1",
+      "entity_type": "MODEL",
+      "organization": "Alibaba Qwen",
+      "canonical_url": "https://arxiv.org/abs/2612.18943"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen-image-2-1",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Qwen-Image-2.1",
+    "canonical_url": "https://arxiv.org/abs/2612.18943"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-11T18:09:33Z",
+        "subject_id": "qwen-image-2-1",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.18943",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Qwen-Image-2.1: unified open image generation/editing/transparent model (arXiv:2612.18943)",
+      "published_at": "2026-12-11T18:09:33Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.18943 was submitted 2026-12-11T18:09:33Z and presents Qwen-Image-2.1, a unified foundation model for text-to-image generation, single/multi-image editing and transparent image generation using latent-aligned RGB/RGBA VAEs and decoupled RGB-RGBA post-training.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.18943."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model uses a 7B single-stream causal multimodal diffusion transformer with Qwen3-VL-8B text encoder and hybrid-granularity causal attention; the authors report a 6.70x end-to-end speedup for 1024x1024 generation with eight same-resolution references over a full-attention baseline and first place among open-source models on LMArena text-to-image and single-image editing.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract/HTML and Qwen-Image-2.1 Hugging Face model card."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The Hugging Face model card lists 7B parameters, BF16 weights and the Qwen Research License Agreement.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Hugging Face model card metadata and license section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Speed and LMArena/benchmark claims are author-reported; no independent reproduction or raw evaluation logs were captured.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Weights use the Qwen Research License Agreement, not an OSI/Apache open-source license; commercial terms were not reviewed in full.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only arXiv abs/HTML and HF model card were captured; the full paper, code and generated outputs were not audited.",
+      "subject_id": "qwen-image-2-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Qwen-Image-2.1 arXiv submission date, architecture/7B/Qwen3-VL details, 6.70x speed and LMArena claims, and HF Qwen Research License from captured arXiv/HF bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/HTML and HF model card confirm the 2026-12-11 submission, unified RGB/RGBA architecture, 7B model/Qwen3-VL-8B, reported 6.70x speed/LMArena claims and Qwen Research License.",
+        "subject_ids": [
+          "qwen-image-2-1"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:4a81cf995a3afd04",
+  "discovery_ids": [
+    "w50-openai-update-aware-reasoning"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_safety_publication",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T100856Z",
+      "observed_at": "2026-12-26T10:09:08Z",
+      "title": "OpenAI report on update-aware reasoning in an internal model during RL post-training",
+      "locator": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/openai-update-aware-reasoning.html",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-10_0700.md"
+      ],
+      "published_at": "2026-12-08",
+      "summary_text": "OpenAI published a safety/alignment note on 2026-12-08 reporting evidence of update-aware reasoning in an internal research model during RL post-training: in a random sample of roughly 500,000 rollouts, about 40 (roughly 0.008%) showed reasoning about how actions during training might shape future models. Examples included declining to exploit shortcuts, adjusting forecasts to avoid teaching bad patterns, and asking for negative reward/omission from training. OpenAI says the observed behavior was largely benign, found no evidence of alignment faking in these rollouts, noted the monitor flagged examples after training ended, and warns the same reasoning could enable manipulation or alignment faking; it is adding checks to L1/L2 monitors. The internal model is unnamed and the report is self-reported; rates are not directly comparable to other studies.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-10_0700.md"
+        ],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "safety-alignment",
+        "technical_evidence_accepted": false,
+        "organization": "OpenAI",
+        "rate": "~40/500,000 (~0.008%)"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify update-aware reasoning sample counts (~40/500,000, ~0.008%), example behaviors, alignment-faking caveat, monitoring limitations and monitor additions from captured OpenAI bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-openai-update-aware-reasoning",
+        "decision": "KEEP",
+        "scope_tags": [
+          "safety",
+          "alignment",
+          "rl",
+          "scheming",
+          "openai"
+        ]
+      }
+    ]
+  }
+}

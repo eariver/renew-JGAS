@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:ba5cd7eb35c3d6ea",
+  "discovery_ids": [
+    "w50-openai-anthropic-cryptography-statement"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_safety_publication",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T100856Z",
+      "observed_at": "2026-12-26T10:09:08Z",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "locator": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/openai-joint-statement-cryptography.html",
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/anthropic-joint-statement-cryptography.html",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-06_0700.md",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-08_0700.md"
+      ],
+      "published_at": "2026-12-05",
+      "summary_text": "On 2026-12-05 OpenAI and Anthropic published a joint statement saying researchers at the two labs separately found weaknesses in cryptography protecting the internet while testing unreleased models. The statements say the weaknesses are in underlying mathematics and have always existed, do not affect NIST post-quantum standards, are not an immediate threat to the public, were reported to the US government, and were referenced in the government's December 2 announcement. Both labs state they support faster post-quantum migration, are bringing forward migration of their own systems from several years out to the first half of 2027 (critical systems earlier), and are increasing safeguards against model-assisted attacks. The statement says the findings are unrelated to Anthropic's recent lattice-cryptography papers. Specific affected algorithms/curves were not disclosed in the captured pages.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-06_0700.md",
+          "2026-12-08_0700.md"
+        ],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "safety-security",
+        "technical_evidence_accepted": false,
+        "organizations": [
+          "OpenAI",
+          "Anthropic"
+        ],
+        "prior_context": "2026-W49 PQC joint statement (2026-12-02)"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify the 2026-12-05 joint statement claims on weaknesses, NIST post-quantum standards, government reporting, 2027 migration timeline and lattice-paper distinction from captured OpenAI and Anthropic bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-openai-anthropic-cryptography-statement",
+        "decision": "KEEP",
+        "scope_tags": [
+          "safety",
+          "security",
+          "cryptography",
+          "pqc",
+          "policy"
+        ]
+      }
+    ]
+  }
+}

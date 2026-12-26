@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:9f325b378432d934",
+  "discovery_ids": [
+    "w50-openai-vulnerability-response"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_vendor_blog",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T100856Z",
+      "observed_at": "2026-12-26T10:09:08Z",
+      "title": "OpenAI Codex-coordinated vulnerability response for .NET/Exchange/SharePoint NemesIIS flaw",
+      "locator": "https://openai.com/index/vulnerability-response-with-ai/",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/openai-vulnerability-response.html",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-10_0700.md"
+      ],
+      "published_at": "2026-12-08",
+      "summary_text": "OpenAI published a security post on 2026-12-08 describing coordinated vulnerability response using Codex and frontier models. It says Adam Kues of Searchlight Cyber found a serious .NET on Windows vulnerability (NemesIIS) using Codex and OpenAI Daybreak models; the issue was a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server, with unauthenticated RCE on the tested Exchange server and a content-edit account required on the tested SharePoint server. OpenAI says findings were reported with Searchlight Cyber to Microsoft and CISA, Microsoft released a security update indicating affected .NET Framework installations beyond Exchange/SharePoint, and Codex was used to test temporary protections. These are OpenAI-reported incident details; the Microsoft advisory/CVE was not captured.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-10_0700.md"
+        ],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "security",
+        "technical_evidence_accepted": false,
+        "organization": "OpenAI",
+        "products": [
+          "Codex",
+          "Daybreak"
+        ],
+        "vulnerability": "NemesIIS"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify the NemesIIS/.NET description, Codex/Daybreak/Searchlight Cyber roles, Exchange/SharePoint impact distinction and Microsoft/CISA reporting claims from captured OpenAI bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-openai-vulnerability-response",
+        "decision": "KEEP",
+        "scope_tags": [
+          "security",
+          "vulnerability",
+          "codex",
+          "openai",
+          "microsoft"
+        ]
+      }
+    ]
+  }
+}

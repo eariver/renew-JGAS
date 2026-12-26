@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:aa75759d37d59ead",
+  "discovery_ids": [
+    "w50-transformers-v5-27-0-1"
+  ],
+  "source_records": [
+    {
+      "source_type": "github_release_api_response",
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W50-20261226T100217Z",
+      "observed_at": "2026-12-26T10:02:17Z",
+      "title": "Hugging Face Transformers v5.27.0 and v5.27.1 releases (W49 selected-update follow-up)",
+      "locator": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "raw_paths": [
+        "sources/2026-W50/collectors/github-releases/runs/20261226T100217Z/raw/huggingface__transformers.json"
+      ],
+      "published_at": "2026-12-11T15:38:15Z",
+      "summary_text": "Hugging Face Transformers published v5.27.0 on 2026-12-07T17:05:26Z and patch v5.27.1 on 2026-12-11T15:38:15Z. v5.27.0 adds Cohere ASR v2 (2.15B and 0.45B, 14 languages, timestamps), restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU/XPU, fixes hub kernel initialization and lists breaking changes; v5.27.1 fixes Inkling 2 loop/relative-bias issues, position_ids handling for several models and Trainer gradient leakage with IterableDataset. These are W50-window framework releases following W49 Transformers v5.25/v5.26; release notes are project-reported.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "open-weight-infrastructure",
+        "technical_evidence_accepted": false,
+        "project": "Transformers",
+        "releases": [
+          "v5.27.0 (2026-12-07T17:05:26Z)",
+          "v5.27.1 (2026-12-11T15:38:15Z)"
+        ],
+        "prior_selected_followup": "2026-W49 Transformers v5.25.0-v5.26.0"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Transformers v5.27.0/v5.27.1 dates, Cohere ASR v2 and kernel/breaking changes from captured GitHub release bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-transformers-v5-27-0-1",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "transformers",
+          "huggingface",
+          "release",
+          "followup"
+        ]
+      }
+    ]
+  }
+}

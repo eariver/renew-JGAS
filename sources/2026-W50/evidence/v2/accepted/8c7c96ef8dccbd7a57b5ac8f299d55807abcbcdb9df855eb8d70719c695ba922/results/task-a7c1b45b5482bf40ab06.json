@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:3827382568b9a01c",
+  "basis": {
+    "task_sha256": "8e817f32b12caeba01b61f321d8a6f715813968056a89a57eed3c92956c26c3b",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "cohere-transcribe-2-0",
+      "canonical_name": "Cohere Transcribe 2.0",
+      "entity_type": "MODEL",
+      "organization": "Cohere",
+      "canonical_url": "https://arxiv.org/abs/2612.19230"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "cohere-transcribe-2-0",
+    "artifact_type": "MODEL",
+    "canonical_name": "Cohere Transcribe 2.0",
+    "canonical_url": "https://arxiv.org/abs/2612.19230"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-11T17:32:40Z",
+        "subject_id": "cohere-transcribe-2-0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.19230",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Cohere Transcribe 2.0 open ASR models (arXiv:2612.19230) and Transformers Cohere ASR v2 support",
+      "published_at": "2026-12-11T17:32:40Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.19230 was submitted 2026-12-11T17:32:40Z and introduces cohere-transcribe-2.0, two open automatic speech recognition models with 2B and 0.5B parameters supporting 14 languages under Apache 2.0.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.19230."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report the 2B model ranks first among open models (third overall) on the Open ASR Leaderboard and leads Far-field ASR, with word-level timestamps at 10 ms resolution from the same forward pass, standalone forced alignment, and 4.3x/6.6x throughput with timestamps in vLLM versus the fastest competing open model.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.19230."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Hugging Face Transformers v5.27.0 (published 2026-12-07) added Cohere ASR v2 with 2.15B and 0.45B sizes, 14 languages, optional language detection, verbatim/clean modes, long-audio chunking and word timestamps at 10 ms/80 ms.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release v5.27.0 notes for huggingface/transformers."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Leaderboard, throughput and timestamp-quality claims are author-reported; independent ASR/throughput reproduction was not captured.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Transformers integration names model sizes 2.15B/0.45B while the arXiv paper says 2B/0.5B, likely rounding; both refer to the Cohere ASR v2 family.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "DailyX 2026-12-09 mentioned Cohere Transcribe 2.0 as outside-window background; the in-window primary is the 2026-12-11 arXiv report plus Transformers integration.",
+      "subject_id": "cohere-transcribe-2-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Cohere Transcribe 2.0 arXiv date, 2B/0.5B/14-language/Apache-2.0 specs, timestamp/throughput claims and Transformers integration from captured arXiv/GitHub bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs and Transformers v5.27.0 release bytes confirm the 2026-12-11 report, 2B/0.5B 14-language Apache-2.0 ASR models, reported leaderboard/throughput/timestamp claims and framework integration.",
+        "subject_ids": [
+          "cohere-transcribe-2-0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

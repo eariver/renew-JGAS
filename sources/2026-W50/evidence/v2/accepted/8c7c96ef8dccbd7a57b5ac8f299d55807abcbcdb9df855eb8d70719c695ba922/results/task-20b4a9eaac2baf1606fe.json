@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:aa75759d37d59ead",
+  "basis": {
+    "task_sha256": "f4f94c4d43bc81ad9bdccb474e4a6a04e62086e6cf4a055ef95d6f5a4bab1aa3",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "transformers",
+      "canonical_name": "Hugging Face Transformers",
+      "entity_type": "FRAMEWORK",
+      "organization": "Hugging Face",
+      "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "transformers",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Hugging Face Transformers",
+    "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-11T15:38:15Z",
+        "subject_id": "transformers",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Hugging Face Transformers v5.27.0 and v5.27.1 releases (W49 selected-update follow-up)",
+      "published_at": "2026-12-11T15:38:15Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face Transformers published v5.27.0 on 2026-12-07T17:05:26Z and patch v5.27.1 on 2026-12-11T15:38:15Z.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release JSON for huggingface/transformers matching W50 releases."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "v5.27.0 adds Cohere ASR v2 (2.15B and 0.45B, 14 languages, timestamps), restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU/XPU, fixes hub kernel initialization and lists breaking changes; v5.27.1 fixes Inkling 2 loop/relative-bias issues, position_ids handling and Trainer gradient leakage with IterableDataset.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Transformers v5.27.0/v5.27.1 release bodies."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are project-reported; independent integration tests across models/hardware were not captured.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "v5.27.1 is a patch release with limited scope; model-support additions do not establish model quality.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Capture made 2026-12-26 after the window; later release-note changes were not separated.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Transformers v5.27.0/v5.27.1 dates, Cohere ASR v2 and kernel/breaking changes from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release JSON confirms the v5.27.0/v5.27.1 dates, Cohere ASR v2 addition, kernel/breaking changes and patch fixes.",
+        "subject_ids": [
+          "transformers"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
