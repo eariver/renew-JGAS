@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+  "discovery_ids": [
+    "w49-flashinfer-v0-7-6-post1-v0-7-7rc1"
+  ],
+  "source_records": [
+    {
+      "source_type": "github_release_api_response",
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W49-20261226T050123Z",
+      "observed_at": "2026-12-26T05:01:23Z",
+      "title": "FlashInfer v0.7.6.post1 and v0.7.7rc1 releases (W48 v0.7.6 follow-up)",
+      "locator": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7rc1",
+      "raw_paths": [
+        "sources/2026-W49/collectors/github-releases/runs/20261226T050123Z/raw/flashinfer-ai__flashinfer.json"
+      ],
+      "published_at": "2026-12-04T01:34:05Z",
+      "summary_text": "FlashInfer published v0.7.6.post1 on 2026-12-04T01:34:05Z (GitHub release body only a full-changelog comparison link to v0.7.6) and v0.7.7rc1 on 2026-12-03T06:00:41Z. The v0.7.7rc1 notes include batch-invariant sampling/kernel work, FA3 Hopper FP16/BF16 numerical-error fixes, Nemotron clamped-sqrelu in the TRTLLM path, autotuner re-ranking, MoE EP kernel reorganization, GDN/cuDNN test fixes, NVLink all-to-all memory-clobber fixes, and non-causal batch-invariant attention, among many PRs. These are fresh in-window W48 v0.7.6 follow-up releases; feature/fix claims are project-reported and not independently benchmarked.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-11-27T18:00:00-05:00, 2026-12-04T18:00:00-05:00)",
+        "lane": "inference-kernels",
+        "technical_evidence_accepted": false,
+        "releases": [
+          "v0.7.6.post1 (2026-12-04T01:34:05Z)",
+          "v0.7.7rc1 (2026-12-03T06:00:41Z)"
+        ],
+        "prior_selected_followup": "2026-W48 FlashInfer v0.7.6"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify FlashInfer v0.7.6.post1/v0.7.7rc1 dates, included fixes/features and prerelease status from captured GitHub release bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "decisions": [
+      {
+        "discovery_id": "w49-flashinfer-v0-7-6-post1-v0-7-7rc1",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "inference",
+          "kernels",
+          "flashinfer",
+          "followup"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+  "discovery_ids": [
+    "w49-sglang-v1-0-0"
+  ],
+  "source_records": [
+    {
+      "source_type": "github_release_api_response",
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W49-20261226T050123Z",
+      "observed_at": "2026-12-26T05:01:23Z",
+      "title": "SGLang v1.0.0 major serving-framework release",
+      "locator": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "raw_paths": [
+        "sources/2026-W49/collectors/github-releases/runs/20261226T050123Z/raw/sgl-project__sglang.json"
+      ],
+      "published_at": "2026-12-04T22:25:32Z",
+      "summary_text": "SGLang published v1.0.0 on 2026-12-04T22:25:32Z, consolidating the 0.5 series into the 1.x line with stricter rejection of unsupported settings, a new Rust sgl-router 0.1.0 / experimental Rust frontend server, removal of deprecated options and admin-key requirement, and reported serving gains including up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300 and up to 49% faster first tokens with long shared prefixes. The release also lists 12 new models, Cambricon MLU/T-HEAD Zhenwu PPU support, and Paged Experts for DeepSeek-V4-Flash on a 16GB consumer GPU with 62GB RAM. Throughput/compatibility claims are project-reported.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-11-27T18:00:00-05:00, 2026-12-04T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "technical_evidence_accepted": false,
+        "project": "SGLang",
+        "release": "v1.0.0"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify SGLang v1.0.0 release date, router/serving changes, model/platform additions and performance claims from captured GitHub release bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "decisions": [
+      {
+        "discovery_id": "w49-sglang-v1-0-0",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "inference",
+          "serving",
+          "sglang"
+        ]
+      }
+    ]
+  }
+}

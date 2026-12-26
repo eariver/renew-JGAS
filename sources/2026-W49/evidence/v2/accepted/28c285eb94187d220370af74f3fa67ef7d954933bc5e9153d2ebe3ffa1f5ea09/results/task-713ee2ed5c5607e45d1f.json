@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+  "basis": {
+    "task_sha256": "1bace4313db4d0c96e8fbacf755f3fb129f286a61185ead1b50d5d87f27bf71a",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2612.01902",
+      "canonical_name": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.01902v1"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2612.01902",
+    "artifact_type": "PAPER",
+    "canonical_name": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+    "canonical_url": "https://arxiv.org/abs/2612.01902v1"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-01T14:25:23Z",
+        "subject_id": "arxiv-2612.01902",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.01902v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "PickPack: training-free million-token context extension with sparse attention (arXiv:2612.01902v1)",
+      "published_at": "2026-12-01T14:25:23Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.01902v1 (published 2026-12-01T14:25:23Z) proposes PickPack, two composable training-free operators (Pack and PackCache) inside a single FlashAttention pass to address out-of-distribution context embeddings and quadratic attention cost when extending context to millions of tokens.",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom metadata and abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports large speedups and improved long-context accuracy/throughput versus baselines on long-context benchmarks, with implementation promised to be open-sourced.",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom abstract."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Performance and accuracy claims are author-reported and not independently reproduced.",
+      "subject_id": "arxiv-2612.01902",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2612.01902 identity, PickPack design and abstract-reported long-context results from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom bytes confirm identifier 2612.01902v1, 2026-12-01 publication, PickPack Pack/PackCache single-pass design and abstract-reported long-context claims.",
+        "subject_ids": [
+          "arxiv-2612.01902"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

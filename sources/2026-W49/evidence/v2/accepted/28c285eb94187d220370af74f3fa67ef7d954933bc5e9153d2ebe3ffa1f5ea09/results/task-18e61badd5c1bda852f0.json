@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+  "basis": {
+    "task_sha256": "5f58bfc188828d6267ef36ce1ea64b674ba973d911c1f2ba6a71346292c7e907",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-people-control",
+      "canonical_name": "OpenAI: People must remain in control of the future",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-people-control",
+    "artifact_type": "OTHER",
+    "canonical_name": "OpenAI: People must remain in control of the future",
+    "canonical_url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-30",
+        "subject_id": "openai-people-control",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI essay on limits for superintelligence relative to people",
+      "published_at": "2026-11-30",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published \"People must remain in control of the future\" on 2026-11-30 by Sam Altman, Greg Brockman and OpenAI, proposing evolving limits on superintelligence capability relative to people and requiring demonstrated safeguards before successive capability thresholds.",
+      "subject_id": "openai-people-control",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI article introduction and two principles."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The article identifies monitorability as central, says OpenAI is publishing perplexity progress as an approximation of model IQ and shared measure, and states OpenAI paused training and evaluation of its most capable models in September for safety/security work.",
+      "subject_id": "openai-people-control",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI article monitorability/perplexity and September-pause passages."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit.",
+      "subject_id": "openai-people-control",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard.",
+      "subject_id": "openai-people-control",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI's two superintelligence-limit principles, monitorability/perplexity position and September pause claim from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-11-30 publication, two superintelligence-limit principles, monitorability/perplexity proposal and September training/evaluation pause statement.",
+        "subject_ids": [
+          "openai-people-control"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

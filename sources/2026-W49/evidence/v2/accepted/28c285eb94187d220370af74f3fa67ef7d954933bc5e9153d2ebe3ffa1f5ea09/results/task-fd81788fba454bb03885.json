@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+  "basis": {
+    "task_sha256": "54b97b07ca3d8882e3311453e0a133937a465a9d31737795b19aab7b63f6216d",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "gigachat4-708b",
+      "canonical_name": "GigaChat 4 708B-A41B",
+      "entity_type": "MODEL",
+      "organization": "Sber",
+      "canonical_url": "https://giga.chat/blog/en/posts/gigachat-4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gigachat4-708b",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "GigaChat 4 708B-A41B",
+    "canonical_url": "https://giga.chat/blog/en/posts/gigachat-4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-26",
+        "subject_id": "gigachat4-708b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://giga.chat/blog/en/posts/gigachat-4",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Sber GigaChat 4 708B-A41B open-weight hybrid MoE (pre-window release)",
+      "published_at": "2026-11-26",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Sber published GigaChat 4 on 2026-11-26 with GigaChat 4 708B-A41B and 37B-A4B variants, using a hybrid Gated DeltaNet + DeepSeek Sparse Attention architecture, up to 1M-token context, instant/reasoning modes in one checkpoint and MIT license for the 708B model on Hugging Face.",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GigaChat blog and Hugging Face model card."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The 708B model has 708B total/41B active parameters, 64 layers (48 GDN + 16 DSA), 256 routed experts, 1,048,576-token maximum context and support for recurrent MTP/DFlash2 speculative decoding; the 37B variant has a noncommercial license.",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Hugging Face model card and GigaChat blog specification tables."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Specifications/performance claims are Sber-reported; independent benchmarks were not captured.",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify GigaChat 4 708B-A41B pre-window release date, architecture, context, MIT license and in-window discussion boundary from captured Sber bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GigaChat blog/HF bytes confirm the 2026-11-26 release, 708B/41B architecture, 1M context, MIT license for 708B, hybrid GDN+DSA design and pre-window date.",
+        "subject_ids": [
+          "gigachat4-708b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

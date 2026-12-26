@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:1f60aac8c48ec092",
+  "basis": {
+    "task_sha256": "6edd8cb95e3251dd70656d057265499626b18627ac2899ea8add63c1b3485648",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "minimax-m4",
+      "canonical_name": "MiniMax M4",
+      "entity_type": "MODEL",
+      "organization": "MiniMax",
+      "canonical_url": "https://artificialanalysis.ai/models/minimax-m4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "minimax-m4",
+    "artifact_type": "MODEL",
+    "canonical_name": "MiniMax M4",
+    "canonical_url": "https://artificialanalysis.ai/models/minimax-m4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04",
+        "subject_id": "minimax-m4",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "MiniMax M4 benchmark positioning on Artificial Analysis",
+      "published_at": "2026-12-04",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Artificial Analysis model page (captured 2026-12-26) describes MiniMax-M4 as a 2.74T-total/66B-active model with 1M-token context, text/image input, text output and closed weights at launch (weights planned after safety evaluations), priced at $0.80 per million input and $3.10 per million output tokens.",
+      "subject_id": "minimax-m4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Artificial Analysis MiniMax-M4 model page, page summary and pricing table."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The captured AA page reports an Intelligence Index score of 43 (Max), 43.7 HLE-Diamond and 58.6% Terminal-Bench 4.1, while DailyX 2026-12-05 cited earlier AA posts showing a score of 47; the captured page is post-window and dynamic.",
+      "subject_id": "minimax-m4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured AA page versus DailyX 2026-12-05 topic 4."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The Artificial Analysis page was fetched after W49 and is dynamic; its scores/pricing/rankings differ from the in-window DailyX citation (47 vs 43), so exact W49-time values are not established.",
+      "subject_id": "minimax-m4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Model specs and benchmark numbers are evaluator/vendor-reported; weights were closed at launch and independent reproduction/training details were not captured.",
+      "subject_id": "minimax-m4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify MiniMax M4 specs/pricing/benchmark figures and dynamic post-window capture limitation from captured Artificial Analysis bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured AA bytes confirm the post-window page content (2.74T/66B, 1M context, closed launch, $0.80/$3.10, index 43/Terminal-Bench 58.6%), and the discrepancy versus DailyX 47 is explicitly identified.",
+        "subject_ids": [
+          "minimax-m4"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

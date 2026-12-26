@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+  "basis": {
+    "task_sha256": "d4707d6a259e8d4d94b02e03b7b93494c3cb5bab3797cb23978bbc6758e44083",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "medgemma-2",
+      "canonical_name": "MedGemma 2",
+      "entity_type": "MODEL_FAMILY",
+      "organization": "Google DeepMind / Google Research",
+      "canonical_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "medgemma-2",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "MedGemma 2",
+    "canonical_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-03",
+        "subject_id": "medgemma-2",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Google MedGemma 2 open medical model (26B MoE and E4B)",
+      "published_at": "2026-12-03",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Google introduced MedGemma 2 on 2026-12-03, built on Gemma 4 and offered as MedGemma 2 26B (MoE activating 4B parameters) and MedGemma 2 E4B for on-device deployment, with native tool use, multimodal image/text capabilities and clinical-guideline grounding.",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google blog MedGemma 2 announcement and model-size sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The blog says the prior MedGemma was downloaded more than 10 million times and used to create 1,000+ derivative models, and lists availability on Hugging Face, LiteRT-LM, llama.cpp, Ollama, Unsloth, MLX and Google Cloud.",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google blog adoption and getting-started sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+      "subject_id": "medgemma-2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify MedGemma 2 26B MoE/E4B sizes, Gemma 4 base, grounding/tool-use features, availability and reported adoption from captured Google bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Google bytes confirm the 2026-12-03 MedGemma 2 release, Gemma 4 base, 26B MoE/4B-active and E4B variants, clinical grounding/tool capabilities, availability and reported 10M+ download/1,000+ derivative figures.",
+        "subject_ids": [
+          "medgemma-2"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

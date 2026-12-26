@@ -33,15 +33,17 @@ This file records run context and navigation. Read current machine facts from `s
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
 - Intake mode: Human-placed DailyX observation corpus (no separate Grok Drive task run under the renewal policy)
 - Imported DailyX Raw: `external/x/dailyx/raw/2026-11-29_0700.md` through `2026-12-05_0700.md` (7 exact-byte files from `origin/main:human/x-source_intake/`); observation periods cover `2026-11-28 07:00 JST` through `2026-12-05 07:00 JST`, with the W49 cutoff at `2026-12-05 08:00 JST` boundary note recorded in session; DailyX remains `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`
-- Latest result disposition: raw import complete for initialization; no Discovery/Screening disposition yet
+- Latest result disposition: DailyX provenance `COMPLETE_IMPORT` and X Source Intake v2 manifest `COMPLETE` (`NOT_REQUIRED`, no Grok Drive run); 40 Discovery records accepted, 40 Screening decisions accepted (KEEP=27, INSPECT=2, DROP=11), 29 Evidence Cards accepted (22 VERIFIED, 7 PARTIAL; 9 MATERIAL, 20 CONTEXT), Materiality Ledger 40 rows and Completeness LIMITED validated; State `EVIDENCE_REVIEWED`, next action `stage:selection` (stopped before Selection/Architecture)
 
 ## Deviations
 
-- None material at initialization; see session `sessions/w49-init-20261226.md` for the DailyX 07:00/08:00 JST cutoff boundary observation, removed stray root `source-intake-report.json` invocation note, and transient arXiv HTTP 429 retries resolved by successful canonical run `arxiv-api-2026-W49-20261226T052425Z`.
+- At initialization: none material; DailyX 07:00/08:00 JST cutoff boundary, removed stray root `source-intake-report.json`, and transient arXiv HTTP 429 retries resolved by run `arxiv-api-2026-W49-20261226T052425Z`.
+- Capture failures recorded truthfully: Fujitsu official URL HTTP 429/Vercel challenge (same official release PDF via Nikkei Press Room fallback); first GlobeNewswire NVIDIA Israel HTTP 403 (official NVIDIA newsroom fallback); Axios direct recheck HTTP 403 (no new text). See session `sessions/w49-init-20261226.md` and primary run-ledgers.
+- Post-window capture observations retained: Qwen4 model-card 2026-12-07 update note, arXiv 2612.07885v2 2026-12-09 update, dynamic MiniMax AA values (43 vs DailyX 47), and Cogentic README 2026-12-02 entries captured 2026-12-26.
 
 ## Shared Core defects
 
-- None recorded at initialization.
+- None recorded.
 
 ## Sessions
 
@@ -49,4 +51,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Initial execution disposition is recorded in `sessions/w49-init-20261226.md`.
+See session records and Production State. Current run stopped at `EVIDENCE_REVIEWED` (`next_action=stage:selection`) before Selection/Architecture; exact State/evidence/completeness bytes are recorded in the session and stage-validation/checkpoint paths.

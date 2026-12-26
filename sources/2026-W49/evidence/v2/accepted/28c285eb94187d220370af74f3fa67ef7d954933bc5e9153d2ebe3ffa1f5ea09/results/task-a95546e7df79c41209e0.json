@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+  "basis": {
+    "task_sha256": "a3cdab90bdf3e187f770635f1c2d0e6445270cbdb4cedccd04e79ebbde871628",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "anthropic-lattice-cryptography",
+      "canonical_name": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+      "entity_type": "PAPER",
+      "organization": "Anthropic",
+      "canonical_url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "anthropic-lattice-cryptography",
+    "artifact_type": "PAPER",
+    "canonical_name": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+    "canonical_url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-30",
+        "subject_id": "anthropic-lattice-cryptography",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Anthropic galactic quasi-polynomial quantum algorithms for lattice cryptography",
+      "published_at": "2026-11-30",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published the paper \"Galactic quasi-polynomial quantum algorithms for integral and module lattices\" (November 2026) in its anthropics/formal-math repository, with a Lean 4 formalization project README referencing four lattice papers.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured paper title page/abstract and formal-math README."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports quasi-polynomial-time quantum algorithms approximating SVP/SIVP/CVP for module lattices, solving random search Module-LWE for suitable parameters, and finding rank-one NTRU submodules; it explicitly states the algorithms are galactic/asymptotic and not practical for ML-KEM or ML-DSA parameter sets.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured paper abstract and implementation-notes excerpt."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The formal-math README lists the lattice project as one of several Claude-formalized projects and states that the lattices directory is not yet submitted to Palomar and lacks a formalization.yaml; its main theorems are stated for a quantum word RAM.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured anthropics/formal-math README project table and CI notes."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification.",
+      "subject_id": "anthropic-lattice-cryptography",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify the Anthropic lattice-cryptography paper identity, galactic/asymptotic caveats, Module-LWE/SVP claims and Lean formalization status from captured PDF/README bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured PDF and README confirm the paper identity, November 2026 Anthropic publication, abstract claims, galactic/asymptotic caveat for ML-KEM/ML-DSA, and the Lean formalization README status (not yet Palomar-submitted).",
+        "subject_ids": [
+          "anthropic-lattice-cryptography"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

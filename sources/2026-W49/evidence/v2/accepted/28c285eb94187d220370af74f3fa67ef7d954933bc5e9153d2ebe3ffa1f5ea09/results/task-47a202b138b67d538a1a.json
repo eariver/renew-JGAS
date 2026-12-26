@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+  "basis": {
+    "task_sha256": "ca3518a0744f2c8af3ac2ae16ff0302a07951247dd14c049564302bad6ca6e93",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2612.07885",
+      "canonical_name": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.07885v2"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2612.07885",
+    "artifact_type": "PAPER",
+    "canonical_name": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+    "canonical_url": "https://arxiv.org/abs/2612.07885v2"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04T17:55:23Z",
+        "subject_id": "arxiv-2612.07885",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.07885v2",
+      "source_class": "PRIMARY_PAPER",
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents (arXiv:2612.07885v2)",
+      "published_at": "2026-12-04T17:55:23Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.07885 (published 2026-12-04T17:55:23Z; v2 updated 2026-12-09 after the W49 cutoff) presents a coding-agent system for ARC-AGI-2 and ARC-AGI-3 built on open-source Qwen3.8-Flash-Next (176B parameters), running offline on limited hardware/time.",
+      "subject_id": "arxiv-2612.07885",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom metadata and abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract describes independent agents in separate workspaces for ARC-AGI-2, persistent test-time rule/hypothesis files for ARC-AGI-3, expert pruning/3-bit quantization/quantization-aware distillation, and SGLang sparse-attention history in host memory with an agent-trajectory speculative drafter.",
+      "subject_id": "arxiv-2612.07885",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom abstract."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced.",
+      "subject_id": "arxiv-2612.07885",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version.",
+      "subject_id": "arxiv-2612.07885",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Competition results are author-reported.",
+      "subject_id": "arxiv-2612.07885",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2612.07885 identity, ARC-AGI agent design, publication/update chronology and abstract-reported claims from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom bytes confirm identifier 2612.07885v2, 2026-12-04 publication, 2026-12-09 update, the Qwen3.8-Flash-Next/ARC-AGI agent design and pruning/quantization/SGLang claims.",
+        "subject_ids": [
+          "arxiv-2612.07885"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

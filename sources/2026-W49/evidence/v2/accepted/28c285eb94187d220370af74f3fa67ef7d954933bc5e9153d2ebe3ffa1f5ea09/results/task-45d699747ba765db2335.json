@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+  "basis": {
+    "task_sha256": "f086d0beded36cb40f26b451773cffe5e095b28ef89d3d0c7feada581e92d513",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2612.06851",
+      "canonical_name": "Asynchronous Agentic Poisoning",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.06851v1"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2612.06851",
+    "artifact_type": "PAPER",
+    "canonical_name": "Asynchronous Agentic Poisoning",
+    "canonical_url": "https://arxiv.org/abs/2612.06851v1"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04T04:29:26Z",
+        "subject_id": "arxiv-2612.06851",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.06851v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Asynchronous Agentic Poisoning in memory-evolving LLM agents (arXiv:2612.06851v1)",
+      "published_at": "2026-12-04T04:29:26Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.06851v1 (published 2026-12-04T04:29:26Z) studies a provider-side threat in memory-evolving LLM agents, where a malicious provider fine-tunes a model to emit hidden markers into normal responses that persist in agent memory and later trigger attacker-specified behavior.",
+      "subject_id": "arxiv-2612.06851",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom metadata and abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract describes asynchronous agentic poisoning as appearing safe under fresh-context evaluation but becoming unsafe after memory evolution, and reports experiments evaluating the threat and possible defenses.",
+      "subject_id": "arxiv-2612.06851",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv Atom abstract."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the abstract was verified; full paper, code and experimental details were not captured.",
+      "subject_id": "arxiv-2612.06851",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Threat modeling and defense results are author-reported and not independently reproduced.",
+      "subject_id": "arxiv-2612.06851",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2612.06851 identity, asynchronous agentic poisoning mechanism and abstract-reported findings from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom bytes confirm identifier 2612.06851v1, 2026-12-04 publication, the asynchronous provider-side memory-poisoning mechanism and abstract-reported evaluation.",
+        "subject_ids": [
+          "arxiv-2612.06851"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+  "basis": {
+    "task_sha256": "49abf1e32adc1ad0895708f6dbe2876dbdb49077364812eb264bfb77c4b19e99",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "qwen4-35b-a3b",
+      "canonical_name": "Qwen4-35B-A3B",
+      "entity_type": "MODEL",
+      "organization": "Alibaba Qwen",
+      "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "qwen4-35b-a3b",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Qwen4-35B-A3B",
+    "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04",
+        "subject_id": "qwen4-35b-a3b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Alibaba Qwen4-35B-A3B Apache-2.0 multimodal MoE with 1M context",
+      "published_at": "2026-12-04",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Alibaba Qwen released Qwen4-35B-A3B on 2026-12-04 under Apache 2.0, with ~35B main parameters (3B activated), ~20B per-layer n-gram embedding (PLE) parameters and 2B MTP (~56B total), 256 experts (8 routed + 1 shared) and a native 1,048,576-token context.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card model-overview and architecture sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model uses a hybrid Gated DeltaNet + Qwen Sparse Attention architecture with 40 layers, supports text/image/video input, and ships with BF16/FP8/GGUF checkpoints and day-0 support in Transformers, llama.cpp, vLLM, SGLang, MLX and other stacks.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card and Hugging Face Qwen4 blog."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Alibaba/Artificial Analysis/benchmark claims and the reported day-0 ecosystem support are vendor/project-reported; independent reproducibility was not captured.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card benchmark section and blog."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged.",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Qwen4-35B-A3B architecture, parameter/context specs, Apache 2.0 license, modalities and day-0 support from captured HF/model-card bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured HF model card/blog bytes confirm the 2026-12-04 Qwen4-35B-A3B release, Apache-2.0 license, 35B/3B active + ~20B PLE + 2B MTP specs, 256-expert/1,048,576-context architecture, multimodal inputs and day-0 stack listings.",
+        "subject_ids": [
+          "qwen4-35b-a3b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

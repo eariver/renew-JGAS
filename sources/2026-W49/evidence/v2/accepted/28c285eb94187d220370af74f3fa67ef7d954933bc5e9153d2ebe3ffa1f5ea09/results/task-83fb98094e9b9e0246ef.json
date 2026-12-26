@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+  "basis": {
+    "task_sha256": "a41f1596b4887c37cda9be3800a5c0eda1df055a88dd69d2295f23cc33ff8828",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "sglang",
+      "canonical_name": "SGLang",
+      "entity_type": "FRAMEWORK",
+      "organization": "SGLang project",
+      "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "sglang",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "SGLang",
+    "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04T22:25:32Z",
+        "subject_id": "sglang",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "SGLang v1.0.0 major serving-framework release",
+      "published_at": "2026-12-04T22:25:32Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "SGLang published v1.0.0 on 2026-12-04T22:25:32Z, consolidating the 0.5 series into the 1.x line with stricter rejection of unsupported settings, a new Rust sgl-router 0.1.0/experimental Rust frontend server, removal of deprecated options and admin-route key requirements.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub v1.0.0 release body."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release reports up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300 and up to 49% faster first tokens with long shared prefixes, lists 12 new models including Kimi-K3.1-Pro and ERNIE-5.5-Flash, Cambricon MLU/T-HEAD Zhenwu PPU support, and DeepSeek-V4-Flash on a 16GB consumer GPU with 62GB RAM via Paged Experts.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub v1.0.0 release body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify SGLang v1.0.0 release date, router/serving changes, model/platform additions and performance claims from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API bytes confirm the 2026-12-04 v1.0.0 publication, Rust router/frontend change, upgrade semantics, model/platform additions and reported throughput gains.",
+        "subject_ids": [
+          "sglang"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

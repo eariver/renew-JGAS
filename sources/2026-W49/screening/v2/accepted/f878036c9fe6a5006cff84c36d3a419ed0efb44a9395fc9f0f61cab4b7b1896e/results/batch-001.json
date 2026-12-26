@@ -1,0 +1,647 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "batch_id": "batch-001",
+  "basis": {
+    "package_sha256": "95d9e7fbaf8751fc407948a45a7f2acd35d5843e2ed5081a51c9cdb029003769",
+    "batch_sha256": "be5768fdae313f07734f7d298404f76d52d4ba0c255f01cd121e7a2eb0f93ae1",
+    "profile_sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2",
+    "state_sha256": "2017f0ec4cd337729a0922287be0b3dc44e06fdb473f149ceaf6b04bd8410968",
+    "prompt_sha256": "3e45900ead73688eab8734036e6e476c1ec4f1a7ce38da42d5ca52a68ef0a862",
+    "result_contract_sha256": "a05b65b41efbcaf654df5c3c5944254a76d93d8a28cab961f2c06f6d580da5a2"
+  },
+  "decisions": [
+    {
+      "discovery_id": "w49-amazon-ergo",
+      "decision": "KEEP",
+      "reason": "Amazon Ergo is an in-window 1.1T-total/55B-active open-weights MoE with 1M context, Bedrock/SageMaker/Hugging Face availability and reported low pricing/throughput; a major frontier open-weight event for the issue, subject to Amazon-reported benchmark and availability limits.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "frontier",
+        "amazon",
+        "moe"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Ergo 1.1T/55B MoE specs, open-weights license, context/output limits, availability, pricing and benchmark claims from captured Amazon bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-google-cellgemma",
+      "decision": "KEEP",
+      "reason": "CellGemma is an in-window Apache-2.0 biological foundation model built on Gemma 4 E4B, trained on 564M+ cell states across four intervention classes and reported to run on a single workstation GPU; material AI-for-science/open-weight candidate with DeepMind-reported wet-lab limits.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "ai-for-science",
+        "biology",
+        "google-deepmind"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify CellGemma architecture, 564M cell-state training, four intervention classes, Apache 2.0 weights, single-GPU claim and wet-lab claims from captured Google bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-anthropic-lattice-cryptography",
+      "decision": "KEEP",
+      "reason": "Anthropic published four lattice cryptography papers with a Lean/formal-math repository, including galactic quasi-polynomial quantum algorithms for integral and module lattices; technically significant AI-for-math/cryptography research with explicit impracticality for ML-KEM/ML-DSA and unverified-proof limits.",
+      "scope_tags": [
+        "research",
+        "cryptography",
+        "formal-methods",
+        "lattice",
+        "anthropic"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify the Anthropic lattice-cryptography paper identity, galactic/asymptotic caveats, Module-LWE/SVP claims and Lean formalization status from captured PDF/README bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-anthropic-alignment-review-excerpt",
+      "decision": "KEEP",
+      "reason": "Anthropic published edited excerpts of an Alignment Stress-Testing team internal adversarial review critiquing its August 2026 Risk Report; valuable safety-governance context with explicit self-reported/non-representative/internal-author limits.",
+      "scope_tags": [
+        "safety",
+        "governance",
+        "evaluation",
+        "anthropic"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify the internal adversarial review excerpt provenance, scope/non-representativeness caveats and key Risk Report critiques from captured PDF/Scaling Policy bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-gemini-4-live-translate",
+      "decision": "KEEP",
+      "reason": "Gemini 4 Live and Live Translate are in-window real-time audio/speech-translation model releases with reported >3x latency reduction, thinking levels, proactive video, 2,000+ voices and 70+ language translation; material multimodal-audio release with vendor-reported figures.",
+      "scope_tags": [
+        "models",
+        "audio",
+        "speech-translation",
+        "multimodal",
+        "google"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Gemini 4 Live/Live Translate release date, latency/quality figures, 2,000+ voices, proactive video and rollout limits from captured Google bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-amazon-bedrock-gateway",
+      "decision": "KEEP",
+      "reason": "Amazon Bedrock Gateway preview is an in-window enterprise AI control/routing layer with enforced user/group budgets and claimed up-to-50% lower cost; relevant inference-governance context with preview/vendor-reported limits.",
+      "scope_tags": [
+        "infrastructure",
+        "enterprise",
+        "cost-control",
+        "aws"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Bedrock Gateway budget enforcement, smart-routing claims, preview status and 50% cost-savings framing from captured Amazon bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-nvidia-nemotron-4",
+      "decision": "KEEP",
+      "reason": "NVIDIA announced the Nemotron 4 open model family for agentic coding/knowledge work, with Nemotron 4 Super targeted for early 2027 and claimed 5x throughput; relevant open-weight frontier roadmap context while explicitly not yet an available W49 artifact.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "nvidia",
+        "roadmap"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Nemotron 4 family announcement, early-2027 Super timing, 5x throughput claim and other NVIDIA updates from captured NVIDIA bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-nvidia-visualcreation",
+      "decision": "KEEP",
+      "reason": "NVIDIA released Nemotron-Labs-Image-30B-A3B and tokenizer for VisualCreation as non-commercial research open weights; an in-window multimodal open-model release for the Pixel-as-Code framework, with framework/VisionCode release gaps and project-reported benchmarks.",
+      "scope_tags": [
+        "models",
+        "multimodal",
+        "open-weights",
+        "nvidia",
+        "image-generation"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Nemotron-Labs-Image-30B-A3B release/weights, VisualCreation framework scope, non-commercial license and paper claims from captured NVIDIA/HF/arXiv bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-nvidia-israel-ai-factories",
+      "decision": "KEEP",
+      "reason": "NVIDIA and partners announced AI factories in Israel with 200,000+ Blackwell/Rubin GPUs coming online through 2030; material AI-infrastructure expansion context, with partner/NVIDIA-reported plans and a captured official fallback after GlobeNewswire 403.",
+      "scope_tags": [
+        "infrastructure",
+        "hardware",
+        "nvidia",
+        "israel",
+        "datacenters"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify the 200,000+ GPU Israel AI-factory plan, partners, timelines and fallback capture provenance from captured NVIDIA bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-dario-pace-frontier-part-2",
+      "decision": "KEEP",
+      "reason": "Dario Amodei Part 2 proposes five frontier-AI legislative principles and discloses Anthropic's at-least-six-week pretraining delay and 14-day internal waiting experiment; directly relevant W49 safety-governance context as an executive proposal/self-report.",
+      "scope_tags": [
+        "safety",
+        "policy",
+        "governance",
+        "anthropic"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify the five legislative principles, at-least-six-week pretraining delay and 14-day internal waiting period from captured Dario Amodei bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-openai-people-must-remain-in-control",
+      "decision": "KEEP",
+      "reason": "OpenAI published two principles on limits for superintelligence relative to humans, monitorability/perplexity, shared capability thresholds and a September pause; relevant safety-policy context and direct contrast with other W49 governance positions, without new technical results.",
+      "scope_tags": [
+        "safety",
+        "policy",
+        "governance",
+        "openai"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify OpenAI's two superintelligence-limit principles, monitorability/perplexity position and September pause claim from captured OpenAI bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-mistral-clipstral",
+      "decision": "KEEP",
+      "reason": "Mistral Clipstral is an in-window 1.2B Apache-2.0 open-weight multimodal embedding model unifying images/video/multilingual text with native resolution and reported ≤4B-class retrieval/classification leadership; material open-weight multimodal retrieval infrastructure with vendor-reported benchmarks.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "multimodal",
+        "embeddings",
+        "mistral"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Clipstral parameter count, modalities, Apache 2.0 weights, benchmark positioning and efficiency claims from captured Mistral bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-openai-how-we-measure-alignment",
+      "decision": "KEEP",
+      "reason": "OpenAI published a detailed three-part alignment measurement approach (static evals, training/deployment monitoring, adversarial auditing) with explicit generalization/metagaming limits; relevant safety-evaluation context without new quantitative results.",
+      "scope_tags": [
+        "safety",
+        "evaluation",
+        "alignment",
+        "openai"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify OpenAI's three alignment-measurement approaches and stated limitations from captured OpenAI bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-google-medgemma-2",
+      "decision": "KEEP",
+      "reason": "MedGemma 2 is an in-window open medical model family (26B MoE with 4B active and on-device E4B) built on Gemma 4 with tool use, imaging, guideline grounding and broad ecosystem support; material AI-for-health release with Google-reported clinical/adoption claims.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "healthcare",
+        "multimodal",
+        "google"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify MedGemma 2 26B MoE/E4B sizes, Gemma 4 base, grounding/tool-use features, availability and reported adoption from captured Google bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-openai-foundation-frontier-for-all",
+      "decision": "DROP",
+      "reason": "Frontier for All is a $100M nonprofit funding/fellows program announcement with no technical artifact or capability delta for the W49 technical survey; retained as ecosystem/policy negative space.",
+      "scope_tags": [
+        "program",
+        "funding",
+        "ecosystem",
+        "openai-foundation"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-google-labs-pillowfort",
+      "decision": "DROP",
+      "reason": "Pillowfort is a consumer Google Labs experimental 2D/3D game-creation product built on Gemini 4; while an in-window product experiment, it provides no core technical evidence beyond vendor-described capability and is negative space for the technical Weekly.",
+      "scope_tags": [
+        "product",
+        "consumer",
+        "games",
+        "google-labs"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-pqc-joint-statement",
+      "decision": "KEEP",
+      "reason": "Nine major AI/tech companies issued an in-window joint statement supporting accelerated NIST post-quantum cryptography migration; relevant security-policy context around W49 lattice cryptography and AI-cryptanalysis claims, as a position statement without implementation results.",
+      "scope_tags": [
+        "security",
+        "policy",
+        "post-quantum",
+        "cryptography"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify joint-statement signatories, date, NIST PQC migration support and scope from captured Anthropic/OpenAI bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-qwen4-35b-a3b",
+      "decision": "KEEP",
+      "reason": "Qwen4-35B-A3B is an in-window Apache-2.0 multimodal MoE (35B main/3B active + ~20B n-gram/PLE + 2B MTP, 1M context) with day-0 ecosystem support; a major open-weight model release for the issue with Alibaba/Hugging Face-reported limits.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "moe",
+        "multimodal",
+        "qwen"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Qwen4-35B-A3B architecture, parameter/context specs, Apache 2.0 license, modalities and day-0 support from captured HF/model-card bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-fujitsu-photon-35b",
+      "decision": "KEEP",
+      "reason": "Fujitsu announced PHOTON hierarchical conversion plus a from-scratch 35B A3B model with reported ~10x long-context throughput and 56.5% vs 37.6% benchmark score; a substantial inference-architecture/Japan-sovereign-AI event, with vendor measurements and official-page 429 fallback limits.",
+      "scope_tags": [
+        "infrastructure",
+        "architecture",
+        "japan",
+        "fujitsu",
+        "sovereign-ai"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Fujitsu PHOTON architecture, 35B A3B model, benchmark/throughput claims, trial timing and fallback PDF provenance from captured bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-minimax-m4",
+      "decision": "INSPECT",
+      "reason": "MiniMax M4 is a notable closed-at-launch 2.74T/66B-active model with benchmark/pricing discussion, but the captured Artificial Analysis page was fetched after the window and reports different dynamic values from DailyX citations; inspect rather than promote as established W49 evidence.",
+      "scope_tags": [
+        "models",
+        "benchmark",
+        "minimax",
+        "inspect"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify MiniMax M4 specs/pricing/benchmark figures and dynamic post-window capture limitation from captured Artificial Analysis bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-microsoft-mai-transcribe-2-5",
+      "decision": "KEEP",
+      "reason": "Microsoft MAI-Transcribe-2.5 entered public preview with 65 languages, 10,000 bias keywords, claimed sub-6-second hour transcription and vendor-reported FLEURS/DavidAI/WildASR leadership at $0.10/hour; relevant speech-systems release with vendor-reported benchmarks.",
+      "scope_tags": [
+        "models",
+        "speech",
+        "transcription",
+        "microsoft"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify MAI-Transcribe-2.5 preview date, 65-language/10,000-keyword/speed/price specs and vendor-reported benchmark rankings from captured Microsoft bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-telegram-dictator",
+      "decision": "KEEP",
+      "reason": "Telegram Dictator is an in-window macOS AI agent running in an isolated Linux VM with explicit Allow/Ask/Never permissions, model choice and public MIT-licensed repository; relevant local-agent security/architecture context with project-reported claims.",
+      "scope_tags": [
+        "agents",
+        "local-agents",
+        "security",
+        "telegram"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Dictator's isolated Linux VM architecture, permissions, model options, MIT license and exclusion of secret chats from captured Telegram bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-gigachat4-708b",
+      "decision": "KEEP",
+      "reason": "GigaChat 4 708B-A41B is a 708B-total/41B-active open-weight hybrid MoE with 1M context and MIT license released 2026-11-26 immediately before the W49 window and discussed in-window; included only with explicit pre-window chronology boundary and Sber-reported specs.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "moe",
+        "pre-window",
+        "gigachat"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify GigaChat 4 708B-A41B pre-window release date, architecture, context, MIT license and in-window discussion boundary from captured Sber bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-w48-axios-unreleased-safety-recheck",
+      "decision": "DROP",
+      "reason": "W48 HOLD/NEEDS_MORE Axios unreleased-model safety item recheck found no W49 DailyX mention and the fresh direct Axios capture again returned HTTP 403; no new W49 signal, W48 disposition remains W48 authority.",
+      "scope_tags": [
+        "recheck",
+        "safety",
+        "axios",
+        "w48"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-w48-sana-video-2-5-recheck",
+      "decision": "DROP",
+      "reason": "W48 SANA-Video 2.5 recheck found the arXiv page still at v1 (2026-11-27) with no W49 revision and no W49 DailyX mention; no new W49 signal, W48 conclusion remains W48 authority.",
+      "scope_tags": [
+        "recheck",
+        "video",
+        "arxiv",
+        "w48"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-w48-pocketrl-recheck",
+      "decision": "DROP",
+      "reason": "W48 PocketRL recheck found the arXiv page still at v1 (2026-11-27) with no W49 revision and no W49 DailyX mention; no new W49 signal, W48 conclusion remains W48 authority.",
+      "scope_tags": [
+        "recheck",
+        "training",
+        "arxiv",
+        "w48"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-w48-cogentic-papers-recheck",
+      "decision": "INSPECT",
+      "reason": "W49 Cogentic README adds a 2026-12-02 section with two class-group papers, a genuine new in-window signal for the W48 INSPECT item, but only README/link paths were captured and proofs/Lean/automated-generation claims remain unverified; inspect/partial, no promotion.",
+      "scope_tags": [
+        "recheck",
+        "math",
+        "cogentic",
+        "research",
+        "inspect"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify the 2026-12-02 Cogentic README paper entries, link targets and continuing proof/Lean verification limitations from captured README bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-w48-voxtral-aa-speech-recheck",
+      "decision": "DROP",
+      "reason": "W48 Voxtral Artificial Analysis speech leaderboard recheck found Voxtral entries still present on a dynamic post-window leaderboard but no W49 DailyX mention and no static-byte support for the multilingual top-40 claim; no new W49 signal.",
+      "scope_tags": [
+        "recheck",
+        "speech",
+        "benchmark",
+        "w48"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-w48-nvidia-alpamayo-recheck",
+      "decision": "DROP",
+      "reason": "W48 NVIDIA Alpamayo platform recheck found the page still undated for W48 timing and no W49 DailyX mention or new technical artifact; no new W49 signal, W48 conclusion remains W48 authority.",
+      "scope_tags": [
+        "recheck",
+        "robotics",
+        "nvidia",
+        "w48"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-flashinfer-v0-7-6-post1-v0-7-7rc1",
+      "decision": "KEEP",
+      "reason": "FlashInfer published in-window v0.7.6.post1 (2026-12-04) and v0.7.7rc1 (2026-12-03) releases extending the W48 selected v0.7.6 follow-up with batch-invariant/FA3/MoE-EP/TRTLLM changes; relevant inference-kernel context with prerelease/project-reported limits.",
+      "scope_tags": [
+        "infrastructure",
+        "inference",
+        "kernels",
+        "flashinfer",
+        "followup"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify FlashInfer v0.7.6.post1/v0.7.7rc1 dates, included fixes/features and prerelease status from captured GitHub release bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-transformers-v5-25-26",
+      "decision": "KEEP",
+      "reason": "Hugging Face Transformers published in-window v5.25.0/v5.25.1/v5.26.0 adding Ergo, Qwen4/Qwen4 MoE, Molmo3 and other model support after W48 v5.24.0; relevant open-weight framework context with project-reported integration limits.",
+      "scope_tags": [
+        "infrastructure",
+        "open-weights",
+        "transformers",
+        "huggingface",
+        "followup"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Transformers v5.25.0/v5.25.1/v5.26.0 dates, model additions/fixes and W48 follow-up status from captured GitHub release bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-sglang-v1-0-0",
+      "decision": "KEEP",
+      "reason": "SGLang v1.0.0 is a major in-window serving-framework release introducing a Rust router/frontend, stricter upgrade contracts/protocol cleanup, 12 new models and reported throughput/first-token gains; material inference-serving context with project-reported benchmarks.",
+      "scope_tags": [
+        "infrastructure",
+        "inference",
+        "serving",
+        "sglang"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify SGLang v1.0.0 release date, router/serving changes, model/platform additions and performance claims from captured GitHub release bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-07885-arc-agi-agents",
+      "decision": "KEEP",
+      "reason": "arXiv:2612.07885 studies coding-agent systems for ARC-AGI-2/3 using Qwen3.8-Flash-Next, persistent rule files and SGLang host-memory sparse attention; relevant agent/evaluation research at abstract level, with post-cutoff v2 update and no code/result audit.",
+      "scope_tags": [
+        "research",
+        "agents",
+        "evaluation",
+        "arc-agi",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2612.07885 identity, ARC-AGI agent design, publication/update chronology and abstract-reported claims from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-01902-pickpack",
+      "decision": "KEEP",
+      "reason": "arXiv:2612.01902 proposes PickPack training-free sparse-attention operators to extend context to millions of tokens, addressing OOD context embeddings and quadratic attention cost; relevant long-context inference research at abstract level with unverified speedup claims.",
+      "scope_tags": [
+        "research",
+        "long-context",
+        "sparse-attention",
+        "inference",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2612.01902 identity, PickPack design and abstract-reported long-context results from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-06851-async-agentic-poisoning",
+      "decision": "KEEP",
+      "reason": "arXiv:2612.06851 identifies asynchronous agentic poisoning, where hidden markers planted by a provider persist through agent memory evolution and trigger delayed unsafe behavior after apparently safe fresh-context evaluation; relevant agent-security research at abstract level.",
+      "scope_tags": [
+        "research",
+        "agents",
+        "security",
+        "poisoning",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2612.06851 identity, asynchronous agentic poisoning mechanism and abstract-reported findings from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-arxiv-2611-40469-kvseal",
+      "decision": "KEEP",
+      "reason": "arXiv:2611.40469 proposes KVSeal, a lossless resident KV-cache page format exploiting BF16 exponent concentration to reduce long-context serving memory while preserving K/V bits; relevant inference-serving research at abstract level with unverified throughput claims.",
+      "scope_tags": [
+        "research",
+        "inference",
+        "kv-cache",
+        "long-context",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.40469 identity, KVSeal lossless KV-cache design and abstract-reported serving results from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w49-december-model-rumors",
+      "decision": "DROP",
+      "reason": "December model-release calendars/lists are explicitly unverified social rumor/speculation with no official confirmation (and Grok account denial noted); negative space only.",
+      "scope_tags": [
+        "rumor",
+        "models",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-weight2shell-claim",
+      "decision": "DROP",
+      "reason": "Weight2Shell is an unverified single-thread social claim with no primary paper or reproduction code captured; negative space only.",
+      "scope_tags": [
+        "security",
+        "rumor",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-openai-revenue-metric-shift",
+      "decision": "DROP",
+      "reason": "Bloomberg OpenAI revenue-metric/IPO report is secondary business journalism without captured primary memo or OpenAI statement; business/policy negative space.",
+      "scope_tags": [
+        "business",
+        "secondary",
+        "policy"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w49-openai-apple-trade-secret-countersuit",
+      "decision": "DROP",
+      "reason": "Reported OpenAI countersuit against Apple is secondary legal/business reporting with no captured court filing or company statement; negative space only.",
+      "scope_tags": [
+        "business",
+        "legal",
+        "secondary"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    }
+  ]
+}

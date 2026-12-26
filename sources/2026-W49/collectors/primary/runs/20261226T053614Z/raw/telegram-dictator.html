@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-default-theme="light" data-product="dictator">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dictator for macOS</title><meta name="description" content="Dictator is an AI agent for Telegram and your Mac. It runs in its own Linux machine, works with your apps and types what you say."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#262626">
+  <!-- the telegram.org icons -->
+  <link rel="icon" type="image/svg+xml" href="../img/website_icon.svg?4"><link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png"><link rel="alternate icon" href="../img/favicon.ico" type="image/x-icon">
+  <!-- switching tabs changes the address (/ <-> dictator/) without a reload, and browsers re-resolve icon links
+       against it: pin them to absolute URLs now -->
+  <script>document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.setAttribute("href",l.href)})</script>
+  <style>@view-transition{navigation:auto}html.ln-leave,html.ln-reveal{view-transition-name:root}html.ln-leave *,html.ln-reveal *{view-transition-name:none!important}html.ln-leave .top-menu{transition:none}html.ln-reveal::view-transition-group(root),html.ln-reveal::view-transition-old(root),html.ln-reveal::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}html.ln-wait::view-transition-group(root),html.ln-wait::view-transition-old(root),html.ln-wait::view-transition-new(root){animation-play-state:paused}@media(prefers-reduced-motion:reduce){html.ln-reveal::view-transition-group(root),html.ln-reveal::view-transition-old(root),html.ln-reveal::view-transition-new(root){animation-duration:.01s}}</style>
+  <script>/* Picks the page language before the app loads, like telegram.org: ?setln= (saved, then removed from the address),
+   else the saved choice, else the browser's languages, else English. Codes match src/i18n/languages.js.
+   Arriving from the language menu, the old page crossfades into the new one (src/languageSwitch.js). */
+(function(){var codes=["en","id","ms","de","es","fr","it","nl","uz","pl","pt-br","tr","be","ru","uk","kk","ar","fa","ko"],ln="",
+pick=function(v){v=String(v||"").toLowerCase();if(codes.indexOf(v)>=0)return v;if(v.slice(0,2)==="pt")return"pt-br";v=v.split("-")[0];return codes.indexOf(v)>=0?v:""};
+try{var u=new URL(location.href),s=u.searchParams.get("setln");if(s!==null){window.__lnSwitch=true;ln=pick(s);u.searchParams.delete("setln");
+/* cleaning the address mid-way would cancel the page's reveal transition: do it once the transition is over */
+var clean=function(){history.replaceState(history.state,"",u.pathname+u.search+u.hash)};
+if("onpagereveal" in window)addEventListener("pagereveal",function(e){e.viewTransition?e.viewTransition.finished.finally(clean):clean()},{once:true});else clean();
+if(ln)localStorage.setItem("tgln",ln)}}catch(e){}
+if(!ln)try{ln=pick(localStorage.getItem("tgln"))}catch(e){}
+for(var l=navigator.languages||[navigator.language],i=0;!ln&&i<l.length;i++)ln=pick(l[i]);
+window.__ln=ln||"en";document.documentElement.lang=window.__ln;
+/* only a language switch animates between pages; any other same-site navigation stays instant */
+"onpagereveal" in window&&addEventListener("pagereveal",function(e){e.viewTransition&&!window.__lnSwitch&&e.viewTransition.skipTransition()},{once:true});
+/* arriving from the language menu: the old page's picture stays (crossfade paused, index.html) until the app is
+   ready (src/languageSwitch.js); 2.5 s at most */
+if(window.__lnSwitch&&"onpagereveal" in window){var r=document.documentElement;r.classList.add("ln-reveal","ln-wait");window.__lnHold=setTimeout(function(){r.classList.remove("ln-wait")},2500);addEventListener("pagereveal",function(e){var done=function(){r.classList.remove("ln-reveal","ln-wait")};e.viewTransition?e.viewTransition.finished.finally(done):done()},{once:true})}})();
+/* Solid-colour fallback for browsers that use theme-color. The visible page and
+   its safe areas use the full overscanned gradient, not these tint samples.
+   Browser chrome and rubber-band areas must follow the committed page backdrop,
+   not the chat skin. Tint colours sample representative edges of the b0–b5 gradients.
+   Keep this before theme-boot so deep links have the right tint before first paint. */
+(function () {
+  var root = document.documentElement;
+  var sections = ['fast', 'secure', 'powerful', 'private', 'cloud', 'creative'];
+  var edges = [
+    [[39,143,203], [23,100,174]],
+    [[0,97,191], [0,75,179]],
+    [[157,93,220], [127,61,187]],
+    [[136,193,122], [123,173,120]],
+    [[75,148,196], [35,92,158]],
+    [[207,123,179], [198,126,158]]
+  ];
+  var hash = location.hash.slice(1).toLowerCase();
+  var current = Math.max(0, sections.indexOf(hash === 'cloud-based' ? 'cloud' : hash));
+  var meta = document.querySelector('meta[name="theme-color"]');
+  window.__setPageTint = function (index) {
+    if (Number.isInteger(index) && edges[index]) current = index;
+    // Match the existing #00000052 night overlay exactly.
+    var shade = root.classList.contains('nite') ? 1 - 82 / 255 : 1;
+    var colors = edges[current].map(function (edge) {
+      return 'rgb(' + edge.map(function (v) { return Math.round(v * shade); }).join(', ') + ')';
+    });
+    if (root.style.backgroundColor !== colors[0]) root.style.backgroundColor = colors[0];
+    if (meta && meta.content !== colors[0]) meta.content = colors[0];
+
+  };
+  window.__setPageTint();
+})();
+/* The sun/moon choice lasts for this visit. Reload starts with the page default; pages without one follow the system. */
+/* color-scheme (UA scrollbars and controls only: no CSS here uses system colours) follows on its own class 4 s later, once the switch and its particles are over:
+   an inherited property on the root restyles and repaints the whole document, which put ~11 ms (WebKit) into the
+   switch's first frame */
+(function(){var q=matchMedia("(prefers-color-scheme:dark)"),o=null,L=[],r=document.documentElement,z=0,sc=function(){r.classList.toggle("nsc",T.matches)},a=function(i){r.classList.toggle("nite",T.matches);window.__setPageTint?.();clearTimeout(z);i?sc():z=setTimeout(sc,4e3)},n=function(){a();for(var i=0;i<L.length;i++)L[i]()};
+var fixed=r.dataset.defaultTheme==="light",defaultMatches=function(){return !fixed&&q.matches};
+var T=window.__tm={get matches(){return o!=null?o:defaultMatches()},addEventListener:function(t,f){L.push(f)},set:function(v){o=!!v===defaultMatches()?null:!!v;n()}};a(1);
+if(!fixed){var c=function(){o==null&&n()};q.addEventListener?q.addEventListener("change",c):q.addListener(c)}})()</script>
+  <script>(function(m,c,a){a.concat(m[c]||[]).forEach(function(h,l){l=document.createElement("link");l.rel="modulepreload";l.href=h;document.head.appendChild(l)})})({"ar":["../assets/ar-BDpkxrLa.js","../assets/ar-DzBjyEkl.js"],"be":["../assets/be-C6i2h587.js","../assets/be-DoUklrQS.js"],"de":["../assets/de-8Y5SkMzv.js","../assets/de-Dwfrrp6G.js"],"es":["../assets/es-DyrT0dAB.js","../assets/es-C0WUxLEp.js"],"fa":["../assets/fa-yUs1P3ui.js","../assets/fa-BwH7XoCs.js"],"fr":["../assets/fr-CpzyucU_.js","../assets/fr-oafV0AfQ.js"],"id":["../assets/id-3yTJuGKp.js","../assets/id-D3dL_i8o.js"],"it":["../assets/it-ByMWw4Nu.js","../assets/it-BTFycNwG.js"],"kk":["../assets/kk-BokIMkhg.js","../assets/kk-BhhTVowx.js"],"ko":["../assets/ko-D-73aiIF.js","../assets/ko-Bw5FN0G7.js"],"ms":["../assets/ms-nHb9bn2O.js","../assets/ms-DcFM1P6N.js"],"nl":["../assets/nl-atLpYtdC.js","../assets/nl-HYBQZzDB.js"],"pl":["../assets/pl-DIJvCUdG.js","../assets/pl-C9wEaNTW.js"],"pt-br":["../assets/pt-br-CeLKB5ea.js","../assets/pt-br-BZfGDNrJ.js"],"ru":["../assets/ru-yxKQlmvG.js","../assets/ru-CXzE348v.js"],"tr":["../assets/tr-CCOugscc.js","../assets/tr-jYQf9EOx.js"],"uk":["../assets/uk-BhJ6_R5X.js","../assets/uk-DONz9KfV.js"],"uz":["../assets/uz-DwWsRwJt.js","../assets/uz-CHIEsBfB.js"]},window.__ln,["../assets/DictatorLayer-BJagsa34.js","../assets/strings-C1AhFPEG.js"])</script><script type="module" crossorigin src="../assets/main-DezNJNSr.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-S6gtsAMW.css">
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>
