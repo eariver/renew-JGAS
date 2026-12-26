@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+  "discovery_ids": [
+    "w49-arxiv-2611-40469-kvseal"
+  ],
+  "source_records": [
+    {
+      "source_type": "arxiv_primary",
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W49-20261226T052425Z",
+      "observed_at": "2026-12-26T05:24:25Z",
+      "title": "KVSeal: losslessly compressed resident KV caches for long-context LLM serving (arXiv:2611.40469v1)",
+      "locator": "https://arxiv.org/abs/2611.40469v1",
+      "raw_paths": [
+        "sources/2026-W49/collectors/arxiv/runs/20261226T052425Z/raw/cs-ai.atom"
+      ],
+      "published_at": "2026-11-30T05:24:20Z",
+      "summary_text": "arXiv:2611.40469v1 (published 2026-11-30T05:24:20Z) presents KVSeal, which makes lossless compression the resident form of the KV cache using a page format that exploits concentrated BF16 KV exponents, with online page compression and bounded escape storage for serving long contexts. The abstract reports reduced KV memory and improved serving capacity/throughput versus uncompressed and lossy baselines while preserving every original K/V bit. Only the abstract was verified; implementation and benchmark results are author-reported.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-11-27T18:00:00-05:00, 2026-12-04T18:00:00-05:00)",
+        "lane": "arxiv-inference-serving",
+        "technical_evidence_accepted": false,
+        "arxiv_id": "2611.40469v1"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify arXiv 2611.40469 identity, KVSeal lossless KV-cache design and abstract-reported serving results from captured Atom bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "decisions": [
+      {
+        "discovery_id": "w49-arxiv-2611-40469-kvseal",
+        "decision": "KEEP",
+        "scope_tags": [
+          "research",
+          "inference",
+          "kv-cache",
+          "long-context",
+          "arxiv"
+        ]
+      }
+    ]
+  }
+}

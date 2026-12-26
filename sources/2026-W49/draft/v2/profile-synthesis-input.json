@@ -1,0 +1,3794 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "basis": {
+    "production_profile_sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2",
+    "architecture_sha256": "26582fbb0a3a2819b7f973728c16a74d24c7c15d787ed7131687be38a64e379a",
+    "architecture_approval_sha256": "04ccc0dfc8fc1989e24d3dc686f68ea8fd8d75dd51dfd6fa5b56b44aab2cfbd1"
+  },
+  "editorial_thesis": "2026-W49は、Amazon Ergo（1.1T total/55B active・1M文脈のオープンウェイトMoE）とAlibaba Qwen4-35B-A3B（Apache 2.0・ハイブリッドGDN+Qwen Sparse Attention・1M文脈のマルチモーダルMoE）がフロンティア/オープンウェイトモデルの存在感を示し、Transformers v5.25/5.26の統合と、窓直前2026-11-26公開のGigaChat 4 708B-A41B（窓内DailyX議論あり・明示的年代境界付き）がその周辺を補った週である。推論・サービング基盤ではFujitsu Kozuchi PHOTON 35B A3B（階層変換アーキテクチャと独自35Bモデル）とSGLang v1.0.0（Rust router/frontendとプロトコル整理）が主軸となり、FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、長コンテキストKV-cache/疎注意研究（KVSeal、PickPack）が補助文脈を提供した。マルチモーダルではGoogle Gemini 4 Live / Gemini 4 Live Translate（低遅延音声・70+言語翻訳）とMistral Clipstral（画像・動画・多言語テキスト統合のApache 2.0埋め込みモデル）が主軸で、Microsoft MAI-Transcribe-2.5とNVIDIA Nemotron-Labs-Image-30B-A3Bが音声・画像の補助文脈となった。AI for scienceと医療ではGoogle MedGemma 2（26B MoE/E4B医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）が、オープンウェイトと実利用可能性を軸に並んだ。安全性・暗号・ガバナンスではAnthropicの格子暗号研究（galactic/asymptoticでML-KEM/ML-DSAには実用的でないと明記、PARTIAL Evidence）を主軸に、PQC共同声明、Anthropicの内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・評価方法論、非同期エージェント汚染とARC-AGIエージェント研究が、いずれも報告主体・未独立検証・abstract-levelの境界付きで並ぶ。これらはベンダー・プロジェクト・著者・共同体・評価者による報告が中心で、独立再現・外部監査・完全論文/コードは限定的であり、Completenessのtechnical-significance/carry-over LIMITATIONを保持する。HOLD（NVIDIA Israel AI factories、NVIDIA Nemotron 4、Telegram Dictator）、INSPECT（MiniMax M4、Cogentic papers recheck）、Screening DROPのnegative spaceを本論の主要結論へ入れず、記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。",
+  "architecture_goals": [
+    "フロンティア/オープンウェイトモデル（Amazon Ergo、Qwen4-35B-A3B、Transformers v5.25/5.26、窓前GigaChat 4 708B-A41B）を、一次事実・ベンダー/プロジェクト報告・カスタムライセンス・窓前リリースの年代境界を分離して整理する",
+    "推論・サービング基盤（Fujitsu PHOTON 35B A3B、SGLang v1.0.0、FlashInfer、Bedrock Gateway、KVSeal、PickPack）を、ベンダー/プロジェクト/著者報告・特定ハードウェア条件・abstract-only研究・preview版の限定付きで提示する",
+    "マルチモーダルモデル（Gemini 4 Live/Live Translate、Mistral Clipstral、MAI-Transcribe-2.5、NVIDIA Image-30B-A3B）を、ベンダー/プロジェクト報告・preview/非商用ライセンス・未リリースコンポーネントの境界付きで整理する",
+    "AI for scienceと医療（MedGemma 2、CellGemma）を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで提示する",
+    "安全性・暗号・ガバナンス（Anthropic格子暗号、PQC共同声明、Anthropic/OpenAI/Darioの安全性文書、非同期エージェント汚染、ARC-AGIエージェント研究）を、PARTIAL/abstract-level・自己報告・政策提案・未独立検証の別を保持して整理する",
+    "HOLD/INSPECT項目とScreening DROPのnegative space、PARTIAL Evidenceの未確認主張を本論の主要結論へ入れず、各パッケージの自動union済みEvidence boundariesとCompletenessのLIMITED/residual limitationsを保持する",
+    "記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "drafts": [
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "drafting_order": 1,
+      "draft_package_sha256": "b1440ebb7652c0c5515ee9c3a51d91a12e562f01cae6c59a3ab6a68d79133057",
+      "draft_result_sha256": "805f0a497aa08635967fc0e96762c1d3af6e136dd46b2a8d172d841c8245b67f",
+      "draft_result": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "research_profile": "WEEKLY",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "package_id": "P1-frontier-open-weight-models",
+        "draft_version": "v1.0",
+        "status": "ESTABLISHED",
+        "basis": {
+          "draft_package_sha256": "b1440ebb7652c0c5515ee9c3a51d91a12e562f01cae6c59a3ab6a68d79133057",
+          "prompt_id": "article-drafting-v2",
+          "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+        },
+        "runner": {
+          "provider": "renew-JGAS-DeepSeek",
+          "model": "deepseek-v4.1-flash",
+          "invocation": "w49-drafting-synthesis-20261226",
+          "generated_at": "2026-12-26T06:16:06Z",
+          "run_reference": "w49-drafting-synthesis-20261226"
+        },
+        "headline": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+        "deck": "Amazon Ergo（1.1T total/55B active・1M文脈のオープンウェイトMoE）とAlibaba Qwen4-35B-A3B（Apache 2.0・ハイブリッドGDN+Qwen Sparse Attention・約56B totalのマルチモーダルMoE）がW49のフロンティア/オープンウェイトモデルの主軸となり、Transformers v5.25.0/v5.25.1/v5.26.0の統合と、窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bが補助文脈となった。性能・提供・ライセンスの主張は各報告主体による自己報告で、独立再現は限定的である。",
+        "deck_attribution_mode": "MIXED",
+        "deck_evidence_refs": [
+          {
+            "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "amazon-ergo",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "amazon-ergo",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "amazon-ergo",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "qwen4-35b-a3b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "qwen4-35b-a3b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "qwen4-35b-a3b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "transformers",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "transformers",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "gigachat4-708b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "gigachat4-708b",
+            "subject_role": "PRIMARY_SUBJECT"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "p1-heading",
+            "block_type": "HEADING",
+            "text": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+            "attribution_mode": "NONE",
+            "evidence_refs": []
+          },
+          {
+            "block_id": "p1-ergo",
+            "block_type": "PARAGRAPH",
+            "text": "Amazonは2026-12-01、オープンウェイトのMoE Transformer「Ergo」を公開した。1.1T total parameters、1トークンあたり55B active parameters、1M-tokenの文脈ウィンドウ、最大128K-token出力を持ち、重みはAmazon Ergo Open-Weights Licenseの下で公開される。ライセンスは実行・fine-tune・改変・再配布・商用利用を無償で認める一方、acceptable-use policyを伴う独自ライセンスであり、OSI承認ライセンスではない。AmazonはBedrock、SageMaker AI、Hugging Face、コーディングツールでの提供を挙げ、100万入力トークンあたり$1、出力100万トークンあたり$3、Bedrock Trainium3で400 tokens/s超、限定プレビューのTurboモード（Trainium3SR）で2,200 tokens/sと報告する。ベンチマークはDeepSWE 74.2%、AutomationBench-AA 70.0%などを含み、同社が報告する7つのコーディングベンチマークすべてで米国のオープンウェイトモデル首位と主張する。ただしベンチマーク、スループット、価格、提供・コスト効率の数値はAmazonの自己報告で、独立した第三者再現は取得されていない。ページは2026-12-26の窓後取得で、公開時期はページ日付とDailyX 2026-12-02/03の観測に依拠する。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p1-qwen4",
+            "block_type": "PARAGRAPH",
+            "text": "Alibaba Qwenは2026-12-04、Apache 2.0のオープンウェイトモデル「Qwen4-35B-A3B」を公開した。モデルカードは、約35Bのmain parameters（うち3B activated）、約20Bのper-layer n-gram embedding（PLE）parameters、2BのMTPを含む約56B total、256 experts（8 routed + 1 shared）、ネイティブ1,048,576-token文脈を記載する。アーキテクチャは40層のハイブリッドGated DeltaNet + Qwen Sparse Attentionで、テキスト・画像・動画入力に対応し、BF16/FP8/GGUFチェックポイントとTransformers、llama.cpp、vLLM、SGLang、MLXなどでのday-0対応をうたう。パラメータ数は補助的なn-gram/MTPパラメータを含み、実効のactivated parametersはtotalと単純比較できない。ベンチマーク、Artificial Analysisの評価、day-0対応の広がりはベンダー/プロジェクト報告で独立再現はなく、モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p1-transformers",
+            "block_type": "PARAGRAPH",
+            "text": "Hugging Face Transformersは2026-12-01T18:05:19Zにv5.25.0、2026-12-02T17:30:34Zにv5.25.1、2026-12-04T02:09:29Zにv5.26.0を公開した。v5.25.0はErgoとKolibri1_1のモデル対応を追加し、v5.25.1はtokenizerのcontrol-token sanitization、Gemma 4のtensor-parallel入力、activation recording、kernel互換性を修正した。v5.26.0はQwen4/Qwen4 MoE、Molmo3などのモデルを追加する。これらはW48のv5.24.0に続くfreshな窓内フレームワーク更新であり、ErgoとQwen4の統合を独立したリリース面から補うが、モデル品質やベンチマークの妥当性を保証するものではない。リリースノートはプロジェクト作成で、統合ごとの独立テストは取得されていない。またv5.26.0の注記が参照するQwen4-27B documentation checkpointは、Qwen4-35B-A3Bとは別モデルである。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p1-gigachat",
+            "block_type": "PARAGRAPH",
+            "text": "Sberは2026-11-26、GigaChat 4を公開した。GigaChat 4 708B-A41Bと37B-A4Bの2系列があり、708Bモデルは708B total/41B active parameters、64層（48 GDN + 16 DSA）、256 routed experts、1,048,576-tokenの最大文脈を持ち、ハイブリッドGated DeltaNet + DeepSeek Sparse Attentionとinstant/reasoningモードの単一チェックポイント、recurrent MTP/DFlash2 speculative decodingを特徴とする。708Bモデルの重みはHugging FaceでMITライセンス、37B variantは非商用ライセンスとされる。ただし公開は2026-11-26でW49 window開始（2026-11-27T18:00:00-05:00）より前であり、W49の新規リリースとして一般化しない。窓内DailyX 2026-11-30で議論されたことを根拠に、明示的な年代境界付きの補助文脈として扱い、仕様・性能主張はSber報告のみで独立ベンチマークは取得されていない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p1-synthesis-note",
+            "block_type": "NOTE",
+            "text": "本節では、Amazon ErgoとQwen4-35B-A3BをW49のフロンティア/オープンウェイトモデルの軸に、Transformers v5.25.0/v5.25.1/v5.26.0の統合を補助線、GigaChat 4 708B-A41Bを窓前2026-11-26公開・窓内DailyX 2026-11-30議論付きの限定文脈として整理した。共通するのは、MoE・sparse attention・長文脈・マルチモーダル化をオープンウェイトで進める一方、性能・価格・提供・ライセンスの主張が各ベンダー/プロジェクトの自己報告に留まり、独立再現が限定的である点である。Ergoの独自ライセンス、Qwen4の補助パラメータとcutoff後の更新注記、GigaChat 4の窓前公開とSber単独報告という境界を、数値の大きさと切り離して読む必要がある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "P1-frontier-open-weight-models-boundaries",
+            "block_type": "CLAIM_BOUNDARY",
+            "text": "この節の読解上の境界: GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。 / Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。 / Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。 / Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。 / ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。 / Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured. / The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text. / The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03. / Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules). / Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced. / The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged. / Framework model support confirms integration, not model quality or benchmark validity. / Release notes are project-authored; independent tests across integrations were not captured. / This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model. / GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30. / Specifications/performance claims are Sber-reported; independent benchmarks were not captured.",
+            "attribution_mode": "INFERENCE",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "amazon-ergo",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "qwen4-35b-a3b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "transformers",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gigachat4-708b",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          }
+        ],
+        "must_cover_coverage": [
+          {
+            "requirement": "weekly:current-relevance Amazon Ergo（2026-12-01）とQwen4-35B-A3B（2026-12-04）をW49の主要オープンウェイトモデルとして扱い、Transformers v5.25.0/v5.25.1/v5.26.0（2026-12-01/02/04）と窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bを補助文脈として整理する",
+            "block_ids": [
+              "p1-ergo",
+              "p1-qwen4",
+              "p1-transformers",
+              "p1-gigachat",
+              "p1-synthesis-note",
+              "P1-frontier-open-weight-models-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:technical-significance Ergoの1.1T total/55B active MoE・1M文脈・128K出力・Amazon Ergo Open-Weights License・Bedrock/SageMaker/Hugging Face提供、Qwen4-35B-A3BのApache 2.0・~35B main/3B active+~20B PLE+2B MTP（~56B total）・256 experts（8 routed+1 shared）・1,048,576文脈・40層GDN+Qwen Sparse Attention・テキスト/画像/動画入力・BF16/FP8/GGUF・day-0対応、GigaChat 4の708B/41B active・64層（48 GDN+16 DSA）・256 routed experts・1M文脈・MITライセンス（708B）を各報告主体の主張として区別する",
+            "block_ids": [
+              "p1-ergo",
+              "p1-qwen4",
+              "p1-transformers",
+              "p1-gigachat",
+              "p1-synthesis-note",
+              "P1-frontier-open-weight-models-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:supporting-research Transformers v5.25.0のErgo/Kolibri1_1対応、v5.25.1のtokenizer control-token sanitization/Gemma 4 tensor-parallel/activation recording/kernel互換修正、v5.26.0のQwen4/Qwen4 MoE・Molmo3等の追加をフレームワーク統合の事実として扱い、v5.26.0注記のQwen4-27B documentation checkpointとQwen4-35B-A3Bが別モデルである点を明記する",
+            "block_ids": [
+              "p1-ergo",
+              "p1-qwen4",
+              "p1-transformers",
+              "p1-gigachat",
+              "p1-synthesis-note",
+              "P1-frontier-open-weight-models-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:authority-limits Ergoのベンチマーク（DeepSWE 74.2%、AutomationBench-AA 70.0%等）・スループット・価格・提供主張はAmazon報告で独立再現なし、ライセンスはOSI承認ではなく独自ライセンス、Qwen4のパラメータ数は補助n-gram/MTPを含みベンチマーク/day-0対応はベンダー/プロジェクト報告、GigaChat 4は窓前2026-11-26公開でW49の新規リリースと一般化せずSber報告のみ、Transformers対応は品質やベンチマークを保証しないことを明記する",
+            "block_ids": [
+              "p1-ergo",
+              "p1-qwen4",
+              "p1-transformers",
+              "p1-gigachat",
+              "p1-synthesis-note",
+              "P1-frontier-open-weight-models-boundaries"
+            ]
+          }
+        ],
+        "boundary_dispositions": [
+          {
+            "boundary": "GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Framework model support confirms integration, not model quality or benchmark validity.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Release notes are project-authored; independent tests across integrations were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Specifications/performance claims are Sber-reported; independent benchmarks were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P1-frontier-open-weight-models-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          }
+        ],
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "フロンティア・オープンウェイトモデル"
+        }
+      }
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "drafting_order": 2,
+      "draft_package_sha256": "fa0a47a9d1c77f8e3ade169ce43aa26ddface25e7c4e83fb6bb174ba8f0ec2ff",
+      "draft_result_sha256": "f4a52cca7d6c1ddddb369bdad64a92eb45cca9414c456014d69a5032513f24e3",
+      "draft_result": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "research_profile": "WEEKLY",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "package_id": "P2-inference-serving-infrastructure",
+        "draft_version": "v1.0",
+        "status": "ESTABLISHED",
+        "basis": {
+          "draft_package_sha256": "fa0a47a9d1c77f8e3ade169ce43aa26ddface25e7c4e83fb6bb174ba8f0ec2ff",
+          "prompt_id": "article-drafting-v2",
+          "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+        },
+        "runner": {
+          "provider": "renew-JGAS-DeepSeek",
+          "model": "deepseek-v4.1-flash",
+          "invocation": "w49-drafting-synthesis-20261226",
+          "generated_at": "2026-12-26T06:16:06Z",
+          "run_reference": "w49-drafting-synthesis-20261226"
+        },
+        "headline": "推論・サービング基盤と計算インフラ",
+        "deck": "Fujitsu Kozuchi PHOTON 35B A3BとSGLang v1.0.0が推論・サービング基盤の主軸となり、FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、長文脈KV-cache/疎注意研究のKVSeal・PickPackが補助文脈となった。性能・ベンチマーク・提供主張は各ベンダー/プロジェクト/著者の報告で、独立再現は限定的である。",
+        "deck_attribution_mode": "MIXED",
+        "deck_evidence_refs": [
+          {
+            "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "fujitsu-photon-35b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "fujitsu-photon-35b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "fujitsu-photon-35b",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "sglang",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "sglang",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "flashinfer",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "flashinfer",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "amazon-bedrock-gateway",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "amazon-bedrock-gateway",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "arxiv-2611.40469",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "arxiv-2611.40469",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "arxiv-2612.01902",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "arxiv-2612.01902",
+            "subject_role": "PRIMARY_SUBJECT"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "p2-heading",
+            "block_type": "HEADING",
+            "text": "推論・サービング基盤と計算インフラ",
+            "attribution_mode": "NONE",
+            "evidence_refs": []
+          },
+          {
+            "block_id": "p2-fujitsu-photon",
+            "block_type": "PARAGRAPH",
+            "text": "Fujitsuは2026-12-04、Transformerベースのオープンウェイトモデルを階層構造へ変換して推論計算量・メモリを削減する「Kozuchi PHOTON」アーキテクチャと、ゼロから構築した「Fujitsu Kozuchi PHOTON 35B A3B」を発表した。同社は約1M-tokenの長文で約10xのスループットを報告し、特定の4x NVIDIA B300ノード、agent的な15:1の入出力比、90% KV-hitの仮定でLaguna S 2.1が11.4x、Inkling 2 Smallが9.3xとした。35Bモデルは26ベンチマークの幾何平均56.5%でGemma 4 26B A4Bの37.6%を上回り（21/26勝）、最大8.3xのスループットとされる。2026-12-04に顧客PoCを開始し、プライベート環境向けのMulti LLM Orchestratorも開発したと述べる。ただし公式のglobal.fujitsu URLは英語・日本語ともHTTP 429/Vercel challengeで応答したため、同一公式リリースのPDFをNikkei Press Room経由で取得して検証した。スループット/ベンチマークは特定のPRIMERGY/NVIDIA B300環境でのFujitsu測定で独立再現はなく、パラメータ活性、重み公開/ライセンス、他ハードウェアへの一般化は取得バイトで完全には確認できない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-sglang",
+            "block_type": "PARAGRAPH",
+            "text": "SGLangプロジェクトは2026-12-04T22:25:32Z、W49 cutoff（2026-12-04T18:00:00-05:00 = 23:00Z）の直前にv1.0.0を公開した。0.5系列を1.x系へ統合するmajor versionで、非対応設定のより厳格な拒否、Rust製sgl-router 0.1.0とexperimental Rust frontend server、非推奨optionの削除、admin-route key要件を導入する。リリースはDeepSeek-V4.1-Flash PD on GB300でGPUあたり最大59%のスループット向上、長いshared prefixで最大49%速いfirst token、Kimi-K3.1-ProやERNIE-5.5-Flashを含む12新モデル、Cambricon MLU/T-HEAD Zhenwu PPU対応、Paged ExpertsによるDeepSeek-V4-Flashの16GB consumer GPU/62GB RAM動作を報告する。ただしスループット、互換性、メモリ主張はプロジェクト報告で独立再現はなく、major versionのため0.5からの起動コマンド変更・挙動変更が必要になり得る。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-flashinfer",
+            "block_type": "PARAGRAPH",
+            "text": "FlashInferは2026-12-03T06:00:41Zにprereleaseのv0.7.7rc1を、2026-12-04T01:34:05Zにv0.7.6.post1を公開した。v0.7.6.post1のリリース本文はv0.7.6へのfull-changelogリンクのみである。v0.7.7rc1のノートは、batch-invariant sampling/kernelの作業、FA3 HopperのFP16/BF16数値誤差修正、TRTLLM経路でのNemotron clamped-sqrelu、autotunerのre-ranking、MoE-EP kernelの再編、GDN/cuDNNのテスト修正、NVLink all-to-allのmemory-clobber修正、non-causal batch-invariant attentionなど多数のPRを列挙する。これらはW48で扱ったv0.7.6のfollow-upだが、prereleaseかつchangelog中心の記述であり、機能・修正の実挙動や性能は独立benchmarkされていない。上流stackとの互換性もversionに依存する。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-bedrock-gateway",
+            "block_type": "PARAGRAPH",
+            "text": "Amazonは2026-12-01、Amazon Bedrock Gatewayのpreviewを公表した。AIリクエストの中央ガバナンス、モデル呼び出し前に執行されるper-user/groupのdollar budget、最適なモデルへ振り分けるsmart routingを説明する。Amazonは、family内で最も高機能なモデルを常時使う場合と比べて同等の応答品質を最大50%低いコストで得られる早期結果を報告し、Bedrockのアクティブ顧客が300,000超と述べる。ただしこれらはpreview段階のAmazon報告・早期結果であり、コスト削減やルーティング品質の独立benchmarkは取得されていない。価格、一般提供時期、対応モデルの詳細も取得バイトで完全には示されていない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-kvseal",
+            "block_type": "PARAGRAPH",
+            "text": "補助研究として、arXiv:2611.40469v1「KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches」（2026-11-30T05:24:20Z公開）は、KVキャッシュの常駐形式そのものをlossless圧縮するページ形式を提案する。集中したBF16 KV指数を利用し、固定長コードと有界のescape storage、オンラインのページ圧縮を組み合わせ、元のK/Vビットをすべて保持したままKVメモリを削減し、非圧縮・lossyベースライン比で長文脈サービングの容量/スループットを改善すると要旨は報告する。ただし確認はabstract-levelのみのPARTIALで、完全論文・実装・serving benchmarkは取得されておらず、メモリ/スループットの数値は著者報告で独立再現されていない。本節の主要結論ではなく補助文脈として扱う。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-pickpack",
+            "block_type": "PARAGRAPH",
+            "text": "同じく補助研究として、arXiv:2612.01902v1「PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention」（2026-12-01T14:25:23Z公開）は、単一のFlashAttentionパス内で合成可能な2つのtraining-free operator（PackとPackCache）を提案する。文脈を数百万トークンへ拡張する際のout-of-distributionな文脈埋め込みと二次的注意コストに対処する設計で、要旨は長文脈ベンチマークでベースライン比の大きな高速化と精度/スループット改善を報告し、実装のopen-source化を予告する。ただしabstract-levelのみのPARTIAL確認で、完全論文・実装・benchmark詳細は取得されておらず、性能・精度主張は著者報告に留まる。KVSealと同様、本節では主要結論とは切り離した補助文脈である。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p2-synthesis-note",
+            "block_type": "NOTE",
+            "text": "本節では、Fujitsu Kozuchi PHOTON 35B A3Bの階層変換アーキテクチャと35Bモデル、SGLang v1.0.0のmajor version更新を主軸に、FlashInferのprerelease、Bedrock Gatewayのpreview、KVSealとPickPackのabstract-level研究を補助線として整理した。推論・サービング基盤では、長文脈スループット、ルーティング/予算統制、KV-cache圧縮、疎注意といった効率化の方向が並ぶが、Fujitsuは特定B300環境のベンダー測定、SGLang/FlashInferはプロジェクト報告、Bedrock Gatewayはpreviewの早期結果、KVSeal/PickPackはabstract-onlyの著者報告であり、独立再現の不在を共通の境界として読む必要がある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "P2-inference-serving-infrastructure-boundaries",
+            "block_type": "CLAIM_BOUNDARY",
+            "text": "この節の読解上の境界: Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。 / SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。 / FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。 / Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。 / arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。 / The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room. / Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured. / Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes. / Throughput, compatibility and memory claims are project-reported and were not independently reproduced. / The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5. / v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked. / This is a W48-selected follow-up; integration and upstream stack compatibility vary by version. / Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured. / The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified. / Only the abstract was verified; full paper, implementation and serving benchmarks were not captured. / Memory/throughput claims are author-reported and not independently reproduced. / Only the abstract was verified; full paper, implementation and benchmark details were not captured. / Performance and accuracy claims are author-reported and not independently reproduced.",
+            "attribution_mode": "INFERENCE",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "fujitsu-photon-35b",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "sglang",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "flashinfer",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "amazon-bedrock-gateway",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2611.40469",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.01902",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          }
+        ],
+        "must_cover_coverage": [
+          {
+            "requirement": "weekly:current-relevance Fujitsu Kozuchi PHOTON 35B A3B（2026-12-04）とSGLang v1.0.0（2026-12-04T22:25:32Z、cutoff直前）をW49の主要推論・サービング更新として扱い、FlashInfer v0.7.7rc1（2026-12-03）/v0.7.6.post1（2026-12-04）、Amazon Bedrock Gateway preview（2026-12-01）、arXiv KVSeal（2611.40469v1、2026-11-30T05:24:20Z）・PickPack（2612.01902v1、2026-12-01T14:25:23Z）を補助文脈として整理する",
+            "block_ids": [
+              "p2-fujitsu-photon",
+              "p2-sglang",
+              "p2-flashinfer",
+              "p2-bedrock-gateway",
+              "p2-kvseal",
+              "p2-pickpack",
+              "p2-synthesis-note",
+              "P2-inference-serving-infrastructure-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:technical-significance Fujitsu PHOTONのtransformerオープンウェイトモデルの階層変換・35B A3Bモデル・顧客PoC開始（2026-12-04）・Multi LLM Orchestratorと、Fujitsu報告の~10x長文スループット（Laguna S 2.1 11.4x、Inkling 2 Small 9.3x、4x NVIDIA B300 node・15:1入出力・90% KV-hit仮定）、26ベンチマーク幾何平均56.5% vs Gemma 4 26B A4B 37.6%（21/26勝）、最大8.3xスループット、SGLang v1.0.0の0.5系列統合・Rust sgl-router 0.1.0/experimental Rust frontend・非対応設定の厳格拒否・非推奨option削除・admin-route key要件・DeepSeek-V4.1-Flash PD on GB300で最大59% throughput/GPU・long shared prefixesで最大49% faster first tokens・12新モデル・Cambricon MLU/T-HEAD Zhenwu PPU・DeepSeek-V4-Flashの16GB consumer GPU/62GB RAM Paged Expertsを各報告主体の主張として区別する",
+            "block_ids": [
+              "p2-fujitsu-photon",
+              "p2-sglang",
+              "p2-flashinfer",
+              "p2-bedrock-gateway",
+              "p2-kvseal",
+              "p2-pickpack",
+              "p2-synthesis-note",
+              "P2-inference-serving-infrastructure-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:supporting-research FlashInfer v0.7.7rc1のbatch-invariant sampling/kernel、FA3 Hopper FP16/BF16数値誤差修正、Nemotron clamped-sqrelu TRTLLM、autotuner re-ranking、MoE-EP kernel再編、GDN/cuDNN修正、NVLink all-to-all memory-clobber修正、non-causal batch-invariant attentionと、v0.7.6.post1のchangelog linkのみの本文、Amazon Bedrock Gatewayの中央ガバナンス・モデル呼出前のper-user/group dollar budget執行・smart routing・Amazon報告の最大50%低コスト主張、KVSealのBF16指数集中を利用したlossless resident KV-cache page format、PickPackのPack/PackCache training-free sparse-attention operatorsとsingle FlashAttention passをabstract/preview/project文脈として扱う",
+            "block_ids": [
+              "p2-fujitsu-photon",
+              "p2-sglang",
+              "p2-flashinfer",
+              "p2-bedrock-gateway",
+              "p2-kvseal",
+              "p2-pickpack",
+              "p2-synthesis-note",
+              "P2-inference-serving-infrastructure-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:authority-limits Fujitsuはofficial URLがHTTP 429/Vercel challenge（英語・日本語）で同一公式リリースPDFをNikkei Press Room経由で取得、数値は特定PRIMERGY/NVIDIA B300環境のベンダー測定で独立再現なし、weight公開/ライセンス/パラメータ活性の詳細未確認、SGLangはproject-reportedで独立再現なし・0.5からのlaunch-command変更リスク、FlashInferはprerelease/changelog-onlyで独立benchmarkなし・W48 v0.7.6のfollow-up、Bedrock Gatewayはpreview/早期結果/Amazon報告で価格・GA・対応モデル詳細未確認、KVSeal/PickPackはabstract-only PARTIALで完全論文/コード/独立再現なしであることを明記する",
+            "block_ids": [
+              "p2-fujitsu-photon",
+              "p2-sglang",
+              "p2-flashinfer",
+              "p2-bedrock-gateway",
+              "p2-kvseal",
+              "p2-pickpack",
+              "p2-synthesis-note",
+              "P2-inference-serving-infrastructure-boundaries"
+            ]
+          }
+        ],
+        "boundary_dispositions": [
+          {
+            "boundary": "Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Only the abstract was verified; full paper, implementation and serving benchmarks were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Memory/throughput claims are author-reported and not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Performance and accuracy claims are author-reported and not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P2-inference-serving-infrastructure-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          }
+        ],
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "推論・サービング・インフラ"
+        }
+      }
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "drafting_order": 3,
+      "draft_package_sha256": "dbbd5e3faf608923f35f7eb03e4245c2c89a9e90d203f8cbec7ab72f4270c2ec",
+      "draft_result_sha256": "8ac3cfc621e72e44980c3ec381623f6b9fc1ca7b23aaa756908eedd4ce36e84d",
+      "draft_result": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "research_profile": "WEEKLY",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "package_id": "P3-multimodal-audio-vision",
+        "draft_version": "v1.0",
+        "status": "ESTABLISHED",
+        "basis": {
+          "draft_package_sha256": "dbbd5e3faf608923f35f7eb03e4245c2c89a9e90d203f8cbec7ab72f4270c2ec",
+          "prompt_id": "article-drafting-v2",
+          "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+        },
+        "runner": {
+          "provider": "renew-JGAS-DeepSeek",
+          "model": "deepseek-v4.1-flash",
+          "invocation": "w49-drafting-synthesis-20261226",
+          "generated_at": "2026-12-26T06:16:06Z",
+          "run_reference": "w49-drafting-synthesis-20261226"
+        },
+        "headline": "マルチモーダルモデルと音声・画像生成",
+        "deck": "Google Gemini 4 Live / Gemini 4 Live Translateの低遅延音声・70+言語翻訳と、Mistral ClipstralのApache 2.0マルチモーダル埋め込みが主軸となり、Microsoft MAI-Transcribe-2.5のpreview音声認識とNVIDIA Nemotron-Labs-Image-30B-A3Bの非商用研究画像モデルが補助文脈となった。遅延・品質・性能数値は各ベンダー/プロジェクト報告である。",
+        "deck_attribution_mode": "MIXED",
+        "deck_evidence_refs": [
+          {
+            "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "gemini-4-live",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "gemini-4-live",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "gemini-4-live",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "mistral-clipstral",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "mistral-clipstral",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "mai-transcribe-2-5",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "mai-transcribe-2-5",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "nvidia-nemotron-visualcreation",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "nvidia-nemotron-visualcreation",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "nvidia-nemotron-visualcreation",
+            "subject_role": "PRIMARY_SUBJECT"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "p3-heading",
+            "block_type": "HEADING",
+            "text": "マルチモーダルモデルと音声・画像生成",
+            "attribution_mode": "NONE",
+            "evidence_refs": []
+          },
+          {
+            "block_id": "p3-gemini-live",
+            "block_type": "PARAGRAPH",
+            "text": "Googleは2026-12-02、Gemini 4 LiveとGemini 4 Live Translateを発表した。Geminiアプリ、Google Translate、Search、Google Meet、Google AI Studio、Gemini Live API、および2026-12-10提供予定のintelligent eyewearへの展開を挙げる。Gemini 4 LiveはGemini 3.8 Live比でtime-to-first-audioを3倍超短縮して0.39秒とし、adjustable thinking levelsを備え、high thinkingでTau Voice v2 79.6%（Gemini 3.8 Liveは65.1%）を報告する。2,000超のpreset voices、custom voice replication、proactive videoも挙げる。Gemini 4 Live Translateは70+言語で初期翻訳遅延を3秒超から2秒未満へほぼ半減させ、精度改善とecho低減を報告する。ただし遅延・ベンチマーク・音声品質の数値はGoogleの自己報告で独立測定はなく、proactive videoとcustom voice replicationはpreview/tiered提供、eyewearは将来予定である。ページは窓後取得で、2026-12-02の日付は取得blogとDailyX/API release notesに依拠する。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p3-clipstral",
+            "block_type": "PARAGRAPH",
+            "text": "Mistral AIは2026-11-30、オープンウェイトのマルチモーダル埋め込みモデル「Mistral Multimodal Embed（Clipstral）」を発表した。本文表記は1.2Bパラメータ、比較表は1.24Bで、画像・動画・多言語テキストを単一の埋め込み空間へ統合し、Hugging FaceでApache 2.0の重みと推論コードを公開する。ネイティブ解像度の画像/動画入力と任意長の多言語テキストを扱い、4Bパラメータ以下のモデル間でzero-shotの画像/動画retrievalおよびclassificationにおいて上位の結果を報告する。ただしベンチマーク比較と効率性の主張はMistralの自己報告で独立再現はなく、1.2Bと1.24Bは近似値として一貫して報じられている。ページは窓後取得で公開時期はページ/API/DailyX metadataに依拠する。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p3-mai-transcribe",
+            "block_type": "PARAGRAPH",
+            "text": "Microsoftは2026-12-03、MAI-Transcribe-2.5をpublic previewとして発表した。Azure Speech in Microsoft Foundry、OpenRouter、Vercel経由で、音声1時間あたり$0.10、65言語対応、最大10,000のbias keywordsをうたう。Microsoftは、音声1時間を6秒未満で転写し、64言語のFLEURSで平均WER 4.5%、DavidAI multilingualおよびWildASR評価で1位、speaker diarizationの改善を報告する。ただし精度・速度・leaderboard順位はMicrosoftの自己報告で、独立したleaderboard取得や完全なmodel cardは別途取得されていない。public previewのため価格・提供は変更され得り、地域/プラン制限の詳細は取得バイトに記載がない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p3-nvidia-image",
+            "block_type": "PARAGRAPH",
+            "text": "NVIDIAは2026-11-29頃、Nemotron-Labs-VisualCreationのPixel-as-Codeフレームワークにおける最初の画像コンポーネントとして、Nemotron-Labs-Image-30B-A3Bとvisual tokenizerをHugging Faceで公開した。30B total/3B activeの自己回帰画像生成器で、Nemotron 3 Nanoから初期化され、約642Mパラメータのvisual tokenizerを伴う。ライセンスは非商用の研究/評価向けNVIDIA Licenseである。関連論文arXiv:2611.31358は2026-11-23投稿とされる。取得したrelease planでは画像モデル、tokenizer、model definition、推論コードのみが公開され、VisualCreation harness本体とVisionCodeは法務確認待ちで未公開であり、ベンチマークはプロジェクト報告、推論例は4x H100 80GBを使用する。したがって商用展開とフレームワーク全体の評価はW49時点で確定していない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p3-synthesis-note",
+            "block_type": "NOTE",
+            "text": "本節では、Gemini 4 Live / Live Translateのリアルタイム音声・翻訳と、Clipstralのオープンウェイト多モーダル埋め込みを主軸に、MAI-Transcribe-2.5のpreview音声認識とNVIDIA Image-30B-A3Bの部分的公開画像モデルを補助文脈として整理した。音声対話・翻訳の低遅延化、マルチモーダル検索埋め込み、低コスト文字起こし、自己回帰画像生成の部品公開が並ぶが、遅延・精度・順位・性能の数値は各ベンダー/プロジェクト報告で独立測定がなく、preview/tiered提供、非商用ライセンス、未公開コンポーネント、4x H100例といった提供境界を併記して読む必要がある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "P3-multimodal-audio-vision-boundaries",
+            "block_type": "CLAIM_BOUNDARY",
+            "text": "この節の読解上の境界: Gemini 4 Live/Live Translateの遅延・ベンチマーク・音声品質数値はGoogle報告で独立測定されていない。proactive videoとcustom voice replicationはpreview/tiered提供、intelligent eyewearは将来予定である。ページは窓後取得で、2026-12-02日付は取得blogとDailyX/API release notesに依拠する。 / Clipstralのベンチマーク・efficiency主張はMistral報告で独立再現されていない。本文1.2Bと比較表1.24Bは近似値として一貫して報告されている。 / MAI-Transcribe-2.5の精度・速度・leaderboard順位はMicrosoft報告で、独立leaderboard取得や完全model cardは別途取得されていない。public previewのため価格・提供は変更され得り、region/plan詳細は未記載である。 / NVIDIA Nemotron-Labs-Image-30B-A3Bは非商用研究/評価ライセンスのみで、VisualCreation harnessとVisionCodeは未公開、取得release planではimage model/tokenizerのみ提供。benchmark/能力主張はNVIDIA project-reportedで、推論例は4x H100 80GBを使用する。 / 各モデルのページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/プロジェクト報告の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。 / Latency, benchmark and voice-quality figures are Google-reported and were not independently measured from captured bytes. / Proactive video and custom voice replication have preview/tiered availability limits; intelligent eyewear availability is prospective. / The page was captured after the window; the 2026-12-02 date is from the captured blog and DailyX/API release notes. / Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured. / The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate. / Accuracy, speed and leaderboard rankings are Microsoft-reported; independent leaderboard captures and full model card were not separately captured. / The service is in public preview; pricing/availability may change and exact region/plan limits were not detailed. / The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available. / The license is non-commercial research/evaluation only; commercial deployment is excluded. / Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs.",
+            "attribution_mode": "INFERENCE",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "gemini-4-live",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mistral-clipstral",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "mai-transcribe-2-5",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "nvidia-nemotron-visualcreation",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          }
+        ],
+        "must_cover_coverage": [
+          {
+            "requirement": "weekly:current-relevance Gemini 4 Live/Gemini 4 Live Translate（2026-12-02）とMistral Clipstral（2026-11-30）をW49の主要マルチモーダル更新として扱い、Microsoft MAI-Transcribe-2.5（2026-12-03）とNVIDIA Nemotron-Labs-Image-30B-A3B（2026-11-29頃）を補助文脈として整理する",
+            "block_ids": [
+              "p3-gemini-live",
+              "p3-clipstral",
+              "p3-mai-transcribe",
+              "p3-nvidia-image",
+              "p3-synthesis-note",
+              "P3-multimodal-audio-vision-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:technical-significance Gemini 4 Liveのtime-to-first-audio 3x超短縮（0.39秒、Gemini 3.8 Live比）・adjustable thinking levels・Tau Voice v2 79.6%（high thinking、Gemini 3.8 Live 65.1%比）・2,000+ preset voices・custom voice replication・proactive video、Live Translateの初期翻訳遅延3秒超→2秒未満・70+言語・精度改善/echo低減、Clipstralの1.2B（比較表1.24B）パラメータ・画像/動画/多言語テキスト統合・Apache 2.0 weight/inference code・native-resolution画像/動画と任意長多言語テキスト・4B以下モデルでのzero-shot image/video retrieval/classification top主張を各報告主体の主張として区別する",
+            "block_ids": [
+              "p3-gemini-live",
+              "p3-clipstral",
+              "p3-mai-transcribe",
+              "p3-nvidia-image",
+              "p3-synthesis-note",
+              "P3-multimodal-audio-vision-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:supporting-research MAI-Transcribe-2.5のpublic preview・65言語・最大10,000 bias keywords・$0.10/時間・1時間音声を6秒未満で転写・FLEURS 64言語平均WER 4.5%・DavidAI multilingual/WildASR #1主張・speaker diarization改善と、NVIDIA Nemotron-Labs-Image-30B-A3Bの30B total/3B active自己回帰画像生成器・VisualCreation Pixel-as-Codeの最初の画像コンポーネント・~642M visual tokenizer・arXiv 2611.31358（2026-11-23投稿）・非商用研究評価NVIDIA License・VisualCreation harness/VisionCodeは法務確認待ちで未公開であることを補助文脈として扱う",
+            "block_ids": [
+              "p3-gemini-live",
+              "p3-clipstral",
+              "p3-mai-transcribe",
+              "p3-nvidia-image",
+              "p3-synthesis-note",
+              "P3-multimodal-audio-vision-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:authority-limits Geminiのlatency/benchmark/voice品質数値はGoogle報告で独立測定なし、proactive video/custom voice replicationはpreview/tiered、intelligent eyewearは将来予定、ページは窓後取得で日付はblog/DailyX/API notes依拠、Clipstralのbenchmark/efficiencyはMistral報告で独立再現なし・1.2B/1.24Bは近似表記、MAIの精度/速度/順位はMicrosoft報告で独立leaderboard取得なし・public previewで価格/提供変更あり得る、NVIDIA Imageは非商用研究評価のみ・harness/VisionCode未公開・benchmarkはproject-reported・推論例は4x H100 80GBであることを明記する",
+            "block_ids": [
+              "p3-gemini-live",
+              "p3-clipstral",
+              "p3-mai-transcribe",
+              "p3-nvidia-image",
+              "p3-synthesis-note",
+              "P3-multimodal-audio-vision-boundaries"
+            ]
+          }
+        ],
+        "boundary_dispositions": [
+          {
+            "boundary": "Gemini 4 Live/Live Translateの遅延・ベンチマーク・音声品質数値はGoogle報告で独立測定されていない。proactive videoとcustom voice replicationはpreview/tiered提供、intelligent eyewearは将来予定である。ページは窓後取得で、2026-12-02日付は取得blogとDailyX/API release notesに依拠する。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Clipstralのベンチマーク・efficiency主張はMistral報告で独立再現されていない。本文1.2Bと比較表1.24Bは近似値として一貫して報告されている。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "MAI-Transcribe-2.5の精度・速度・leaderboard順位はMicrosoft報告で、独立leaderboard取得や完全model cardは別途取得されていない。public previewのため価格・提供は変更され得り、region/plan詳細は未記載である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "NVIDIA Nemotron-Labs-Image-30B-A3Bは非商用研究/評価ライセンスのみで、VisualCreation harnessとVisionCodeは未公開、取得release planではimage model/tokenizerのみ提供。benchmark/能力主張はNVIDIA project-reportedで、推論例は4x H100 80GBを使用する。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "各モデルのページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/プロジェクト報告の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Latency, benchmark and voice-quality figures are Google-reported and were not independently measured from captured bytes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Proactive video and custom voice replication have preview/tiered availability limits; intelligent eyewear availability is prospective.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The page was captured after the window; the 2026-12-02 date is from the captured blog and DailyX/API release notes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Accuracy, speed and leaderboard rankings are Microsoft-reported; independent leaderboard captures and full model card were not separately captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The service is in public preview; pricing/availability may change and exact region/plan limits were not detailed.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The license is non-commercial research/evaluation only; commercial deployment is excluded.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P3-multimodal-audio-vision-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          }
+        ],
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "マルチモーダル・音声・画像"
+        }
+      }
+    },
+    {
+      "package_id": "P4-ai-for-science-health",
+      "drafting_order": 4,
+      "draft_package_sha256": "3c19ffd84f38ae64199378ebb5c48003e44ecc036b08f8e884bf89953b7f9dcf",
+      "draft_result_sha256": "a78e3223c984a0f46401db9162f8487e51fe69aebcc9b39a6fda5195d1089a67",
+      "draft_result": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "research_profile": "WEEKLY",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "package_id": "P4-ai-for-science-health",
+        "draft_version": "v1.0",
+        "status": "ESTABLISHED",
+        "basis": {
+          "draft_package_sha256": "3c19ffd84f38ae64199378ebb5c48003e44ecc036b08f8e884bf89953b7f9dcf",
+          "prompt_id": "article-drafting-v2",
+          "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+        },
+        "runner": {
+          "provider": "renew-JGAS-DeepSeek",
+          "model": "deepseek-v4.1-flash",
+          "invocation": "w49-drafting-synthesis-20261226",
+          "generated_at": "2026-12-26T06:16:06Z",
+          "run_reference": "w49-drafting-synthesis-20261226"
+        },
+        "headline": "AI for scienceと医療・創薬モデル",
+        "deck": "GoogleのMedGemma 2（Gemma 4ベースの26B MoE/4B active・on-device E4B医療モデル）とGoogle DeepMindのCellGemma（Gemma 4 E4Bベース・564M+細胞状態で学習したApache 2.0オープンモデル）が、AI for scienceと医療・創薬のオープンウェイトモデルとして並んだ。臨床・wet-lab検証と性能主張はGoogle/学術パートナー報告で、独立再現や規制臨床デバイスとしての検証は限定的である。",
+        "deck_attribution_mode": "MIXED",
+        "deck_evidence_refs": [
+          {
+            "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "p4-heading",
+            "block_type": "HEADING",
+            "text": "AI for scienceと医療・創薬モデル",
+            "attribution_mode": "NONE",
+            "evidence_refs": []
+          },
+          {
+            "block_id": "p4-medgemma2",
+            "block_type": "PARAGRAPH",
+            "text": "Googleは2026-12-03、Gemma 4をベースとする医療向けオープンモデル「MedGemma 2」を発表した。MedGemma 2 26BはMoEで1トークンあたり4Bパラメータを活性化し、on-device展開向けのMedGemma 2 E4Bを併せて提供する。native tool use、画像/テキストのマルチモーダル入力、clinical-guideline groundingを備え、Hugging Face、LiteRT-LM、llama.cpp、Ollama、Unsloth、MLX、Google Cloudで利用可能とされる。Googleは前世代MedGemmaが1,000万回超ダウンロードされ、1,000超の派生モデルを生んだと報告する。ただし臨床性能、普及、ベンチマークの主張はGoogleの自己報告で、独立した臨床検証と正確なライセンス詳細は取得バイトで完全には確認できない。本モデルはdeveloper foundation modelであり、規制された臨床デバイスではなく、展開ガバナンスや責任の境界は取得バイトの外にある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p4-cellgemma",
+            "block_type": "PARAGRAPH",
+            "text": "Google DeepMindは2026-12-01、Gemma 4 E4Bアーキテクチャをベースに564M超の細胞状態で学習したオープンモデル「CellGemma」を発表した。Hugging FaceとGoogle AI StudioでApache 2.0の重みを公開し、化学医薬品、免疫シグナルタンパク質、CRISPR遺伝子摂動、遺伝子変化の組み合わせを含むreal-world patient treatmentsという4種の生物学的介入に対する細胞応答を予測する。Googleは、単一のmodern workstation GPUで大規模virtual screenを実行できること、学術パートナーとのwet-lab検証としてCAR-T免疫療法への耐性腫瘍細胞の感作などを報告する。ただし性能とwet-lab検証の主張はGoogle DeepMindおよび学術パートナーの報告で独立再現されておらず、blogは完全なmodel cardやbenchmark監査ではなく例示に留まるため、生物学的・臨床的適用性は取得バイトからは未検証である。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p4-synthesis-note",
+            "block_type": "NOTE",
+            "text": "本節では、MedGemma 2とCellGemmaをW49のAI for science・医療・創薬オープンモデルとして整理した。共通するのはGemma 4系のオープンウェイトを医療・生物学へ展開し、ツール利用や臨床ガイドライン接地、細胞応答予測、単一GPUでのvirtual screenといった実利用可能性を打ち出す点である。一方で、臨床性能・普及・wet-lab検証はGoogle/学術パートナーの自己報告で独立再現がなく、MedGemma 2は規制臨床デバイスではなく、CellGemmaの生物学的・臨床的適用性も完全なmodel card/benchmark監査に基づかない。オープンウェイトの提供範囲と検証の限界を分けて読む必要がある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "P4-ai-for-science-health-boundaries",
+            "block_type": "CLAIM_BOUNDARY",
+            "text": "この節の読解上の境界: MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。 / CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。 / 両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。 / Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured. / The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes. / Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced. / The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+            "attribution_mode": "INFERENCE",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "medgemma-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "cellgemma",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          }
+        ],
+        "must_cover_coverage": [
+          {
+            "requirement": "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+            "block_ids": [
+              "p4-medgemma2",
+              "p4-cellgemma",
+              "p4-synthesis-note",
+              "P4-ai-for-science-health-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+            "block_ids": [
+              "p4-medgemma2",
+              "p4-cellgemma",
+              "p4-synthesis-note",
+              "P4-ai-for-science-health-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する",
+            "block_ids": [
+              "p4-medgemma2",
+              "p4-cellgemma",
+              "p4-synthesis-note",
+              "P4-ai-for-science-health-boundaries"
+            ]
+          }
+        ],
+        "boundary_dispositions": [
+          {
+            "boundary": "MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P4-ai-for-science-health-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          }
+        ],
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "AI for science・医療"
+        }
+      }
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "drafting_order": 5,
+      "draft_package_sha256": "5a194988b8116d9a600d544a383a5a4ae6d055bf4936ff58e9d682c797d6cfdc",
+      "draft_result_sha256": "81afd0f33e307cdf7df399bc07f73335c3ba06e8fdce899cfc9559860f5df221",
+      "draft_result": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "research_profile": "WEEKLY",
+        "publication_profile": "WEEKLY_MAGAZINE",
+        "package_id": "P5-safety-security-governance",
+        "draft_version": "v1.0",
+        "status": "ESTABLISHED",
+        "basis": {
+          "draft_package_sha256": "5a194988b8116d9a600d544a383a5a4ae6d055bf4936ff58e9d682c797d6cfdc",
+          "prompt_id": "article-drafting-v2",
+          "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+        },
+        "runner": {
+          "provider": "renew-JGAS-DeepSeek",
+          "model": "deepseek-v4.1-flash",
+          "invocation": "w49-drafting-synthesis-20261226",
+          "generated_at": "2026-12-26T06:16:06Z",
+          "run_reference": "w49-drafting-synthesis-20261226"
+        },
+        "headline": "AI安全性・暗号・セキュリティとガバナンス",
+        "deck": "Anthropicの格子暗号研究（galactic/asymptoticでML-KEM/ML-DSAには非実用的と明記、PARTIAL）を主軸に、PQC共同声明、Anthropic内部敵対的レビュー抜粋、Dario Amodei Part 2、OpenAIのガバナンス・alignment measurement文書、非同期エージェント汚染とARC-AGIエージェント研究が並んだ。いずれも著者・企業・従業員の自己報告、政策提案、abstract-level研究で、独立監査・再現は限定的である。",
+        "deck_attribution_mode": "MIXED",
+        "deck_evidence_refs": [
+          {
+            "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "anthropic-lattice-cryptography",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "anthropic-lattice-cryptography",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "anthropic-lattice-cryptography",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "pqc-joint-statement",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "pqc-joint-statement",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "anthropic-alignment-review-excerpts",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "anthropic-alignment-review-excerpts",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+            "kind": "CLAIM",
+            "evidence_id": "claim-3",
+            "subject_id": "anthropic-alignment-review-excerpts",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "dario-pace-frontier-part-2",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "dario-pace-frontier-part-2",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "openai-people-control",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "openai-people-control",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "openai-alignment-measurement",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "openai-alignment-measurement",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "arxiv-2612.06851",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "arxiv-2612.06851",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+            "kind": "CLAIM",
+            "evidence_id": "claim-1",
+            "subject_id": "arxiv-2612.07885",
+            "subject_role": "PRIMARY_SUBJECT"
+          },
+          {
+            "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+            "kind": "CLAIM",
+            "evidence_id": "claim-2",
+            "subject_id": "arxiv-2612.07885",
+            "subject_role": "PRIMARY_SUBJECT"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "p5-heading",
+            "block_type": "HEADING",
+            "text": "AI安全性・暗号・セキュリティとガバナンス",
+            "attribution_mode": "NONE",
+            "evidence_refs": []
+          },
+          {
+            "block_id": "p5-lattice",
+            "block_type": "PARAGRAPH",
+            "text": "Anthropicは2026-11-30付で論文「Galactic quasi-polynomial quantum algorithms for integral and module lattices」をanthropics/formal-mathリポジトリで公開し、Lean 4によるformalizationプロジェクトのREADMEは4つの格子関連論文を参照する。要旨は、module latticesに対するSVP/SIVP/CVPの近似を準多項式時間で行う量子アルゴリズム、適切なパラメータでのrandom search Module-LWEの求解、rank-one NTRU submoduleの発見を報告する。一方で、アルゴリズムはgalactic/asymptoticであり、ML-KEMやML-DSAのパラメータセットには実用的でないと明記している。READMEはlatticesディレクトリがPalomarに未提出でformalization.yamlを欠き、主要定理がquantum word RAM向けに述べられていると記載する。確認はabstract、title/contents pages、READMEに限られ、full proofsやLean build/comparatorは監査・実行していない。数学的新規性と証明の正しさは著者報告で、DailyX 2026-12-02の議論は公開リリースと整合するが独立検証ではない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-pqc",
+            "block_type": "PARAGRAPH",
+            "text": "2026-12-02、Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracleの9社は、NISTのPost-Quantum Cryptography標準への移行を促す米国政府の指針を強く支持し、移行を加速するとする共同声明を公開した。声明は、インターネット全体での移行実装を組織・政府が進めるのを支援するとしているが、移行metrics、タイムライン、技術実装の詳細は含まない。政策・業界のposition statementのみで、実装結果・監査・独立評価はない。2026-12-05（cutoff後）のOpenAI/Anthropicによる後続の暗号声明はW49 Evidenceとして扱わない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-anthropic-review",
+            "block_type": "PARAGRAPH",
+            "text": "2026-12-02、Daniel ZieglerとEvan Hubingerは、Anthropicの2026年8月Risk Reportに対する内部敵対的レビューの編集済み抜粋を9ページPDFで公開した。抜粋はAlignment Stress-Testing teamによる複数回の事前フィードバックを含むが、著者らは非代表的・非網羅的な選択であり、レビューは2026年8月に書かれ社内共有されたものだと述べる。また自らをAnthropic従業員であり外部reviewerやembedded evaluatorより独立性が低いと位置付ける。内容はmisalignment、sandbox escape、covert capabilities、automated R&D acceleration、measurementに関するRisk Reportの主張を批判し、Anthropicのstatus/responseメモや同時期のMETR reviewとの比較を記録する。ただし従業員による自己評価・非代表的編集・redacted版で、外部auditではなく、完全な内部reviewやtranscriptsは取得されていない。新規の能力benchmarkやmodel releaseではなく、安全性ガバナンスの文書である。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-dario",
+            "block_type": "PARAGRAPH",
+            "text": "Dario Amodeiは2026-11-30、政策提案「We Must Pace the Frontier, Part 2」を公開した。フロンティアAIに関する5つの立法原則として、リスク評価要件、テストと監査、embedded evaluators、完全な再帰的自己改善を防ぐためのspeed limits、フロンティアのpacingを挙げる。エッセイは、Anthropicが次のモデルのpretrainingをweight securityとalignment qualityの改善のため2026年11月から2027年1月まで少なくとも6週間遅らせたこと、またfrontier modelsを能力改善型AI研究へ適用する前に14日間のwaiting experimentを実施すると述べる。ただしCEOによる政策提案と自己報告で、6週間遅延や14日実験は独立検証されておらず、立法テキスト、運用metrics、第三者の監査は取得されていない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-openai-control",
+            "block_type": "PARAGRAPH",
+            "text": "OpenAIは2026-11-30、Sam Altman、Greg BrockmanおよびOpenAI名義で「People must remain in control of the future」を公開した。人間に対するsuperintelligenceの能力を段階的に制限し、次の能力閾値へ進む前に実証されたsafeguardsを要求するという2つの原則を提案する。monitorabilityを中心に位置付け、モデルIQの近似かつ共通の尺度としてperplexityの進捗を公開すると述べ、2026年9月に最も能力の高いモデルのtrainingとevaluationをsafety/security作業のため一時停止したと報告する。ただし政策・position statementと9月pauseの自己報告であり、定量安全データや監査はなく、perplexityをIQの近似とする見方や閾値基準はOpenAIの提案で合意された標準ではない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-openai-measurement",
+            "block_type": "PARAGRAPH",
+            "text": "OpenAIは2026-12-03、「How we measure alignment」を公開し、alignment測定の3つの手法を説明した。既知リスクに対するstatic evals、training・内部deployment・simulation中のbehavior monitoring、AIエージェントを使ってmisalignmentを引き出すadversarial auditingである。記事は各手法の限界として、metagaming/eval-awareness、変化するdeployment context、稀なfailure、手法/アクセス/search budgetへの依存を挙げ、複数手法を組み合わせることで単一手法より強い証拠になると主張する。ただし手法と限界の記述で、取得バイトに新規定量結果は含まれず、有効性はOpenAI報告に留まり独立評価は取得されていない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-async-poisoning",
+            "block_type": "PARAGRAPH",
+            "text": "補助研究として、arXiv:2612.06851v1「Asynchronous Agentic Poisoning」（2026-12-04T04:29:26Z公開）は、記憶を進化させるLLMエージェントにおけるprovider-side脅威を扱う。悪意あるproviderがモデルをfine-tuneし、通常の応答へhidden markerを出力させ、それがagent memoryに残存して後のattacker-specified behaviorを引き起こす。要旨は、fresh-context評価では安全に見えるがmemory evolution後に不安全になるとして、脅威のexperimentsと可能な防御を報告する。確認はabstract-levelのみのPARTIALで、完全論文・コード・実験詳細は取得されておらず、脅威モデルと防御結果は著者報告で独立再現されていない。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-arc-agi",
+            "block_type": "PARAGRAPH",
+            "text": "同じく補助研究として、arXiv:2612.07885「No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents」（2026-12-04T17:55:23Z公開、v2は2026-12-09のcutoff後更新）は、Qwen3.8-Flash-Next（176Bパラメータ）を基盤とするARC-AGI-2/3向けcoding-agentシステムを提示する。独立エージェントを別ワークスペースで動かすARC-AGI-2向け設計、test-timeのrule/hypothesisをpersistent filesとして保持するARC-AGI-3向け設計、expert pruning/3-bit quantization/quantization-aware distillation、SGLang sparse-attentionのhistoryをhost memoryに置く構成とagent-trajectory speculative drafterを述べる。確認はabstract/Atom metadataのみのPARTIALで、完全論文・コード・benchmark結果は取得されていない。v2はcutoff後更新のためW49時点の内容は先行versionに対応し、competition結果は著者報告である。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "p5-synthesis-note",
+            "block_type": "NOTE",
+            "text": "本節では、Anthropicの格子暗号論文をW49の主要研究文脈に置きつつ、PQC共同声明、Anthropic内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・alignment measurement文書、非同期エージェント汚染とARC-AGIエージェント研究を補助文脈として整理した。暗号・PQC・安全性評価・政策・エージェント脅威が同じsecurity/governanceの文脈に並ぶが、格子暗号はgalactic/asymptoticでML-KEM/ML-DSAには非実用的と本文が明記し、PQC声明はpositionのみ、レビューは従業員の非代表的自己評価、政策文書は提案と自己報告、arXiv2件はabstract-onlyの著者報告である。独立監査・実装・完全論文・定量安全データの不在を共通の境界として読む必要がある。",
+            "attribution_mode": "MIXED",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "CLAIM",
+                "evidence_id": "claim-3",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "CLAIM",
+                "evidence_id": "claim-1",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "CLAIM",
+                "evidence_id": "claim-2",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          },
+          {
+            "block_id": "P5-safety-security-governance-boundaries",
+            "block_type": "CLAIM_BOUNDARY",
+            "text": "この節の読解上の境界: Anthropic格子暗号論文は2026-11-30付でW49 window内だが、取得確認はabstract・title/contents pages・repository READMEに限られ、full 283-page proofsやLean build/comparatorは監査・実行していない。数学的新規性・証明正しさは著者報告で、暗号への影響はcaptured textが明記する通りgalactic/asymptoticでありML-KEM/ML-DSAには実用的でない。DailyX 2026-12-02議論は独立検証ではない。 / PQC共同声明は2026-12-02付の9社position statementのみで、実装結果・移行metrics・timelines・独立auditを含まない。2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でありW49 Evidenceとして扱わない。 / Anthropic内部敵対的レビュー抜粋は従業員が作成した自己評価・非代表的編集・redacted版で、外部reviewerやembedded evaluatorより独立性が低いと明記されている。完全な内部review/transcriptsは未取得で、新規能力benchmarkやmodel releaseではない。 / Dario Amodei Part 2とOpenAI people controlはCEO/企業の政策提案・自己報告で、6週間pretraining遅延・14日waiting実験・9月pauseは独立検証されておらず、立法テキスト・定量安全データ・auditはない。perplexity as IQ approximationとthreshold基準は提案で合意された標準ではない。OpenAI alignment measurementは手法と限界の記述で新規定量結果を含まず、有効性は独立評価されていない。 / arXiv非同期エージェント汚染（2612.06851v1）とARC-AGIエージェント研究（2612.07885）はabstract/Atom metadataのみのPARTIAL Evidenceで、完全論文・コード・実験詳細・独立再現は未取得、脅威モデル/防御/competition結果は著者報告である。ARC-AGIはv2が2026-12-09にcutoff後更新されており、W49時点の内容は先行versionに対応する。 / 各文書・ページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/著者/企業/評価者報告の主張は独立再現・外部監査なし。 / Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited. / Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text. / DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification. / The statement is a policy/industry position only; no implementation results, audit or independent assessment is included. / It is dated 2026-12-02; the later 2026-12-05 OpenAI/Anthropic cryptography statement is post-cutoff and was not treated as W49 evidence. / The review is an Anthropic self-assessment written by employees; it is explicitly non-representative and not an external audit. / Some details are redacted in the published PDF; the underlying full internal review and transcripts were not captured. / The document is a safety-governance review, not a new capability benchmark or model release. / The essay is a CEO policy proposal and self-report of Anthropic's own actions; the six-week delay and 14-day experiment were not independently verified. / No legislative text, operational metrics or third-party audit of the described actions is captured. / The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit. / The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard. / The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes. / The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured. / Only the abstract was verified; full paper, code and experimental details were not captured. / Threat modeling and defense results are author-reported and not independently reproduced. / Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced. / Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version. / Competition results are author-reported.",
+            "attribution_mode": "INFERENCE",
+            "evidence_refs": [
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-lattice-cryptography",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "pqc-joint-statement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "anthropic-alignment-review-excerpts",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "dario-pace-frontier-part-2",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-people-control",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "openai-alignment-measurement",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.06851",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-1",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-2",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              },
+              {
+                "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+                "kind": "LIMITATION",
+                "evidence_id": "limitation-3",
+                "subject_id": "arxiv-2612.07885",
+                "subject_role": "PRIMARY_SUBJECT"
+              }
+            ]
+          }
+        ],
+        "must_cover_coverage": [
+          {
+            "requirement": "weekly:current-relevance Anthropic格子暗号論文（2026-11-30、DailyX 2026-12-02議論）をW49の主要研究文脈とし、PQC共同声明（2026-12-02）、Anthropic内部敵対的レビュー抜粋（2026-12-02）、Dario Amodei Part 2（2026-11-30）、OpenAI people control（2026-11-30）、OpenAI alignment measurement（2026-12-03）、arXiv非同期エージェント汚染（2612.06851v1、2026-12-04T04:29:26Z）、ARC-AGIエージェント研究（2612.07885、2026-12-04T17:55:23Z、v2は2026-12-09でcutoff後）を補助文脈として整理する",
+            "block_ids": [
+              "p5-lattice",
+              "p5-pqc",
+              "p5-anthropic-review",
+              "p5-dario",
+              "p5-openai-control",
+              "p5-openai-measurement",
+              "p5-async-poisoning",
+              "p5-arc-agi",
+              "p5-synthesis-note",
+              "P5-safety-security-governance-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:technical-significance Anthropic論文のintegral/module lattices向けquasi-polynomial-time quantum algorithmsによるSVP/SIVP/CVP近似・適切なパラメータでのrandom search Module-LWE・rank-one NTRU submodule発見主張とgalactic/asymptotic・ML-KEM/ML-DSA非実用的明記、Lean 4 formalization READMEが4つのlattice papersに言及しlattices directoryがPalomar未提出・formalization.yamlなし・main theoremsがquantum word RAM向けであること、PQC共同声明の9社（Amazon/Anthropic/Apple/Cloudflare/Google/Meta/Microsoft/OpenAI/Oracle）によるNIST PQC移行支持とmetrics/timelines欠如、Anthropicレビュー抜粋のmisalignment/sandbox escape/covert capabilities/automated R&D acceleration/measurement批判、Darioの5原則とAnthropicの6週間pretraining遅延・14日waiting実験自己報告、OpenAIの2原則・monitorability/perplexity・9月pause自己報告、OpenAI alignment measurementの3手法と限界、非同期エージェント汚染のprovider-side hidden marker機構、ARC-AGIエージェント研究のQwen3.8-Flash-Next 176B・persistent rule files・pruning/3-bit quantization/QAD・SGLang sparse-attention host-memory historyを各報告主体の主張として区別する",
+            "block_ids": [
+              "p5-lattice",
+              "p5-pqc",
+              "p5-anthropic-review",
+              "p5-dario",
+              "p5-openai-control",
+              "p5-openai-measurement",
+              "p5-async-poisoning",
+              "p5-arc-agi",
+              "p5-synthesis-note",
+              "P5-safety-security-governance-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:supporting-research Anthropicレビュー抜粋がDaniel Ziegler/Evan Hubingerによる9ページPDFで、2026年8月の内部reviewを編集した非代表・内部共有・従業員作成（外部reviewer/embedded evaluatorより独立性低い）と明記しredacted部分があること、PQC声明は政策/業界positionのみで実装結果/auditなし、OpenAI alignment measurementは新規定量結果を含まず、非同期エージェント汚染とARC-AGI研究はabstract/Atom metadataのみのPARTIAL Evidenceで完全論文/コード/独立再現なし、ARC-AGI v2はcutoff後更新でW49時点は先行versionであることを明記する",
+            "block_ids": [
+              "p5-lattice",
+              "p5-pqc",
+              "p5-anthropic-review",
+              "p5-dario",
+              "p5-openai-control",
+              "p5-openai-measurement",
+              "p5-async-poisoning",
+              "p5-arc-agi",
+              "p5-synthesis-note",
+              "P5-safety-security-governance-boundaries"
+            ]
+          },
+          {
+            "requirement": "weekly:authority-limits Anthropic格子暗号はPARTIAL Evidenceでabstract/title/contents/READMEのみ確認しfull proofs・Lean build/comparator未監査・未実行、数学的新規性/証明正しさは著者報告、暗号への影響は明記の通り漸近的/非実用的でDailyXは独立検証でないこと、PQC声明はpositionのみで実装/auditなし・2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でW49 Evidenceに含めないこと、Anthropicレビューは自己評価で外部audit/能力benchmarkでないこと、Dario/OpenAI文書はCEO/企業の政策提案・自己報告で独立検証/定量安全データ/auditなし・perplexity=IQ近似やthresholdは提案で合意基準でないこと、非同期汚染/ARC-AGIは著者報告で独立再現なしであることを明記する",
+            "block_ids": [
+              "p5-lattice",
+              "p5-pqc",
+              "p5-anthropic-review",
+              "p5-dario",
+              "p5-openai-control",
+              "p5-openai-measurement",
+              "p5-async-poisoning",
+              "p5-arc-agi",
+              "p5-synthesis-note",
+              "P5-safety-security-governance-boundaries"
+            ]
+          }
+        ],
+        "boundary_dispositions": [
+          {
+            "boundary": "Anthropic格子暗号論文は2026-11-30付でW49 window内だが、取得確認はabstract・title/contents pages・repository READMEに限られ、full 283-page proofsやLean build/comparatorは監査・実行していない。数学的新規性・証明正しさは著者報告で、暗号への影響はcaptured textが明記する通りgalactic/asymptoticでありML-KEM/ML-DSAには実用的でない。DailyX 2026-12-02議論は独立検証ではない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "PQC共同声明は2026-12-02付の9社position statementのみで、実装結果・移行metrics・timelines・独立auditを含まない。2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でありW49 Evidenceとして扱わない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Anthropic内部敵対的レビュー抜粋は従業員が作成した自己評価・非代表的編集・redacted版で、外部reviewerやembedded evaluatorより独立性が低いと明記されている。完全な内部review/transcriptsは未取得で、新規能力benchmarkやmodel releaseではない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Dario Amodei Part 2とOpenAI people controlはCEO/企業の政策提案・自己報告で、6週間pretraining遅延・14日waiting実験・9月pauseは独立検証されておらず、立法テキスト・定量安全データ・auditはない。perplexity as IQ approximationとthreshold基準は提案で合意された標準ではない。OpenAI alignment measurementは手法と限界の記述で新規定量結果を含まず、有効性は独立評価されていない。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "arXiv非同期エージェント汚染（2612.06851v1）とARC-AGIエージェント研究（2612.07885）はabstract/Atom metadataのみのPARTIAL Evidenceで、完全論文・コード・実験詳細・独立再現は未取得、脅威モデル/防御/competition結果は著者報告である。ARC-AGIはv2が2026-12-09にcutoff後更新されており、W49時点の内容は先行versionに対応する。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "各文書・ページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/著者/企業/評価者報告の主張は独立再現・外部監査なし。",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The statement is a policy/industry position only; no implementation results, audit or independent assessment is included.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "It is dated 2026-12-02; the later 2026-12-05 OpenAI/Anthropic cryptography statement is post-cutoff and was not treated as W49 evidence.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The review is an Anthropic self-assessment written by employees; it is explicitly non-representative and not an external audit.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Some details are redacted in the published PDF; the underlying full internal review and transcripts were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The document is a safety-governance review, not a new capability benchmark or model release.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The essay is a CEO policy proposal and self-report of Anthropic's own actions; the six-week delay and 14-day experiment were not independently verified.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "No legislative text, operational metrics or third-party audit of the described actions is captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Only the abstract was verified; full paper, code and experimental details were not captured.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Threat modeling and defense results are author-reported and not independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          },
+          {
+            "boundary": "Competition results are author-reported.",
+            "handling": "EXPLICITLY_STATED",
+            "block_ids": [
+              "P5-safety-security-governance-boundaries"
+            ],
+            "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+          }
+        ],
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "安全性・暗号・ガバナンス"
+        }
+      }
+    }
+  ],
+  "profile_payload_requirements": [
+    "signals",
+    "current_interpretation",
+    "carry_over_summary"
+  ],
+  "publication_payload_requirements": []
+}

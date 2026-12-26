@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+  "basis": {
+    "task_sha256": "2247dc5e7c39ed4dc3d36ccc180deaceb3954794cefbfb13ea3a0a1c47b1b971",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "cellgemma",
+      "canonical_name": "CellGemma",
+      "entity_type": "MODEL",
+      "organization": "Google DeepMind",
+      "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "cellgemma",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "CellGemma",
+    "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-01",
+        "subject_id": "cellgemma",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Google DeepMind CellGemma open biological foundation model",
+      "published_at": "2026-12-01",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Google DeepMind introduced CellGemma on 2026-12-01, an open model built on the Gemma 4 E4B architecture and trained on more than 564 million cell states, with Apache 2.0 weights available on Hugging Face/Google AI Studio.",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Google blog CellGemma announcement and getting-started section."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "CellGemma predicts cellular responses across four biological intervention types: chemical medicines, immune signaling proteins, CRISPR genetic perturbations, and real-world patient treatments including combinations of genetic changes.",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Google blog CellGemma, intervention and prediction sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Google says CellGemma can run large-scale virtual screens on a single modern workstation GPU and reports academic-partner wet-lab verification including sensitizing resistant tumor cells to CAR-T immunotherapy.",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Google blog CellGemma, footprint and research-partner sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+      "subject_id": "cellgemma",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify CellGemma architecture, 564M cell-state training, four intervention classes, Apache 2.0 weights, single-GPU claim and wet-lab claims from captured Google bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Google bytes confirm the 2026-12-01 CellGemma announcement, Gemma 4 E4B base, 564M+ cell-state training, four intervention classes, Apache 2.0 weights, single-workstation-GPU and partner wet-lab claims.",
+        "subject_ids": [
+          "cellgemma"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

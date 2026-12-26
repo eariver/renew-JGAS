@@ -1,0 +1,704 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P1-frontier-open-weight-models",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "b1440ebb7652c0c5515ee9c3a51d91a12e562f01cae6c59a3ab6a68d79133057",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w49-drafting-synthesis-20261226",
+    "generated_at": "2026-12-26T06:16:06Z",
+    "run_reference": "w49-drafting-synthesis-20261226"
+  },
+  "headline": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+  "deck": "Amazon Ergo（1.1T total/55B active・1M文脈のオープンウェイトMoE）とAlibaba Qwen4-35B-A3B（Apache 2.0・ハイブリッドGDN+Qwen Sparse Attention・約56B totalのマルチモーダルMoE）がW49のフロンティア/オープンウェイトモデルの主軸となり、Transformers v5.25.0/v5.25.1/v5.26.0の統合と、窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bが補助文脈となった。性能・提供・ライセンスの主張は各報告主体による自己報告で、独立再現は限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "qwen4-35b-a3b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gigachat4-708b",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p1-heading",
+      "block_type": "HEADING",
+      "text": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p1-ergo",
+      "block_type": "PARAGRAPH",
+      "text": "Amazonは2026-12-01、オープンウェイトのMoE Transformer「Ergo」を公開した。1.1T total parameters、1トークンあたり55B active parameters、1M-tokenの文脈ウィンドウ、最大128K-token出力を持ち、重みはAmazon Ergo Open-Weights Licenseの下で公開される。ライセンスは実行・fine-tune・改変・再配布・商用利用を無償で認める一方、acceptable-use policyを伴う独自ライセンスであり、OSI承認ライセンスではない。AmazonはBedrock、SageMaker AI、Hugging Face、コーディングツールでの提供を挙げ、100万入力トークンあたり$1、出力100万トークンあたり$3、Bedrock Trainium3で400 tokens/s超、限定プレビューのTurboモード（Trainium3SR）で2,200 tokens/sと報告する。ベンチマークはDeepSWE 74.2%、AutomationBench-AA 70.0%などを含み、同社が報告する7つのコーディングベンチマークすべてで米国のオープンウェイトモデル首位と主張する。ただしベンチマーク、スループット、価格、提供・コスト効率の数値はAmazonの自己報告で、独立した第三者再現は取得されていない。ページは2026-12-26の窓後取得で、公開時期はページ日付とDailyX 2026-12-02/03の観測に依拠する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-qwen4",
+      "block_type": "PARAGRAPH",
+      "text": "Alibaba Qwenは2026-12-04、Apache 2.0のオープンウェイトモデル「Qwen4-35B-A3B」を公開した。モデルカードは、約35Bのmain parameters（うち3B activated）、約20Bのper-layer n-gram embedding（PLE）parameters、2BのMTPを含む約56B total、256 experts（8 routed + 1 shared）、ネイティブ1,048,576-token文脈を記載する。アーキテクチャは40層のハイブリッドGated DeltaNet + Qwen Sparse Attentionで、テキスト・画像・動画入力に対応し、BF16/FP8/GGUFチェックポイントとTransformers、llama.cpp、vLLM、SGLang、MLXなどでのday-0対応をうたう。パラメータ数は補助的なn-gram/MTPパラメータを含み、実効のactivated parametersはtotalと単純比較できない。ベンチマーク、Artificial Analysisの評価、day-0対応の広がりはベンダー/プロジェクト報告で独立再現はなく、モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-transformers",
+      "block_type": "PARAGRAPH",
+      "text": "Hugging Face Transformersは2026-12-01T18:05:19Zにv5.25.0、2026-12-02T17:30:34Zにv5.25.1、2026-12-04T02:09:29Zにv5.26.0を公開した。v5.25.0はErgoとKolibri1_1のモデル対応を追加し、v5.25.1はtokenizerのcontrol-token sanitization、Gemma 4のtensor-parallel入力、activation recording、kernel互換性を修正した。v5.26.0はQwen4/Qwen4 MoE、Molmo3などのモデルを追加する。これらはW48のv5.24.0に続くfreshな窓内フレームワーク更新であり、ErgoとQwen4の統合を独立したリリース面から補うが、モデル品質やベンチマークの妥当性を保証するものではない。リリースノートはプロジェクト作成で、統合ごとの独立テストは取得されていない。またv5.26.0の注記が参照するQwen4-27B documentation checkpointは、Qwen4-35B-A3Bとは別モデルである。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-gigachat",
+      "block_type": "PARAGRAPH",
+      "text": "Sberは2026-11-26、GigaChat 4を公開した。GigaChat 4 708B-A41Bと37B-A4Bの2系列があり、708Bモデルは708B total/41B active parameters、64層（48 GDN + 16 DSA）、256 routed experts、1,048,576-tokenの最大文脈を持ち、ハイブリッドGated DeltaNet + DeepSeek Sparse Attentionとinstant/reasoningモードの単一チェックポイント、recurrent MTP/DFlash2 speculative decodingを特徴とする。708Bモデルの重みはHugging FaceでMITライセンス、37B variantは非商用ライセンスとされる。ただし公開は2026-11-26でW49 window開始（2026-11-27T18:00:00-05:00）より前であり、W49の新規リリースとして一般化しない。窓内DailyX 2026-11-30で議論されたことを根拠に、明示的な年代境界付きの補助文脈として扱い、仕様・性能主張はSber報告のみで独立ベンチマークは取得されていない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p1-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、Amazon ErgoとQwen4-35B-A3BをW49のフロンティア/オープンウェイトモデルの軸に、Transformers v5.25.0/v5.25.1/v5.26.0の統合を補助線、GigaChat 4 708B-A41Bを窓前2026-11-26公開・窓内DailyX 2026-11-30議論付きの限定文脈として整理した。共通するのは、MoE・sparse attention・長文脈・マルチモーダル化をオープンウェイトで進める一方、性能・価格・提供・ライセンスの主張が各ベンダー/プロジェクトの自己報告に留まり、独立再現が限定的である点である。Ergoの独自ライセンス、Qwen4の補助パラメータとcutoff後の更新注記、GigaChat 4の窓前公開とSber単独報告という境界を、数値の大きさと切り離して読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P1-frontier-open-weight-models-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。 / Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。 / Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。 / Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。 / ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。 / Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured. / The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text. / The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03. / Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules). / Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced. / The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged. / Framework model support confirms integration, not model quality or benchmark validity. / Release notes are project-authored; independent tests across integrations were not captured. / This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model. / GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30. / Specifications/performance claims are Sber-reported; independent benchmarks were not captured.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "amazon-ergo",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "qwen4-35b-a3b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "transformers",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gigachat4-708b",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance Amazon Ergo（2026-12-01）とQwen4-35B-A3B（2026-12-04）をW49の主要オープンウェイトモデルとして扱い、Transformers v5.25.0/v5.25.1/v5.26.0（2026-12-01/02/04）と窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bを補助文脈として整理する",
+      "block_ids": [
+        "p1-ergo",
+        "p1-qwen4",
+        "p1-transformers",
+        "p1-gigachat",
+        "p1-synthesis-note",
+        "P1-frontier-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance Ergoの1.1T total/55B active MoE・1M文脈・128K出力・Amazon Ergo Open-Weights License・Bedrock/SageMaker/Hugging Face提供、Qwen4-35B-A3BのApache 2.0・~35B main/3B active+~20B PLE+2B MTP（~56B total）・256 experts（8 routed+1 shared）・1,048,576文脈・40層GDN+Qwen Sparse Attention・テキスト/画像/動画入力・BF16/FP8/GGUF・day-0対応、GigaChat 4の708B/41B active・64層（48 GDN+16 DSA）・256 routed experts・1M文脈・MITライセンス（708B）を各報告主体の主張として区別する",
+      "block_ids": [
+        "p1-ergo",
+        "p1-qwen4",
+        "p1-transformers",
+        "p1-gigachat",
+        "p1-synthesis-note",
+        "P1-frontier-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research Transformers v5.25.0のErgo/Kolibri1_1対応、v5.25.1のtokenizer control-token sanitization/Gemma 4 tensor-parallel/activation recording/kernel互換修正、v5.26.0のQwen4/Qwen4 MoE・Molmo3等の追加をフレームワーク統合の事実として扱い、v5.26.0注記のQwen4-27B documentation checkpointとQwen4-35B-A3Bが別モデルである点を明記する",
+      "block_ids": [
+        "p1-ergo",
+        "p1-qwen4",
+        "p1-transformers",
+        "p1-gigachat",
+        "p1-synthesis-note",
+        "P1-frontier-open-weight-models-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits Ergoのベンチマーク（DeepSWE 74.2%、AutomationBench-AA 70.0%等）・スループット・価格・提供主張はAmazon報告で独立再現なし、ライセンスはOSI承認ではなく独自ライセンス、Qwen4のパラメータ数は補助n-gram/MTPを含みベンチマーク/day-0対応はベンダー/プロジェクト報告、GigaChat 4は窓前2026-11-26公開でW49の新規リリースと一般化せずSber報告のみ、Transformers対応は品質やベンチマークを保証しないことを明記する",
+      "block_ids": [
+        "p1-ergo",
+        "p1-qwen4",
+        "p1-transformers",
+        "p1-gigachat",
+        "p1-synthesis-note",
+        "P1-frontier-open-weight-models-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Framework model support confirms integration, not model quality or benchmark validity.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Release notes are project-authored; independent tests across integrations were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Specifications/performance claims are Sber-reported; independent benchmarks were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P1-frontier-open-weight-models-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "フロンティア・オープンウェイトモデル"
+  }
+}

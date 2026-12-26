@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+  "discovery_ids": [
+    "w49-fujitsu-photon-35b"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_announcement",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T054200Z",
+      "observed_at": "2026-12-26T05:38:36Z",
+      "title": "Fujitsu Kozuchi PHOTON architecture and PHOTON 35B A3B model",
+      "locator": "https://global.fujitsu/en-global/pr/news/2026/12/04-02",
+      "raw_paths": [
+        "sources/2026-W49/collectors/primary/runs/20261226T053614Z/raw/fujitsu-photon.html",
+        "sources/2026-W49/collectors/primary/runs/20261226T054200Z/raw/fujitsu-photon-press-release-mirror.pdf",
+        "sources/2026-W49/external/x/dailyx/raw/2026-12-05_0700.md"
+      ],
+      "published_at": "2026-12-04",
+      "summary_text": "Fujitsu announced on 2026-12-04 its Kozuchi PHOTON architecture that hierarchically converts transformer-based open-weight models, reporting ~10x inference throughput on long ~1M-token texts (up to 11.4x for Laguna S 2.1 and 9.3x for Inkling 2 Small in a 4x NVIDIA B300 node with agent-like 15:1 input/output and 90% KV hit assumptions), plus a from-scratch 35B-parameter A3B model scoring 56.5% geometric mean vs 37.6% for Gemma 4 26B A4B across 26 benchmarks (21/26 wins) and up to 8.3x throughput, and customer proof-of-concept trials starting 2026-12-04. The official Fujitsu URL returned HTTP 429/Vercel challenge; a same-release PDF distributed via Nikkei Press Room was captured as fallback. All figures are Fujitsu-reported measurements.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-05_0700.md"
+        ],
+        "issue_window": "[2026-11-27T18:00:00-05:00, 2026-12-04T18:00:00-05:00)",
+        "lane": "inference-architecture-japan",
+        "technical_evidence_accepted": false,
+        "vendor": "Fujitsu",
+        "official_http_status": 429,
+        "official_capture_note": "Official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; same official press release PDF was captured via Nikkei Press Room attachment as fallback."
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Fujitsu PHOTON architecture, 35B A3B model, benchmark/throughput claims, trial timing and fallback PDF provenance from captured bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "decisions": [
+      {
+        "discovery_id": "w49-fujitsu-photon-35b",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "architecture",
+          "japan",
+          "fujitsu",
+          "sovereign-ai"
+        ]
+      }
+    ]
+  }
+}

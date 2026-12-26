@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+  "basis": {
+    "task_sha256": "31ae4516c995f38ab77932bd0d5b1358a18b3bae57e4376115fb38ecbcadd521",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "fujitsu-photon-35b",
+      "canonical_name": "Fujitsu Kozuchi PHOTON 35B A3B",
+      "entity_type": "MODEL",
+      "organization": "Fujitsu",
+      "canonical_url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "fujitsu-photon-35b",
+    "artifact_type": "MODEL",
+    "canonical_name": "Fujitsu Kozuchi PHOTON 35B A3B",
+    "canonical_url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04",
+        "subject_id": "fujitsu-photon-35b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Fujitsu Kozuchi PHOTON architecture and PHOTON 35B A3B model",
+      "published_at": "2026-12-04",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Fujitsu announced on 2026-12-04 its Kozuchi PHOTON architecture, which converts transformer-based open-weight models into a hierarchical structure to reduce inference computation/memory, and a from-scratch Fujitsu Kozuchi PHOTON 35B A3B model.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured official press-release PDF mirror (Nikkei Press Room attachment)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Fujitsu reports about 10x throughput at ~1M-token long texts, with 11.4x for Laguna S 2.1 and 9.3x for Inkling 2 Small in a 4x NVIDIA B300 node under agent-like 15:1 input/output and 90% KV-hit assumptions, and says the 35B model scores 56.5% geometric mean vs 37.6% for Gemma 4 26B A4B across 26 benchmarks (21/26 wins) with up to 8.3x throughput.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Fujitsu press-release PDF results/notes."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Fujitsu says customer proof-of-concept trials began 2026-12-04 and also developed a Multi LLM Orchestrator for private-environment LLM use.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Fujitsu press-release PDF availability/description sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes.",
+      "subject_id": "fujitsu-photon-35b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Fujitsu PHOTON architecture, 35B A3B model, benchmark/throughput claims, trial timing and fallback PDF provenance from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured press-release PDF confirms the 2026-12-04 announcement, PHOTON architecture description, 35B A3B model, 10x/11.4x/9.3x/8.3x measurement claims and 56.5% vs 37.6% benchmark claim; official URL 429 and mirror provenance are recorded.",
+        "subject_ids": [
+          "fujitsu-photon-35b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

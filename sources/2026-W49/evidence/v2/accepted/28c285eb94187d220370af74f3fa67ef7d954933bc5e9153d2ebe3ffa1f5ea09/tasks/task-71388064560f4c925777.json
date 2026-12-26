@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+  "discovery_ids": [
+    "w49-amazon-ergo"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_vendor_blog",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T053614Z",
+      "observed_at": "2026-12-26T05:36:14Z",
+      "title": "Amazon Ergo 1.1T-parameter open-weights MoE model",
+      "locator": "https://www.aboutamazon.com/amazon-ergo",
+      "raw_paths": [
+        "sources/2026-W49/collectors/primary/runs/20261226T053614Z/raw/aboutamazon-ergo.html",
+        "sources/2026-W49/external/x/dailyx/raw/2026-12-02_0700.md",
+        "sources/2026-W49/external/x/dailyx/raw/2026-12-03_0700.md"
+      ],
+      "published_at": "2026-12-01",
+      "summary_text": "Amazon Frontier Model Research published Ergo on 2026-12-01: a mixture-of-experts transformer with 1.1T total and 55B active parameters per token, a 1M-token context window (128K max output), open weights under the Amazon Ergo Open-Weights License, and availability on Amazon Bedrock/SageMaker/Hugging Face with reported $1/$3 per million input/output tokens, over 400 output tokens/s on Bedrock Trainium3, and 2,200 tokens/s Turbo mode on Trainium3SR. The page ranks Ergo 74.2% on DeepSWE and 70.0% on AutomationBench-AA among its reported benchmarks. Benchmarks, pricing and availability are Amazon-reported; independent reproduction was not captured.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-02_0700.md",
+          "2026-12-03_0700.md"
+        ],
+        "issue_window": "[2026-11-27T18:00:00-05:00, 2026-12-04T18:00:00-05:00)",
+        "lane": "frontier-open-weight-model",
+        "technical_evidence_accepted": false,
+        "vendor": "Amazon",
+        "model": "Ergo"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Ergo 1.1T/55B MoE specs, open-weights license, context/output limits, availability, pricing and benchmark claims from captured Amazon bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "decisions": [
+      {
+        "discovery_id": "w49-amazon-ergo",
+        "decision": "KEEP",
+        "scope_tags": [
+          "models",
+          "open-weights",
+          "frontier",
+          "amazon",
+          "moe"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+  "basis": {
+    "task_sha256": "f8ca98a6fd327cf519a959af12e5c8bd5f9e73872e218ef74077f31f8bfd72a6",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-alignment-measurement",
+      "canonical_name": "OpenAI: How we measure alignment",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/how-we-measure-alignment/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-alignment-measurement",
+    "artifact_type": "OTHER",
+    "canonical_name": "OpenAI: How we measure alignment",
+    "canonical_url": "https://openai.com/index/how-we-measure-alignment/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-03",
+        "subject_id": "openai-alignment-measurement",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/how-we-measure-alignment/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI describes three-pronged alignment measurement approach",
+      "published_at": "2026-12-03",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published \"How we measure alignment\" on 2026-12-03, describing three approaches: static evals for known risks, behavior monitoring during training/internal deployment and simulation, and adversarial auditing using AI agents to elicit misalignment.",
+      "subject_id": "openai-alignment-measurement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI article outline and introduction."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The article states limitations for each approach, including metagaming/eval-awareness, changing deployment contexts, rare failures and dependence on methods/access/search budget, and argues the approaches together provide stronger evidence than any one alone.",
+      "subject_id": "openai-alignment-measurement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI article comparison table and section discussion."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes.",
+      "subject_id": "openai-alignment-measurement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured.",
+      "subject_id": "openai-alignment-measurement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI's three alignment-measurement approaches and stated limitations from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-12-03 publication, three alignment-measurement approaches and explicitly stated metagaming/generalization/observation limits.",
+        "subject_ids": [
+          "openai-alignment-measurement"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

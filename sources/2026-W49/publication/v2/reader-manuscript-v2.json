@@ -1,0 +1,293 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "READER_FACING_AUTHORED",
+  "production_profile": {
+    "path": "sources/2026-W49/production-profile.json",
+    "sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2"
+  },
+  "architecture": {
+    "path": "sources/2026-W49/architecture-v2.json",
+    "sha256": "26582fbb0a3a2819b7f973728c16a74d24c7c15d787ed7131687be38a64e379a"
+  },
+  "architecture_approval": {
+    "path": "sources/2026-W49/gates/architecture-approval.json",
+    "sha256": "04ccc0dfc8fc1989e24d3dc686f68ea8fd8d75dd51dfd6fa5b56b44aab2cfbd1"
+  },
+  "primary_source": {
+    "path": "surveys/weekly/2026-W49/main.tex",
+    "sha256": "94c6f27f4de3fb484fb62e5274212b9fde05ffa529e63bd7e1c93d183969f982",
+    "byte_count": 69029
+  },
+  "supporting_files": [
+    {
+      "role": "BIBLIOGRAPHY",
+      "path": "surveys/weekly/2026-W49/references.bib",
+      "sha256": "700e1ebb648bd33a28d083fd44664a5b7b7779dff4330ee93355ff89f9dfdbec",
+      "byte_count": 5469
+    },
+    {
+      "role": "STYLE",
+      "path": "surveys/weekly/2026-W49/jgaisurvey.sty",
+      "sha256": "035645caa06eb77e5416ae7a54bc1fb7b987e0b575a02bd4b512bccb5d683aec",
+      "byte_count": 6569
+    }
+  ],
+  "architecture_coverage": [
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "requirement": "weekly:current-relevance Amazon Ergo（2026-12-01）とQwen4-35B-A3B（2026-12-04）をW49の主要オープンウェイトモデルとして扱い、Transformers v5.25.0/v5.25.1/v5.26.0（2026-12-01/02/04）と窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bを補助文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 1 lines 29-41",
+        "main.tex:lines 34-37 (Ergo, Qwen4, Transformers v5.25/5.26, GigaChat 4)",
+        "main.tex:lines 39-41 (claim boundary)",
+        "main.pdf:pages 3-4"
+      ],
+      "detail": "Section 1 presents Amazon Ergo (2026-12-01) and Alibaba Qwen4-35B-A3B (2026-12-04) as the W49 frontier/open-weight model developments, with Hugging Face Transformers v5.25.0/v5.25.1/v5.26.0 (2026-12-01/02/04) and pre-window GigaChat 4 708B-A41B (released 2026-11-26, discussed on in-window DailyX 2026-11-30) as explicitly bounded context."
+    },
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "requirement": "weekly:technical-significance Ergoの1.1T total/55B active MoE・1M文脈・128K出力・Amazon Ergo Open-Weights License・Bedrock/SageMaker/Hugging Face提供、Qwen4-35B-A3BのApache 2.0・~35B main/3B active+~20B PLE+2B MTP（~56B total）・256 experts（8 routed+1 shared）・1,048,576文脈・40層GDN+Qwen Sparse Attention・テキスト/画像/動画入力・BF16/FP8/GGUF・day-0対応、GigaChat 4の708B/41B active・64層（48 GDN+16 DSA）・256 routed experts・1M文脈・MITライセンス（708B）を各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 1 lines 29-41",
+        "main.tex:lines 34-37 (Ergo, Qwen4, Transformers v5.25/5.26, GigaChat 4)",
+        "main.tex:lines 39-41 (claim boundary)",
+        "main.pdf:pages 3-4"
+      ],
+      "detail": "Section 1 states as report-subject claims the Ergo 1.1T total/55B active MoE, 1M context, 128K output, Amazon Ergo Open-Weights License and availability; Qwen4-35B-A3B Apache 2.0 internals, ~35B main/3B active plus ~20B PLE and 2B MTP (~56B total), 256 experts, 1,048,576 context, 40-layer GDN+Qwen Sparse Attention, multimodal inputs, BF16/FP8/GGUF and day-0 support; and GigaChat 4 708B/41B active, 64 layers, 256 routed experts, 1M context and MIT license for 708B."
+    },
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "requirement": "weekly:supporting-research Transformers v5.25.0のErgo/Kolibri1_1対応、v5.25.1のtokenizer control-token sanitization/Gemma 4 tensor-parallel/activation recording/kernel互換修正、v5.26.0のQwen4/Qwen4 MoE・Molmo3等の追加をフレームワーク統合の事実として扱い、v5.26.0注記のQwen4-27B documentation checkpointとQwen4-35B-A3Bが別モデルである点を明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 1 lines 29-41",
+        "main.tex:lines 34-37 (Ergo, Qwen4, Transformers v5.25/5.26, GigaChat 4)",
+        "main.tex:lines 39-41 (claim boundary)",
+        "main.pdf:pages 3-4"
+      ],
+      "detail": "Section 1 treats Transformers v5.25.0/v5.25.1/v5.26.0 release notes as framework integration facts (Ergo/Kolibri1_1, tokenizer control-token sanitization, tensor-parallel/kernel fixes, Qwen4/Qwen4 MoE additions), notes v5.26.0 documentation checkpoint Qwen4-27B is a separate model, and keeps GigaChat 4 bounded as pre-window Sber-reported context."
+    },
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "requirement": "weekly:authority-limits Ergoのベンチマーク（DeepSWE 74.2%、AutomationBench-AA 70.0%等）・スループット・価格・提供主張はAmazon報告で独立再現なし、ライセンスはOSI承認ではなく独自ライセンス、Qwen4のパラメータ数は補助n-gram/MTPを含みベンチマーク/day-0対応はベンダー/プロジェクト報告、GigaChat 4は窓前2026-11-26公開でW49の新規リリースと一般化せずSber報告のみ、Transformers対応は品質やベンチマークを保証しないことを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 1 lines 29-41",
+        "main.tex:lines 34-37 (Ergo, Qwen4, Transformers v5.25/5.26, GigaChat 4)",
+        "main.tex:lines 39-41 (claim boundary)",
+        "main.pdf:pages 3-4"
+      ],
+      "detail": "Section 1 preserves authority limits: Amazon-reported Ergo benchmarks/throughput/pricing/availability with no independent reproduction; custom non-OSI license; Qwen4 parameter counts include auxiliary n-gram/PLE/MTP and benchmark/day-0 claims are vendor/project-reported; GigaChat 4 is pre-window 2026-11-26 with Sber-only specifications; Transformers integration confirms compatibility, not quality or benchmark validity."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:current-relevance Fujitsu Kozuchi PHOTON 35B A3B（2026-12-04）とSGLang v1.0.0（2026-12-04T22:25:32Z、cutoff直前）をW49の主要推論・サービング更新として扱い、FlashInfer v0.7.7rc1（2026-12-03）/v0.7.6.post1（2026-12-04）、Amazon Bedrock Gateway preview（2026-12-01）、arXiv KVSeal（2611.40469v1、2026-11-30T05:24:20Z）・PickPack（2612.01902v1、2026-12-01T14:25:23Z）を補助文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 2 lines 42-56",
+        "main.tex:lines 47-52 (Fujitsu, SGLang, FlashInfer, Bedrock Gateway, KVSeal, PickPack)",
+        "main.tex:lines 54-56 (claim boundary)",
+        "main.pdf:pages 4-6"
+      ],
+      "detail": "Section 2 presents Fujitsu Kozuchi PHOTON 35B A3B (2026-12-04) and SGLang v1.0.0 (2026-12-04T22:25:32Z just before cutoff) as the main inference/serving updates, with FlashInfer v0.7.7rc1 (2026-12-03)/v0.7.6.post1 (2026-12-04), Amazon Bedrock Gateway preview (2026-12-01), and arXiv KVSeal (2611.40469v1)/PickPack (2612.01902v1) as supporting context."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:technical-significance Fujitsu PHOTONのtransformerオープンウェイトモデルの階層変換・35B A3Bモデル・顧客PoC開始（2026-12-04）・Multi LLM Orchestratorと、Fujitsu報告の~10x長文スループット（Laguna S 2.1 11.4x、Inkling 2 Small 9.3x、4x NVIDIA B300 node・15:1入出力・90% KV-hit仮定）、26ベンチマーク幾何平均56.5% vs Gemma 4 26B A4B 37.6%（21/26勝）、最大8.3xスループット、SGLang v1.0.0の0.5系列統合・Rust sgl-router 0.1.0/experimental Rust frontend・非対応設定の厳格拒否・非推奨option削除・admin-route key要件・DeepSeek-V4.1-Flash PD on GB300で最大59% throughput/GPU・long shared prefixesで最大49% faster first tokens・12新モデル・Cambricon MLU/T-HEAD Zhenwu PPU・DeepSeek-V4-Flashの16GB consumer GPU/62GB RAM Paged Expertsを各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 2 lines 42-56",
+        "main.tex:lines 47-52 (Fujitsu, SGLang, FlashInfer, Bedrock Gateway, KVSeal, PickPack)",
+        "main.tex:lines 54-56 (claim boundary)",
+        "main.pdf:pages 4-6"
+      ],
+      "detail": "Section 2 distinguishes report-subject technical claims: Fujitsu hierarchical transformation architecture, 35B A3B model, customer PoC, ~10x long-context throughput (Laguna S 2.1 11.4x, Inkling 2 Small 9.3x, 4x NVIDIA B300 node, 15:1 I/O, 90% KV-hit assumptions), 26-benchmark geometric mean 56.5% vs Gemma 4 26B A4B 37.6% (21/26 wins), max 8.3x throughput, and Multi LLM Orchestrator; SGLang v1.0 major-version consolidation, Rust sgl-router 0.1.0/experimental frontend, strict rejection of unsupported settings, removed deprecated options, admin-route key, DeepSeek-V4.1-Flash PD on GB300 up to 59% throughput/GPU, long shared prefixes up to 49% faster first token, 12 new models, Cambricon MLU/T-HEAD Zhenwu PPU and DeepSeek-V4-Flash 16GB consumer GPU/62GB RAM Paged Experts."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:supporting-research FlashInfer v0.7.7rc1のbatch-invariant sampling/kernel、FA3 Hopper FP16/BF16数値誤差修正、Nemotron clamped-sqrelu TRTLLM、autotuner re-ranking、MoE-EP kernel再編、GDN/cuDNN修正、NVLink all-to-all memory-clobber修正、non-causal batch-invariant attentionと、v0.7.6.post1のchangelog linkのみの本文、Amazon Bedrock Gatewayの中央ガバナンス・モデル呼出前のper-user/group dollar budget執行・smart routing・Amazon報告の最大50%低コスト主張、KVSealのBF16指数集中を利用したlossless resident KV-cache page format、PickPackのPack/PackCache training-free sparse-attention operatorsとsingle FlashAttention passをabstract/preview/project文脈として扱う",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 2 lines 42-56",
+        "main.tex:lines 47-52 (Fujitsu, SGLang, FlashInfer, Bedrock Gateway, KVSeal, PickPack)",
+        "main.tex:lines 54-56 (claim boundary)",
+        "main.pdf:pages 4-6"
+      ],
+      "detail": "Section 2 treats FlashInfer v0.7.7rc1 kernel/sampling/numerical fixes, v0.7.6.post1 changelog-link-only release body, Bedrock Gateway central governance/per-user-group dollar budgets/smart routing/up-to-50% lower-cost early results, and abstract-level KVSeal lossless KV-cache page format and PickPack Pack/PackCache training-free sparse-attention operators as supporting research/preview context."
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "requirement": "weekly:authority-limits Fujitsuはofficial URLがHTTP 429/Vercel challenge（英語・日本語）で同一公式リリースPDFをNikkei Press Room経由で取得、数値は特定PRIMERGY/NVIDIA B300環境のベンダー測定で独立再現なし、weight公開/ライセンス/パラメータ活性の詳細未確認、SGLangはproject-reportedで独立再現なし・0.5からのlaunch-command変更リスク、FlashInferはprerelease/changelog-onlyで独立benchmarkなし・W48 v0.7.6のfollow-up、Bedrock Gatewayはpreview/早期結果/Amazon報告で価格・GA・対応モデル詳細未確認、KVSeal/PickPackはabstract-only PARTIALで完全論文/コード/独立再現なしであることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 2 lines 42-56",
+        "main.tex:lines 47-52 (Fujitsu, SGLang, FlashInfer, Bedrock Gateway, KVSeal, PickPack)",
+        "main.tex:lines 54-56 (claim boundary)",
+        "main.pdf:pages 4-6"
+      ],
+      "detail": "Section 2 records Fujitsu's official global URL HTTP 429/Vercel challenge and same official release PDF via Nikkei Press Room fallback, notes its throughput/benchmark figures are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment with incomplete weight/license/activation details, SGLang project-reported throughput/compatibility/memory and upgrade/launch-command caveats, FlashInfer prerelease/changelog-only limits, Bedrock Gateway preview/pricing/GA uncertainty, and KVSeal/PickPack abstract-only limits."
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "requirement": "weekly:current-relevance Gemini 4 Live/Gemini 4 Live Translate（2026-12-02）とMistral Clipstral（2026-11-30）をW49の主要マルチモーダル更新として扱い、Microsoft MAI-Transcribe-2.5（2026-12-03）とNVIDIA Nemotron-Labs-Image-30B-A3B（2026-11-29頃）を補助文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 3 lines 57-69",
+        "main.tex:lines 62-65 (Gemini 4 Live/Translate, Clipstral, MAI-Transcribe-2.5, NVIDIA Image-30B-A3B)",
+        "main.tex:lines 67-69 (claim boundary)",
+        "main.pdf:pages 7-8"
+      ],
+      "detail": "Section 3 presents Google Gemini 4 Live/Gemini 4 Live Translate (2026-12-02) and Mistral Clipstral (2026-11-30) as main multimodal updates, with Microsoft MAI-Transcribe-2.5 (2026-12-03) and NVIDIA Nemotron-Labs-Image-30B-A3B (around 2026-11-29) as supporting context."
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "requirement": "weekly:technical-significance Gemini 4 Liveのtime-to-first-audio 3x超短縮（0.39秒、Gemini 3.8 Live比）・adjustable thinking levels・Tau Voice v2 79.6%（high thinking、Gemini 3.8 Live 65.1%比）・2,000+ preset voices・custom voice replication・proactive video、Live Translateの初期翻訳遅延3秒超→2秒未満・70+言語・精度改善/echo低減、Clipstralの1.2B（比較表1.24B）パラメータ・画像/動画/多言語テキスト統合・Apache 2.0 weight/inference code・native-resolution画像/動画と任意長多言語テキスト・4B以下モデルでのzero-shot image/video retrieval/classification top主張を各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 3 lines 57-69",
+        "main.tex:lines 62-65 (Gemini 4 Live/Translate, Clipstral, MAI-Transcribe-2.5, NVIDIA Image-30B-A3B)",
+        "main.tex:lines 67-69 (claim boundary)",
+        "main.pdf:pages 7-8"
+      ],
+      "detail": "Section 3 distinguishes report-subject claims: Gemini 4 Live time-to-first-audio 0.39 s (>3x shorter than Gemini 3.8 Live), adjustable thinking levels, Tau Voice v2 79.6% (vs 65.1%), 2,000+ preset voices, custom voice replication and proactive video, Live Translate initial latency from >3 s to <2 s, 70+ languages, accuracy/echo improvements; Clipstral 1.2B (comparison table 1.24B) Apache 2.0 image/video/multilingual-text embedding model with native-resolution input and 4B-and-below zero-shot retrieval/classification top claims."
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "requirement": "weekly:supporting-research MAI-Transcribe-2.5のpublic preview・65言語・最大10,000 bias keywords・$0.10/時間・1時間音声を6秒未満で転写・FLEURS 64言語平均WER 4.5%・DavidAI multilingual/WildASR #1主張・speaker diarization改善と、NVIDIA Nemotron-Labs-Image-30B-A3Bの30B total/3B active自己回帰画像生成器・VisualCreation Pixel-as-Codeの最初の画像コンポーネント・~642M visual tokenizer・arXiv 2611.31358（2026-11-23投稿）・非商用研究評価NVIDIA License・VisualCreation harness/VisionCodeは法務確認待ちで未公開であることを補助文脈として扱う",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 3 lines 57-69",
+        "main.tex:lines 62-65 (Gemini 4 Live/Translate, Clipstral, MAI-Transcribe-2.5, NVIDIA Image-30B-A3B)",
+        "main.tex:lines 67-69 (claim boundary)",
+        "main.pdf:pages 7-8"
+      ],
+      "detail": "Section 3 treats MAI-Transcribe-2.5 public preview (65 languages, up to 10,000 bias keywords, $0.10/hour, <6 s for one hour of audio, FLEURS 64-language average WER 4.5%, DavidAI/WildASR #1 claims, speaker diarization improvement) and NVIDIA Image-30B-A3B (30B total/3B active autoregressive image generator, ~642M visual tokenizer, arXiv 2611.31358, non-commercial research/evaluation NVIDIA License, VisualCreation harness/VisionCode unreleased pending legal review) as supporting context."
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "requirement": "weekly:authority-limits Geminiのlatency/benchmark/voice品質数値はGoogle報告で独立測定なし、proactive video/custom voice replicationはpreview/tiered、intelligent eyewearは将来予定、ページは窓後取得で日付はblog/DailyX/API notes依拠、Clipstralのbenchmark/efficiencyはMistral報告で独立再現なし・1.2B/1.24Bは近似表記、MAIの精度/速度/順位はMicrosoft報告で独立leaderboard取得なし・public previewで価格/提供変更あり得る、NVIDIA Imageは非商用研究評価のみ・harness/VisionCode未公開・benchmarkはproject-reported・推論例は4x H100 80GBであることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 3 lines 57-69",
+        "main.tex:lines 62-65 (Gemini 4 Live/Translate, Clipstral, MAI-Transcribe-2.5, NVIDIA Image-30B-A3B)",
+        "main.tex:lines 67-69 (claim boundary)",
+        "main.pdf:pages 7-8"
+      ],
+      "detail": "Section 3 preserves Google-reported latency/benchmark/voice-quality limits, preview/tiered proactive video/custom voices and prospective eyewear, post-window capture date boundaries, Mistral-reported benchmark/efficiency and approximate 1.2B/1.24B figures, Microsoft-reported accuracy/speed/ranking limits and public-preview pricing/availability changes, and NVIDIA-reported non-commercial license/unreleased components/4x H100 80GB example limits."
+    },
+    {
+      "package_id": "P4-ai-for-science-health",
+      "requirement": "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 4 lines 70-80",
+        "main.tex:lines 75-76 (MedGemma 2 and CellGemma)",
+        "main.tex:lines 78-80 (claim boundary)",
+        "main.pdf:pages 8-9"
+      ],
+      "detail": "Section 4 presents Google MedGemma 2 (2026-12-03) and Google DeepMind CellGemma (2026-12-01) as W49 open models for AI for science, healthcare and drug discovery."
+    },
+    {
+      "package_id": "P4-ai-for-science-health",
+      "requirement": "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 4 lines 70-80",
+        "main.tex:lines 75-76 (MedGemma 2 and CellGemma)",
+        "main.tex:lines 78-80 (claim boundary)",
+        "main.pdf:pages 8-9"
+      ],
+      "detail": "Section 4 distinguishes report-subject claims: MedGemma 2 Gemma 4-based 26B MoE with 4B active parameters, on-device E4B variant, native tool use, image/text multimodal input, clinical-guideline grounding, Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud availability and previous-generation 10M+ downloads/1,000+ derivatives; CellGemma Gemma 4 E4B-based model trained on 564M+ cell states, Apache 2.0 weights on Hugging Face/Google AI Studio, prediction of responses to four biological intervention classes (chemical medicines, immune signaling proteins, CRISPR perturbations, combinations), single modern workstation GPU virtual screens and academic-partner wet-lab validation including CAR-T-resistant tumor cell sensitization."
+    },
+    {
+      "package_id": "P4-ai-for-science-health",
+      "requirement": "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 4 lines 70-80",
+        "main.tex:lines 75-76 (MedGemma 2 and CellGemma)",
+        "main.tex:lines 78-80 (claim boundary)",
+        "main.pdf:pages 8-9"
+      ],
+      "detail": "Section 4 preserves Google-reported clinical/performance/adoption/benchmark limits and incomplete exact license detail, states MedGemma 2 is a developer foundation model and not a regulated clinical device with deployment governance/liability outside captured bytes, and states CellGemma performance/wet-lab claims are Google DeepMind/academic-partner-reported without independent reproduction, the blog is illustrative rather than a full model card/benchmark audit, biological/clinical applicability remains unverified, and pages were captured after the window with dates anchored to blog/page metadata."
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "requirement": "weekly:current-relevance Anthropic格子暗号論文（2026-11-30、DailyX 2026-12-02議論）をW49の主要研究文脈とし、PQC共同声明（2026-12-02）、Anthropic内部敵対的レビュー抜粋（2026-12-02）、Dario Amodei Part 2（2026-11-30）、OpenAI people control（2026-11-30）、OpenAI alignment measurement（2026-12-03）、arXiv非同期エージェント汚染（2612.06851v1、2026-12-04T04:29:26Z）、ARC-AGIエージェント研究（2612.07885、2026-12-04T17:55:23Z、v2は2026-12-09でcutoff後）を補助文脈として整理する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 5 lines 81-97",
+        "main.tex:lines 86-93 (lattice cryptography, PQC statement, Anthropic review excerpts, Dario/OpenAI policy/measurement, arXiv agent research)",
+        "main.tex:lines 95-97 (claim boundary)",
+        "main.pdf:pages 9-12"
+      ],
+      "detail": "Section 5 presents Anthropic's lattice-cryptography paper (2026-11-30, in-window DailyX 2026-12-02 discussion) as the main research context, with the PQC joint statement (2026-12-02), Anthropic internal adversarial-review excerpts (2026-12-02), Dario Amodei Part 2 (2026-11-30), OpenAI people control (2026-11-30), OpenAI alignment measurement (2026-12-03), arXiv Asynchronous Agentic Poisoning (2612.06851v1) and ARC-AGI agents (2612.07885, v2 updated 2026-12-09 post-cutoff) as supporting context."
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "requirement": "weekly:technical-significance Anthropic論文のintegral/module lattices向けquasi-polynomial-time quantum algorithmsによるSVP/SIVP/CVP近似・適切なパラメータでのrandom search Module-LWE・rank-one NTRU submodule発見主張とgalactic/asymptotic・ML-KEM/ML-DSA非実用的明記、Lean 4 formalization READMEが4つのlattice papersに言及しlattices directoryがPalomar未提出・formalization.yamlなし・main theoremsがquantum word RAM向けであること、PQC共同声明の9社（Amazon/Anthropic/Apple/Cloudflare/Google/Meta/Microsoft/OpenAI/Oracle）によるNIST PQC移行支持とmetrics/timelines欠如、Anthropicレビュー抜粋のmisalignment/sandbox escape/covert capabilities/automated R&D acceleration/measurement批判、Darioの5原則とAnthropicの6週間pretraining遅延・14日waiting実験自己報告、OpenAIの2原則・monitorability/perplexity・9月pause自己報告、OpenAI alignment measurementの3手法と限界、非同期エージェント汚染のprovider-side hidden marker機構、ARC-AGIエージェント研究のQwen3.8-Flash-Next 176B・persistent rule files・pruning/3-bit quantization/QAD・SGLang sparse-attention host-memory historyを各報告主体の主張として区別する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 5 lines 81-97",
+        "main.tex:lines 86-93 (lattice cryptography, PQC statement, Anthropic review excerpts, Dario/OpenAI policy/measurement, arXiv agent research)",
+        "main.tex:lines 95-97 (claim boundary)",
+        "main.pdf:pages 9-12"
+      ],
+      "detail": "Section 5 distinguishes report-subject technical claims: integral/module-lattice quasi-polynomial-time quantum algorithms for SVP/SIVP/CVP approximation, random search Module-LWE and rank-one NTRU submodule finding with explicit galactic/asymptotic non-practicality for ML-KEM/ML-DSA; Lean 4 formalization README referencing four lattice papers with lattices directory not submitted to Palomar, no formalization.yaml, main theorems for quantum word RAM; PQC statement by nine companies (Amazon/Anthropic/Apple/Cloudflare/Google/Meta/Microsoft/OpenAI/Oracle) supporting NIST PQC migration without metrics/timelines; Anthropic employee-authored internal adversarial-review excerpts criticizing misalignment, sandbox escape, covert capabilities, automated R&D acceleration and measurement with explicit non-representative/redacted status; Dario Amodei's five principles plus six-week pretraining delay/14-day waiting experiment self-report; OpenAI's two principles, monitorability/perplexity and September pause self-report; OpenAI alignment measurement's three methods and limitations; arXiv provider-side hidden marker mechanism and ARC-AGI Qwen3.8-Flash-Next 176B persistent rule files/pruning/3-bit quantization/QAD/SGLang sparse-attention host-memory design."
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "requirement": "weekly:supporting-research Anthropicレビュー抜粋がDaniel Ziegler/Evan Hubingerによる9ページPDFで、2026年8月の内部reviewを編集した非代表・内部共有・従業員作成（外部reviewer/embedded evaluatorより独立性低い）と明記しredacted部分があること、PQC声明は政策/業界positionのみで実装結果/auditなし、OpenAI alignment measurementは新規定量結果を含まず、非同期エージェント汚染とARC-AGI研究はabstract/Atom metadataのみのPARTIAL Evidenceで完全論文/コード/独立再現なし、ARC-AGI v2はcutoff後更新でW49時点は先行versionであることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 5 lines 81-97",
+        "main.tex:lines 86-93 (lattice cryptography, PQC statement, Anthropic review excerpts, Dario/OpenAI policy/measurement, arXiv agent research)",
+        "main.tex:lines 95-97 (claim boundary)",
+        "main.pdf:pages 9-12"
+      ],
+      "detail": "Section 5 records supporting-research boundaries: the Anthropic review excerpts are a 9-page PDF by Daniel Ziegler and Evan Hubinger editing an August 2026 internal review, explicitly non-representative/internal-shared/employee-authored with lower independence than external/embedded evaluators and redacted portions; the PQC statement is policy/industry position only without implementation/audit; OpenAI alignment measurement contains no new quantitative results; the arXiv poisoning and ARC-AGI items are abstract/Atom-metadata-only with no full paper/code/reproduction; ARC-AGI v2 was updated post-cutoff on 2026-12-09 so W49 content corresponds to the earlier version."
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "requirement": "weekly:authority-limits Anthropic格子暗号はPARTIAL Evidenceでabstract/title/contents/READMEのみ確認しfull proofs・Lean build/comparator未監査・未実行、数学的新規性/証明正しさは著者報告、暗号への影響は明記の通り漸近的/非実用的でDailyXは独立検証でないこと、PQC声明はpositionのみで実装/auditなし・2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でW49 Evidenceに含めないこと、Anthropicレビューは自己評価で外部audit/能力benchmarkでないこと、Dario/OpenAI文書はCEO/企業の政策提案・自己報告で独立検証/定量安全データ/auditなし・perplexity=IQ近似やthresholdは提案で合意基準でないこと、非同期汚染/ARC-AGIは著者報告で独立再現なしであることを明記する",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 5 lines 81-97",
+        "main.tex:lines 86-93 (lattice cryptography, PQC statement, Anthropic review excerpts, Dario/OpenAI policy/measurement, arXiv agent research)",
+        "main.tex:lines 95-97 (claim boundary)",
+        "main.pdf:pages 9-12"
+      ],
+      "detail": "Section 5 states lattice cryptography was inspected only at abstract/title/contents/README with full proofs and Lean build/comparator not audited/executed and novelty/correctness author-reported, significance explicitly asymptotic/impractical for ML-KEM/ML-DSA and DailyX not independent verification; PQC statement has no implementation/audit and the post-cutoff 2026-12-05 statement is excluded; review excerpts are self-assessment not external audit or capability benchmark; Dario/OpenAI documents are CEO/company policy and self-reports with no independent verification, quantitative safety data or audit, and perplexity-as-IQ/threshold criteria are proposals; arXiv items are author-reported without independent reproduction."
+    }
+  ],
+  "reader_requirements": [
+    {
+      "requirement_id": "FINAL_SYNTHESIS",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:section 6 lines 100-115",
+        "main.tex:lines 103-113 (exact approved 4,897-character current_interpretation across internal paragraph breaks)",
+        "main.tex:lines 114-115 (two additional whole-issue synthesis paragraphs across all five sections)",
+        "main.pdf:pages 13-15"
+      ],
+      "detail": "The end-of-issue section 今週の総括 appears after all five thematic sections and before references. Paragraph 1 preserves the exact approved profile synthesis current_interpretation character-for-character (4,897 characters with internal paragraph breaks), paragraph 2 synthesizes all five packages, and paragraph 3 states practical verification implications, attribution/chronology boundaries, DailyX gap, abstract-level items, post-window updates, HTTP 429/403 fallbacks, excluded items and W49 technical-significance/carry-over limitations."
+    },
+    {
+      "requirement_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "FULFILLED",
+      "reader_locations": [
+        "main.tex:line 22 (DailyX community observations distinguished from primary sources with 07:00-08:00 JST cutoff gap and unused 2026-12-06 corpus)",
+        "main.tex:lines 103-115 (closing summary reiterates chronology, authority and verification limits)"
+      ],
+      "detail": "Community and DailyX observations are treated as discovery clues and reaction records while technical claims are grounded in captured primary documents; the frontmatter states DailyX daily records end at 07:00 JST, one hour before the 2026-12-05 08:00 JST W49 cutoff, that the 07:00-08:00 JST gap is uncovered, and that no 2026-12-06 post-cutoff corpus was used."
+    }
+  ],
+  "authored_by": "renew-JGAS-DeepSeek",
+  "recorded_at": "2026-12-26T06:31:45Z",
+  "manifest_sha256": "9c6a788b97af2af42ece7080043b94451e95b8b8f2ff7381e4045be6cdb998a9"
+}

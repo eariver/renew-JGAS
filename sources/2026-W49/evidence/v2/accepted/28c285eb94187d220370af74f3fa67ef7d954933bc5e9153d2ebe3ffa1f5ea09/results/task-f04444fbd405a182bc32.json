@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+  "basis": {
+    "task_sha256": "b35b280a8c31460649c2c656e7100c7d0f5650d90a41f32f247d6e83945c3600",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "nvidia-nemotron-visualcreation",
+      "canonical_name": "NVIDIA Nemotron-Labs-VisualCreation / Image-30B-A3B",
+      "entity_type": "MODEL_FAMILY",
+      "organization": "NVIDIA",
+      "canonical_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nvidia-nemotron-visualcreation",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "NVIDIA Nemotron-Labs-VisualCreation / Image-30B-A3B",
+    "canonical_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-29",
+        "subject_id": "nvidia-nemotron-visualcreation",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "NVIDIA Nemotron-Labs-VisualCreation / Image-30B-A3B open weights",
+      "published_at": "2026-11-29",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA released Nemotron-Labs-Image-30B-A3B and its bundled visual tokenizer on Hugging Face around 2026-11-29 as the first image component of the Nemotron-Labs-VisualCreation Pixel-as-Code framework, with an associated arXiv paper 2611.31358 submitted 2026-11-23.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card and arXiv abs page; NVIDIA release observed in DailyX 2026-11-30."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model card describes a 30B-total/3B-active autoregressive image generator initialized from Nemotron 3 Nano, a ~642M-parameter visual tokenizer, and non-commercial research/evaluation use under the NVIDIA License.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card architecture and license sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The release plan lists only the Image-30B-A3B model, tokenizer, model definition and inference code as released, with the full VisualCreation harness and VisionCode awaiting legal clearance; benchmark results are project-reported.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card release-plan and benchmark sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The license is non-commercial research/evaluation only; commercial deployment is excluded.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs.",
+      "subject_id": "nvidia-nemotron-visualcreation",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Nemotron-Labs-Image-30B-A3B release/weights, VisualCreation framework scope, non-commercial license and paper claims from captured NVIDIA/HF/arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured NVIDIA/HF/arXiv bytes confirm the Image-30B-A3B release scope, 30B/3B architecture, ~642M tokenizer, non-commercial license, pending harness/VisionCode clearance and paper submission date.",
+        "subject_ids": [
+          "nvidia-nemotron-visualcreation"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

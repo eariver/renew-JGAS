@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+  "basis": {
+    "task_sha256": "d240ff69dfbbae95d47602b646bc98c35a4b9292343fca6865944d1500e54668",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "mistral-clipstral",
+      "canonical_name": "Mistral Multimodal Embed (Clipstral)",
+      "entity_type": "MODEL",
+      "organization": "Mistral AI",
+      "canonical_url": "https://mistral.ai/news/mistral-multimodal-embed/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "mistral-clipstral",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Mistral Multimodal Embed (Clipstral)",
+    "canonical_url": "https://mistral.ai/news/mistral-multimodal-embed/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-30",
+        "subject_id": "mistral-clipstral",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Mistral Clipstral 1.2B open-weight multimodal embedding model",
+      "published_at": "2026-11-30",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Mistral announced Clipstral (Mistral Multimodal Embed) on 2026-11-30, a 1.2B-parameter (comparison table 1.24B) open-weight multimodal embedding model unifying images, videos and multilingual text with Apache 2.0 weights/inference code on Hugging Face.",
+      "subject_id": "mistral-clipstral",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Mistral blog title, introduction and model table."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The blog says Clipstral handles native-resolution image/video inputs and arbitrary-length multilingual text, and reports top zero-shot image/video retrieval and classification results among models up to 4B parameters.",
+      "subject_id": "mistral-clipstral",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Mistral blog capability and benchmark chart sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured.",
+      "subject_id": "mistral-clipstral",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate.",
+      "subject_id": "mistral-clipstral",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Clipstral parameter count, modalities, Apache 2.0 weights, benchmark positioning and efficiency claims from captured Mistral bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Mistral bytes confirm the 2026-11-30 Clipstral release, 1.2B/1.24B parameter figure, image/video/multilingual embedding scope, Apache 2.0 weights and reported retrieval/classification positioning.",
+        "subject_ids": [
+          "mistral-clipstral"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

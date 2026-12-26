@@ -1,0 +1,1636 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-ai-for-science-health",
+  "basis": {
+    "production_profile_sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2",
+    "architecture_sha256": "26582fbb0a3a2819b7f973728c16a74d24c7c15d787ed7131687be38a64e379a",
+    "architecture_review_summary_sha256": "64eade878729674703aa540eb0c39e7dde6211a3130571271a02a5012676a3d9",
+    "architecture_approval_sha256": "04ccc0dfc8fc1989e24d3dc686f68ea8fd8d75dd51dfd6fa5b56b44aab2cfbd1",
+    "candidate_matrix_sha256": "6e505fd05af2e14e309d46bd19288f52e2756e479b907e9815508438123e78db",
+    "candidate_selection_sha256": "ba3c893e948f4387d1587569825e08e1b5faefea224cab392b3c36f9f4e28612",
+    "evidence_acceptance_sha256": "8e8c2320d99a338a54d5a332e60a8d072f3a37c3c63c37fef9ec563c404d9baf"
+  },
+  "package": {
+    "title": "AI for scienceと医療・創薬モデル",
+    "purpose": "Google MedGemma 2（26B MoE/E4Bのオープン医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）を主軸に、W49のAI for science/医療・創薬モデル公開を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで整理する。",
+    "drafting_order": 4,
+    "primary_candidate_ids": [
+      "candidate:2026-W49:0daf379721f6c731",
+      "candidate:2026-W49:2b17ec7fd924087b"
+    ],
+    "supporting_candidate_ids": [],
+    "must_cover_requirements": [
+      "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+      "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+      "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する"
+    ],
+    "boundaries": [
+      "MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。",
+      "CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。",
+      "両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。",
+      "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+      "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+      "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+      "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W49",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2",
+      "profile_completeness_sha256": "b28209c46dd5693ccf02e3cd3d4402da0681cc9567d6a035c805cb0ec5fe56bf",
+      "materiality_ledger_sha256": "2e5d0f85c39a0259f3cdd8cfcf5b96c9167605102ca2258c86373d333da4eba7",
+      "evidence_acceptance_sha256": "8e8c2320d99a338a54d5a332e60a8d072f3a37c3c63c37fef9ec563c404d9baf",
+      "edition_views_acceptance_sha256": "6b5169a6e2eb3def2b7e62c7b6e1a0abe367052489e5dd44b0a479fd3ca1929f"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W49:405f91ebcd977e9c",
+        "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+        "discovery_ids": [
+          "w49-microsoft-mai-transcribe-2-5"
+        ],
+        "evidence_sha256": "91488fe6e822f6d26fd52731de3ff6b0b49ecd5aa87d9e4cf82a91bd8b0938db",
+        "edition_view_sha256": "bcc2bad03d03993b8967809ee06ee0d51400dde6091dce88925d50f67e070a17",
+        "title": "Microsoft MAI-Transcribe-2.5",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Accuracy, speed and leaderboard rankings are Microsoft-reported; independent leaderboard captures and full model card were not separately captured.",
+          "The service is in public preview; pricing/availability may change and exact region/plan limits were not detailed."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A fast low-cost multilingual transcription model release is relevant speech-systems context for W49, with vendor-reported benchmarks and preview status.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:93c64210a646eeea",
+        "evidence_task_id": "evidence:2026-W49:14261f28ff20c1a7",
+        "discovery_ids": [
+          "w49-telegram-dictator"
+        ],
+        "evidence_sha256": "4023261e3f1a5c8bba4790c112c87dfdacea0c9e27facaa0e41229b4dbf70d54",
+        "edition_view_sha256": "2803ab8d9cff3ce8f6c94dc4ce0441b703a705bb8ab3c121061479a8ff9cb69d",
+        "title": "Telegram Dictator",
+        "artifact_type": "AGENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The product page is undated and DailyX/Verge timing points to early December; the exact release date is not established from captured primary bytes.",
+          "Security isolation, permission enforcement and privacy claims are project-reported and not independently pen-tested.",
+          "The captured product page is a JavaScript shell; detailed content came from the official GitHub README/product HTML metadata."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A local isolated-VM agent with granular Telegram/Mac permissions is relevant local-agent architecture context for W49, with project-reported security claims and undated timing limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:f04444fbd405a182",
+        "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+        "discovery_ids": [
+          "w49-nvidia-visualcreation"
+        ],
+        "evidence_sha256": "443f9c384db9120f75ea28b181347d5ee9892d9ee1e1a2e8da7f110b3333f815",
+        "edition_view_sha256": "88135499524a0dc7652af808ca22447aad51ab4ac4d319a56b45b4100e74319b",
+        "title": "NVIDIA Nemotron-Labs-VisualCreation / Image-30B-A3B",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available.",
+          "The license is non-commercial research/evaluation only; commercial deployment is excluded.",
+          "Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A partially released non-commercial open image model is relevant multimodal-context evidence for W49, but missing harness/VisionCode components and research-only licensing limit materiality.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:87cbb505ff43a9d8",
+        "evidence_task_id": "evidence:2026-W49:1f60aac8c48ec092",
+        "discovery_ids": [
+          "w49-minimax-m4"
+        ],
+        "evidence_sha256": "a4ad45470354087a8d756facfa61533e898935d2aab04188ccdafbfda55ceb68",
+        "edition_view_sha256": "dd7a18769576d4f8cf8ea377caf77bb68c55b55453be95483819358f3d426f7e",
+        "title": "MiniMax M4",
+        "artifact_type": "MODEL",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The Artificial Analysis page was fetched after W49 and is dynamic; its scores/pricing/rankings differ from the in-window DailyX citation (47 vs 43), so exact W49-time values are not established.",
+          "Model specs and benchmark numbers are evaluator/vendor-reported; weights were closed at launch and independent reproduction/training details were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "MiniMax M4 is a notable model benchmarking topic, but dynamic post-window evaluation data and closed weights keep it inspection-level context rather than established W49 evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:b00db0a2f9e2909a",
+        "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+        "discovery_ids": [
+          "w49-pqc-joint-statement"
+        ],
+        "evidence_sha256": "edbdbfe3ad425fa647c1a38b29458efdfc3916960ade1480d5170344ec9803fb",
+        "edition_view_sha256": "070e7a416a65b64fb91dec6744e6ec102f423fc389e57f2de0ce0e991d3bfb96",
+        "title": "Joint statement on transition to post-quantum cryptography",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The statement is a policy/industry position only; no implementation results, audit or independent assessment is included.",
+          "It is dated 2026-12-02; the later 2026-12-05 OpenAI/Anthropic cryptography statement is post-cutoff and was not treated as W49 evidence."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A nine-company industry statement on accelerated post-quantum migration is relevant security-policy context for W49, but it is a position statement without technical implementation results.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:1f84fce79bf6652c",
+        "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+        "discovery_ids": [
+          "w49-dario-pace-frontier-part-2"
+        ],
+        "evidence_sha256": "d3e3f6a93ac46fd546a2f73226c2be21ff55cfc7e407b044754158aa7e6f2b9b",
+        "edition_view_sha256": "1a71b226ca678ee4c14ef4c819d18a0810edc9f7fe09cdabe6deee698abdef52",
+        "title": "Dario Amodei: We Must Pace the Frontier, Part 2",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The essay is a CEO policy proposal and self-report of Anthropic's own actions; the six-week delay and 14-day experiment were not independently verified.",
+          "No legislative text, operational metrics or third-party audit of the described actions is captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window frontier-AI policy essay with disclosed voluntary Anthropic actions is relevant safety-governance context, but it is a proposal/self-report rather than a technical artifact.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:b9b67189288f3b39",
+        "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+        "discovery_ids": [
+          "w49-mistral-clipstral"
+        ],
+        "evidence_sha256": "1d4a8cf06d1a9eea06af0704e888b21c397d24e653edaf755c76b0e8ba34010b",
+        "edition_view_sha256": "6af78898267f1e5037aafceeb8709fb8e9f477e7836f5bdd099e71ecbaf54a69",
+        "title": "Mistral Multimodal Embed (Clipstral)",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured.",
+          "The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A compact Apache-2.0 multimodal embedding model for images, video and multilingual text is material open-weight retrieval infrastructure for W49, with vendor-reported benchmark limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:a95546e7df79c412",
+        "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+        "discovery_ids": [
+          "w49-anthropic-lattice-cryptography"
+        ],
+        "evidence_sha256": "272bc428baa55fd63ad9164543bf443a03cedd60f78b1bd061e9211fb52c9e34",
+        "edition_view_sha256": "8f9084986aba044a65d90600ee314747b6ef07a627cf01495291460930fdf68e",
+        "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited.",
+          "Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text.",
+          "DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A multi-paper lattice-cryptography result with Lean formalization from a frontier lab is a material AI-for-math/cryptography research event for W49, but full proofs and Lean verification remain unaudited and the algorithms are explicitly impractical.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:45d699747ba765db",
+        "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+        "discovery_ids": [
+          "w49-arxiv-2612-06851-async-agentic-poisoning"
+        ],
+        "evidence_sha256": "57b843070d1da2dad40d4af23b28ed75fddc61dc2bee9b7921b9096c687212a4",
+        "edition_view_sha256": "a3718d096e0473fca37a2e505298a39d98ff597dd9d2ef6f4ddf8dcdb8b70c08",
+        "title": "Asynchronous Agentic Poisoning",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the abstract was verified; full paper, code and experimental details were not captured.",
+          "Threat modeling and defense results are author-reported and not independently reproduced."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A novel delayed agent-memory poisoning threat is relevant agent-security research context, but abstract-only and unreplicated.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:71388064560f4c92",
+        "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+        "discovery_ids": [
+          "w49-amazon-ergo"
+        ],
+        "evidence_sha256": "b90d38bc820187719a362bfc6e8f84be16332371bb6617be66c5c35cbd297700",
+        "edition_view_sha256": "d0e9cec36036fe0c1c0e9ffa1c318a04e36a3736aee62f866b34393e8991ad2e",
+        "title": "Amazon Ergo",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+          "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+          "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A 1.1T-parameter open-weight frontier MoE with 55B active parameters, 1M context, published weights and Bedrock/Hugging Face availability is a material open-weight model event for W49, with vendor-reported benchmark/pricing limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:1696b4491640e33d",
+        "evidence_task_id": "evidence:2026-W49:656481811c379187",
+        "discovery_ids": [
+          "w49-nvidia-israel-ai-factories"
+        ],
+        "evidence_sha256": "ea766bac963fb88f0aa87ac86dccb4b79e89f1cf11017e324847c441fb5ea18c",
+        "edition_view_sha256": "a2c688d2a3bcb4ca8125967bf0914d23fbfd3fb12af3ffff31d224eb6193af0a",
+        "title": "NVIDIA and partners Israel AI-factory buildout",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Deployment quantities, timelines and capacity are forward-looking NVIDIA/partner plans, not completed capacity.",
+          "The first GlobeNewswire capture returned HTTP 403; the official NVIDIA newsroom page was captured as fallback.",
+          "Investment figures and local electricity/regulatory details were not in the captured NVIDIA release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A large multi-year AI-infrastructure buildout is relevant infrastructure context for W49, but it is a forward-looking vendor/partner plan rather than a delivered technical artifact.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:713ee2ed5c5607e4",
+        "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+        "discovery_ids": [
+          "w49-arxiv-2612-01902-pickpack"
+        ],
+        "evidence_sha256": "cc8d807019202545cf8ec9eda39e982ddd2bc4f2d0084fd9670ec19c93c86322",
+        "edition_view_sha256": "3d8394bf4cd2dbecf729504876dfe66cb3c9126736685aba0a88c8a4cf82b3ae",
+        "title": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+          "Performance and accuracy claims are author-reported and not independently reproduced."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A training-free million-token context-extension technique is relevant long-context inference research context at abstract level, without independent verification.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:fd81788fba454bb0",
+        "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+        "discovery_ids": [
+          "w49-gigachat4-708b"
+        ],
+        "evidence_sha256": "83388ed36ef9e1d429d4f7da141a479b42d637edbda47162654f1496b4417796",
+        "edition_view_sha256": "5b9b8397dad9bdd5090d5584bfb260f23c111d310b352ce6815798afcc48fd7c",
+        "title": "GigaChat 4 708B-A41B",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+          "Specifications/performance claims are Sber-reported; independent benchmarks were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A large 708B open-weight hybrid MoE released immediately before W49 is relevant open-weight context when bounded to its pre-window date and in-window discussion.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:2afbc5fa0559403e",
+        "evidence_task_id": "evidence:2026-W49:78ea35cdac4c45b9",
+        "discovery_ids": [
+          "w49-w48-cogentic-papers-recheck"
+        ],
+        "evidence_sha256": "6d990654bf05caa6f9f74a249844a8ef415b32084147f949e4474f894219a824",
+        "edition_view_sha256": "311aa8f22c9a5bb78cd9c0b93dcc9546d4eb552e3690d98b659ba550f4ec3595",
+        "title": "Google Research Cogentic papers (2026-12-02 addition)",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the README and link paths were captured; the linked PDFs, proofs, Lean status and automated-generation attribution were not verified.",
+          "This is a W48 INSPECT carry-over recheck; the new December 2 entries are within the W49 window but README-only evidence remains weak."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A new in-window README entry for Cogentic mathematics papers is a modest AI-for-science signal, but README-only evidence and unverified proofs keep it PARTIAL/CONTEXT and INSPECT.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:da7925b40da1148a",
+        "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+        "discovery_ids": [
+          "w49-flashinfer-v0-7-6-post1-v0-7-7rc1"
+        ],
+        "evidence_sha256": "3bc0faae65008ff15c324fc6594f2cb061d496a01cae96ba626b9daaac3fcf09",
+        "edition_view_sha256": "6c3bc6ce4609587e24ad609c45c49cb901b5e367a600a6624400a87c89de523e",
+        "title": "FlashInfer",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+          "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A fresh in-window FlashInfer follow-up extends W48 v0.7.6 kernel work, but prerelease/patch scope and project-reported fixes keep it context-level.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:39f836cdda9baa70",
+        "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+        "discovery_ids": [
+          "w49-openai-how-we-measure-alignment"
+        ],
+        "evidence_sha256": "3ffa23985c74629e8ab13430c93d454c7aad5f1a51d3accf774b774387cf3acc",
+        "edition_view_sha256": "1d1721e7daf09306b212b4680505587ae235fde5dce1531f8f5b82e87d25cf4f",
+        "title": "OpenAI: How we measure alignment",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes.",
+          "The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A detailed methodology description with explicit limitations is relevant safety-evaluation context for W49, but it contains no new validated results.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:18e61badd5c1bda8",
+        "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+        "discovery_ids": [
+          "w49-openai-people-must-remain-in-control"
+        ],
+        "evidence_sha256": "d00a77cfcd5016112b91335e399b9cf601da2baa17c3b8d6bd9a5067541b1384",
+        "edition_view_sha256": "b709069d2f2d5b75cad436787273a5e6309ef8f441bdf2118993164ec35c405d",
+        "title": "OpenAI: People must remain in control of the future",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit.",
+          "The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window frontier-lab governance position provides useful safety-policy contrast for W49, but it is a position essay/self-report without new technical results.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:78e33607010a800f",
+        "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+        "discovery_ids": [
+          "w49-anthropic-alignment-review-excerpt"
+        ],
+        "evidence_sha256": "fec7cbbecf9fb297eb5ada76ec6cb8ce685fe1a491923a429be95997ffbb5b29",
+        "edition_view_sha256": "af38f0254ffff558c4e1a834d3269881bc29fc17fc220c6d8637f4c3ab6b924a",
+        "title": "Anthropic internal adversarial review excerpts of the August 2026 Risk Report",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The review is an Anthropic self-assessment written by employees; it is explicitly non-representative and not an external audit.",
+          "Some details are redacted in the published PDF; the underlying full internal review and transcripts were not captured.",
+          "The document is a safety-governance review, not a new capability benchmark or model release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window internal adversarial review excerpt provides relevant safety-governance context for W49, but is self-reported, redacted and non-representative rather than external evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:f9e6ff2fe341f1ff",
+        "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+        "discovery_ids": [
+          "w49-amazon-bedrock-gateway"
+        ],
+        "evidence_sha256": "76087a0595f832a347594830f7b552dec12171574659364aea905d4a1504c136",
+        "edition_view_sha256": "20f006a839f2953758a769b7a7299740ec03a9ba2f8ef82d15e8bdd6cef8afbb",
+        "title": "Amazon Bedrock Gateway",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured.",
+          "The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window enterprise AI control/routing preview is relevant inference-governance context, but it is a vendor-reported preview rather than a validated cost or capability result.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:0daf379721f6c731",
+        "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+        "discovery_ids": [
+          "w49-google-medgemma-2"
+        ],
+        "evidence_sha256": "bdc2f62d6f2981c482e7c22f3f02af2c4128f3461d97139abe14a5cf32f350b8",
+        "edition_view_sha256": "79096b0ae654cf172656456aa7d7e4024a3343f21be375df158d0e9f951642c5",
+        "title": "MedGemma 2",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+          "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window open medical model family spanning server MoE and on-device E4B sizes is material AI-for-health evidence for W49, with Google-reported clinical/adoption limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:97942de828b4e7b2",
+        "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+        "discovery_ids": [
+          "w49-arxiv-2611-40469-kvseal"
+        ],
+        "evidence_sha256": "f90bba31013401d5cad78f7099da4958d264379a1838ad38413e3008cc29e61f",
+        "edition_view_sha256": "0862e0f7f5f733027b13d2dfa5edcf13f3e7ffb6689504589474af0a998218f4",
+        "title": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the abstract was verified; full paper, implementation and serving benchmarks were not captured.",
+          "Memory/throughput claims are author-reported and not independently reproduced."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A lossless resident KV-cache compression design is relevant long-context serving research context at abstract level, without independent verification.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:2b17ec7fd924087b",
+        "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+        "discovery_ids": [
+          "w49-google-cellgemma"
+        ],
+        "evidence_sha256": "e2d68f0cc7ad2e791d2363486152598bc2d6be70c64f0d1e56d52c01c369f32f",
+        "edition_view_sha256": "d99ec9b43dfba955f9bbe2b02138f64336441140acc0f7075a6b6b63f0e38557",
+        "title": "CellGemma",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+          "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window Apache-2.0 biological foundation model trained on 564M+ cell states with local virtual-screening capability is material AI-for-science/open-weight evidence for W49, with partner-reported validation limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:14cfb31dd85328e7",
+        "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+        "discovery_ids": [
+          "w49-fujitsu-photon-35b"
+        ],
+        "evidence_sha256": "bddcaab7f1b168e7a12a8a07d82b14d7cfb34eefd863f330c9dea3d9c3534d6b",
+        "edition_view_sha256": "5b1b73c327687026fb48de5d19f3201779f396bfdcfd29b12cd2ba4cd4615a90",
+        "title": "Fujitsu Kozuchi PHOTON 35B A3B",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+          "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+          "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window inference-architecture claim with a from-scratch 35B model and strong reported long-context throughput/efficiency is material Japan/sovereign-AI and architecture evidence for W49, with vendor-measurement and fallback-provenance limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:89833bcaf022296b",
+        "evidence_task_id": "evidence:2026-W49:d8348f0edd58c13e",
+        "discovery_ids": [
+          "w49-nvidia-nemotron-4"
+        ],
+        "evidence_sha256": "1554d72b68f1551a44ac6929e30b6b164673bd2329be060a8bcd5eb562cc5341",
+        "edition_view_sha256": "746ef448f5429fd5cf3e4de93e2f9d627382f915d20790b79b77ea45bc0666dc",
+        "title": "NVIDIA Nemotron 4 open model family",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Nemotron 4 Super was not released in the W49 window; performance, timing and architecture claims are NVIDIA-reported and not independently verified.",
+          "Model parameter counts and benchmark baselines were not fully specified in the captured release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window open-model family roadmap announcement is relevant context for frontier open weights, but the model is not yet available and all performance claims are NVIDIA-reported.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:7915944a14d91cc8",
+        "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+        "discovery_ids": [
+          "w49-qwen4-35b-a3b"
+        ],
+        "evidence_sha256": "6b37beff2dd2df1683b81c90822f7a11040b5cd17cbc4e03caaad918c2fc3c84",
+        "edition_view_sha256": "91e62e3181b1519d0a3f502cc0109396dff55aca5febcdf4c3726c488ffa11a5",
+        "title": "Qwen4-35B-A3B",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+          "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+          "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An Apache-2.0 hybrid multimodal MoE with 1M context and broad day-0 serving support is a major open-weight model release for W49, with vendor/project-reported benchmark and support limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:47a202b138b67d53",
+        "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+        "discovery_ids": [
+          "w49-arxiv-2612-07885-arc-agi-agents"
+        ],
+        "evidence_sha256": "c6c741a0d4550570e75c7c7e87ffa3ec5512f9d97b228fd5ad2d1410c46ed230",
+        "edition_view_sha256": "210f2f7d5fb7d8bc697daeb767852970f7c6dec98d09bee50c62d32ef18be74f",
+        "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+        "artifact_type": "PAPER",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced.",
+          "Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version.",
+          "Competition results are author-reported."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "An in-window abstract-level ARC-AGI agent-system paper is relevant agent/evaluation research context, but abstract-only, unreplicated and post-cutoff-updated.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:6d99461d99e44ba0",
+        "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+        "discovery_ids": [
+          "w49-gemini-4-live-translate"
+        ],
+        "evidence_sha256": "1d1a8fb826c707815ade9ce68d30907a31201b3baabe64b96b484601fa6f82b0",
+        "edition_view_sha256": "468fb7dbeb7e24ab586e56d005ae75c810bf309ecd6ebc018073eeabac5e24ca",
+        "title": "Gemini 4 Live and Gemini 4 Live Translate",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Latency, benchmark and voice-quality figures are Google-reported and were not independently measured from captured bytes.",
+          "Proactive video and custom voice replication have preview/tiered availability limits; intelligent eyewear availability is prospective.",
+          "The page was captured after the window; the 2026-12-02 date is from the captured blog and DailyX/API release notes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window real-time audio and speech-translation models with large latency reductions, adjustable reasoning and proactive video are material multimodal-audio evidence for W49, with vendor-reported measurements and preview limits.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:7fe5fedcbd457eb0",
+        "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+        "discovery_ids": [
+          "w49-transformers-v5-25-26"
+        ],
+        "evidence_sha256": "115c1cc14fcd4eaffe2b910d716589cdfeac32c2b0606f720f55830845c85566",
+        "edition_view_sha256": "283f1047ef80e2da1fcb6212674704d495af74d0dddb6b94a0c4b4f9d943440b",
+        "title": "Hugging Face Transformers",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Framework model support confirms integration, not model quality or benchmark validity.",
+          "Release notes are project-authored; independent tests across integrations were not captured.",
+          "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Fresh in-window Transformers releases adding support for W49 models are relevant open-weight framework context, without establishing model quality.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W49:83fb98094e9b9e02",
+        "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+        "discovery_ids": [
+          "w49-sglang-v1-0-0"
+        ],
+        "evidence_sha256": "b141c1ef31d9e99f956c56c614a5fed9079dcd29c108b1e8b610a3dc166e212d",
+        "edition_view_sha256": "087111b7c114e745d1e5712da945d2145f6785c6f8fc5c60e3d48dc68041aeb2",
+        "title": "SGLang",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+          "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "A v1.0 serving-framework release with a Rust router, protocol/upgrade cleanup and reported substantial throughput/first-token gains is material inference-serving infrastructure evidence for W49, with project-reported benchmarks.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 29,
+      "materiality_counts": {
+        "CONTEXT": 20,
+        "MATERIAL": 9
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 7,
+        "VERIFIED": 22
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W49",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "28c285eb94187d220370af74f3fa67ef7d954933bc5e9153d2ebe3ffa1f5ea09",
+    "package_sha256": "81647ed44f6d4107626bdb7bbc0a5da34d441c198b232c81197e636f557e3a7e",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "result_count": 29,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W49:04473f1fb0a97830",
+        "discovery_ids": [
+          "w49-microsoft-mai-transcribe-2-5"
+        ],
+        "sha256": "91488fe6e822f6d26fd52731de3ff6b0b49ecd5aa87d9e4cf82a91bd8b0938db",
+        "status": "VERIFIED",
+        "filename": "task-405f91ebcd977e9c2c20.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:14261f28ff20c1a7",
+        "discovery_ids": [
+          "w49-telegram-dictator"
+        ],
+        "sha256": "4023261e3f1a5c8bba4790c112c87dfdacea0c9e27facaa0e41229b4dbf70d54",
+        "status": "VERIFIED",
+        "filename": "task-93c64210a646eeea39eb.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:14f45e1aea78717e",
+        "discovery_ids": [
+          "w49-nvidia-visualcreation"
+        ],
+        "sha256": "443f9c384db9120f75ea28b181347d5ee9892d9ee1e1a2e8da7f110b3333f815",
+        "status": "VERIFIED",
+        "filename": "task-f04444fbd405a182bc32.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:1f60aac8c48ec092",
+        "discovery_ids": [
+          "w49-minimax-m4"
+        ],
+        "sha256": "a4ad45470354087a8d756facfa61533e898935d2aab04188ccdafbfda55ceb68",
+        "status": "PARTIAL",
+        "filename": "task-87cbb505ff43a9d86df4.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:21ccbcd543c30172",
+        "discovery_ids": [
+          "w49-pqc-joint-statement"
+        ],
+        "sha256": "edbdbfe3ad425fa647c1a38b29458efdfc3916960ade1480d5170344ec9803fb",
+        "status": "VERIFIED",
+        "filename": "task-b00db0a2f9e2909a1a65.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:321861fcccb96738",
+        "discovery_ids": [
+          "w49-dario-pace-frontier-part-2"
+        ],
+        "sha256": "d3e3f6a93ac46fd546a2f73226c2be21ff55cfc7e407b044754158aa7e6f2b9b",
+        "status": "VERIFIED",
+        "filename": "task-1f84fce79bf6652cd3b3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:39b2fe4e98b58a84",
+        "discovery_ids": [
+          "w49-mistral-clipstral"
+        ],
+        "sha256": "1d4a8cf06d1a9eea06af0704e888b21c397d24e653edaf755c76b0e8ba34010b",
+        "status": "VERIFIED",
+        "filename": "task-b9b67189288f3b39da90.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:50b4f27c44a17a20",
+        "discovery_ids": [
+          "w49-anthropic-lattice-cryptography"
+        ],
+        "sha256": "272bc428baa55fd63ad9164543bf443a03cedd60f78b1bd061e9211fb52c9e34",
+        "status": "PARTIAL",
+        "filename": "task-a95546e7df79c41209e0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:59fbd49f2743c876",
+        "discovery_ids": [
+          "w49-arxiv-2612-06851-async-agentic-poisoning"
+        ],
+        "sha256": "57b843070d1da2dad40d4af23b28ed75fddc61dc2bee9b7921b9096c687212a4",
+        "status": "PARTIAL",
+        "filename": "task-45d699747ba765db2335.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+        "discovery_ids": [
+          "w49-amazon-ergo"
+        ],
+        "sha256": "b90d38bc820187719a362bfc6e8f84be16332371bb6617be66c5c35cbd297700",
+        "status": "VERIFIED",
+        "filename": "task-71388064560f4c925777.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:656481811c379187",
+        "discovery_ids": [
+          "w49-nvidia-israel-ai-factories"
+        ],
+        "sha256": "ea766bac963fb88f0aa87ac86dccb4b79e89f1cf11017e324847c441fb5ea18c",
+        "status": "VERIFIED",
+        "filename": "task-1696b4491640e33da89a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:6722e6ca73f94030",
+        "discovery_ids": [
+          "w49-arxiv-2612-01902-pickpack"
+        ],
+        "sha256": "cc8d807019202545cf8ec9eda39e982ddd2bc4f2d0084fd9670ec19c93c86322",
+        "status": "PARTIAL",
+        "filename": "task-713ee2ed5c5607e45d1f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:7524a804cb4e2f9d",
+        "discovery_ids": [
+          "w49-gigachat4-708b"
+        ],
+        "sha256": "83388ed36ef9e1d429d4f7da141a479b42d637edbda47162654f1496b4417796",
+        "status": "VERIFIED",
+        "filename": "task-fd81788fba454bb03885.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:78ea35cdac4c45b9",
+        "discovery_ids": [
+          "w49-w48-cogentic-papers-recheck"
+        ],
+        "sha256": "6d990654bf05caa6f9f74a249844a8ef415b32084147f949e4474f894219a824",
+        "status": "PARTIAL",
+        "filename": "task-2afbc5fa0559403eccfc.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+        "discovery_ids": [
+          "w49-flashinfer-v0-7-6-post1-v0-7-7rc1"
+        ],
+        "sha256": "3bc0faae65008ff15c324fc6594f2cb061d496a01cae96ba626b9daaac3fcf09",
+        "status": "VERIFIED",
+        "filename": "task-da7925b40da1148a4692.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:9c6793e9d140c472",
+        "discovery_ids": [
+          "w49-openai-how-we-measure-alignment"
+        ],
+        "sha256": "3ffa23985c74629e8ab13430c93d454c7aad5f1a51d3accf774b774387cf3acc",
+        "status": "VERIFIED",
+        "filename": "task-39f836cdda9baa70ee73.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:a83dd4339d7d745c",
+        "discovery_ids": [
+          "w49-openai-people-must-remain-in-control"
+        ],
+        "sha256": "d00a77cfcd5016112b91335e399b9cf601da2baa17c3b8d6bd9a5067541b1384",
+        "status": "VERIFIED",
+        "filename": "task-18e61badd5c1bda852f0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:ad76204e23ab7998",
+        "discovery_ids": [
+          "w49-anthropic-alignment-review-excerpt"
+        ],
+        "sha256": "fec7cbbecf9fb297eb5ada76ec6cb8ce685fe1a491923a429be95997ffbb5b29",
+        "status": "VERIFIED",
+        "filename": "task-78e33607010a800faad9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:b1054e8c6dfe27a5",
+        "discovery_ids": [
+          "w49-amazon-bedrock-gateway"
+        ],
+        "sha256": "76087a0595f832a347594830f7b552dec12171574659364aea905d4a1504c136",
+        "status": "VERIFIED",
+        "filename": "task-f9e6ff2fe341f1fffa08.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+        "discovery_ids": [
+          "w49-google-medgemma-2"
+        ],
+        "sha256": "bdc2f62d6f2981c482e7c22f3f02af2c4128f3461d97139abe14a5cf32f350b8",
+        "status": "VERIFIED",
+        "filename": "task-0daf379721f6c7310c00.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:c5bffe5450a46b63",
+        "discovery_ids": [
+          "w49-arxiv-2611-40469-kvseal"
+        ],
+        "sha256": "f90bba31013401d5cad78f7099da4958d264379a1838ad38413e3008cc29e61f",
+        "status": "PARTIAL",
+        "filename": "task-97942de828b4e7b25626.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+        "discovery_ids": [
+          "w49-google-cellgemma"
+        ],
+        "sha256": "e2d68f0cc7ad2e791d2363486152598bc2d6be70c64f0d1e56d52c01c369f32f",
+        "status": "VERIFIED",
+        "filename": "task-2b17ec7fd924087b6e15.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:d26ca538efa0ec65",
+        "discovery_ids": [
+          "w49-fujitsu-photon-35b"
+        ],
+        "sha256": "bddcaab7f1b168e7a12a8a07d82b14d7cfb34eefd863f330c9dea3d9c3534d6b",
+        "status": "VERIFIED",
+        "filename": "task-14cfb31dd85328e7e775.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:d8348f0edd58c13e",
+        "discovery_ids": [
+          "w49-nvidia-nemotron-4"
+        ],
+        "sha256": "1554d72b68f1551a44ac6929e30b6b164673bd2329be060a8bcd5eb562cc5341",
+        "status": "VERIFIED",
+        "filename": "task-89833bcaf022296bb9bf.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:dddd6a9ac29c54c5",
+        "discovery_ids": [
+          "w49-qwen4-35b-a3b"
+        ],
+        "sha256": "6b37beff2dd2df1683b81c90822f7a11040b5cd17cbc4e03caaad918c2fc3c84",
+        "status": "VERIFIED",
+        "filename": "task-7915944a14d91cc80fc3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:e1cc61d5713d7eaf",
+        "discovery_ids": [
+          "w49-arxiv-2612-07885-arc-agi-agents"
+        ],
+        "sha256": "c6c741a0d4550570e75c7c7e87ffa3ec5512f9d97b228fd5ad2d1410c46ed230",
+        "status": "PARTIAL",
+        "filename": "task-47a202b138b67d538a1a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:ebf482af333104ab",
+        "discovery_ids": [
+          "w49-gemini-4-live-translate"
+        ],
+        "sha256": "1d1a8fb826c707815ade9ce68d30907a31201b3baabe64b96b484601fa6f82b0",
+        "status": "VERIFIED",
+        "filename": "task-6d99461d99e44ba0db69.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+        "discovery_ids": [
+          "w49-transformers-v5-25-26"
+        ],
+        "sha256": "115c1cc14fcd4eaffe2b910d716589cdfeac32c2b0606f720f55830845c85566",
+        "status": "VERIFIED",
+        "filename": "task-7fe5fedcbd457eb0bf81.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W49:f7b39aaa2d3422f0",
+        "discovery_ids": [
+          "w49-sglang-v1-0-0"
+        ],
+        "sha256": "b141c1ef31d9e99f956c56c614a5fed9079dcd29c108b1e8b610a3dc166e212d",
+        "status": "VERIFIED",
+        "filename": "task-83fb98094e9b9e0246ef.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W49:0daf379721f6c731",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+      "evidence_sha256": "bdc2f62d6f2981c482e7c22f3f02af2c4128f3461d97139abe14a5cf32f350b8",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "evidence_task_id": "evidence:2026-W49:c4b2c4d0c530e072",
+        "basis": {
+          "task_sha256": "d4707d6a259e8d4d94b02e03b7b93494c3cb5bab3797cb23978bbc6758e44083",
+          "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "medgemma-2",
+            "canonical_name": "MedGemma 2",
+            "entity_type": "MODEL_FAMILY",
+            "organization": "Google DeepMind / Google Research",
+            "canonical_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "medgemma-2",
+          "artifact_type": "OPEN_WEIGHT",
+          "canonical_name": "MedGemma 2",
+          "canonical_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-26T05:48:32Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-03",
+              "subject_id": "medgemma-2",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Google MedGemma 2 open medical model (26B MoE and E4B)",
+            "published_at": "2026-12-03",
+            "accessed_at": "2026-12-26T05:48:32Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Google introduced MedGemma 2 on 2026-12-03, built on Gemma 4 and offered as MedGemma 2 26B (MoE activating 4B parameters) and MedGemma 2 E4B for on-device deployment, with native tool use, multimodal image/text capabilities and clinical-guideline grounding.",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Google blog MedGemma 2 announcement and model-size sections."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The blog says the prior MedGemma was downloaded more than 10 million times and used to create 1,000+ derivative models, and lists availability on Hugging Face, LiteRT-LM, llama.cpp, Ollama, Unsloth, MLX and Google Cloud.",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Google blog adoption and getting-started sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+            "subject_id": "medgemma-2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify MedGemma 2 26B MoE/E4B sizes, Gemma 4 base, grounding/tool-use features, availability and reported adoption from captured Google bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Google bytes confirm the 2026-12-03 MedGemma 2 release, Gemma 4 base, 26B MoE/4B-active and E4B variants, clinical grounding/tool capabilities, availability and reported 10M+ download/1,000+ derivative figures.",
+              "subject_ids": [
+                "medgemma-2"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W49:2b17ec7fd924087b",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+      "evidence_sha256": "e2d68f0cc7ad2e791d2363486152598bc2d6be70c64f0d1e56d52c01c369f32f",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W49",
+        "evidence_task_id": "evidence:2026-W49:caa350514b796335",
+        "basis": {
+          "task_sha256": "2247dc5e7c39ed4dc3d36ccc180deaceb3954794cefbfb13ea3a0a1c47b1b971",
+          "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "cellgemma",
+            "canonical_name": "CellGemma",
+            "entity_type": "MODEL",
+            "organization": "Google DeepMind",
+            "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "cellgemma",
+          "artifact_type": "OPEN_WEIGHT",
+          "canonical_name": "CellGemma",
+          "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-26T05:48:32Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-01",
+              "subject_id": "cellgemma",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Google DeepMind CellGemma open biological foundation model",
+            "published_at": "2026-12-01",
+            "accessed_at": "2026-12-26T05:48:32Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Google DeepMind introduced CellGemma on 2026-12-01, an open model built on the Gemma 4 E4B architecture and trained on more than 564 million cell states, with Apache 2.0 weights available on Hugging Face/Google AI Studio.",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Google blog CellGemma announcement and getting-started section."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "CellGemma predicts cellular responses across four biological intervention types: chemical medicines, immune signaling proteins, CRISPR genetic perturbations, and real-world patient treatments including combinations of genetic changes.",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Google blog CellGemma, intervention and prediction sections."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "Google says CellGemma can run large-scale virtual screens on a single modern workstation GPU and reports academic-partner wet-lab verification including sensitizing resistant tumor cells to CAR-T immunotherapy.",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Google blog CellGemma, footprint and research-partner sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes.",
+            "subject_id": "cellgemma",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify CellGemma architecture, 564M cell-state training, four intervention classes, Apache 2.0 weights, single-GPU claim and wet-lab claims from captured Google bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Google bytes confirm the 2026-12-01 CellGemma announcement, Gemma 4 E4B base, 564M+ cell-state training, four intervention classes, Apache 2.0 weights, single-workstation-GPU and partner wet-lab claims.",
+              "subject_ids": [
+                "cellgemma"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "AI for science・医療"
+  }
+}

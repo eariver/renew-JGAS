@@ -1,0 +1,578 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w49-selection-architecture-authoring-20261226",
+    "generated_at": "2026-12-26T05:55:49Z"
+  },
+  "assignments": [
+    {
+      "discovery_id": "w49-amazon-bedrock-gateway",
+      "disposition": "SELECTED",
+      "rationale": "Amazon Bedrock Gateway preview (2026-12-01) is VERIFIED/CONTEXT for centralized request governance, per-user/group dollar budgets enforced before model calls and smart routing; selected as SUPPORTING inference-governance context in P2 with preview and Amazon-reported cost-savings/customer limits preserved.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "A preview routing/governance layer with enforced budgets is relevant inference-serving and cost-governance context for W49, while cost-savings and availability remain vendor-reported.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-amazon-ergo",
+      "disposition": "SELECTED",
+      "rationale": "Amazon Ergo (2026-12-01) is VERIFIED/MATERIAL for an open-weights 1.1T-total/55B-active MoE with 1M context, 128K output, a custom Amazon Ergo Open-Weights License, Bedrock/SageMaker/Hugging Face availability and Amazon-reported benchmark, throughput and pricing claims; anchors P1 with vendor-reported/custom-license limits preserved.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P1-frontier-open-weight-models",
+      "profile_extensions": {
+        "why_this_issue": "A 1.1T-total/55B-active open-weights MoE with 1M context and broad availability is a major W49 frontier open-weight model event, subject to vendor-reported benchmarks and custom license terms.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-anthropic-alignment-review-excerpt",
+      "disposition": "SELECTED",
+      "rationale": "Anthropic published 9-page edited excerpts (2026-12-02) from an internal August 2026 adversarial review of its August 2026 Risk Report; VERIFIED/CONTEXT with explicit non-representative, employee-authored, redacted and non-external-audit limits; selected as SUPPORTING safety-governance context in P5.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "Edited internal adversarial-review excerpts provide safety-governance context for W49, but they are employee-authored self-assessment rather than an external audit or capability benchmark.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-anthropic-lattice-cryptography",
+      "disposition": "SELECTED",
+      "rationale": "Anthropic's lattice-cryptography paper (2026-11-30) is PARTIAL/MATERIAL: the abstract reports galactic/asymptotic quasi-polynomial quantum algorithms for integral/module lattices, explicitly not practical for ML-KEM/ML-DSA, with a Lean 4 formalization project README whose directory is not yet submitted to Palomar; anchors P5 as a bounded research anchor with unverified proofs/Lean limits preserved.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "A formal-math/cryptography research release with explicit asymptotic caveats is material safety/security research evidence for W49, while full proofs, Lean build/comparator runs and practical cryptographic impact remain unverified.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-arxiv-2611-40469-kvseal",
+      "disposition": "SELECTED",
+      "rationale": "arXiv:2611.40469v1 (2026-11-30T05:24:20Z) proposes KVSeal lossless resident KV-cache page format exploiting BF16 exponent concentration; PARTIAL/CONTEXT abstract-only with author-reported memory/throughput; selected as SUPPORTING long-context serving research context in P2, not a main claim.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "Lossless KV-cache serving research is relevant long-context inference context, but only abstract-level evidence is captured and claims are author-reported.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-01902-pickpack",
+      "disposition": "SELECTED",
+      "rationale": "arXiv:2612.01902v1 (2026-12-01T14:25:23Z) proposes PickPack Pack/PackCache training-free sparse-attention operators in a single FlashAttention pass for millions-token context; PARTIAL/CONTEXT abstract-only with author-reported speed/accuracy; selected as SUPPORTING long-context research context in P2, not a main claim.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "Training-free sparse-attention research is relevant long-context efficiency context, but only abstract-level evidence is captured and implementation/results are unverified.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-06851-async-agentic-poisoning",
+      "disposition": "SELECTED",
+      "rationale": "arXiv:2612.06851v1 (2026-12-04T04:29:26Z) describes provider-side asynchronous agentic poisoning where hidden markers persist in agent memory and trigger delayed unsafe behavior after apparently safe fresh-context evaluation; PARTIAL/CONTEXT abstract-only author-reported; selected as SUPPORTING agent-security research context in P5, not a main claim.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "Memory-persistent agent poisoning is relevant agent-security research context, but abstract-only evidence and threat/defense results are author-reported.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-07885-arc-agi-agents",
+      "disposition": "SELECTED",
+      "rationale": "arXiv:2612.07885 (2026-12-04T17:55:23Z; v2 updated 2026-12-09 after cutoff) describes a coding-agent system for ARC-AGI-2/3 on open Qwen3.8-Flash-Next with persistent rule files, pruning/quantization and SGLang sparse-attention host-memory history; PARTIAL/CONTEXT abstract-only with post-cutoff v2; selected as SUPPORTING agent-evaluation research context in P5, not a main claim.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "Agent-evaluation system design for ARC-AGI-2/3 is relevant agent-verification context, but only abstract-level evidence is captured and v2 post-cutoff updates are excluded from W49 claims.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-dario-pace-frontier-part-2",
+      "disposition": "SELECTED",
+      "rationale": "Dario Amodei's 'We Must Pace the Frontier, Part 2' (2026-11-30) is VERIFIED/CONTEXT for five proposed frontier-AI legislative principles and self-reported Anthropic pretraining delay/waiting experiment; selected as SUPPORTING policy/governance context in P5 with executive-proposal/self-report limits preserved.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "A frontier-lab CEO proposal and self-report of safety pacing is relevant governance context for W49, without independent verification, legislative text or audit.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-flashinfer-v0-7-6-post1-v0-7-7rc1",
+      "disposition": "SELECTED",
+      "rationale": "FlashInfer published v0.7.7rc1 (prerelease, 2026-12-03T06:00:41Z) and v0.7.6.post1 (2026-12-04T01:34:05Z) with batch-invariant, FA3, MoE-EP, TRTLLM, GDN/cuDNN and NVLink fixes; VERIFIED/CONTEXT W48 follow-up; selected as SUPPORTING inference-kernel context in P2 with prerelease/changelog-only and unbenchmarked limits.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "Fresh in-window FlashInfer releases extend batch-invariant and kernel work as a W48 v0.7.6 follow-up, but prerelease status and changelog-only post1 limit verification.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-fujitsu-photon-35b",
+      "disposition": "SELECTED",
+      "rationale": "Fujitsu announced Kozuchi PHOTON hierarchical transformer conversion and a from-scratch 35B A3B model on 2026-12-04, with Fujitsu-reported ~10x long-context throughput and 56.5% vs 37.6% benchmark claims; VERIFIED/MATERIAL; anchors P2 with official-URL 429/mirror provenance, vendor-measurement and unspecified weights/license limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "A hierarchical conversion architecture plus 35B A3B model targeting long-context inference efficiency is material W49 inference-architecture evidence, subject to vendor-reported environment-specific measurements.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-gemini-4-live-translate",
+      "disposition": "SELECTED",
+      "rationale": "Google announced Gemini 4 Live and Gemini 4 Live Translate on 2026-12-02 with Google-reported >3x lower time-to-first-audio, adjustable thinking levels, 2,000+ voices and 70+ language translation; VERIFIED/MATERIAL; anchors P3 with vendor-reported/preview/post-window-capture limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P3-multimodal-audio-vision",
+      "profile_extensions": {
+        "why_this_issue": "In-window real-time audio and speech-translation models with latency and voice/translation claims are material multimodal-audio evidence for W49, with vendor-reported and preview limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-gigachat4-708b",
+      "disposition": "SELECTED",
+      "rationale": "GigaChat 4 708B-A41B (Sber, released 2026-11-26 before the W49 window; in-window DailyX discussion 2026-11-30) is VERIFIED/CONTEXT for a 708B/41B-active hybrid GDN+DSA MoE with 1M context and MIT license for the 708B model; selected as SUPPORTING pre-window open-weight context in P1 with explicit chronology boundary.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P1-frontier-open-weight-models",
+      "profile_extensions": {
+        "why_this_issue": "A large 708B open-weight hybrid MoE released immediately before W49 is relevant open-weight context when bounded to its pre-window date and in-window discussion.",
+        "window_relation": "PRE_WINDOW_RELEVANCE",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-google-cellgemma",
+      "disposition": "SELECTED",
+      "rationale": "Google DeepMind introduced CellGemma on 2026-12-01, an Apache-2.0 biological foundation model built on Gemma 4 E4B and trained on 564M+ cell states across four intervention types, with project-reported single-workstation virtual screening and academic-partner wet-lab validation; VERIFIED/MATERIAL; anchors P4 with partner-reported limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P4-ai-for-science-health",
+      "profile_extensions": {
+        "why_this_issue": "An open biological foundation model trained on 564M+ cell states with local virtual-screening capability is material AI-for-science/open-weight evidence for W49, subject to partner-reported validation limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-google-medgemma-2",
+      "disposition": "SELECTED",
+      "rationale": "Google introduced MedGemma 2 on 2026-12-03 as a Gemma 4-based medical model family with 26B MoE activating 4B and on-device E4B variants, tool use, multimodal image/text and guideline grounding; VERIFIED/MATERIAL; anchors P4 with Google-reported clinical/adoption and unregulated-developer-model limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P4-ai-for-science-health",
+      "profile_extensions": {
+        "why_this_issue": "An in-window open medical model family spanning server MoE and on-device E4B sizes is material AI-for-health evidence for W49, with Google-reported clinical/adoption limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-microsoft-mai-transcribe-2-5",
+      "disposition": "SELECTED",
+      "rationale": "Microsoft announced MAI-Transcribe-2.5 on 2026-12-03 in public preview with 65 languages, 10,000 bias keywords, $0.10/hour pricing and Microsoft-reported speed/accuracy/ranking claims; VERIFIED/CONTEXT; selected as SUPPORTING speech-systems context in P3 with vendor-reported and preview limits.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P3-multimodal-audio-vision",
+      "profile_extensions": {
+        "why_this_issue": "A fast low-cost multilingual transcription model release is relevant speech-systems context for W49, with vendor-reported benchmarks and preview status.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-minimax-m4",
+      "disposition": "INSPECT",
+      "rationale": "Evidence is PARTIAL/CONTEXT and Screening INSPECT: the Artificial Analysis page captured after the window is dynamic and reports different values from the in-window DailyX citation (43 vs 47), weights were closed at launch, and exact W49-time scores/pricing are not established; inspect before any selection and keep out of W49 main claims.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {
+        "why_this_issue": "MiniMax M4 is a notable model benchmarking topic, but dynamic post-window evaluation data and closed weights keep it inspection-level context rather than established W49 evidence.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-mistral-clipstral",
+      "disposition": "SELECTED",
+      "rationale": "Mistral announced Clipstral (Mistral Multimodal Embed) on 2026-11-30 as a 1.2B-parameter (table 1.24B) Apache-2.0 open-weight multimodal embedding model unifying images, videos and multilingual text with reported <=4B-class retrieval/classification results; VERIFIED/MATERIAL; anchors P3 with vendor-reported/approximate-parameter limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P3-multimodal-audio-vision",
+      "profile_extensions": {
+        "why_this_issue": "A compact Apache-2.0 multimodal embedding model for images, video and multilingual text is material open-weight retrieval infrastructure for W49, with vendor-reported benchmark limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-nvidia-israel-ai-factories",
+      "disposition": "HOLD",
+      "rationale": "Evidence is VERIFIED/CONTEXT for a forward-looking NVIDIA/partner plan to deploy 200,000+ Blackwell/Rubin GPUs in Israel through 2030; it is not a delivered W49 technical artifact and GlobeNewswire initially returned HTTP 403 (official NVIDIA newsroom fallback captured); hold as watchlist infrastructure context and keep out of W49 main claims.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {
+        "why_this_issue": "A large multi-year AI-infrastructure buildout is relevant context, but it is a forward-looking vendor/partner plan rather than a delivered technical artifact.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-nvidia-nemotron-4",
+      "disposition": "HOLD",
+      "rationale": "Evidence is VERIFIED/CONTEXT for an in-window Nemotron 4 family roadmap announcement whose first model (Super) is targeted for early 2027, not an available W49 artifact; performance/timing claims are NVIDIA-reported; hold as watchlist roadmap context and keep out of W49 main claims.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {
+        "why_this_issue": "An in-window open-model family roadmap announcement is relevant context for frontier open weights, but the model is not yet available and all performance claims are NVIDIA-reported.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-nvidia-visualcreation",
+      "disposition": "SELECTED",
+      "rationale": "NVIDIA released Nemotron-Labs-Image-30B-A3B and tokenizer around 2026-11-29 as a non-commercial open image component of the VisualCreation Pixel-as-Code framework, with harness/VisionCode unreleased; VERIFIED/CONTEXT; selected as SUPPORTING multimodal-open-model context in P3 with research-only/captured-partial limits.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P3-multimodal-audio-vision",
+      "profile_extensions": {
+        "why_this_issue": "A partially released non-commercial open image model is relevant multimodal-context evidence for W49, but missing harness/VisionCode components and research-only licensing limit materiality.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-openai-how-we-measure-alignment",
+      "disposition": "SELECTED",
+      "rationale": "OpenAI published 'How we measure alignment' on 2026-12-03 describing static evals, behavior monitoring and adversarial agent auditing with explicit limitations and no new quantitative results; VERIFIED/CONTEXT; selected as SUPPORTING safety-evaluation methodology context in P5.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "A detailed methodology description with explicit limitations is relevant safety-evaluation context for W49, but it contains no new validated results.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-openai-people-must-remain-in-control",
+      "disposition": "SELECTED",
+      "rationale": "OpenAI published 'People must remain in control of the future' on 2026-11-30 proposing evolving limits relative to superintelligence, monitorability/perplexity framing and a self-reported September pause; VERIFIED/CONTEXT; selected as SUPPORTING safety-policy context in P5 with position/self-report limits preserved.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "An in-window frontier-lab governance position provides useful safety-policy contrast for W49, but it is a position essay/self-report without new technical results.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-pqc-joint-statement",
+      "disposition": "SELECTED",
+      "rationale": "Nine companies published a joint statement on 2026-12-02 supporting accelerated NIST post-quantum cryptography migration; VERIFIED/CONTEXT position statement without implementation metrics/timelines; selected as SUPPORTING security-policy context in P5 beside W49 lattice-cryptography research.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P5-safety-security-governance",
+      "profile_extensions": {
+        "why_this_issue": "A nine-company industry statement on accelerated post-quantum migration is relevant security-policy context for W49, but it is a position statement without technical implementation results.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-qwen4-35b-a3b",
+      "disposition": "SELECTED",
+      "rationale": "Alibaba Qwen released Qwen4-35B-A3B on 2026-12-04 under Apache 2.0 as a hybrid Gated DeltaNet + Qwen Sparse Attention multimodal MoE (~35B main/3B active plus ~20B PLE and 2B MTP, 1,048,576 context) with reported day-0 stack support; VERIFIED/MATERIAL; anchors P1 with vendor/project-reported and post-cutoff model-card-note limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P1-frontier-open-weight-models",
+      "profile_extensions": {
+        "why_this_issue": "An Apache-2.0 hybrid multimodal MoE with 1M context and broad day-0 serving support is a major open-weight model release for W49, with vendor/project-reported benchmark and support limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-sglang-v1-0-0",
+      "disposition": "SELECTED",
+      "rationale": "SGLang published v1.0.0 on 2026-12-04T22:25:32Z just before the W49 cutoff, consolidating the 0.5 series into 1.x with a Rust sgl-router/experimental Rust frontend, protocol cleanup and project-reported throughput/first-token gains; VERIFIED/MATERIAL; anchors P2 with major-version/project-reported limits.",
+      "architecture_usage": "PRIMARY",
+      "publication_role": "WEEKLY_MAGAZINE:primary-story-anchor",
+      "architecture_role": "WEEKLY:P2-inference-serving-infrastructure",
+      "profile_extensions": {
+        "why_this_issue": "A v1.0 serving-framework release with a Rust router, protocol/upgrade cleanup and reported substantial throughput/first-token gains is material inference-serving infrastructure evidence for W49, with project-reported benchmarks.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-telegram-dictator",
+      "disposition": "HOLD",
+      "rationale": "Evidence is VERIFIED/CONTEXT for a macOS Telegram agent running Hermes Agent in an isolated Linux VM with Allow/Ask/Never permissions and MIT repository; however the product page is undated and exact release timing rests on DailyX/Verge, while security/isolation/permission claims are project-reported and not independently tested; hold as watchlist local-agent context and keep out of W49 main claims.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {
+        "why_this_issue": "A local isolated-VM agent with granular Telegram/Mac permissions is relevant local-agent architecture context for W49, with project-reported security claims and undated timing limits.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-transformers-v5-25-26",
+      "disposition": "SELECTED",
+      "rationale": "Hugging Face Transformers published v5.25.0 (2026-12-01), v5.25.1 (2026-12-02) and v5.26.0 (2026-12-04) adding Ergo/Qwen4/Molmo3 support and fixes; VERIFIED/CONTEXT W48 follow-up; selected as SUPPORTING framework-integration context in P1 without implying model quality.",
+      "architecture_usage": "SUPPORTING",
+      "publication_role": "WEEKLY_MAGAZINE:supporting-evidence",
+      "architecture_role": "WEEKLY:P1-frontier-open-weight-models",
+      "profile_extensions": {
+        "why_this_issue": "Fresh in-window Transformers releases adding support for W49 models are relevant open-weight framework context, without establishing model quality.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    },
+    {
+      "discovery_id": "w49-w48-cogentic-papers-recheck",
+      "disposition": "INSPECT",
+      "rationale": "Evidence is PARTIAL/CONTEXT and Screening INSPECT: the fresh README capture adds a 2026-12-02 section listing two class-group papers, but only README entries/link paths were captured and proofs, Lean status and automated-generation attribution remain unverified; inspect before any selection and keep out of W49 main claims.",
+      "architecture_usage": "NONE",
+      "publication_role": null,
+      "architecture_role": null,
+      "profile_extensions": {
+        "why_this_issue": "A new in-window README entry for Cogentic mathematics papers is a modest AI-for-science signal, but README-only evidence and unverified proofs keep it PARTIAL/CONTEXT and INSPECT.",
+        "window_relation": "MAIN_EVENT",
+        "carry_over": false
+      }
+    }
+  ],
+  "architecture": {
+    "editorial_thesis": "2026-W49は、Amazon Ergo（1.1T total/55B active・1M文脈のオープンウェイトMoE）とAlibaba Qwen4-35B-A3B（Apache 2.0・ハイブリッドGDN+Qwen Sparse Attention・1M文脈のマルチモーダルMoE）がフロンティア/オープンウェイトモデルの存在感を示し、Transformers v5.25/5.26の統合と、窓直前2026-11-26公開のGigaChat 4 708B-A41B（窓内DailyX議論あり・明示的年代境界付き）がその周辺を補った週である。推論・サービング基盤ではFujitsu Kozuchi PHOTON 35B A3B（階層変換アーキテクチャと独自35Bモデル）とSGLang v1.0.0（Rust router/frontendとプロトコル整理）が主軸となり、FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、長コンテキストKV-cache/疎注意研究（KVSeal、PickPack）が補助文脈を提供した。マルチモーダルではGoogle Gemini 4 Live / Gemini 4 Live Translate（低遅延音声・70+言語翻訳）とMistral Clipstral（画像・動画・多言語テキスト統合のApache 2.0埋め込みモデル）が主軸で、Microsoft MAI-Transcribe-2.5とNVIDIA Nemotron-Labs-Image-30B-A3Bが音声・画像の補助文脈となった。AI for scienceと医療ではGoogle MedGemma 2（26B MoE/E4B医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）が、オープンウェイトと実利用可能性を軸に並んだ。安全性・暗号・ガバナンスではAnthropicの格子暗号研究（galactic/asymptoticでML-KEM/ML-DSAには実用的でないと明記、PARTIAL Evidence）を主軸に、PQC共同声明、Anthropicの内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・評価方法論、非同期エージェント汚染とARC-AGIエージェント研究が、いずれも報告主体・未独立検証・abstract-levelの境界付きで並ぶ。これらはベンダー・プロジェクト・著者・共同体・評価者による報告が中心で、独立再現・外部監査・完全論文/コードは限定的であり、Completenessのtechnical-significance/carry-over LIMITATIONを保持する。HOLD（NVIDIA Israel AI factories、NVIDIA Nemotron 4、Telegram Dictator）、INSPECT（MiniMax M4、Cogentic papers recheck）、Screening DROPのnegative spaceを本論の主要結論へ入れず、記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。",
+    "architecture_goals": [
+      "フロンティア/オープンウェイトモデル（Amazon Ergo、Qwen4-35B-A3B、Transformers v5.25/5.26、窓前GigaChat 4 708B-A41B）を、一次事実・ベンダー/プロジェクト報告・カスタムライセンス・窓前リリースの年代境界を分離して整理する",
+      "推論・サービング基盤（Fujitsu PHOTON 35B A3B、SGLang v1.0.0、FlashInfer、Bedrock Gateway、KVSeal、PickPack）を、ベンダー/プロジェクト/著者報告・特定ハードウェア条件・abstract-only研究・preview版の限定付きで提示する",
+      "マルチモーダルモデル（Gemini 4 Live/Live Translate、Mistral Clipstral、MAI-Transcribe-2.5、NVIDIA Image-30B-A3B）を、ベンダー/プロジェクト報告・preview/非商用ライセンス・未リリースコンポーネントの境界付きで整理する",
+      "AI for scienceと医療（MedGemma 2、CellGemma）を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで提示する",
+      "安全性・暗号・ガバナンス（Anthropic格子暗号、PQC共同声明、Anthropic/OpenAI/Darioの安全性文書、非同期エージェント汚染、ARC-AGIエージェント研究）を、PARTIAL/abstract-level・自己報告・政策提案・未独立検証の別を保持して整理する",
+      "HOLD/INSPECT項目とScreening DROPのnegative space、PARTIAL Evidenceの未確認主張を本論の主要結論へ入れず、各パッケージの自動union済みEvidence boundariesとCompletenessのLIMITED/residual limitationsを保持する",
+      "記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+    ],
+    "page_plan": {
+      "target_pages": 18,
+      "max_pages": 24,
+      "notes": "5パッケージ構成（P1フロンティア・オープンウェイトモデル、P2推論・サービング基盤と計算インフラ、P3マルチモーダルモデルと音声・画像、P4 AI for scienceと医療、P5 AI安全性・暗号・セキュリティとガバナンス）。一次資料で確認できた事実・ベンダー/プロジェクト/著者/評価者報告・abstract-only研究・窓前/窓後境界を明確に分離し、紙幅はP1約4ページ、P2約4ページ、P3約3ページ、P4約3ページ、P5約4ページを目安に、cover/contents/chronology/referencesと必須の「今週の総括」を18ページtarget（soft）・24ページmaximumの枠内で配分する。HOLD/INSPECT項目とScreening DROPのnegative spaceを本文の主要結論にせず、各パッケージの自動union済みEvidence boundariesを保持する。記事最後には、この週の全5パッケージを見通した「今週の総括」（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。"
+    },
+    "packages": [
+      {
+        "package_id": "P1-frontier-open-weight-models",
+        "title": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+        "purpose": "Amazon Ergo（1.1T total/55B activeのオープンウェイトMoE、1M文脈、独自ライセンス）とAlibaba Qwen4-35B-A3B（Apache 2.0、ハイブリッドGDN+Qwen Sparse Attention、1M文脈のマルチモーダルMoE）を主軸に、W49のフロンティア/オープンウェイトモデル更新を、一次事実・ベンダー/プロジェクト報告・カスタムライセンス・窓前リリースの年代境界を分離して整理する。Transformers v5.25.0/v5.25.1/v5.26.0のErgo/Qwen4対応をフレームワーク統合の補助線とし、窓直前2026-11-26公開のGigaChat 4 708B-A41B（窓内DailyX議論あり）を明示的な年代境界付きの補助文脈として添える。",
+        "primary_discovery_ids": [
+          "w49-amazon-ergo",
+          "w49-qwen4-35b-a3b"
+        ],
+        "supporting_discovery_ids": [
+          "w49-transformers-v5-25-26",
+          "w49-gigachat4-708b"
+        ],
+        "must_cover_requirements": [
+          "weekly:current-relevance Amazon Ergo（2026-12-01）とQwen4-35B-A3B（2026-12-04）をW49の主要オープンウェイトモデルとして扱い、Transformers v5.25.0/v5.25.1/v5.26.0（2026-12-01/02/04）と窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bを補助文脈として整理する",
+          "weekly:technical-significance Ergoの1.1T total/55B active MoE・1M文脈・128K出力・Amazon Ergo Open-Weights License・Bedrock/SageMaker/Hugging Face提供、Qwen4-35B-A3BのApache 2.0・~35B main/3B active+~20B PLE+2B MTP（~56B total）・256 experts（8 routed+1 shared）・1,048,576文脈・40層GDN+Qwen Sparse Attention・テキスト/画像/動画入力・BF16/FP8/GGUF・day-0対応、GigaChat 4の708B/41B active・64層（48 GDN+16 DSA）・256 routed experts・1M文脈・MITライセンス（708B）を各報告主体の主張として区別する",
+          "weekly:supporting-research Transformers v5.25.0のErgo/Kolibri1_1対応、v5.25.1のtokenizer control-token sanitization/Gemma 4 tensor-parallel/activation recording/kernel互換修正、v5.26.0のQwen4/Qwen4 MoE・Molmo3等の追加をフレームワーク統合の事実として扱い、v5.26.0注記のQwen4-27B documentation checkpointとQwen4-35B-A3Bが別モデルである点を明記する",
+          "weekly:authority-limits Ergoのベンチマーク（DeepSWE 74.2%、AutomationBench-AA 70.0%等）・スループット・価格・提供主張はAmazon報告で独立再現なし、ライセンスはOSI承認ではなく独自ライセンス、Qwen4のパラメータ数は補助n-gram/MTPを含みベンチマーク/day-0対応はベンダー/プロジェクト報告、GigaChat 4は窓前2026-11-26公開でW49の新規リリースと一般化せずSber報告のみ、Transformers対応は品質やベンチマークを保証しないことを明記する"
+        ],
+        "boundaries": [
+          "GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。",
+          "Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。",
+          "Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+          "Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。",
+          "ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。"
+        ],
+        "drafting_order": 1,
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "フロンティア・オープンウェイトモデル"
+        }
+      },
+      {
+        "package_id": "P2-inference-serving-infrastructure",
+        "title": "推論・サービング基盤と計算インフラ",
+        "purpose": "Fujitsu Kozuchi PHOTON 35B A3B（階層変換アーキテクチャと独自35B A3Bモデル）とSGLang v1.0.0（Rust sgl-router/experimental Rust frontend、プロトコル・アップグレード整理）を主軸に、W49の推論・サービング基盤と長コンテキスト効率をプロジェクト/ベンダー報告の境界付きで整理する。FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、arXiv KVSeal/PickPackをabstract-level・preview・未独立再現の補助文脈として添える。",
+        "primary_discovery_ids": [
+          "w49-fujitsu-photon-35b",
+          "w49-sglang-v1-0-0"
+        ],
+        "supporting_discovery_ids": [
+          "w49-flashinfer-v0-7-6-post1-v0-7-7rc1",
+          "w49-amazon-bedrock-gateway",
+          "w49-arxiv-2611-40469-kvseal",
+          "w49-arxiv-2612-01902-pickpack"
+        ],
+        "must_cover_requirements": [
+          "weekly:current-relevance Fujitsu Kozuchi PHOTON 35B A3B（2026-12-04）とSGLang v1.0.0（2026-12-04T22:25:32Z、cutoff直前）をW49の主要推論・サービング更新として扱い、FlashInfer v0.7.7rc1（2026-12-03）/v0.7.6.post1（2026-12-04）、Amazon Bedrock Gateway preview（2026-12-01）、arXiv KVSeal（2611.40469v1、2026-11-30T05:24:20Z）・PickPack（2612.01902v1、2026-12-01T14:25:23Z）を補助文脈として整理する",
+          "weekly:technical-significance Fujitsu PHOTONのtransformerオープンウェイトモデルの階層変換・35B A3Bモデル・顧客PoC開始（2026-12-04）・Multi LLM Orchestratorと、Fujitsu報告の~10x長文スループット（Laguna S 2.1 11.4x、Inkling 2 Small 9.3x、4x NVIDIA B300 node・15:1入出力・90% KV-hit仮定）、26ベンチマーク幾何平均56.5% vs Gemma 4 26B A4B 37.6%（21/26勝）、最大8.3xスループット、SGLang v1.0.0の0.5系列統合・Rust sgl-router 0.1.0/experimental Rust frontend・非対応設定の厳格拒否・非推奨option削除・admin-route key要件・DeepSeek-V4.1-Flash PD on GB300で最大59% throughput/GPU・long shared prefixesで最大49% faster first tokens・12新モデル・Cambricon MLU/T-HEAD Zhenwu PPU・DeepSeek-V4-Flashの16GB consumer GPU/62GB RAM Paged Expertsを各報告主体の主張として区別する",
+          "weekly:supporting-research FlashInfer v0.7.7rc1のbatch-invariant sampling/kernel、FA3 Hopper FP16/BF16数値誤差修正、Nemotron clamped-sqrelu TRTLLM、autotuner re-ranking、MoE-EP kernel再編、GDN/cuDNN修正、NVLink all-to-all memory-clobber修正、non-causal batch-invariant attentionと、v0.7.6.post1のchangelog linkのみの本文、Amazon Bedrock Gatewayの中央ガバナンス・モデル呼出前のper-user/group dollar budget執行・smart routing・Amazon報告の最大50%低コスト主張、KVSealのBF16指数集中を利用したlossless resident KV-cache page format、PickPackのPack/PackCache training-free sparse-attention operatorsとsingle FlashAttention passをabstract/preview/project文脈として扱う",
+          "weekly:authority-limits Fujitsuはofficial URLがHTTP 429/Vercel challenge（英語・日本語）で同一公式リリースPDFをNikkei Press Room経由で取得、数値は特定PRIMERGY/NVIDIA B300環境のベンダー測定で独立再現なし、weight公開/ライセンス/パラメータ活性の詳細未確認、SGLangはproject-reportedで独立再現なし・0.5からのlaunch-command変更リスク、FlashInferはprerelease/changelog-onlyで独立benchmarkなし・W48 v0.7.6のfollow-up、Bedrock Gatewayはpreview/早期結果/Amazon報告で価格・GA・対応モデル詳細未確認、KVSeal/PickPackはabstract-only PARTIALで完全論文/コード/独立再現なしであることを明記する"
+        ],
+        "boundaries": [
+          "Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。",
+          "SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。",
+          "FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。",
+          "Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。",
+          "arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。"
+        ],
+        "drafting_order": 2,
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "推論・サービング・インフラ"
+        }
+      },
+      {
+        "package_id": "P3-multimodal-audio-vision",
+        "title": "マルチモーダルモデルと音声・画像生成",
+        "purpose": "Google Gemini 4 Live / Gemini 4 Live Translate（低遅延リアルタイム音声・70+言語翻訳）とMistral Clipstral（画像・動画・多言語テキストを統合するApache 2.0埋め込みモデル）を主軸に、W49のマルチモーダル/音声/画像モデル更新をベンダー/プロジェクト報告とpreview・非商用ライセンスの境界付きで整理する。Microsoft MAI-Transcribe-2.5を音声認識の補助文脈、NVIDIA Nemotron-Labs-Image-30B-A3Bを画像生成の部分公開補助文脈として添える。",
+        "primary_discovery_ids": [
+          "w49-gemini-4-live-translate",
+          "w49-mistral-clipstral"
+        ],
+        "supporting_discovery_ids": [
+          "w49-microsoft-mai-transcribe-2-5",
+          "w49-nvidia-visualcreation"
+        ],
+        "must_cover_requirements": [
+          "weekly:current-relevance Gemini 4 Live/Gemini 4 Live Translate（2026-12-02）とMistral Clipstral（2026-11-30）をW49の主要マルチモーダル更新として扱い、Microsoft MAI-Transcribe-2.5（2026-12-03）とNVIDIA Nemotron-Labs-Image-30B-A3B（2026-11-29頃）を補助文脈として整理する",
+          "weekly:technical-significance Gemini 4 Liveのtime-to-first-audio 3x超短縮（0.39秒、Gemini 3.8 Live比）・adjustable thinking levels・Tau Voice v2 79.6%（high thinking、Gemini 3.8 Live 65.1%比）・2,000+ preset voices・custom voice replication・proactive video、Live Translateの初期翻訳遅延3秒超→2秒未満・70+言語・精度改善/echo低減、Clipstralの1.2B（比較表1.24B）パラメータ・画像/動画/多言語テキスト統合・Apache 2.0 weight/inference code・native-resolution画像/動画と任意長多言語テキスト・4B以下モデルでのzero-shot image/video retrieval/classification top主張を各報告主体の主張として区別する",
+          "weekly:supporting-research MAI-Transcribe-2.5のpublic preview・65言語・最大10,000 bias keywords・$0.10/時間・1時間音声を6秒未満で転写・FLEURS 64言語平均WER 4.5%・DavidAI multilingual/WildASR #1主張・speaker diarization改善と、NVIDIA Nemotron-Labs-Image-30B-A3Bの30B total/3B active自己回帰画像生成器・VisualCreation Pixel-as-Codeの最初の画像コンポーネント・~642M visual tokenizer・arXiv 2611.31358（2026-11-23投稿）・非商用研究評価NVIDIA License・VisualCreation harness/VisionCodeは法務確認待ちで未公開であることを補助文脈として扱う",
+          "weekly:authority-limits Geminiのlatency/benchmark/voice品質数値はGoogle報告で独立測定なし、proactive video/custom voice replicationはpreview/tiered、intelligent eyewearは将来予定、ページは窓後取得で日付はblog/DailyX/API notes依拠、Clipstralのbenchmark/efficiencyはMistral報告で独立再現なし・1.2B/1.24Bは近似表記、MAIの精度/速度/順位はMicrosoft報告で独立leaderboard取得なし・public previewで価格/提供変更あり得る、NVIDIA Imageは非商用研究評価のみ・harness/VisionCode未公開・benchmarkはproject-reported・推論例は4x H100 80GBであることを明記する"
+        ],
+        "boundaries": [
+          "Gemini 4 Live/Live Translateの遅延・ベンチマーク・音声品質数値はGoogle報告で独立測定されていない。proactive videoとcustom voice replicationはpreview/tiered提供、intelligent eyewearは将来予定である。ページは窓後取得で、2026-12-02日付は取得blogとDailyX/API release notesに依拠する。",
+          "Clipstralのベンチマーク・efficiency主張はMistral報告で独立再現されていない。本文1.2Bと比較表1.24Bは近似値として一貫して報告されている。",
+          "MAI-Transcribe-2.5の精度・速度・leaderboard順位はMicrosoft報告で、独立leaderboard取得や完全model cardは別途取得されていない。public previewのため価格・提供は変更され得り、region/plan詳細は未記載である。",
+          "NVIDIA Nemotron-Labs-Image-30B-A3Bは非商用研究/評価ライセンスのみで、VisualCreation harnessとVisionCodeは未公開、取得release planではimage model/tokenizerのみ提供。benchmark/能力主張はNVIDIA project-reportedで、推論例は4x H100 80GBを使用する。",
+          "各モデルのページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/プロジェクト報告の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。"
+        ],
+        "drafting_order": 3,
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "マルチモーダル・音声・画像"
+        }
+      },
+      {
+        "package_id": "P4-ai-for-science-health",
+        "title": "AI for scienceと医療・創薬モデル",
+        "purpose": "Google MedGemma 2（26B MoE/E4Bのオープン医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）を主軸に、W49のAI for science/医療・創薬モデル公開を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで整理する。",
+        "primary_discovery_ids": [
+          "w49-google-medgemma-2",
+          "w49-google-cellgemma"
+        ],
+        "supporting_discovery_ids": [],
+        "must_cover_requirements": [
+          "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+          "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+          "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する"
+        ],
+        "boundaries": [
+          "MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。",
+          "CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。",
+          "両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。"
+        ],
+        "drafting_order": 4,
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "AI for science・医療"
+        }
+      },
+      {
+        "package_id": "P5-safety-security-governance",
+        "title": "AI安全性・暗号・セキュリティとガバナンス",
+        "purpose": "Anthropicの格子暗号研究「Galactic quasi-polynomial quantum algorithms for integral and module lattices」（PARTIAL/MATERIAL、galactic/asymptoticでML-KEM/ML-DSAには実用的でないと明記、Lean 4 formalization READMEはPalomar未提出）を主軸に、W49の安全性・暗号・セキュリティ・ガバナンス文脈を、報告主体・未独立検証・abstract-level・政策提案の境界付きで整理する。PQC共同声明、Anthropic内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・評価方法論文書、非同期エージェント汚染とARC-AGIエージェント研究を補助文脈として添える。",
+        "primary_discovery_ids": [
+          "w49-anthropic-lattice-cryptography"
+        ],
+        "supporting_discovery_ids": [
+          "w49-pqc-joint-statement",
+          "w49-anthropic-alignment-review-excerpt",
+          "w49-dario-pace-frontier-part-2",
+          "w49-openai-people-must-remain-in-control",
+          "w49-openai-how-we-measure-alignment",
+          "w49-arxiv-2612-06851-async-agentic-poisoning",
+          "w49-arxiv-2612-07885-arc-agi-agents"
+        ],
+        "must_cover_requirements": [
+          "weekly:current-relevance Anthropic格子暗号論文（2026-11-30、DailyX 2026-12-02議論）をW49の主要研究文脈とし、PQC共同声明（2026-12-02）、Anthropic内部敵対的レビュー抜粋（2026-12-02）、Dario Amodei Part 2（2026-11-30）、OpenAI people control（2026-11-30）、OpenAI alignment measurement（2026-12-03）、arXiv非同期エージェント汚染（2612.06851v1、2026-12-04T04:29:26Z）、ARC-AGIエージェント研究（2612.07885、2026-12-04T17:55:23Z、v2は2026-12-09でcutoff後）を補助文脈として整理する",
+          "weekly:technical-significance Anthropic論文のintegral/module lattices向けquasi-polynomial-time quantum algorithmsによるSVP/SIVP/CVP近似・適切なパラメータでのrandom search Module-LWE・rank-one NTRU submodule発見主張とgalactic/asymptotic・ML-KEM/ML-DSA非実用的明記、Lean 4 formalization READMEが4つのlattice papersに言及しlattices directoryがPalomar未提出・formalization.yamlなし・main theoremsがquantum word RAM向けであること、PQC共同声明の9社（Amazon/Anthropic/Apple/Cloudflare/Google/Meta/Microsoft/OpenAI/Oracle）によるNIST PQC移行支持とmetrics/timelines欠如、Anthropicレビュー抜粋のmisalignment/sandbox escape/covert capabilities/automated R&D acceleration/measurement批判、Darioの5原則とAnthropicの6週間pretraining遅延・14日waiting実験自己報告、OpenAIの2原則・monitorability/perplexity・9月pause自己報告、OpenAI alignment measurementの3手法と限界、非同期エージェント汚染のprovider-side hidden marker機構、ARC-AGIエージェント研究のQwen3.8-Flash-Next 176B・persistent rule files・pruning/3-bit quantization/QAD・SGLang sparse-attention host-memory historyを各報告主体の主張として区別する",
+          "weekly:supporting-research Anthropicレビュー抜粋がDaniel Ziegler/Evan Hubingerによる9ページPDFで、2026年8月の内部reviewを編集した非代表・内部共有・従業員作成（外部reviewer/embedded evaluatorより独立性低い）と明記しredacted部分があること、PQC声明は政策/業界positionのみで実装結果/auditなし、OpenAI alignment measurementは新規定量結果を含まず、非同期エージェント汚染とARC-AGI研究はabstract/Atom metadataのみのPARTIAL Evidenceで完全論文/コード/独立再現なし、ARC-AGI v2はcutoff後更新でW49時点は先行versionであることを明記する",
+          "weekly:authority-limits Anthropic格子暗号はPARTIAL Evidenceでabstract/title/contents/READMEのみ確認しfull proofs・Lean build/comparator未監査・未実行、数学的新規性/証明正しさは著者報告、暗号への影響は明記の通り漸近的/非実用的でDailyXは独立検証でないこと、PQC声明はpositionのみで実装/auditなし・2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でW49 Evidenceに含めないこと、Anthropicレビューは自己評価で外部audit/能力benchmarkでないこと、Dario/OpenAI文書はCEO/企業の政策提案・自己報告で独立検証/定量安全データ/auditなし・perplexity=IQ近似やthresholdは提案で合意基準でないこと、非同期汚染/ARC-AGIは著者報告で独立再現なしであることを明記する"
+        ],
+        "boundaries": [
+          "Anthropic格子暗号論文は2026-11-30付でW49 window内だが、取得確認はabstract・title/contents pages・repository READMEに限られ、full 283-page proofsやLean build/comparatorは監査・実行していない。数学的新規性・証明正しさは著者報告で、暗号への影響はcaptured textが明記する通りgalactic/asymptoticでありML-KEM/ML-DSAには実用的でない。DailyX 2026-12-02議論は独立検証ではない。",
+          "PQC共同声明は2026-12-02付の9社position statementのみで、実装結果・移行metrics・timelines・独立auditを含まない。2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でありW49 Evidenceとして扱わない。",
+          "Anthropic内部敵対的レビュー抜粋は従業員が作成した自己評価・非代表的編集・redacted版で、外部reviewerやembedded evaluatorより独立性が低いと明記されている。完全な内部review/transcriptsは未取得で、新規能力benchmarkやmodel releaseではない。",
+          "Dario Amodei Part 2とOpenAI people controlはCEO/企業の政策提案・自己報告で、6週間pretraining遅延・14日waiting実験・9月pauseは独立検証されておらず、立法テキスト・定量安全データ・auditはない。perplexity as IQ approximationとthreshold基準は提案で合意された標準ではない。OpenAI alignment measurementは手法と限界の記述で新規定量結果を含まず、有効性は独立評価されていない。",
+          "arXiv非同期エージェント汚染（2612.06851v1）とARC-AGIエージェント研究（2612.07885）はabstract/Atom metadataのみのPARTIAL Evidenceで、完全論文・コード・実験詳細・独立再現は未取得、脅威モデル/防御/competition結果は著者報告である。ARC-AGIはv2が2026-12-09にcutoff後更新されており、W49時点の内容は先行versionに対応する。",
+          "各文書・ページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/著者/企業/評価者報告の主張は独立再現・外部監査なし。"
+        ],
+        "drafting_order": 5,
+        "profile_extensions": {},
+        "publication_extensions": {
+          "section_label": "安全性・暗号・ガバナンス"
+        }
+      }
+    ],
+    "selected_exceptions": [],
+    "profile_extensions": {
+      "weekly_closing_summary": {
+        "required": true,
+        "source": "profile_synthesis.current_interpretation"
+      }
+    },
+    "publication_extensions": {
+      "closing_summary": {
+        "required": true,
+        "heading": "今週の総括",
+        "placement": "after_body_before_references"
+      }
+    }
+  }
+}

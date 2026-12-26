@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:6496a9df6e3f7053",
+  "basis": {
+    "task_sha256": "37df0d4222ba29e2666ae8f569f333a99d2921d885f1128542c543f37d83b59d",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "amazon-ergo",
+      "canonical_name": "Amazon Ergo",
+      "entity_type": "MODEL",
+      "organization": "Amazon (Amazon Frontier Model Research)",
+      "canonical_url": "https://www.aboutamazon.com/amazon-ergo"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "amazon-ergo",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Amazon Ergo",
+    "canonical_url": "https://www.aboutamazon.com/amazon-ergo"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-01",
+        "subject_id": "amazon-ergo",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Amazon Ergo 1.1T-parameter open-weights MoE model",
+      "published_at": "2026-12-01",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Amazon published Ergo on 2026-12-01 as an open-weights mixture-of-experts transformer with 1.1T total parameters, 55B active per token, a 1M-token context window, 128K maximum output, and weights under the Amazon Ergo Open-Weights License (free of charge for run/fine-tune/modify/redistribute/commercial use subject to the acceptable-use policy).",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Amazon Ergo announcement, architecture and license sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Amazon says Ergo is available on Amazon Bedrock, SageMaker AI, Hugging Face and coding tools, with reported $1 per million input and $3 per million output tokens, over 400 output tokens/s on Bedrock Trainium3, and 2,200 tokens/s in limited-preview Turbo mode on Trainium3SR.",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Amazon Ergo announcement, Bedrock/Hugging Face/Turbo sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Amazon reports benchmark results including DeepSWE 74.2% and AutomationBench-AA 70.0%, and says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks it reports.",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Amazon Ergo announcement, benchmark tables."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03.",
+      "subject_id": "amazon-ergo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Ergo 1.1T/55B MoE specs, open-weights license, context/output limits, availability, pricing and benchmark claims from captured Amazon bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Amazon bytes confirm the 2026-12-01 publication, 1.1T/55B MoE specs, 1M context, 128K output, Amazon Ergo Open-Weights License, Bedrock/SageMaker/Hugging Face availability, pricing/throughput claims and DeepSWE/AutomationBench vendor results.",
+        "subject_ids": [
+          "amazon-ergo"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

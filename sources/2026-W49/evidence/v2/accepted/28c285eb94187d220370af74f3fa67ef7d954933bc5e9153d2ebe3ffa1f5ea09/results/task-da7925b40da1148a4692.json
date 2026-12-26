@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:909b83102839cf71",
+  "basis": {
+    "task_sha256": "808feaee2958a93932c42a3c872e77538fd61b798ca1e8fe558ff7fd32ad2c52",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer",
+      "canonical_name": "FlashInfer",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer project",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7rc1"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7rc1"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04T01:34:05Z",
+        "subject_id": "flashinfer",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7rc1",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.6.post1 and v0.7.7rc1 releases (W48 v0.7.6 follow-up)",
+      "published_at": "2026-12-04T01:34:05Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer published v0.7.7rc1 on 2026-12-03T06:00:41Z (prerelease) and v0.7.6.post1 on 2026-12-04T01:34:05Z; the post1 release body is only a full-changelog link to v0.7.6.",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub releases API JSON."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The v0.7.7rc1 notes list batch-invariant sampling/kernel work, FA3 Hopper FP16/BF16 numerical-error fixes, Nemotron clamped-sqrelu in the TRTLLM path, autotuner re-ranking, MoE-EP kernel reorganization, GDN/cuDNN test fixes, NVLink all-to-all memory-clobber fixes and non-causal batch-invariant attention, among many PRs.",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub v0.7.7rc1 release body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version.",
+      "subject_id": "flashinfer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.6.post1/v0.7.7rc1 dates, included fixes/features and prerelease status from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API bytes confirm the 2026-12-03 v0.7.7rc1 prerelease and 2026-12-04 v0.7.6.post1 publication, plus the listed prerelease changes and changelog-only post1 body.",
+        "subject_ids": [
+          "flashinfer"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

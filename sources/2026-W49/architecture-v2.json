@@ -1,0 +1,263 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PROPOSED",
+  "basis": {
+    "production_profile_sha256": "5d7f6a694e912ebb860201d081453d486a1289966fb40593cf51dc69d526eca2",
+    "profile_completeness_sha256": "b28209c46dd5693ccf02e3cd3d4402da0681cc9567d6a035c805cb0ec5fe56bf",
+    "materiality_ledger_sha256": "2e5d0f85c39a0259f3cdd8cfcf5b96c9167605102ca2258c86373d333da4eba7",
+    "candidate_matrix_sha256": "6e505fd05af2e14e309d46bd19288f52e2756e479b907e9815508438123e78db",
+    "candidate_selection_sha256": "ba3c893e948f4387d1587569825e08e1b5faefea224cab392b3c36f9f4e28612"
+  },
+  "editorial_thesis": "2026-W49は、Amazon Ergo（1.1T total/55B active・1M文脈のオープンウェイトMoE）とAlibaba Qwen4-35B-A3B（Apache 2.0・ハイブリッドGDN+Qwen Sparse Attention・1M文脈のマルチモーダルMoE）がフロンティア/オープンウェイトモデルの存在感を示し、Transformers v5.25/5.26の統合と、窓直前2026-11-26公開のGigaChat 4 708B-A41B（窓内DailyX議論あり・明示的年代境界付き）がその周辺を補った週である。推論・サービング基盤ではFujitsu Kozuchi PHOTON 35B A3B（階層変換アーキテクチャと独自35Bモデル）とSGLang v1.0.0（Rust router/frontendとプロトコル整理）が主軸となり、FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、長コンテキストKV-cache/疎注意研究（KVSeal、PickPack）が補助文脈を提供した。マルチモーダルではGoogle Gemini 4 Live / Gemini 4 Live Translate（低遅延音声・70+言語翻訳）とMistral Clipstral（画像・動画・多言語テキスト統合のApache 2.0埋め込みモデル）が主軸で、Microsoft MAI-Transcribe-2.5とNVIDIA Nemotron-Labs-Image-30B-A3Bが音声・画像の補助文脈となった。AI for scienceと医療ではGoogle MedGemma 2（26B MoE/E4B医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）が、オープンウェイトと実利用可能性を軸に並んだ。安全性・暗号・ガバナンスではAnthropicの格子暗号研究（galactic/asymptoticでML-KEM/ML-DSAには実用的でないと明記、PARTIAL Evidence）を主軸に、PQC共同声明、Anthropicの内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・評価方法論、非同期エージェント汚染とARC-AGIエージェント研究が、いずれも報告主体・未独立検証・abstract-levelの境界付きで並ぶ。これらはベンダー・プロジェクト・著者・共同体・評価者による報告が中心で、独立再現・外部監査・完全論文/コードは限定的であり、Completenessのtechnical-significance/carry-over LIMITATIONを保持する。HOLD（NVIDIA Israel AI factories、NVIDIA Nemotron 4、Telegram Dictator）、INSPECT（MiniMax M4、Cogentic papers recheck）、Screening DROPのnegative spaceを本論の主要結論へ入れず、記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。",
+  "architecture_goals": [
+    "フロンティア/オープンウェイトモデル（Amazon Ergo、Qwen4-35B-A3B、Transformers v5.25/5.26、窓前GigaChat 4 708B-A41B）を、一次事実・ベンダー/プロジェクト報告・カスタムライセンス・窓前リリースの年代境界を分離して整理する",
+    "推論・サービング基盤（Fujitsu PHOTON 35B A3B、SGLang v1.0.0、FlashInfer、Bedrock Gateway、KVSeal、PickPack）を、ベンダー/プロジェクト/著者報告・特定ハードウェア条件・abstract-only研究・preview版の限定付きで提示する",
+    "マルチモーダルモデル（Gemini 4 Live/Live Translate、Mistral Clipstral、MAI-Transcribe-2.5、NVIDIA Image-30B-A3B）を、ベンダー/プロジェクト報告・preview/非商用ライセンス・未リリースコンポーネントの境界付きで整理する",
+    "AI for scienceと医療（MedGemma 2、CellGemma）を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで提示する",
+    "安全性・暗号・ガバナンス（Anthropic格子暗号、PQC共同声明、Anthropic/OpenAI/Darioの安全性文書、非同期エージェント汚染、ARC-AGIエージェント研究）を、PARTIAL/abstract-level・自己報告・政策提案・未独立検証の別を保持して整理する",
+    "HOLD/INSPECT項目とScreening DROPのnegative space、PARTIAL Evidenceの未確認主張を本論の主要結論へ入れず、各パッケージの自動union済みEvidence boundariesとCompletenessのLIMITED/residual limitationsを保持する",
+    "記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "page_plan": {
+    "target_pages": 18,
+    "max_pages": 24,
+    "notes": "5パッケージ構成（P1フロンティア・オープンウェイトモデル、P2推論・サービング基盤と計算インフラ、P3マルチモーダルモデルと音声・画像、P4 AI for scienceと医療、P5 AI安全性・暗号・セキュリティとガバナンス）。一次資料で確認できた事実・ベンダー/プロジェクト/著者/評価者報告・abstract-only研究・窓前/窓後境界を明確に分離し、紙幅はP1約4ページ、P2約4ページ、P3約3ページ、P4約3ページ、P5約4ページを目安に、cover/contents/chronology/referencesと必須の「今週の総括」を18ページtarget（soft）・24ページmaximumの枠内で配分する。HOLD/INSPECT項目とScreening DROPのnegative spaceを本文の主要結論にせず、各パッケージの自動union済みEvidence boundariesを保持する。記事最後には、この週の全5パッケージを見通した「今週の総括」（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-open-weight-models",
+      "title": "フロンティア・オープンウェイトモデルとフレームワーク統合",
+      "purpose": "Amazon Ergo（1.1T total/55B activeのオープンウェイトMoE、1M文脈、独自ライセンス）とAlibaba Qwen4-35B-A3B（Apache 2.0、ハイブリッドGDN+Qwen Sparse Attention、1M文脈のマルチモーダルMoE）を主軸に、W49のフロンティア/オープンウェイトモデル更新を、一次事実・ベンダー/プロジェクト報告・カスタムライセンス・窓前リリースの年代境界を分離して整理する。Transformers v5.25.0/v5.25.1/v5.26.0のErgo/Qwen4対応をフレームワーク統合の補助線とし、窓直前2026-11-26公開のGigaChat 4 708B-A41B（窓内DailyX議論あり）を明示的な年代境界付きの補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W49:71388064560f4c92",
+        "candidate:2026-W49:7915944a14d91cc8"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W49:7fe5fedcbd457eb0",
+        "candidate:2026-W49:fd81788fba454bb0"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Amazon Ergo（2026-12-01）とQwen4-35B-A3B（2026-12-04）をW49の主要オープンウェイトモデルとして扱い、Transformers v5.25.0/v5.25.1/v5.26.0（2026-12-01/02/04）と窓前2026-11-26公開・窓内DailyX 2026-11-30議論のGigaChat 4 708B-A41Bを補助文脈として整理する",
+        "weekly:technical-significance Ergoの1.1T total/55B active MoE・1M文脈・128K出力・Amazon Ergo Open-Weights License・Bedrock/SageMaker/Hugging Face提供、Qwen4-35B-A3BのApache 2.0・~35B main/3B active+~20B PLE+2B MTP（~56B total）・256 experts（8 routed+1 shared）・1,048,576文脈・40層GDN+Qwen Sparse Attention・テキスト/画像/動画入力・BF16/FP8/GGUF・day-0対応、GigaChat 4の708B/41B active・64層（48 GDN+16 DSA）・256 routed experts・1M文脈・MITライセンス（708B）を各報告主体の主張として区別する",
+        "weekly:supporting-research Transformers v5.25.0のErgo/Kolibri1_1対応、v5.25.1のtokenizer control-token sanitization/Gemma 4 tensor-parallel/activation recording/kernel互換修正、v5.26.0のQwen4/Qwen4 MoE・Molmo3等の追加をフレームワーク統合の事実として扱い、v5.26.0注記のQwen4-27B documentation checkpointとQwen4-35B-A3Bが別モデルである点を明記する",
+        "weekly:authority-limits Ergoのベンチマーク（DeepSWE 74.2%、AutomationBench-AA 70.0%等）・スループット・価格・提供主張はAmazon報告で独立再現なし、ライセンスはOSI承認ではなく独自ライセンス、Qwen4のパラメータ数は補助n-gram/MTPを含みベンチマーク/day-0対応はベンダー/プロジェクト報告、GigaChat 4は窓前2026-11-26公開でW49の新規リリースと一般化せずSber報告のみ、Transformers対応は品質やベンチマークを保証しないことを明記する"
+      ],
+      "boundaries": [
+        "GigaChat 4 708B-A41Bは2026-11-26にW49 window開始（2026-11-27T18:00:00-05:00）より前に公開され、窓内DailyX 2026-11-30議論を根拠にした明示的年代境界付きの補助文脈として扱う。W49の新規リリースとして一般化せず、仕様・性能主張はSber報告である。",
+        "Amazon Ergoの独自Amazon Ergo Open-Weights LicenseはOSI承認ライセンスではなくacceptable-use policyを含む。ベンチマーク・スループット・価格・提供主張はAmazon報告で独立再現されていない。",
+        "Qwen4-35B-A3Bのパラメータ数は補助n-gram/PLE/MTPパラメータを含み、実効activeパラメータはmain ~3B+補助モジュールと異なる。ベンチマーク・day-0対応はベンダー/プロジェクト報告で独立再現なし。モデルカードには2026-12-07（cutoff後）のMTP生成速度に関する更新注記があるが、main weightsは不変と記載されている。",
+        "Transformers v5.25.0/v5.25.1/v5.26.0のリリースノートはプロジェクト作成で、モデル統合を確認するがモデル品質やベンチマークを保証しない。v5.26.0注記のQwen4-27B documentation checkpointはQwen4-35B-A3Bとは別モデルである。",
+        "ErgoとQwen4のページは2026-12-26に窓後取得され、公開時期はページ日付とDailyX/公式情報に依拠する。ベンダー・プロジェクト・著者の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。",
+        "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+        "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+        "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03.",
+        "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+        "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+        "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged.",
+        "Framework model support confirms integration, not model quality or benchmark validity.",
+        "Release notes are project-authored; independent tests across integrations were not captured.",
+        "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model.",
+        "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+        "Specifications/performance claims are Sber-reported; independent benchmarks were not captured."
+      ],
+      "drafting_order": 1,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "フロンティア・オープンウェイトモデル"
+      }
+    },
+    {
+      "package_id": "P2-inference-serving-infrastructure",
+      "title": "推論・サービング基盤と計算インフラ",
+      "purpose": "Fujitsu Kozuchi PHOTON 35B A3B（階層変換アーキテクチャと独自35B A3Bモデル）とSGLang v1.0.0（Rust sgl-router/experimental Rust frontend、プロトコル・アップグレード整理）を主軸に、W49の推論・サービング基盤と長コンテキスト効率をプロジェクト/ベンダー報告の境界付きで整理する。FlashInfer v0.7.7rc1/v0.7.6.post1、Amazon Bedrock Gateway preview、arXiv KVSeal/PickPackをabstract-level・preview・未独立再現の補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W49:14cfb31dd85328e7",
+        "candidate:2026-W49:83fb98094e9b9e02"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W49:da7925b40da1148a",
+        "candidate:2026-W49:f9e6ff2fe341f1ff",
+        "candidate:2026-W49:97942de828b4e7b2",
+        "candidate:2026-W49:713ee2ed5c5607e4"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Fujitsu Kozuchi PHOTON 35B A3B（2026-12-04）とSGLang v1.0.0（2026-12-04T22:25:32Z、cutoff直前）をW49の主要推論・サービング更新として扱い、FlashInfer v0.7.7rc1（2026-12-03）/v0.7.6.post1（2026-12-04）、Amazon Bedrock Gateway preview（2026-12-01）、arXiv KVSeal（2611.40469v1、2026-11-30T05:24:20Z）・PickPack（2612.01902v1、2026-12-01T14:25:23Z）を補助文脈として整理する",
+        "weekly:technical-significance Fujitsu PHOTONのtransformerオープンウェイトモデルの階層変換・35B A3Bモデル・顧客PoC開始（2026-12-04）・Multi LLM Orchestratorと、Fujitsu報告の~10x長文スループット（Laguna S 2.1 11.4x、Inkling 2 Small 9.3x、4x NVIDIA B300 node・15:1入出力・90% KV-hit仮定）、26ベンチマーク幾何平均56.5% vs Gemma 4 26B A4B 37.6%（21/26勝）、最大8.3xスループット、SGLang v1.0.0の0.5系列統合・Rust sgl-router 0.1.0/experimental Rust frontend・非対応設定の厳格拒否・非推奨option削除・admin-route key要件・DeepSeek-V4.1-Flash PD on GB300で最大59% throughput/GPU・long shared prefixesで最大49% faster first tokens・12新モデル・Cambricon MLU/T-HEAD Zhenwu PPU・DeepSeek-V4-Flashの16GB consumer GPU/62GB RAM Paged Expertsを各報告主体の主張として区別する",
+        "weekly:supporting-research FlashInfer v0.7.7rc1のbatch-invariant sampling/kernel、FA3 Hopper FP16/BF16数値誤差修正、Nemotron clamped-sqrelu TRTLLM、autotuner re-ranking、MoE-EP kernel再編、GDN/cuDNN修正、NVLink all-to-all memory-clobber修正、non-causal batch-invariant attentionと、v0.7.6.post1のchangelog linkのみの本文、Amazon Bedrock Gatewayの中央ガバナンス・モデル呼出前のper-user/group dollar budget執行・smart routing・Amazon報告の最大50%低コスト主張、KVSealのBF16指数集中を利用したlossless resident KV-cache page format、PickPackのPack/PackCache training-free sparse-attention operatorsとsingle FlashAttention passをabstract/preview/project文脈として扱う",
+        "weekly:authority-limits Fujitsuはofficial URLがHTTP 429/Vercel challenge（英語・日本語）で同一公式リリースPDFをNikkei Press Room経由で取得、数値は特定PRIMERGY/NVIDIA B300環境のベンダー測定で独立再現なし、weight公開/ライセンス/パラメータ活性の詳細未確認、SGLangはproject-reportedで独立再現なし・0.5からのlaunch-command変更リスク、FlashInferはprerelease/changelog-onlyで独立benchmarkなし・W48 v0.7.6のfollow-up、Bedrock Gatewayはpreview/早期結果/Amazon報告で価格・GA・対応モデル詳細未確認、KVSeal/PickPackはabstract-only PARTIALで完全論文/コード/独立再現なしであることを明記する"
+      ],
+      "boundaries": [
+        "Fujitsuのglobal.fujitsu公式URLは英語・日本語ともHTTP 429/Vercel challengeで、同一公式リリースPDFをNikkei Press Room経由で取得した。スループット/ベンチマークは特定PRIMERGY/NVIDIA B300環境（4x B300 node、15:1入出力、90% KV-hit等）のFujitsu測定で独立再現はなく、パラメータ活性・weight公開/ライセンス・他ハードウェア一般化は未完全確認である。",
+        "SGLang v1.0.0は2026-12-04T22:25:32Z（W49 cutoff 2026-12-04T18:00:00-05:00 = 23:00Zの直前）の公開で、0.5系列からのmajor version変更に伴い起動コマンド変更が必要になり得る。throughput/互換性/memory主張はproject-reportedで独立再現されていない。",
+        "FlashInfer v0.7.7rc1はprereleaseでv0.7.6.post1のrelease bodyはv0.7.6へのchangelog linkのみ。機能・修正の実挙動や性能は独立benchmarkされておらず、W48 v0.7.6のfollow-upとして上流stack互換性はversion依存である。",
+        "Amazon Bedrock Gatewayはpreview段階のAmazon早期結果・顧客数報告で、コスト削減・ルーティング品質は独立benchmarkされておらず、価格・GA・対応モデル詳細は未完全記載である。",
+        "arXiv KVSeal（2611.40469v1）とPickPack（2612.01902v1）はabstract-levelのみのPARTIAL Evidenceで、完全論文・実装・serving benchmark・独立再現は未取得。memory/throughput/accuracy/speedup主張は著者報告であり、本論の主要結論にしない。",
+        "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+        "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+        "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes.",
+        "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+        "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5.",
+        "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+        "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version.",
+        "Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured.",
+        "The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified.",
+        "Only the abstract was verified; full paper, implementation and serving benchmarks were not captured.",
+        "Memory/throughput claims are author-reported and not independently reproduced.",
+        "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+        "Performance and accuracy claims are author-reported and not independently reproduced."
+      ],
+      "drafting_order": 2,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "推論・サービング・インフラ"
+      }
+    },
+    {
+      "package_id": "P3-multimodal-audio-vision",
+      "title": "マルチモーダルモデルと音声・画像生成",
+      "purpose": "Google Gemini 4 Live / Gemini 4 Live Translate（低遅延リアルタイム音声・70+言語翻訳）とMistral Clipstral（画像・動画・多言語テキストを統合するApache 2.0埋め込みモデル）を主軸に、W49のマルチモーダル/音声/画像モデル更新をベンダー/プロジェクト報告とpreview・非商用ライセンスの境界付きで整理する。Microsoft MAI-Transcribe-2.5を音声認識の補助文脈、NVIDIA Nemotron-Labs-Image-30B-A3Bを画像生成の部分公開補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W49:6d99461d99e44ba0",
+        "candidate:2026-W49:b9b67189288f3b39"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W49:405f91ebcd977e9c",
+        "candidate:2026-W49:f04444fbd405a182"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Gemini 4 Live/Gemini 4 Live Translate（2026-12-02）とMistral Clipstral（2026-11-30）をW49の主要マルチモーダル更新として扱い、Microsoft MAI-Transcribe-2.5（2026-12-03）とNVIDIA Nemotron-Labs-Image-30B-A3B（2026-11-29頃）を補助文脈として整理する",
+        "weekly:technical-significance Gemini 4 Liveのtime-to-first-audio 3x超短縮（0.39秒、Gemini 3.8 Live比）・adjustable thinking levels・Tau Voice v2 79.6%（high thinking、Gemini 3.8 Live 65.1%比）・2,000+ preset voices・custom voice replication・proactive video、Live Translateの初期翻訳遅延3秒超→2秒未満・70+言語・精度改善/echo低減、Clipstralの1.2B（比較表1.24B）パラメータ・画像/動画/多言語テキスト統合・Apache 2.0 weight/inference code・native-resolution画像/動画と任意長多言語テキスト・4B以下モデルでのzero-shot image/video retrieval/classification top主張を各報告主体の主張として区別する",
+        "weekly:supporting-research MAI-Transcribe-2.5のpublic preview・65言語・最大10,000 bias keywords・$0.10/時間・1時間音声を6秒未満で転写・FLEURS 64言語平均WER 4.5%・DavidAI multilingual/WildASR #1主張・speaker diarization改善と、NVIDIA Nemotron-Labs-Image-30B-A3Bの30B total/3B active自己回帰画像生成器・VisualCreation Pixel-as-Codeの最初の画像コンポーネント・~642M visual tokenizer・arXiv 2611.31358（2026-11-23投稿）・非商用研究評価NVIDIA License・VisualCreation harness/VisionCodeは法務確認待ちで未公開であることを補助文脈として扱う",
+        "weekly:authority-limits Geminiのlatency/benchmark/voice品質数値はGoogle報告で独立測定なし、proactive video/custom voice replicationはpreview/tiered、intelligent eyewearは将来予定、ページは窓後取得で日付はblog/DailyX/API notes依拠、Clipstralのbenchmark/efficiencyはMistral報告で独立再現なし・1.2B/1.24Bは近似表記、MAIの精度/速度/順位はMicrosoft報告で独立leaderboard取得なし・public previewで価格/提供変更あり得る、NVIDIA Imageは非商用研究評価のみ・harness/VisionCode未公開・benchmarkはproject-reported・推論例は4x H100 80GBであることを明記する"
+      ],
+      "boundaries": [
+        "Gemini 4 Live/Live Translateの遅延・ベンチマーク・音声品質数値はGoogle報告で独立測定されていない。proactive videoとcustom voice replicationはpreview/tiered提供、intelligent eyewearは将来予定である。ページは窓後取得で、2026-12-02日付は取得blogとDailyX/API release notesに依拠する。",
+        "Clipstralのベンチマーク・efficiency主張はMistral報告で独立再現されていない。本文1.2Bと比較表1.24Bは近似値として一貫して報告されている。",
+        "MAI-Transcribe-2.5の精度・速度・leaderboard順位はMicrosoft報告で、独立leaderboard取得や完全model cardは別途取得されていない。public previewのため価格・提供は変更され得り、region/plan詳細は未記載である。",
+        "NVIDIA Nemotron-Labs-Image-30B-A3Bは非商用研究/評価ライセンスのみで、VisualCreation harnessとVisionCodeは未公開、取得release planではimage model/tokenizerのみ提供。benchmark/能力主張はNVIDIA project-reportedで、推論例は4x H100 80GBを使用する。",
+        "各モデルのページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/プロジェクト報告の性能・価格・提供・ライセンス主張は独立再現・外部監査なし。",
+        "Latency, benchmark and voice-quality figures are Google-reported and were not independently measured from captured bytes.",
+        "Proactive video and custom voice replication have preview/tiered availability limits; intelligent eyewear availability is prospective.",
+        "The page was captured after the window; the 2026-12-02 date is from the captured blog and DailyX/API release notes.",
+        "Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured.",
+        "The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate.",
+        "Accuracy, speed and leaderboard rankings are Microsoft-reported; independent leaderboard captures and full model card were not separately captured.",
+        "The service is in public preview; pricing/availability may change and exact region/plan limits were not detailed.",
+        "The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available.",
+        "The license is non-commercial research/evaluation only; commercial deployment is excluded.",
+        "Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs."
+      ],
+      "drafting_order": 3,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "マルチモーダル・音声・画像"
+      }
+    },
+    {
+      "package_id": "P4-ai-for-science-health",
+      "title": "AI for scienceと医療・創薬モデル",
+      "purpose": "Google MedGemma 2（26B MoE/E4Bのオープン医療モデル）とGoogle DeepMind CellGemma（564M+細胞状態で学習した生物学的基盤モデル）を主軸に、W49のAI for science/医療・創薬モデル公開を、Google/学術パートナー報告・非規制医療機器・限定的検証の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W49:0daf379721f6c731",
+        "candidate:2026-W49:2b17ec7fd924087b"
+      ],
+      "supporting_candidate_ids": [],
+      "must_cover_requirements": [
+        "weekly:current-relevance MedGemma 2（2026-12-03）とCellGemma（2026-12-01）をW49のAI for science/医療・創薬オープンモデルとして整理する",
+        "weekly:technical-significance MedGemma 2のGemma 4ベース・26B MoE（4B active）・on-device E4B・native tool use・画像/テキストmultimodal・clinical-guideline grounding・Hugging Face/LiteRT-LM/llama.cpp/Ollama/Unsloth/MLX/Google Cloud提供・前世代MedGemma 10M+ downloads/1,000+ derivative models主張と、CellGemmaのGemma 4 E4Bベース・564M+細胞状態学習・Apache 2.0 weights（Hugging Face/Google AI Studio）・4種の生物学的介入（chemical medicines、immune signaling proteins、CRISPR genetic perturbations、遺伝子変化の組み合わせを含むreal-world patient treatments）への細胞応答予測・single modern workstation GPUでの大規模virtual screen・CAR-T耐性腫瘍細胞感作を含む学術パートナーwet-lab検証主張を各報告主体の主張として区別する",
+        "weekly:authority-limits MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で独立臨床検証と正確なライセンス詳細は未完全取得、developer foundation modelであり規制された臨床デバイスではないこと、CellGemmaの性能・wet-lab検証はGoogle DeepMind/学術パートナー報告で独立再現されず、blogは例示で完全model card/benchmark監査ではなく生物的・臨床的適用性は未検証であることを明記する"
+      ],
+      "boundaries": [
+        "MedGemma 2の臨床性能・普及・ベンチマーク主張はGoogle報告で、独立臨床検証と正確なライセンス詳細は未完全取得である。developer foundation modelであり規制された臨床デバイスではなく、deployment governance/liabilityは取得バイト外である。",
+        "CellGemmaの性能・wet-lab検証主張はGoogle DeepMind/学術パートナー報告で独立再現されていない。blogは例示で完全model card/benchmark監査ではなく、生物的・臨床的適用性は取得バイトからは未検証である。",
+        "両モデルのページは2026-12-26に窓後取得され、公開時期は取得blog/ページ日付に依拠する。ベンダー/学術パートナー報告の性能・臨床・ライセンス主張は独立再現・外部監査なし。",
+        "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+        "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes.",
+        "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+        "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes."
+      ],
+      "drafting_order": 4,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "AI for science・医療"
+      }
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "title": "AI安全性・暗号・セキュリティとガバナンス",
+      "purpose": "Anthropicの格子暗号研究「Galactic quasi-polynomial quantum algorithms for integral and module lattices」（PARTIAL/MATERIAL、galactic/asymptoticでML-KEM/ML-DSAには実用的でないと明記、Lean 4 formalization READMEはPalomar未提出）を主軸に、W49の安全性・暗号・セキュリティ・ガバナンス文脈を、報告主体・未独立検証・abstract-level・政策提案の境界付きで整理する。PQC共同声明、Anthropic内部敵対的レビュー抜粋、Dario AmodeiとOpenAIの政策・評価方法論文書、非同期エージェント汚染とARC-AGIエージェント研究を補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W49:a95546e7df79c412"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W49:b00db0a2f9e2909a",
+        "candidate:2026-W49:78e33607010a800f",
+        "candidate:2026-W49:1f84fce79bf6652c",
+        "candidate:2026-W49:18e61badd5c1bda8",
+        "candidate:2026-W49:39f836cdda9baa70",
+        "candidate:2026-W49:45d699747ba765db",
+        "candidate:2026-W49:47a202b138b67d53"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Anthropic格子暗号論文（2026-11-30、DailyX 2026-12-02議論）をW49の主要研究文脈とし、PQC共同声明（2026-12-02）、Anthropic内部敵対的レビュー抜粋（2026-12-02）、Dario Amodei Part 2（2026-11-30）、OpenAI people control（2026-11-30）、OpenAI alignment measurement（2026-12-03）、arXiv非同期エージェント汚染（2612.06851v1、2026-12-04T04:29:26Z）、ARC-AGIエージェント研究（2612.07885、2026-12-04T17:55:23Z、v2は2026-12-09でcutoff後）を補助文脈として整理する",
+        "weekly:technical-significance Anthropic論文のintegral/module lattices向けquasi-polynomial-time quantum algorithmsによるSVP/SIVP/CVP近似・適切なパラメータでのrandom search Module-LWE・rank-one NTRU submodule発見主張とgalactic/asymptotic・ML-KEM/ML-DSA非実用的明記、Lean 4 formalization READMEが4つのlattice papersに言及しlattices directoryがPalomar未提出・formalization.yamlなし・main theoremsがquantum word RAM向けであること、PQC共同声明の9社（Amazon/Anthropic/Apple/Cloudflare/Google/Meta/Microsoft/OpenAI/Oracle）によるNIST PQC移行支持とmetrics/timelines欠如、Anthropicレビュー抜粋のmisalignment/sandbox escape/covert capabilities/automated R&D acceleration/measurement批判、Darioの5原則とAnthropicの6週間pretraining遅延・14日waiting実験自己報告、OpenAIの2原則・monitorability/perplexity・9月pause自己報告、OpenAI alignment measurementの3手法と限界、非同期エージェント汚染のprovider-side hidden marker機構、ARC-AGIエージェント研究のQwen3.8-Flash-Next 176B・persistent rule files・pruning/3-bit quantization/QAD・SGLang sparse-attention host-memory historyを各報告主体の主張として区別する",
+        "weekly:supporting-research Anthropicレビュー抜粋がDaniel Ziegler/Evan Hubingerによる9ページPDFで、2026年8月の内部reviewを編集した非代表・内部共有・従業員作成（外部reviewer/embedded evaluatorより独立性低い）と明記しredacted部分があること、PQC声明は政策/業界positionのみで実装結果/auditなし、OpenAI alignment measurementは新規定量結果を含まず、非同期エージェント汚染とARC-AGI研究はabstract/Atom metadataのみのPARTIAL Evidenceで完全論文/コード/独立再現なし、ARC-AGI v2はcutoff後更新でW49時点は先行versionであることを明記する",
+        "weekly:authority-limits Anthropic格子暗号はPARTIAL Evidenceでabstract/title/contents/READMEのみ確認しfull proofs・Lean build/comparator未監査・未実行、数学的新規性/証明正しさは著者報告、暗号への影響は明記の通り漸近的/非実用的でDailyXは独立検証でないこと、PQC声明はpositionのみで実装/auditなし・2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でW49 Evidenceに含めないこと、Anthropicレビューは自己評価で外部audit/能力benchmarkでないこと、Dario/OpenAI文書はCEO/企業の政策提案・自己報告で独立検証/定量安全データ/auditなし・perplexity=IQ近似やthresholdは提案で合意基準でないこと、非同期汚染/ARC-AGIは著者報告で独立再現なしであることを明記する"
+      ],
+      "boundaries": [
+        "Anthropic格子暗号論文は2026-11-30付でW49 window内だが、取得確認はabstract・title/contents pages・repository READMEに限られ、full 283-page proofsやLean build/comparatorは監査・実行していない。数学的新規性・証明正しさは著者報告で、暗号への影響はcaptured textが明記する通りgalactic/asymptoticでありML-KEM/ML-DSAには実用的でない。DailyX 2026-12-02議論は独立検証ではない。",
+        "PQC共同声明は2026-12-02付の9社position statementのみで、実装結果・移行metrics・timelines・独立auditを含まない。2026-12-05の後続OpenAI/Anthropic暗号声明はcutoff後でありW49 Evidenceとして扱わない。",
+        "Anthropic内部敵対的レビュー抜粋は従業員が作成した自己評価・非代表的編集・redacted版で、外部reviewerやembedded evaluatorより独立性が低いと明記されている。完全な内部review/transcriptsは未取得で、新規能力benchmarkやmodel releaseではない。",
+        "Dario Amodei Part 2とOpenAI people controlはCEO/企業の政策提案・自己報告で、6週間pretraining遅延・14日waiting実験・9月pauseは独立検証されておらず、立法テキスト・定量安全データ・auditはない。perplexity as IQ approximationとthreshold基準は提案で合意された標準ではない。OpenAI alignment measurementは手法と限界の記述で新規定量結果を含まず、有効性は独立評価されていない。",
+        "arXiv非同期エージェント汚染（2612.06851v1）とARC-AGIエージェント研究（2612.07885）はabstract/Atom metadataのみのPARTIAL Evidenceで、完全論文・コード・実験詳細・独立再現は未取得、脅威モデル/防御/competition結果は著者報告である。ARC-AGIはv2が2026-12-09にcutoff後更新されており、W49時点の内容は先行versionに対応する。",
+        "各文書・ページは2026-12-26に窓後取得され、公開時期はページ/API/DailyX metadataに依拠する。ベンダー/著者/企業/評価者報告の主張は独立再現・外部監査なし。",
+        "Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited.",
+        "Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text.",
+        "DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification.",
+        "The statement is a policy/industry position only; no implementation results, audit or independent assessment is included.",
+        "It is dated 2026-12-02; the later 2026-12-05 OpenAI/Anthropic cryptography statement is post-cutoff and was not treated as W49 evidence.",
+        "The review is an Anthropic self-assessment written by employees; it is explicitly non-representative and not an external audit.",
+        "Some details are redacted in the published PDF; the underlying full internal review and transcripts were not captured.",
+        "The document is a safety-governance review, not a new capability benchmark or model release.",
+        "The essay is a CEO policy proposal and self-report of Anthropic's own actions; the six-week delay and 14-day experiment were not independently verified.",
+        "No legislative text, operational metrics or third-party audit of the described actions is captured.",
+        "The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit.",
+        "The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard.",
+        "The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes.",
+        "The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured.",
+        "Only the abstract was verified; full paper, code and experimental details were not captured.",
+        "Threat modeling and defense results are author-reported and not independently reproduced.",
+        "Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced.",
+        "Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version.",
+        "Competition results are author-reported."
+      ],
+      "drafting_order": 5,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "安全性・暗号・ガバナンス"
+      }
+    }
+  ],
+  "selected_exceptions": [],
+  "profile_extensions": {
+    "weekly_closing_summary": {
+      "required": true,
+      "source": "profile_synthesis.current_interpretation"
+    }
+  },
+  "publication_extensions": {
+    "closing_summary": {
+      "required": true,
+      "heading": "今週の総括",
+      "placement": "after_body_before_references"
+    }
+  },
+  "human_review": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_reference": null
+  }
+}

@@ -1,0 +1,1350 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w49-interactive-evidence-authoring-20261226",
+    "generated_at": "2026-12-26T05:48:32Z"
+  },
+  "records": [
+    {
+      "discovery_id": "w49-amazon-ergo",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "amazon-ergo",
+        "canonical_name": "Amazon Ergo",
+        "entity_type": "MODEL",
+        "organization": "Amazon (Amazon Frontier Model Research)",
+        "canonical_url": "https://www.aboutamazon.com/amazon-ergo"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Amazon published Ergo on 2026-12-01 as an open-weights mixture-of-experts transformer with 1.1T total parameters, 55B active per token, a 1M-token context window, 128K maximum output, and weights under the Amazon Ergo Open-Weights License (free of charge for run/fine-tune/modify/redistribute/commercial use subject to the acceptable-use policy).",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Amazon Ergo announcement, architecture and license sections."
+        },
+        {
+          "text": "Amazon says Ergo is available on Amazon Bedrock, SageMaker AI, Hugging Face and coding tools, with reported $1 per million input and $3 per million output tokens, over 400 output tokens/s on Bedrock Trainium3, and 2,200 tokens/s in limited-preview Turbo mode on Trainium3SR.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Amazon Ergo announcement, Bedrock/Hugging Face/Turbo sections."
+        },
+        {
+          "text": "Amazon reports benchmark results including DeepSWE 74.2% and AutomationBench-AA 70.0%, and says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks it reports.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Amazon Ergo announcement, benchmark tables."
+        }
+      ],
+      "limitations": [
+        "Benchmark, throughput, pricing and cost-efficiency figures are Amazon-reported; independent third-party reproductions were not captured.",
+        "The Ergo license is a custom Amazon open-weights license with an acceptable-use policy, not an OSI-approved license; commercial terms should be read from the full license text.",
+        "The page was captured on 2026-12-26 after the W49 window; release timing is anchored to the page date and DailyX 2026-12-02/03."
+      ],
+      "verification": [
+        {
+          "target": "Verify Ergo 1.1T/55B MoE specs, open-weights license, context/output limits, availability, pricing and benchmark claims from captured Amazon bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Amazon bytes confirm the 2026-12-01 publication, 1.1T/55B MoE specs, 1M context, 128K output, Amazon Ergo Open-Weights License, Bedrock/SageMaker/Hugging Face availability, pricing/throughput claims and DeepSWE/AutomationBench vendor results."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "A 1.1T-parameter open-weight frontier MoE with 55B active parameters, 1M context, published weights and Bedrock/Hugging Face availability is a material open-weight model event for W49, with vendor-reported benchmark/pricing limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-google-cellgemma",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "cellgemma",
+        "canonical_name": "CellGemma",
+        "entity_type": "MODEL",
+        "organization": "Google DeepMind",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Google DeepMind introduced CellGemma on 2026-12-01, an open model built on the Gemma 4 E4B architecture and trained on more than 564 million cell states, with Apache 2.0 weights available on Hugging Face/Google AI Studio.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Google blog CellGemma announcement and getting-started section."
+        },
+        {
+          "text": "CellGemma predicts cellular responses across four biological intervention types: chemical medicines, immune signaling proteins, CRISPR genetic perturbations, and real-world patient treatments including combinations of genetic changes.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Google blog CellGemma, intervention and prediction sections."
+        },
+        {
+          "text": "Google says CellGemma can run large-scale virtual screens on a single modern workstation GPU and reports academic-partner wet-lab verification including sensitizing resistant tumor cells to CAR-T immunotherapy.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Google blog CellGemma, footprint and research-partner sections."
+        }
+      ],
+      "limitations": [
+        "Model performance and wet-lab validation claims are Google DeepMind/academic-partner-reported and were not independently reproduced.",
+        "The blog provides examples rather than a full model card/benchmark audit; biological and clinical applicability remains unverified from captured bytes."
+      ],
+      "verification": [
+        {
+          "target": "Verify CellGemma architecture, 564M cell-state training, four intervention classes, Apache 2.0 weights, single-GPU claim and wet-lab claims from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-01 CellGemma announcement, Gemma 4 E4B base, 564M+ cell-state training, four intervention classes, Apache 2.0 weights, single-workstation-GPU and partner wet-lab claims."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "An in-window Apache-2.0 biological foundation model trained on 564M+ cell states with local virtual-screening capability is material AI-for-science/open-weight evidence for W49, with partner-reported validation limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-anthropic-lattice-cryptography",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "anthropic-lattice-cryptography",
+        "canonical_name": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+        "entity_type": "PAPER",
+        "organization": "Anthropic",
+        "canonical_url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "Anthropic published the paper \"Galactic quasi-polynomial quantum algorithms for integral and module lattices\" (November 2026) in its anthropics/formal-math repository, with a Lean 4 formalization project README referencing four lattice papers.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured paper title page/abstract and formal-math README."
+        },
+        {
+          "text": "The abstract reports quasi-polynomial-time quantum algorithms approximating SVP/SIVP/CVP for module lattices, solving random search Module-LWE for suitable parameters, and finding rank-one NTRU submodules; it explicitly states the algorithms are galactic/asymptotic and not practical for ML-KEM or ML-DSA parameter sets.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured paper abstract and implementation-notes excerpt."
+        },
+        {
+          "text": "The formal-math README lists the lattice project as one of several Claude-formalized projects and states that the lattices directory is not yet submitted to Palomar and lacks a formalization.yaml; its main theorems are stated for a quantum word RAM.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured anthropics/formal-math README project table and CI notes."
+        }
+      ],
+      "limitations": [
+        "Only the paper abstract, title/contents pages and repository README were inspected; full proofs and Lean build/comparator runs were not executed or independently audited.",
+        "Mathematical novelty and proof correctness are author-reported; cryptographic significance for deployed ML-KEM/ML-DSA is explicitly asymptotic/impractical in the captured text.",
+        "DailyX 2026-12-02 discussion is consistent with a public Anthropic release but is not independent verification."
+      ],
+      "verification": [
+        {
+          "target": "Verify the Anthropic lattice-cryptography paper identity, galactic/asymptotic caveats, Module-LWE/SVP claims and Lean formalization status from captured PDF/README bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured PDF and README confirm the paper identity, November 2026 Anthropic publication, abstract claims, galactic/asymptotic caveat for ML-KEM/ML-DSA, and the Lean formalization README status (not yet Palomar-submitted)."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "A multi-paper lattice-cryptography result with Lean formalization from a frontier lab is a material AI-for-math/cryptography research event for W49, but full proofs and Lean verification remain unaudited and the algorithms are explicitly impractical.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-anthropic-alignment-review-excerpt",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "anthropic-alignment-review-excerpts",
+        "canonical_name": "Anthropic internal adversarial review excerpts of the August 2026 Risk Report",
+        "entity_type": "OTHER",
+        "organization": "Anthropic Alignment Stress-Testing Team",
+        "canonical_url": "https://assets.claude.com/abf2c73cf2c04f003491bd1cfa2ce9cb045252dd.pdf"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "Daniel Ziegler and Evan Hubinger published a 9-page PDF on 2026-12-02 containing edited excerpts from an internal August 2026 adversarial review of Anthropic's August 2026 Risk Report by the Alignment Stress-Testing team.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured PDF title/background pages."
+        },
+        {
+          "text": "The authors describe the excerpts as a non-representative selection, note the review was written in August and shared internally, and state that they are Anthropic employees who are less independent than external reviewers or embedded evaluators.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured PDF background and process notes."
+        },
+        {
+          "text": "The excerpts critique Risk Report claims around misalignment, sandbox escapes, covert capabilities, automated R&D acceleration and measurement, while recording Anthropic status/response notes and concurrent METR review comparisons.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured PDF comment excerpts and status sections."
+        }
+      ],
+      "limitations": [
+        "The review is an Anthropic self-assessment written by employees; it is explicitly non-representative and not an external audit.",
+        "Some details are redacted in the published PDF; the underlying full internal review and transcripts were not captured.",
+        "The document is a safety-governance review, not a new capability benchmark or model release."
+      ],
+      "verification": [
+        {
+          "target": "Verify the internal adversarial review excerpt provenance, scope/non-representativeness caveats and key Risk Report critiques from captured PDF/Scaling Policy bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured PDF confirms the 2026-12-02 publication, authors, internal August 2026 origin, non-representative/self-reported caveats and the highlighted Risk Report critiques/status notes."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window internal adversarial review excerpt provides relevant safety-governance context for W49, but is self-reported, redacted and non-representative rather than external evidence.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-gemini-4-live-translate",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-4-live",
+        "canonical_name": "Gemini 4 Live and Gemini 4 Live Translate",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "Google",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google announced Gemini 4 Live and Gemini 4 Live Translate on 2026-12-02, with rollout in the Gemini app, Google Translate, Search, Google Meet, Google AI Studio, the Gemini Live API and upcoming intelligent eyewear (launching December 10).",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog announcement and availability sections."
+        },
+        {
+          "text": "Google reports Gemini 4 Live cuts time to first audio by over 3x versus Gemini 3.8 Live to 0.39 seconds, offers adjustable thinking levels with a 79.6% Tau Voice v2 score at high thinking (versus 65.1% for Gemini 3.8 Live), 2,000+ preset voices, custom voice replication and proactive video.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog latency, thinking-level and voice sections."
+        },
+        {
+          "text": "Google reports Gemini 4 Live Translate cuts initial translation latency nearly in half from over three seconds to under two seconds across 70+ languages, with improved accuracy and echo reduction.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog translation sections."
+        }
+      ],
+      "limitations": [
+        "Latency, benchmark and voice-quality figures are Google-reported and were not independently measured from captured bytes.",
+        "Proactive video and custom voice replication have preview/tiered availability limits; intelligent eyewear availability is prospective.",
+        "The page was captured after the window; the 2026-12-02 date is from the captured blog and DailyX/API release notes."
+      ],
+      "verification": [
+        {
+          "target": "Verify Gemini 4 Live/Live Translate release date, latency/quality figures, 2,000+ voices, proactive video and rollout limits from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes and Gemini API release notes confirm the 2026-12-02 Gemini 4 Live/Live Translate announcement, 3x/0.39-second latency claim, 79.6% Tau Voice v2 claim, 2,000+ voices, proactive video and 70+ language translation scope."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "In-window real-time audio and speech-translation models with large latency reductions, adjustable reasoning and proactive video are material multimodal-audio evidence for W49, with vendor-reported measurements and preview limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-amazon-bedrock-gateway",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "amazon-bedrock-gateway",
+        "canonical_name": "Amazon Bedrock Gateway",
+        "entity_type": "PRODUCT",
+        "organization": "Amazon Web Services",
+        "canonical_url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs"
+      },
+      "artifact_type": "PRODUCT",
+      "claims": [
+        {
+          "text": "Amazon published the Bedrock Gateway preview on 2026-12-01, describing centralized governance of AI requests, per-user/group dollar budgets enforced before model calls, and smart routing to a best-fit model.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Amazon Bedrock Gateway article."
+        },
+        {
+          "text": "Amazon reports early results of comparable response quality at up to 50% lower cost than always using the most capable model in the family, and says Bedrock has more than 300,000 active customers.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured article key-takeaways and customer sections."
+        }
+      ],
+      "limitations": [
+        "Gateway capabilities, cost-savings and customer counts are Amazon-reported early results/preview claims; independent benchmarks were not captured.",
+        "The feature was in preview at capture; pricing, general availability and supported-model details were not fully specified."
+      ],
+      "verification": [
+        {
+          "target": "Verify Bedrock Gateway budget enforcement, smart-routing claims, preview status and 50% cost-savings framing from captured Amazon bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Amazon bytes confirm the 2026-12-01 Bedrock Gateway preview description, budget enforcement, smart routing, up-to-50% cost claim and 300,000+ customer statement."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window enterprise AI control/routing preview is relevant inference-governance context, but it is a vendor-reported preview rather than a validated cost or capability result.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-nvidia-nemotron-4",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "nvidia-nemotron-4",
+        "canonical_name": "NVIDIA Nemotron 4 open model family",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "NVIDIA",
+        "canonical_url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "NVIDIA announced the Nemotron 4 open model family on 2026-12-01, stating Nemotron 4 Super will be the first to debut in early 2027 for long-running coding and enterprise knowledge-work agents.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured NVIDIA newsroom release."
+        },
+        {
+          "text": "NVIDIA says the new Nemotron 4 architecture is slated to deliver up to 5x higher throughput across coding, math and multilingual benchmarks, and also announced Nemotron 3.5 Decision, Kumo, GR00T 2, Alpamayo 2 Edge and CodonFM 5B updates.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured NVIDIA release news-summary and model sections."
+        }
+      ],
+      "limitations": [
+        "Nemotron 4 Super was not released in the W49 window; performance, timing and architecture claims are NVIDIA-reported and not independently verified.",
+        "Model parameter counts and benchmark baselines were not fully specified in the captured release."
+      ],
+      "verification": [
+        {
+          "target": "Verify Nemotron 4 family announcement, early-2027 Super timing, 5x throughput claim and other NVIDIA updates from captured NVIDIA bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured NVIDIA newsroom bytes confirm the 2026-12-01 Nemotron 4 announcement, early-2027 Super timing, 5x throughput claim and listed open-model updates."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window open-model family roadmap announcement is relevant context for frontier open weights, but the model is not yet available and all performance claims are NVIDIA-reported.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-nvidia-visualcreation",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "nvidia-nemotron-visualcreation",
+        "canonical_name": "NVIDIA Nemotron-Labs-VisualCreation / Image-30B-A3B",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "NVIDIA",
+        "canonical_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "NVIDIA released Nemotron-Labs-Image-30B-A3B and its bundled visual tokenizer on Hugging Face around 2026-11-29 as the first image component of the Nemotron-Labs-VisualCreation Pixel-as-Code framework, with an associated arXiv paper 2611.31358 submitted 2026-11-23.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured HF model card and arXiv abs page; NVIDIA release observed in DailyX 2026-11-30."
+        },
+        {
+          "text": "The model card describes a 30B-total/3B-active autoregressive image generator initialized from Nemotron 3 Nano, a ~642M-parameter visual tokenizer, and non-commercial research/evaluation use under the NVIDIA License.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured HF model card architecture and license sections."
+        },
+        {
+          "text": "The release plan lists only the Image-30B-A3B model, tokenizer, model definition and inference code as released, with the full VisualCreation harness and VisionCode awaiting legal clearance; benchmark results are project-reported.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured HF model card release-plan and benchmark sections."
+        }
+      ],
+      "limitations": [
+        "The broader VisualCreation harness and VisionCode were not released in the captured release plan; only the image model/tokenizer are available.",
+        "The license is non-commercial research/evaluation only; commercial deployment is excluded.",
+        "Benchmarks and capability claims are NVIDIA project-reported, and the inference example uses four H100 80GB GPUs."
+      ],
+      "verification": [
+        {
+          "target": "Verify Nemotron-Labs-Image-30B-A3B release/weights, VisualCreation framework scope, non-commercial license and paper claims from captured NVIDIA/HF/arXiv bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured NVIDIA/HF/arXiv bytes confirm the Image-30B-A3B release scope, 30B/3B architecture, ~642M tokenizer, non-commercial license, pending harness/VisionCode clearance and paper submission date."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A partially released non-commercial open image model is relevant multimodal-context evidence for W49, but missing harness/VisionCode components and research-only licensing limit materiality.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-nvidia-israel-ai-factories",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "nvidia-israel-ai-factories",
+        "canonical_name": "NVIDIA and partners Israel AI-factory buildout",
+        "entity_type": "OTHER",
+        "organization": "NVIDIA",
+        "canonical_url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "NVIDIA announced on 2026-11-30 that it is working with Crusoe, Highrise AI, Nebius and SDS AI on AI factories in Israel deploying more than 200,000 NVIDIA Blackwell and Rubin GPUs with Grace/Vera CPUs and Spectrum-X/Quantum-X800 networking, coming online in phases through 2030.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured NVIDIA newsroom release."
+        },
+        {
+          "text": "The release states Nebius has more than 200 MW of contracted capacity in Israel and SDS AI is adding 30,240 Rubin GPUs toward 100,000 by 2029; the initiative is NVIDIA/partner-reported and does not disclose NVIDIA investment totals.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured NVIDIA newsroom partner sections."
+        }
+      ],
+      "limitations": [
+        "Deployment quantities, timelines and capacity are forward-looking NVIDIA/partner plans, not completed capacity.",
+        "The first GlobeNewswire capture returned HTTP 403; the official NVIDIA newsroom page was captured as fallback.",
+        "Investment figures and local electricity/regulatory details were not in the captured NVIDIA release."
+      ],
+      "verification": [
+        {
+          "target": "Verify the 200,000+ GPU Israel AI-factory plan, partners, timelines and fallback capture provenance from captured NVIDIA bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured official NVIDIA newsroom bytes confirm the 2026-11-30 announcement, partner names, 200,000+ Blackwell/Rubin GPU plan, phased-through-2030 timeline, 200+ MW Nebius capacity and SDS AI 30,240/100,000 GPU figures; fallback provenance recorded."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A large multi-year AI-infrastructure buildout is relevant infrastructure context for W49, but it is a forward-looking vendor/partner plan rather than a delivered technical artifact.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-dario-pace-frontier-part-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "dario-pace-frontier-part-2",
+        "canonical_name": "Dario Amodei: We Must Pace the Frontier, Part 2",
+        "entity_type": "OTHER",
+        "organization": "Dario Amodei / Anthropic",
+        "canonical_url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "Dario Amodei published \"We Must Pace the Frontier, Part 2\" (November 2026), outlining five proposed frontier-AI legislative principles: risk assessment requirements, testing and auditing, embedded evaluators, speed limits to prevent full recursive self-improvement, and pacing the frontier.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured essay introduction and proposed-principles sections."
+        },
+        {
+          "text": "The essay states Anthropic delayed pretraining of its next model by at least six weeks, from November to January, to improve weight security and alignment quality, and says Anthropic will experimentally withhold frontier models from capabilities-improving AI research for 14 days after training.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured essay voluntary-actions sections."
+        }
+      ],
+      "limitations": [
+        "The essay is a CEO policy proposal and self-report of Anthropic's own actions; the six-week delay and 14-day experiment were not independently verified.",
+        "No legislative text, operational metrics or third-party audit of the described actions is captured."
+      ],
+      "verification": [
+        {
+          "target": "Verify the five legislative principles, at-least-six-week pretraining delay and 14-day internal waiting period from captured Dario Amodei bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Dario Amodei bytes confirm the publication, five legislative principles, at-least-six-week November-to-January pretraining delay and 14-day internal waiting-period experiment."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window frontier-AI policy essay with disclosed voluntary Anthropic actions is relevant safety-governance context, but it is a proposal/self-report rather than a technical artifact.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-openai-people-must-remain-in-control",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "openai-people-control",
+        "canonical_name": "OpenAI: People must remain in control of the future",
+        "entity_type": "OTHER",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "OpenAI published \"People must remain in control of the future\" on 2026-11-30 by Sam Altman, Greg Brockman and OpenAI, proposing evolving limits on superintelligence capability relative to people and requiring demonstrated safeguards before successive capability thresholds.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI article introduction and two principles."
+        },
+        {
+          "text": "The article identifies monitorability as central, says OpenAI is publishing perplexity progress as an approximation of model IQ and shared measure, and states OpenAI paused training and evaluation of its most capable models in September for safety/security work.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI article monitorability/perplexity and September-pause passages."
+        }
+      ],
+      "limitations": [
+        "The article is a policy/position statement and self-report of a September pause; it provides no quantitative safety data or audit.",
+        "The perplexity-as-IQ approximation and threshold criteria are OpenAI proposals, not an agreed standard."
+      ],
+      "verification": [
+        {
+          "target": "Verify OpenAI's two superintelligence-limit principles, monitorability/perplexity position and September pause claim from captured OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI bytes confirm the 2026-11-30 publication, two superintelligence-limit principles, monitorability/perplexity proposal and September training/evaluation pause statement."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window frontier-lab governance position provides useful safety-policy contrast for W49, but it is a position essay/self-report without new technical results.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-mistral-clipstral",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "mistral-clipstral",
+        "canonical_name": "Mistral Multimodal Embed (Clipstral)",
+        "entity_type": "MODEL",
+        "organization": "Mistral AI",
+        "canonical_url": "https://mistral.ai/news/mistral-multimodal-embed/"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Mistral announced Clipstral (Mistral Multimodal Embed) on 2026-11-30, a 1.2B-parameter (comparison table 1.24B) open-weight multimodal embedding model unifying images, videos and multilingual text with Apache 2.0 weights/inference code on Hugging Face.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Mistral blog title, introduction and model table."
+        },
+        {
+          "text": "The blog says Clipstral handles native-resolution image/video inputs and arbitrary-length multilingual text, and reports top zero-shot image/video retrieval and classification results among models up to 4B parameters.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Mistral blog capability and benchmark chart sections."
+        }
+      ],
+      "limitations": [
+        "Benchmark comparisons and efficiency claims are Mistral-reported; independent reproduction was not captured.",
+        "The page lists 1.2B in prose and 1.24B in the comparison table; both figures are reported consistently as approximate."
+      ],
+      "verification": [
+        {
+          "target": "Verify Clipstral parameter count, modalities, Apache 2.0 weights, benchmark positioning and efficiency claims from captured Mistral bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Mistral bytes confirm the 2026-11-30 Clipstral release, 1.2B/1.24B parameter figure, image/video/multilingual embedding scope, Apache 2.0 weights and reported retrieval/classification positioning."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "A compact Apache-2.0 multimodal embedding model for images, video and multilingual text is material open-weight retrieval infrastructure for W49, with vendor-reported benchmark limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-openai-how-we-measure-alignment",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "openai-alignment-measurement",
+        "canonical_name": "OpenAI: How we measure alignment",
+        "entity_type": "OTHER",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/index/how-we-measure-alignment/"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "OpenAI published \"How we measure alignment\" on 2026-12-03, describing three approaches: static evals for known risks, behavior monitoring during training/internal deployment and simulation, and adversarial auditing using AI agents to elicit misalignment.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI article outline and introduction."
+        },
+        {
+          "text": "The article states limitations for each approach, including metagaming/eval-awareness, changing deployment contexts, rare failures and dependence on methods/access/search budget, and argues the approaches together provide stronger evidence than any one alone.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI article comparison table and section discussion."
+        }
+      ],
+      "limitations": [
+        "The article describes a methodology and stated limitations without publishing new quantitative results in the captured bytes.",
+        "The approach is OpenAI-reported; independent evaluation of its effectiveness was not captured."
+      ],
+      "verification": [
+        {
+          "target": "Verify OpenAI's three alignment-measurement approaches and stated limitations from captured OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI bytes confirm the 2026-12-03 publication, three alignment-measurement approaches and explicitly stated metagaming/generalization/observation limits."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A detailed methodology description with explicit limitations is relevant safety-evaluation context for W49, but it contains no new validated results.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-google-medgemma-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "medgemma-2",
+        "canonical_name": "MedGemma 2",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "Google DeepMind / Google Research",
+        "canonical_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Google introduced MedGemma 2 on 2026-12-03, built on Gemma 4 and offered as MedGemma 2 26B (MoE activating 4B parameters) and MedGemma 2 E4B for on-device deployment, with native tool use, multimodal image/text capabilities and clinical-guideline grounding.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog MedGemma 2 announcement and model-size sections."
+        },
+        {
+          "text": "The blog says the prior MedGemma was downloaded more than 10 million times and used to create 1,000+ derivative models, and lists availability on Hugging Face, LiteRT-LM, llama.cpp, Ollama, Unsloth, MLX and Google Cloud.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog adoption and getting-started sections."
+        }
+      ],
+      "limitations": [
+        "Clinical performance, adoption and benchmark claims are Google-reported; independent clinical validation and exact license details were not fully captured.",
+        "The model is a developer foundation model, not a regulated clinical device; deployment governance and liability limits are outside captured bytes."
+      ],
+      "verification": [
+        {
+          "target": "Verify MedGemma 2 26B MoE/E4B sizes, Gemma 4 base, grounding/tool-use features, availability and reported adoption from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-03 MedGemma 2 release, Gemma 4 base, 26B MoE/4B-active and E4B variants, clinical grounding/tool capabilities, availability and reported 10M+ download/1,000+ derivative figures."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "An in-window open medical model family spanning server MoE and on-device E4B sizes is material AI-for-health evidence for W49, with Google-reported clinical/adoption limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-pqc-joint-statement",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "pqc-joint-statement",
+        "canonical_name": "Joint statement on transition to post-quantum cryptography",
+        "entity_type": "OTHER",
+        "organization": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle",
+        "canonical_url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "On 2026-12-02 Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle published a joint statement strongly supporting U.S. government guidance urging migration to NIST Post-Quantum Cryptography standards and acceleration of the migration.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic and OpenAI joint-statement pages."
+        },
+        {
+          "text": "The statement says the signatories are working to support organizations and governments in implementing the transition across the internet, but provides no migration metrics, timelines or technical implementation details.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured joint-statement body."
+        }
+      ],
+      "limitations": [
+        "The statement is a policy/industry position only; no implementation results, audit or independent assessment is included.",
+        "It is dated 2026-12-02; the later 2026-12-05 OpenAI/Anthropic cryptography statement is post-cutoff and was not treated as W49 evidence."
+      ],
+      "verification": [
+        {
+          "target": "Verify joint-statement signatories, date, NIST PQC migration support and scope from captured Anthropic/OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Anthropic/OpenAI bytes confirm the 2026-12-02 joint-statement date, nine signatories, NIST PQC migration support and internet-wide implementation-support framing."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A nine-company industry statement on accelerated post-quantum migration is relevant security-policy context for W49, but it is a position statement without technical implementation results.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-qwen4-35b-a3b",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "qwen4-35b-a3b",
+        "canonical_name": "Qwen4-35B-A3B",
+        "entity_type": "MODEL",
+        "organization": "Alibaba Qwen",
+        "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Alibaba Qwen released Qwen4-35B-A3B on 2026-12-04 under Apache 2.0, with ~35B main parameters (3B activated), ~20B per-layer n-gram embedding (PLE) parameters and 2B MTP (~56B total), 256 experts (8 routed + 1 shared) and a native 1,048,576-token context.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured HF model card model-overview and architecture sections."
+        },
+        {
+          "text": "The model uses a hybrid Gated DeltaNet + Qwen Sparse Attention architecture with 40 layers, supports text/image/video input, and ships with BF16/FP8/GGUF checkpoints and day-0 support in Transformers, llama.cpp, vLLM, SGLang, MLX and other stacks.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured HF model card and Hugging Face Qwen4 blog."
+        },
+        {
+          "text": "Alibaba/Artificial Analysis/benchmark claims and the reported day-0 ecosystem support are vendor/project-reported; independent reproducibility was not captured.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured HF model card benchmark section and blog."
+        }
+      ],
+      "limitations": [
+        "Parameter counts include auxiliary n-gram/MTP parameters; effective activated parameters differ from total parameters (~3B main active plus auxiliary modules).",
+        "Benchmark results and day-0 support claims are vendor/project-reported and not independently reproduced.",
+        "The captured model card contains an update note dated 2026-12-07 (post-cutoff) about MTP generation speed; main weights were stated unchanged."
+      ],
+      "verification": [
+        {
+          "target": "Verify Qwen4-35B-A3B architecture, parameter/context specs, Apache 2.0 license, modalities and day-0 support from captured HF/model-card bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured HF model card/blog bytes confirm the 2026-12-04 Qwen4-35B-A3B release, Apache-2.0 license, 35B/3B active + ~20B PLE + 2B MTP specs, 256-expert/1,048,576-context architecture, multimodal inputs and day-0 stack listings."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "An Apache-2.0 hybrid multimodal MoE with 1M context and broad day-0 serving support is a major open-weight model release for W49, with vendor/project-reported benchmark and support limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-fujitsu-photon-35b",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "fujitsu-photon-35b",
+        "canonical_name": "Fujitsu Kozuchi PHOTON 35B A3B",
+        "entity_type": "MODEL",
+        "organization": "Fujitsu",
+        "canonical_url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Fujitsu announced on 2026-12-04 its Kozuchi PHOTON architecture, which converts transformer-based open-weight models into a hierarchical structure to reduce inference computation/memory, and a from-scratch Fujitsu Kozuchi PHOTON 35B A3B model.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured official press-release PDF mirror (Nikkei Press Room attachment)."
+        },
+        {
+          "text": "Fujitsu reports about 10x throughput at ~1M-token long texts, with 11.4x for Laguna S 2.1 and 9.3x for Inkling 2 Small in a 4x NVIDIA B300 node under agent-like 15:1 input/output and 90% KV-hit assumptions, and says the 35B model scores 56.5% geometric mean vs 37.6% for Gemma 4 26B A4B across 26 benchmarks (21/26 wins) with up to 8.3x throughput.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Fujitsu press-release PDF results/notes."
+        },
+        {
+          "text": "Fujitsu says customer proof-of-concept trials began 2026-12-04 and also developed a Multi LLM Orchestrator for private-environment LLM use.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Fujitsu press-release PDF availability/description sections."
+        }
+      ],
+      "limitations": [
+        "The official global.fujitsu URL returned HTTP 429/Vercel challenge on both English and Japanese attempts; the same official press release was captured as a PDF distributed via Nikkei Press Room.",
+        "Throughput/benchmark results are Fujitsu measurements on a specific PRIMERGY/NVIDIA B300 environment; independent reproduction was not captured.",
+        "Model parameter activation, weight availability/license and broader hardware generalization were not fully specified in captured bytes."
+      ],
+      "verification": [
+        {
+          "target": "Verify Fujitsu PHOTON architecture, 35B A3B model, benchmark/throughput claims, trial timing and fallback PDF provenance from captured bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured press-release PDF confirms the 2026-12-04 announcement, PHOTON architecture description, 35B A3B model, 10x/11.4x/9.3x/8.3x measurement claims and 56.5% vs 37.6% benchmark claim; official URL 429 and mirror provenance are recorded."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "An in-window inference-architecture claim with a from-scratch 35B model and strong reported long-context throughput/efficiency is material Japan/sovereign-AI and architecture evidence for W49, with vendor-measurement and fallback-provenance limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-minimax-m4",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "minimax-m4",
+        "canonical_name": "MiniMax M4",
+        "entity_type": "MODEL",
+        "organization": "MiniMax",
+        "canonical_url": "https://artificialanalysis.ai/models/minimax-m4"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "The Artificial Analysis model page (captured 2026-12-26) describes MiniMax-M4 as a 2.74T-total/66B-active model with 1M-token context, text/image input, text output and closed weights at launch (weights planned after safety evaluations), priced at $0.80 per million input and $3.10 per million output tokens.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Artificial Analysis MiniMax-M4 model page, page summary and pricing table."
+        },
+        {
+          "text": "The captured AA page reports an Intelligence Index score of 43 (Max), 43.7 HLE-Diamond and 58.6% Terminal-Bench 4.1, while DailyX 2026-12-05 cited earlier AA posts showing a score of 47; the captured page is post-window and dynamic.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured AA page versus DailyX 2026-12-05 topic 4."
+        }
+      ],
+      "limitations": [
+        "The Artificial Analysis page was fetched after W49 and is dynamic; its scores/pricing/rankings differ from the in-window DailyX citation (47 vs 43), so exact W49-time values are not established.",
+        "Model specs and benchmark numbers are evaluator/vendor-reported; weights were closed at launch and independent reproduction/training details were not captured."
+      ],
+      "verification": [
+        {
+          "target": "Verify MiniMax M4 specs/pricing/benchmark figures and dynamic post-window capture limitation from captured Artificial Analysis bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured AA bytes confirm the post-window page content (2.74T/66B, 1M context, closed launch, $0.80/$3.10, index 43/Terminal-Bench 58.6%), and the discrepancy versus DailyX 47 is explicitly identified."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "MiniMax M4 is a notable model benchmarking topic, but dynamic post-window evaluation data and closed weights keep it inspection-level context rather than established W49 evidence.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-microsoft-mai-transcribe-2-5",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "mai-transcribe-2-5",
+        "canonical_name": "Microsoft MAI-Transcribe-2.5",
+        "entity_type": "MODEL",
+        "organization": "Microsoft AI",
+        "canonical_url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Microsoft announced MAI-Transcribe-2.5 on 2026-12-03 in public preview through Azure Speech in Microsoft Foundry, OpenRouter and Vercel at $0.10 per hour of audio, supporting 65 languages and up to 10,000 bias keywords.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Microsoft Foundry blog announcement and availability sections."
+        },
+        {
+          "text": "Microsoft reports MAI-Transcribe-2.5 transcribes an hour of audio in under six seconds, achieves 4.5% average WER on FLEURS across 64 languages, and ranks #1 on DavidAI multilingual and WildASR evaluations with improved speaker diarization.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Microsoft blog benchmark and speed sections."
+        }
+      ],
+      "limitations": [
+        "Accuracy, speed and leaderboard rankings are Microsoft-reported; independent leaderboard captures and full model card were not separately captured.",
+        "The service is in public preview; pricing/availability may change and exact region/plan limits were not detailed."
+      ],
+      "verification": [
+        {
+          "target": "Verify MAI-Transcribe-2.5 preview date, 65-language/10,000-keyword/speed/price specs and vendor-reported benchmark rankings from captured Microsoft bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Microsoft bytes confirm the 2026-12-03 MAI-Transcribe-2.5 preview announcement, 65 languages, 10,000 bias keywords, under-6-second hour transcription, $0.10/hour price and vendor benchmark claims."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A fast low-cost multilingual transcription model release is relevant speech-systems context for W49, with vendor-reported benchmarks and preview status.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-telegram-dictator",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "telegram-dictator",
+        "canonical_name": "Telegram Dictator",
+        "entity_type": "AGENT",
+        "organization": "Telegram",
+        "canonical_url": "https://macos.telegram.org/dictator/"
+      },
+      "artifact_type": "AGENT",
+      "claims": [
+        {
+          "text": "Telegram launched Dictator for macOS, an AI assistant/agent whose product page and MIT-licensed GitHub repository describe running Hermes Agent in an isolated Linux VM on the Mac as the Telegram AI Assistant chat.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Telegram product page and GitHub README."
+        },
+        {
+          "text": "The product/README describe Allow/Ask/Never per-action permissions, model choice via ChatGPT plans, Anthropic/OpenAI/xAI/OpenRouter or local models, Option-key voice input, Loom add-ons/widgets, and explicit exclusion of secret chats and login codes.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Telegram README and product-page FAQ."
+        },
+        {
+          "text": "Telegram/project security and privacy claims (isolation, key handling, permission behavior) are project-reported and were not independently audited.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured product page/README architecture and permissions text."
+        }
+      ],
+      "limitations": [
+        "The product page is undated and DailyX/Verge timing points to early December; the exact release date is not established from captured primary bytes.",
+        "Security isolation, permission enforcement and privacy claims are project-reported and not independently pen-tested.",
+        "The captured product page is a JavaScript shell; detailed content came from the official GitHub README/product HTML metadata."
+      ],
+      "verification": [
+        {
+          "target": "Verify Dictator's isolated Linux VM architecture, permissions, model options, MIT license and exclusion of secret chats from captured Telegram bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Telegram bytes confirm the Dictator product/README, isolated Linux VM description, Allow/Ask/Never permissions, model options, secret-chat/login-code exclusions and MIT license, with undated-page limitation."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A local isolated-VM agent with granular Telegram/Mac permissions is relevant local-agent architecture context for W49, with project-reported security claims and undated timing limits.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-gigachat4-708b",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gigachat4-708b",
+        "canonical_name": "GigaChat 4 708B-A41B",
+        "entity_type": "MODEL",
+        "organization": "Sber",
+        "canonical_url": "https://giga.chat/blog/en/posts/gigachat-4"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Sber published GigaChat 4 on 2026-11-26 with GigaChat 4 708B-A41B and 37B-A4B variants, using a hybrid Gated DeltaNet + DeepSeek Sparse Attention architecture, up to 1M-token context, instant/reasoning modes in one checkpoint and MIT license for the 708B model on Hugging Face.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GigaChat blog and Hugging Face model card."
+        },
+        {
+          "text": "The 708B model has 708B total/41B active parameters, 64 layers (48 GDN + 16 DSA), 256 routed experts, 1,048,576-token maximum context and support for recurrent MTP/DFlash2 speculative decoding; the 37B variant has a noncommercial license.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Hugging Face model card and GigaChat blog specification tables."
+        }
+      ],
+      "limitations": [
+        "GigaChat 4 was released 2026-11-26, before the W49 window start; it is included as a pre-window release with in-window DailyX discussion on 2026-11-30.",
+        "Specifications/performance claims are Sber-reported; independent benchmarks were not captured."
+      ],
+      "verification": [
+        {
+          "target": "Verify GigaChat 4 708B-A41B pre-window release date, architecture, context, MIT license and in-window discussion boundary from captured Sber bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GigaChat blog/HF bytes confirm the 2026-11-26 release, 708B/41B architecture, 1M context, MIT license for 708B, hybrid GDN+DSA design and pre-window date."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A large 708B open-weight hybrid MoE released immediately before W49 is relevant open-weight context when bounded to its pre-window date and in-window discussion.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "PRE_WINDOW_RELEVANCE",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-flashinfer-v0-7-6-post1-v0-7-7rc1",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "flashinfer",
+        "canonical_name": "FlashInfer",
+        "entity_type": "FRAMEWORK",
+        "organization": "FlashInfer project",
+        "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7rc1"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "FlashInfer published v0.7.7rc1 on 2026-12-03T06:00:41Z (prerelease) and v0.7.6.post1 on 2026-12-04T01:34:05Z; the post1 release body is only a full-changelog link to v0.7.6.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub releases API JSON."
+        },
+        {
+          "text": "The v0.7.7rc1 notes list batch-invariant sampling/kernel work, FA3 Hopper FP16/BF16 numerical-error fixes, Nemotron clamped-sqrelu in the TRTLLM path, autotuner re-ranking, MoE-EP kernel reorganization, GDN/cuDNN test fixes, NVLink all-to-all memory-clobber fixes and non-causal batch-invariant attention, among many PRs.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub v0.7.7rc1 release body."
+        }
+      ],
+      "limitations": [
+        "v0.7.7rc1 is a prerelease and v0.7.6.post1 contains only a changelog link in its release body; feature/fix behavior and performance were not independently benchmarked.",
+        "This is a W48-selected follow-up; integration and upstream stack compatibility vary by version."
+      ],
+      "verification": [
+        {
+          "target": "Verify FlashInfer v0.7.6.post1/v0.7.7rc1 dates, included fixes/features and prerelease status from captured GitHub release bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API bytes confirm the 2026-12-03 v0.7.7rc1 prerelease and 2026-12-04 v0.7.6.post1 publication, plus the listed prerelease changes and changelog-only post1 body."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A fresh in-window FlashInfer follow-up extends W48 v0.7.6 kernel work, but prerelease/patch scope and project-reported fixes keep it context-level.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-transformers-v5-25-26",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "transformers",
+        "canonical_name": "Hugging Face Transformers",
+        "entity_type": "FRAMEWORK",
+        "organization": "Hugging Face",
+        "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "Hugging Face Transformers published v5.25.0 on 2026-12-01T18:05:19Z, v5.25.1 on 2026-12-02T17:30:34Z and v5.26.0 on 2026-12-04T02:09:29Z.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub releases API JSON."
+        },
+        {
+          "text": "v5.25.0 adds Ergo and Kolibri1_1 model support; v5.25.1 fixes tokenizer control-token sanitization, Gemma 4 tensor-parallel inputs, activation recording and kernel compatibility; v5.26.0 adds Qwen4/Qwen4 MoE, Molmo3 and other models.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release bodies for v5.25.0, v5.25.1 and v5.26.0."
+        }
+      ],
+      "limitations": [
+        "Framework model support confirms integration, not model quality or benchmark validity.",
+        "Release notes are project-authored; independent tests across integrations were not captured.",
+        "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model."
+      ],
+      "verification": [
+        {
+          "target": "Verify Transformers v5.25.0/v5.25.1/v5.26.0 dates, model additions/fixes and W48 follow-up status from captured GitHub release bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API bytes confirm the v5.25.0/v5.25.1/v5.26.0 publication timestamps and listed model additions/fixes."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Fresh in-window Transformers releases adding support for W49 models are relevant open-weight framework context, without establishing model quality.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-sglang-v1-0-0",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "sglang",
+        "canonical_name": "SGLang",
+        "entity_type": "FRAMEWORK",
+        "organization": "SGLang project",
+        "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "SGLang published v1.0.0 on 2026-12-04T22:25:32Z, consolidating the 0.5 series into the 1.x line with stricter rejection of unsupported settings, a new Rust sgl-router 0.1.0/experimental Rust frontend server, removal of deprecated options and admin-route key requirements.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub v1.0.0 release body."
+        },
+        {
+          "text": "The release reports up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300 and up to 49% faster first tokens with long shared prefixes, lists 12 new models including Kimi-K3.1-Pro and ERNIE-5.5-Flash, Cambricon MLU/T-HEAD Zhenwu PPU support, and DeepSeek-V4-Flash on a 16GB consumer GPU with 62GB RAM via Paged Experts.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub v1.0.0 release body."
+        }
+      ],
+      "limitations": [
+        "Throughput, compatibility and memory claims are project-reported and were not independently reproduced.",
+        "The release is a major version with upgrade/behavior changes; users may need launch-command changes from 0.5."
+      ],
+      "verification": [
+        {
+          "target": "Verify SGLang v1.0.0 release date, router/serving changes, model/platform additions and performance claims from captured GitHub release bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API bytes confirm the 2026-12-04 v1.0.0 publication, Rust router/frontend change, upgrade semantics, model/platform additions and reported throughput gains."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "A v1.0 serving-framework release with a Rust router, protocol/upgrade cleanup and reported substantial throughput/first-token gains is material inference-serving infrastructure evidence for W49, with project-reported benchmarks.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-07885-arc-agi-agents",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "arxiv-2612.07885",
+        "canonical_name": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+        "entity_type": "PAPER",
+        "organization": null,
+        "canonical_url": "https://arxiv.org/abs/2612.07885v2"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "arXiv:2612.07885 (published 2026-12-04T17:55:23Z; v2 updated 2026-12-09 after the W49 cutoff) presents a coding-agent system for ARC-AGI-2 and ARC-AGI-3 built on open-source Qwen3.8-Flash-Next (176B parameters), running offline on limited hardware/time.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom metadata and abstract."
+        },
+        {
+          "text": "The abstract describes independent agents in separate workspaces for ARC-AGI-2, persistent test-time rule/hypothesis files for ARC-AGI-3, expert pruning/3-bit quantization/quantization-aware distillation, and SGLang sparse-attention history in host memory with an agent-trajectory speculative drafter.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom abstract."
+        }
+      ],
+      "limitations": [
+        "Only the abstract/Atom metadata was verified; full paper, code and benchmark results were not captured or independently reproduced.",
+        "Version 2 was updated 2026-12-09 after the W49 cutoff; in-window content corresponds to the earlier version.",
+        "Competition results are author-reported."
+      ],
+      "verification": [
+        {
+          "target": "Verify arXiv 2612.07885 identity, ARC-AGI agent design, publication/update chronology and abstract-reported claims from captured Atom bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured arXiv Atom bytes confirm identifier 2612.07885v2, 2026-12-04 publication, 2026-12-09 update, the Qwen3.8-Flash-Next/ARC-AGI agent design and pruning/quantization/SGLang claims."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "An in-window abstract-level ARC-AGI agent-system paper is relevant agent/evaluation research context, but abstract-only, unreplicated and post-cutoff-updated.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-01902-pickpack",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "arxiv-2612.01902",
+        "canonical_name": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+        "entity_type": "PAPER",
+        "organization": null,
+        "canonical_url": "https://arxiv.org/abs/2612.01902v1"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "arXiv:2612.01902v1 (published 2026-12-01T14:25:23Z) proposes PickPack, two composable training-free operators (Pack and PackCache) inside a single FlashAttention pass to address out-of-distribution context embeddings and quadratic attention cost when extending context to millions of tokens.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom metadata and abstract."
+        },
+        {
+          "text": "The abstract reports large speedups and improved long-context accuracy/throughput versus baselines on long-context benchmarks, with implementation promised to be open-sourced.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom abstract."
+        }
+      ],
+      "limitations": [
+        "Only the abstract was verified; full paper, implementation and benchmark details were not captured.",
+        "Performance and accuracy claims are author-reported and not independently reproduced."
+      ],
+      "verification": [
+        {
+          "target": "Verify arXiv 2612.01902 identity, PickPack design and abstract-reported long-context results from captured Atom bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured arXiv Atom bytes confirm identifier 2612.01902v1, 2026-12-01 publication, PickPack Pack/PackCache single-pass design and abstract-reported long-context claims."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A training-free million-token context-extension technique is relevant long-context inference research context at abstract level, without independent verification.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-arxiv-2612-06851-async-agentic-poisoning",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "arxiv-2612.06851",
+        "canonical_name": "Asynchronous Agentic Poisoning",
+        "entity_type": "PAPER",
+        "organization": null,
+        "canonical_url": "https://arxiv.org/abs/2612.06851v1"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "arXiv:2612.06851v1 (published 2026-12-04T04:29:26Z) studies a provider-side threat in memory-evolving LLM agents, where a malicious provider fine-tunes a model to emit hidden markers into normal responses that persist in agent memory and later trigger attacker-specified behavior.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom metadata and abstract."
+        },
+        {
+          "text": "The abstract describes asynchronous agentic poisoning as appearing safe under fresh-context evaluation but becoming unsafe after memory evolution, and reports experiments evaluating the threat and possible defenses.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom abstract."
+        }
+      ],
+      "limitations": [
+        "Only the abstract was verified; full paper, code and experimental details were not captured.",
+        "Threat modeling and defense results are author-reported and not independently reproduced."
+      ],
+      "verification": [
+        {
+          "target": "Verify arXiv 2612.06851 identity, asynchronous agentic poisoning mechanism and abstract-reported findings from captured Atom bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured arXiv Atom bytes confirm identifier 2612.06851v1, 2026-12-04 publication, the asynchronous provider-side memory-poisoning mechanism and abstract-reported evaluation."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A novel delayed agent-memory poisoning threat is relevant agent-security research context, but abstract-only and unreplicated.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-arxiv-2611-40469-kvseal",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "arxiv-2611.40469",
+        "canonical_name": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
+        "entity_type": "PAPER",
+        "organization": null,
+        "canonical_url": "https://arxiv.org/abs/2611.40469v1"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "arXiv:2611.40469v1 (published 2026-11-30T05:24:20Z) proposes KVSeal, which makes lossless compression the resident KV-cache form using a page format that exploits concentrated BF16 KV exponents with fixed-length codes and bounded escape storage.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom metadata and abstract."
+        },
+        {
+          "text": "The abstract reports reduced KV memory and improved long-context serving capacity/throughput versus uncompressed and lossy baselines while preserving every original K/V bit.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured arXiv Atom abstract."
+        }
+      ],
+      "limitations": [
+        "Only the abstract was verified; full paper, implementation and serving benchmarks were not captured.",
+        "Memory/throughput claims are author-reported and not independently reproduced."
+      ],
+      "verification": [
+        {
+          "target": "Verify arXiv 2611.40469 identity, KVSeal lossless KV-cache design and abstract-reported serving results from captured Atom bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured arXiv Atom bytes confirm identifier 2611.40469v1, 2026-11-30 publication, KVSeal lossless resident KV-cache page format and abstract-reported serving gains."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A lossless resident KV-cache compression design is relevant long-context serving research context at abstract level, without independent verification.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w49-w48-cogentic-papers-recheck",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "cogentic-papers-w49",
+        "canonical_name": "Google Research Cogentic papers (2026-12-02 addition)",
+        "entity_type": "OTHER",
+        "organization": "Google Research / Google DeepMind",
+        "canonical_url": "https://raw.githubusercontent.com/google-research/google-research/master/cogentic_research_papers/README.md"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "The fresh 2026-12-26 capture of the google-research Cogentic README contains a new \"December 2, 2026\" section listing two class-group papers: \"The average 5-torsion in class groups of imaginary quadratic fields\" and \"The second moment of the 3-torsion in class groups of quadratic fields\", each with PDF links under google-deepmind/superhuman.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Cogentic README December 2, 2026 section."
+        },
+        {
+          "text": "The README also retains the November 25, 2026 six-paper batch and dates the directory as produced by Cogentic (linked to arXiv:2609.40324); only README entries and link paths were captured, not the linked PDFs or proofs.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Cogentic README directory description and November 25 section."
+        }
+      ],
+      "limitations": [
+        "Only the README and link paths were captured; the linked PDFs, proofs, Lean status and automated-generation attribution were not verified.",
+        "This is a W48 INSPECT carry-over recheck; the new December 2 entries are within the W49 window but README-only evidence remains weak."
+      ],
+      "verification": [
+        {
+          "target": "Verify the 2026-12-02 Cogentic README paper entries, link targets and continuing proof/Lean verification limitations from captured README bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured README bytes confirm the new 2026-12-02 section with two class-group paper titles and links, alongside the retained 2026-11-25 batch; proofs/Lean/automation claims remain unverified."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "A new in-window README entry for Cogentic mathematics papers is a modest AI-for-science signal, but README-only evidence and unverified proofs keep it PARTIAL/CONTEXT and INSPECT.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    }
+  ],
+  "completeness": {
+    "obligations": [
+      {
+        "obligation_id": "weekly:current-relevance",
+        "status": "SATISFIED",
+        "rationale": "W49 Discovery/Evidence covers in-window and explicitly bounded pre-window events across frontier/open-weight models (Amazon Ergo, Qwen4-35B-A3B, MedGemma 2, CellGemma, Clipstral, GigaChat 4 pre-window, NVIDIA Nemotron 4/VisualCreation), inference/serving/architecture (SGLang v1.0.0, FlashInfer v0.7.7rc1/v0.7.6.post1, Transformers v5.25.0-v5.26.0, Fujitsu PHOTON 35B, Bedrock Gateway), agent/local/safety/security topics (Telegram Dictator, Anthropic lattice cryptography, Anthropic alignment-review excerpts, OpenAI alignment measurement, W48/PQC security context, arXiv ARC-AGI/PickPack/Asynchronous Agentic Poisoning/KVSeal), policy/governance (Dario Amodei Part 2, OpenAI people control, PQC joint statement), and explicitly bounded negative space; every Discovery has a Screening disposition and every non-DROP has an Evidence record with window relation."
+      },
+      {
+        "obligation_id": "weekly:technical-significance",
+        "status": "LIMITATION",
+        "rationale": "Technical claims are separated into primary facts and vendor/project/author/self-report claims and grounded in captured bytes; DailyX was used only as discovery/community signal where primary verification was required. Significance remains limited by vendor/project-reported benchmarks and availability claims (Ergo, CellGemma, Gemini 4 Live, Clipstral, MedGemma 2, Qwen4, Fujitsu, Microsoft MAI, SGLang, Telegram), dynamic post-window MiniMax M4 evaluation values (captured 43 vs DailyX 47), abstract-only arXiv papers, README-only Cogentic entries with unverified proofs, Anthropic lattice proofs/Lean not independently audited, self-reported internal review/policy essays, and a Fujitsu official-site 429 with same-release PDF mirror fallback."
+      },
+      {
+        "obligation_id": "weekly:carry-over",
+        "status": "LIMITATION",
+        "rationale": "W48 items were rechecked truthfully against all seven W49 DailyX files and fresh W49 captures. W48 HOLD Axios unreleased-model safety again returned HTTP 403 with no W49 DailyX mention; W48 SANA-Video 2.5 and PocketRL arXiv records remain v1 with no W49 revision/DailyX signal; W48 INSPECT Voxtral AA speech leaderboard and NVIDIA Alpamayo remain dynamic/undated with no new W49 signal; these DROP rechecks keep their findings bounded to W48 authority. W48 INSPECT Cogentic README gained a new 2026-12-02 section (two class-group papers) and is retained INSPECT/PARTIAL/CONTEXT with proofs unverified. W48 selected updates in the W49 window are covered by fresh FlashInfer v0.7.6.post1/v0.7.7rc1 and Transformers v5.25.0/v5.25.1/v5.26.0 releases plus SGLang v1.0.0; other W48 selected items had no fresh W49 signal in captures. Released W44-W48 artifacts and old-line W35-W43 states/approvals were not reused."
+      }
+    ],
+    "residual_limitations": [
+      "DailyX is a DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY corpus; social-only claims were not treated as primary technical Evidence authority.",
+      "The DailyX 07:00 JST observation window ends one hour before the W49 cutoff at 2026-12-05 08:00 JST; the 07:00-08:00 JST gap is not covered by DailyX and no 2026-12-06 post-cutoff corpus was used.",
+      "Primary captures were made on 2026-12-26 after the W49 window; chronology relies on page/RSS/API/Atom metadata and DailyX observation, and some captures include post-cutoff changes or entries (Qwen4 model-card update note 2026-12-07; arXiv 2612.07885v2 updated 2026-12-09; MiniMax AA page dynamic values 43 vs DailyX 47; Cogentic README captured 2026-12-26 listing 2026-12-02 entries).",
+      "Two primary/official URL attempts failed: the Fujitsu global.fujitsu official page returned HTTP 429/Vercel challenge on English and Japanese attempts (same official release captured via Nikkei Press Room PDF mirror), and the first GlobeNewswire NVIDIA Israel capture returned HTTP 403 (official NVIDIA newsroom page captured as fallback). W48 Axios direct URL again returned HTTP 403 in W49.",
+      "Vendor, project, evaluator and author benchmarks, throughput, pricing, availability, safety and performance claims remain self-reported; independent reproduction was not available in captured bytes.",
+      "arXiv items (2612.07885, 2612.01902, 2612.06851, 2611.40469) are verified at abstract/Atom level only; full papers, code and independent reproductions were not captured.",
+      "Anthropic lattice cryptography was verified from the paper first pages/abstract, implementation notes and README; full 283-page proofs and Lean build/comparator runs were not audited or executed, and cryptographic impact is explicitly asymptotic/impractical for deployed ML-KEM/ML-DSA.",
+      "Anthropic alignment-review excerpts are self-reported by Anthropic employees, explicitly non-representative/redacted and not an external audit; Dario Amodei and OpenAI essays are policy/self-report statements without technical validation.",
+      "MiniMax M4 weights were closed at launch and its Artificial Analysis page was captured after the window with dynamically different score/pricing values; retained INSPECT/PARTIAL/CONTEXT.",
+      "Telegram Dictator product page is undated and its security isolation/permission claims are project-reported and not independently audited.",
+      "GigaChat 4 708B-A41B was released 2026-11-26 before the W49 window; included only with explicit pre-window chronology boundary and in-window DailyX discussion.",
+      "W48 HOLD/INSPECT rechecks: Axios, SANA-Video 2.5, PocketRL, Voxtral AA and NVIDIA Alpamayo showed no new W49 signal and remain W48 authority; Cogentic README new 2026-12-02 entries remain README-only/INSPECT.",
+      "Negative-space items were dropped rather than promoted: OpenAI Foundation Frontier for All program, Google Labs Pillowfort consumer experiment, December model-release rumors, Weight2Shell unverified claim, Bloomberg OpenAI revenue-metric report, and reported OpenAI/Apple trade-secret countersuit."
+    ],
+    "closure": null
+  }
+}

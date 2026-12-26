@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:14261f28ff20c1a7",
+  "basis": {
+    "task_sha256": "e06b0f8d32c068e1911502654129765d62f2d06e1bd0d782e9e67b99985dc0a8",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "telegram-dictator",
+      "canonical_name": "Telegram Dictator",
+      "entity_type": "AGENT",
+      "organization": "Telegram",
+      "canonical_url": "https://macos.telegram.org/dictator/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "telegram-dictator",
+    "artifact_type": "AGENT",
+    "canonical_name": "Telegram Dictator",
+    "canonical_url": "https://macos.telegram.org/dictator/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-02",
+        "subject_id": "telegram-dictator",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://macos.telegram.org/dictator/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Telegram Dictator macOS AI agent in isolated Linux VM",
+      "published_at": "2026-12-02",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Telegram launched Dictator for macOS, an AI assistant/agent whose product page and MIT-licensed GitHub repository describe running Hermes Agent in an isolated Linux VM on the Mac as the Telegram AI Assistant chat.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Telegram product page and GitHub README."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The product/README describe Allow/Ask/Never per-action permissions, model choice via ChatGPT plans, Anthropic/OpenAI/xAI/OpenRouter or local models, Option-key voice input, Loom add-ons/widgets, and explicit exclusion of secret chats and login codes.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Telegram README and product-page FAQ."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Telegram/project security and privacy claims (isolation, key handling, permission behavior) are project-reported and were not independently audited.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured product page/README architecture and permissions text."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The product page is undated and DailyX/Verge timing points to early December; the exact release date is not established from captured primary bytes.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Security isolation, permission enforcement and privacy claims are project-reported and not independently pen-tested.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The captured product page is a JavaScript shell; detailed content came from the official GitHub README/product HTML metadata.",
+      "subject_id": "telegram-dictator",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Dictator's isolated Linux VM architecture, permissions, model options, MIT license and exclusion of secret chats from captured Telegram bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Telegram bytes confirm the Dictator product/README, isolated Linux VM description, Allow/Ask/Never permissions, model options, secret-chat/login-code exclusions and MIT license, with undated-page limitation.",
+        "subject_ids": [
+          "telegram-dictator"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

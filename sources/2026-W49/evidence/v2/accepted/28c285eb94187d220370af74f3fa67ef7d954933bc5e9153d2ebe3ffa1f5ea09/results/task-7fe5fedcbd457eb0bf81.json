@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W49",
+  "evidence_task_id": "evidence:2026-W49:f75cb1366867051e",
+  "basis": {
+    "task_sha256": "5f01eb7b8b973c87719229eebf4110fa577dc25ce5432ff1d26107257c9364e5",
+    "screening_acceptance_sha256": "b5533035ae87550033d12f9c919ccbbfda6a9a6dec006b3e46f3de0fd9ca5c0c",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "transformers",
+      "canonical_name": "Hugging Face Transformers",
+      "entity_type": "FRAMEWORK",
+      "organization": "Hugging Face",
+      "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "transformers",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Hugging Face Transformers",
+    "canonical_url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T05:48:32Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-04T02:09:29Z",
+        "subject_id": "transformers",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Hugging Face Transformers v5.25.0, v5.25.1 and v5.26.0 releases",
+      "published_at": "2026-12-04T02:09:29Z",
+      "accessed_at": "2026-12-26T05:48:32Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face Transformers published v5.25.0 on 2026-12-01T18:05:19Z, v5.25.1 on 2026-12-02T17:30:34Z and v5.26.0 on 2026-12-04T02:09:29Z.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub releases API JSON."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "v5.25.0 adds Ergo and Kolibri1_1 model support; v5.25.1 fixes tokenizer control-token sanitization, Gemma 4 tensor-parallel inputs, activation recording and kernel compatibility; v5.26.0 adds Qwen4/Qwen4 MoE, Molmo3 and other models.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release bodies for v5.25.0, v5.25.1 and v5.26.0."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Framework model support confirms integration, not model quality or benchmark validity.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Release notes are project-authored; independent tests across integrations were not captured.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "This is a W48 v5.24.0 follow-up; the v5.26.0 notes reference a Qwen4-27B documentation checkpoint while Qwen4-35B-A3B is a separate model.",
+      "subject_id": "transformers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Transformers v5.25.0/v5.25.1/v5.26.0 dates, model additions/fixes and W48 follow-up status from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API bytes confirm the v5.25.0/v5.25.1/v5.26.0 publication timestamps and listed model additions/fixes.",
+        "subject_ids": [
+          "transformers"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
