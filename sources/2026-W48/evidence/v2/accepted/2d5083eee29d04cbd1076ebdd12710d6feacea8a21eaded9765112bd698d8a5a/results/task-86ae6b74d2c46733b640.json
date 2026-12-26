@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:3b3a1269172e574e",
+  "basis": {
+    "task_sha256": "4ba905da369c573541262e21d3c683345ea8c89da7d4debe999b27ffdad0f7d2",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "glm-5-4",
+      "canonical_name": "GLM-5.4",
+      "entity_type": "MODEL",
+      "organization": "Z.ai (Zhipu AI)",
+      "canonical_url": "https://docs.z.ai/guides/llm/glm-5.4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "glm-5-4",
+    "artifact_type": "MODEL",
+    "canonical_name": "GLM-5.4",
+    "canonical_url": "https://docs.z.ai/guides/llm/glm-5.4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-23",
+        "subject_id": "glm-5-4",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Z.ai GLM-5.4 Loop Transformer model documentation",
+      "published_at": "2026-11-23",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Z.ai documentation describes GLM-5.4 as its latest flagship model and the first built on a Loop Transformer architecture that reuses 28 layers of the GLM-5 base model for two iterations at roughly 750B scale, with a 1M-token context window.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Z.ai GLM-5.4 documentation overview and architecture sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The documentation describes gated progressive updates, optimized KV caching and sparse attention, and claims intelligence levels comparable to 2T-3T parameter models plus 10-14% shorter average output on some benchmarks and 70-200 tokens/s serving rates.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Z.ai GLM-5.4 architecture and inference-efficiency sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX reported GLM-5.4 release around 2026-11-23 and in-window discussion on 2026-11-27, while the captured documentation page carries dateModified 2026-12-02.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-27 topic 1; captured docs JSON-LD metadata."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Exact release timestamp is not in captured bytes; DailyX reports release around 2026-11-23 and docs page was modified 2026-12-02 after the W48 cutoff.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Performance, intelligence-level, throughput, and generalized-coding claims are Z.ai-reported and not independently verified.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "No independent benchmarks or hard benchmark table were captured, and DailyX noted community criticism of no published benchmarks.",
+      "subject_id": "glm-5-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify GLM-5.4 Loop Transformer design, scale, context, and claims from captured Z.ai docs and release notes.",
+        "status": "VERIFIED",
+        "finding": "Captured Z.ai docs confirm the Loop Transformer reusing 28 layers twice, ~750B scale, 1M-token context, gated progressive updates/KV caching, and stated vendor claims; the page dateModified is 2026-12-02, and release timing rests on DailyX/community observation.",
+        "subject_ids": [
+          "glm-5-4"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

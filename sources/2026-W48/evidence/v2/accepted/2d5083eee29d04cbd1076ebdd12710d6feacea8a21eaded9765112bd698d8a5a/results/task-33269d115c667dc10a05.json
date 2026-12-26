@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+  "basis": {
+    "task_sha256": "bddce02a452a696a8345167e0166381c94986b2f34c2469b4116ed9650c922ea",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer-v0-7-6",
+      "canonical_name": "FlashInfer v0.7.6",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer project",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.6"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer-v0-7-6",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer v0.7.6",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.6"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-25T06:18:25Z",
+        "subject_id": "flashinfer-v0-7-6",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.6",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.6 release (W47 v0.7.5 follow-up)",
+      "published_at": "2026-11-25T06:18:25Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer v0.7.6 was published on 2026-11-25, adding NVFP4/MXFP8 MoE on Rubin with per-die expert weight placement, extending batch-invariant mode to linear attention/token sampling/more MoE formats, and adding state-pool kernels.",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "FlashInfer v0.7.6 GitHub release notes."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release notes also add DeepSeek-V4 sparse MLA and token-sparse attention over NVFP4 KV caches on Blackwell, long-context paged prefill improvements, and RTX PRO 6000/Jetson Thor kernels.",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "FlashInfer v0.7.6 highlights."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Feature and performance claims are project-reported; independent kernel benchmarks and serving-engine integration tests were not captured.",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "This is a fresh W48 follow-up to W47 v0.7.5; compatibility with specific serving stacks depends on upstream integration.",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.6 release date, highlight features, and project-reported limits from captured GitHub release bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API bytes confirm FlashInfer v0.7.6 publication at 2026-11-25T06:18:25Z and the listed Rubin NVFP4/MXFP8 MoE, batch-invariant, state-pool, DeepSeek-V4 sparse MLA, and edge-GPU highlights.",
+        "subject_ids": [
+          "flashinfer-v0-7-6"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

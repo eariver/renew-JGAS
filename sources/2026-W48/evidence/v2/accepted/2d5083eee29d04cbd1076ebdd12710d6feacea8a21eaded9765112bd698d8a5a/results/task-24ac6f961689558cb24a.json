@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+  "basis": {
+    "task_sha256": "5167de9084dce62feb0b9f7b3c7836a6f793b8a534388b68f513ac1b17ed0e38",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "inkling-2-mini",
+      "canonical_name": "Inkling 2 Mini",
+      "entity_type": "MODEL",
+      "organization": "Thinking Machines Lab",
+      "canonical_url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "inkling-2-mini",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Inkling 2 Mini",
+    "canonical_url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-20",
+        "subject_id": "inkling-2-mini",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Thinking Machines Inkling 2 Mini open-weight looped MoE release",
+      "published_at": "2026-11-20",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Thinking Machines published Inkling 2 Mini on 2026-11-20 as a 26.4B-total/3.4B-active Mixture-of-Experts model that loops its middle layers three times per token and has about a 20GB footprint for local devices.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Thinking Machines announcement header, architecture and quantization sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Transformers v5.24.0, published 2026-11-21, added native Inkling 2 Mini support with 24 decoder layers, layers 6-17 looped three times, hidden size 2304, and 8-of-128 experts, confirming the looped architecture in an independent framework release.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Hugging Face Transformers v5.24.0 release notes."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Thinking Machines reports Inkling 2 Mini leads open-weight models below 100B total parameters on DeepSWE v1.1 (48.2%) and Vals Index v2.2 (46.5%) and notes monitorability implications of looped computation.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Thinking Machines benchmark and monitorability sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release occurred on 2026-11-20 before the W48 window start; DailyX discussion and Transformers support fall in-window.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Benchmark and monitorability claims are Thinking Machines-reported and were not independently reproduced from captured bytes.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The full model card/weights were not captured; Transformers support confirms architecture fields only.",
+      "subject_id": "inkling-2-mini",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Inkling 2 Mini release date, architecture, quantization, footprint, and vendor benchmark claims from captured Thinking Machines/Transformers bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Thinking Machines announcement dated 2026-11-20 confirms the 26.4B/3.4B looped MoE, three-loop middle layers, ~20GB footprint, and DeepSWE/Vals vendor claims; Transformers v5.24.0 release notes confirm Inkling 2 Mini support and the 24-layer/8-of-128-expert configuration.",
+        "subject_ids": [
+          "inkling-2-mini"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

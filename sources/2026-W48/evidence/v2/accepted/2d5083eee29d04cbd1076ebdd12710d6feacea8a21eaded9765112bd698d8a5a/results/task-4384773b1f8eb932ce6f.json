@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+  "basis": {
+    "task_sha256": "6d3efe4b965f0dd28d006940aae5469d1a4712d225915ed667d1c47fa4f8d138",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.37439",
+      "canonical_name": "Parallel-Parallel Speculative Decoding",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.37439"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.37439",
+    "artifact_type": "PAPER",
+    "canonical_name": "Parallel-Parallel Speculative Decoding",
+    "canonical_url": "https://arxiv.org/abs/2611.37439"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-27T13:28:11Z",
+        "subject_id": "arxiv-2611.37439",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.37439v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Parallel-Parallel Speculative Decoding",
+      "published_at": "2026-11-27T13:28:11Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.37439v1 (published 2026-11-27) proposes PaPaSpec, running a multi-layer latent-conditioned parallel drafter concurrently with verification and looping drafter layers to refine drafts.",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports 3.44-5.98x average single-request H100 decoding speedups across seven benchmarks (19-31% over DFlash) and vLLM single/multi-batch gains up to 16 concurrent requests.",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper and code unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper and code were not captured.",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speedup claims are author-reported and depend on H100 single-request settings; peer-review status is unknown.",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.37439 identity and abstract-reported speedup claims and limits from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom record confirms identifier 2611.37439v1, 2026-11-27T13:28:11Z publication, the concurrent drafting/verification design, and the 3.44-5.98x/DFlash comparison claims.",
+        "subject_ids": [
+          "arxiv-2611.37439"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:36361fdf82169c49",
+  "basis": {
+    "task_sha256": "d9fe7be43a69eb8452761320209ef258ecedb6c2f64e60a4b88f42db7b99784c",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "cogentic-papers",
+      "canonical_name": "Cogentic research papers (November 25, 2026 batch)",
+      "entity_type": "OTHER",
+      "organization": "Google Research / Google DeepMind",
+      "canonical_url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "cogentic-papers",
+    "artifact_type": "PAPER",
+    "canonical_name": "Cogentic research papers (November 25, 2026 batch)",
+    "canonical_url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-25",
+        "subject_id": "cogentic-papers",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Cogentic (Gemini-based multi-agent system) research papers in google-research",
+      "published_at": "2026-11-25",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The google-research Cogentic README lists six papers dated 2026-11-25 under a directory described as research papers produced by Cogentic (linked to arXiv:2609.40324).",
+      "subject_id": "cogentic-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Cogentic README November 25, 2026 section."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The listed titles claim unconditional integer factorization in time L_N[1/3, O(1)], discrete logarithms in sub-quasi-polynomial time, an exact polynomial-time 1/5-approximate Nash algorithm, deterministic subexponential integer factoring, a log-rank conjecture improvement, and unconditional edge reconstruction.",
+      "subject_id": "cogentic-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Cogentic README paper titles/links; PDFs not captured."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the README title list was captured; the papers, proofs, and any Lean formalization were not captured or independently verified.",
+      "subject_id": "cogentic-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "DailyX claims of automated generation with no human intervention beyond initial prompt are social/author claims not verified in captured bytes.",
+      "subject_id": "cogentic-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The captured README was fetched after the cutoff and also lists 2026-12-02 papers outside W48; only the 2026-11-25 section is in-window.",
+      "subject_id": "cogentic-papers",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Cogentic in-window November 25 papers, system attribution, and absence of independent proof/Lean validation from captured README bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Cogentic README confirms the 2026-11-25 section with six mathematically ambitious paper titles under Cogentic and notes the directory is produced by Cogentic; proofs, PDFs, automated-generation claims, and Lean status remain unverified.",
+        "subject_ids": [
+          "cogentic-papers"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

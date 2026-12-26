@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "from_state": "SELECTION_COMPLETE",
+  "to_state": "ARCHITECTURE_ESTABLISHED",
+  "checkpoints": [
+    "architecture"
+  ],
+  "recorded_at": "2026-12-21T16:44:11Z",
+  "implementation": {
+    "repository_commit_sha": "3a0c45887dcb4c4d3fda036a26ebf614b9bcd99f",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "architecture-review-attention",
+      "path": "sources/2026-W48/architecture-review-attention-v2.json",
+      "sha256": "0688c71afa7f59c2fb3ff0ac69d7b9b8ddb819f3d0e41ab9f6ade173ce8295ce"
+    },
+    {
+      "name": "architecture-review-summary",
+      "path": "sources/2026-W48/architecture-review-summary-v2.json",
+      "sha256": "721d488fc8d6d528d2cf072a4f250f450a941e949ab6b33d163bccd078883b8e"
+    },
+    {
+      "name": "issue-architecture",
+      "path": "sources/2026-W48/architecture-v2.json",
+      "sha256": "35c50ae7f397bd702264fc5dd75dc0b5a0f0948853e992cfd18935ddb862ed17"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Issue Architecture, Architecture Review Summary, and Architecture Review Attention validated through Core",
+      "result": {
+        "path": "sources/2026-W48/orchestration/v2/stage-validation/SELECTION_COMPLETE-report.json",
+        "sha256": "744006a21bff123c86a2e8834ebb9ab12b693727f205967b3fcb299556501b0b"
+      }
+    }
+  ],
+  "summary": "Advance SELECTION_COMPLETE -> ARCHITECTURE_ESTABLISHED: Issue Architecture PROPOSED with 5 packages (closing summary required; 22 selected candidates), Architecture Review Summary READY_FOR_ARCHITECTURE_REVIEW, and Architecture Review Attention 37 items (not truncated) validated through canonical Core; stop at ARCHITECTURE_REVIEW pending."
+}

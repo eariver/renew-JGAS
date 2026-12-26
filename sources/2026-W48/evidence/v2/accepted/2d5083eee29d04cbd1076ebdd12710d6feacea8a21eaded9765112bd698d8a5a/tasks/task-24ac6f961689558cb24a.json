@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:e032862c04f3f2dd",
+  "discovery_ids": [
+    "w48-thinkingmachines-inkling-2-mini"
+  ],
+  "source_records": [
+    {
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261221T162858Z",
+      "locator": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "chronology_boundary": "Released 2026-11-20 (before W48 window start); included for in-window discussion and Transformers support.",
+        "dailyx_files": [
+          "2026-11-22_0700.md",
+          "2026-11-23_0700.md",
+          "2026-11-27_0700.md"
+        ],
+        "issue_window": "[2026-11-20T18:00:00-05:00, 2026-11-27T18:00:00-05:00)",
+        "lane": "open-weight-models",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-21T16:28:58Z",
+      "published_at": "2026-11-20",
+      "raw_paths": [
+        "sources/2026-W48/collectors/primary/runs/20261221T162858Z/raw/thinkingmachines-inkling-2-mini.html",
+        "sources/2026-W48/collectors/github-releases/runs/20261221T162351Z/raw/huggingface__transformers.json",
+        "sources/2026-W48/external/x/dailyx/raw/2026-11-22_0700.md",
+        "sources/2026-W48/external/x/dailyx/raw/2026-11-23_0700.md",
+        "sources/2026-W48/external/x/dailyx/raw/2026-11-27_0700.md"
+      ],
+      "source_type": "first_party_vendor_blog",
+      "summary_text": "Thinking Machines published Inkling 2 Mini on 2026-11-20: a 26.4B-total/3.4B-active looped Mixture-of-Experts multimodal model that runs middle layers three times per token, uses NVFP4/MXFP8 low-bit weights, and has about a 20GB footprint for local devices. It is a pre-window release with in-window DailyX discussion and a Transformers v5.24.0 support addition on 2026-11-21; vendor benchmark claims (DeepSWE v1.1 48.2%, Vals Index v2.2 46.5%) are self-reported.",
+      "title": "Thinking Machines Inkling 2 Mini open-weight looped MoE release"
+    }
+  ],
+  "verification_targets": [
+    "Verify Inkling 2 Mini release date, architecture, quantization, footprint, and vendor benchmark claims from captured Thinking Machines/Transformers bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "decisions": [
+      {
+        "discovery_id": "w48-thinkingmachines-inkling-2-mini",
+        "decision": "KEEP",
+        "scope_tags": [
+          "models",
+          "open-weights",
+          "architecture",
+          "looped-transformer"
+        ]
+      }
+    ]
+  }
+}

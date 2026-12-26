@@ -1,0 +1,638 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w48-interactive-screening-authoring-20261221",
+    "generated_at": "2026-12-21T16:33:05Z"
+  },
+  "decisions": [
+    {
+      "discovery_id": "w48-thinkingmachines-inkling-2-mini",
+      "decision": "KEEP",
+      "reason": "Thinking Machines Inkling 2 Mini is a 26.4B-total/3.4B-active looped open-weight MoE with ~20GB local footprint; it is a pre-window 2026-11-20 release with in-window DailyX discussion and Transformers v5.24.0 support, material to the open-weight model and architectural-loop lanes.",
+      "scope_tags": [
+        "models",
+        "open-weights",
+        "architecture",
+        "looped-transformer"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Inkling 2 Mini release date, architecture, quantization, footprint, and vendor benchmark claims from captured Thinking Machines/Transformers bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-zai-glm-5-4",
+      "decision": "KEEP",
+      "reason": "GLM-5.4 is Z.ai flagship Loop Transformer reusing 28 layers twice at ~750B scale with 1M context; release is around 2026-11-23 with in-window discussion and looped-architecture relevance, though vendor claims and later docs edits need limits.",
+      "scope_tags": [
+        "models",
+        "frontier",
+        "architecture",
+        "looped-transformer",
+        "zai"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify GLM-5.4 Loop Transformer design, scale, context, and claims from captured Z.ai docs and release notes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-anthropic-claude-ship",
+      "decision": "KEEP",
+      "reason": "Claude Ship beta is an in-window agentic coding product that reviews/fixes PRs and applies team policy approvals via Claude Approvals and /ship; material to coding-agent workflow automation.",
+      "scope_tags": [
+        "agents",
+        "coding-agents",
+        "product",
+        "anthropic"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Claude Ship beta date, capabilities, policy/approval flow, and credit/availability claims from captured Claude bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-openai-cisco-shirudo",
+      "decision": "KEEP",
+      "reason": "Shirudo is an in-window OpenAI/Cisco open-source eBPF runtime where a guardian agent deploys signed shields against running Linux systems without restarts; material agent-runtime security infrastructure.",
+      "scope_tags": [
+        "security",
+        "agents",
+        "infrastructure",
+        "open-source",
+        "openai",
+        "cisco"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Shirudo architecture, eBPF/TPM signing, controlled Java4Shell test, and open-source claims from captured OpenAI bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-openai-openworks",
+      "decision": "DROP",
+      "reason": "OpenWorks is a small-business AI support/stipend program with no technical artifact or capability delta for the W48 technical survey.",
+      "scope_tags": [
+        "business",
+        "program",
+        "community"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-deepmind-quantum-algorithms-agents",
+      "decision": "KEEP",
+      "reason": "Google DeepMind reports in-window Gemini 4 agent teams producing Lean-verified quantum circuit improvements and open-sourcing Lean library/specs/solutions; material AI-for-science and formal-verification result.",
+      "scope_tags": [
+        "research",
+        "agents",
+        "formal-verification",
+        "ai-for-science",
+        "google-deepmind"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify DeepMind quantum-agent claims, Lean verification/open-source artifacts, and reported resource reductions from captured DeepMind bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-openai-gpt-6-protein-design",
+      "decision": "KEEP",
+      "reason": "OpenAI reports GPT-6 intrinsic protein design with wet-lab binding results across five targets and antibody redesign; material AI-for-science claim, with vendor/partner-reported limits and uncaptured preprint.",
+      "scope_tags": [
+        "research",
+        "ai-for-science",
+        "models",
+        "protein-design",
+        "openai"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify GPT-6 protein-design release, wet-lab counts, and preprint claims from captured OpenAI bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-anthropic-siren",
+      "decision": "KEEP",
+      "reason": "Anthropic Siren is an in-window evaluation of agent sandbox escape and mitigations across 1,700+ scenarios with model-family result comparisons; material agent-safety evaluation.",
+      "scope_tags": [
+        "safety",
+        "agents",
+        "evaluation",
+        "sandbox",
+        "anthropic"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Siren scenario design, model reach-out/misaligned-use rates, mitigation results, and limitations from captured Anthropic bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-anthropic-messages-rust",
+      "decision": "KEEP",
+      "reason": "Anthropic in-window engineering report on migrating Messages API from Python to Rust with live-traffic oracle parity verification and Claude agents; material inference-infrastructure and agent-assisted engineering evidence.",
+      "scope_tags": [
+        "infrastructure",
+        "inference",
+        "agents",
+        "anthropic",
+        "rust"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Rust migration process, reported CPU/latency figures, traffic growth, and verification claims from captured Anthropic bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-google-research-cogentic-papers",
+      "decision": "INSPECT",
+      "reason": "Cogentic README lists six 2026-11-25 math papers claiming factorization/discrete-log/Nash/log-rank results produced by a Gemini-based agent system, but proofs are not independently verified/Lean-formalized in captured bytes and the captured README also includes later 2026-12-02 entries; inspect before promotion.",
+      "scope_tags": [
+        "research",
+        "ai-for-science",
+        "agents",
+        "math",
+        "google-research"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Cogentic in-window November 25 papers, system attribution, and absence of independent proof/Lean validation from captured README bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-openai-perplexity-intelligence-essay",
+      "decision": "DROP",
+      "reason": "Perplexity and Intelligence is an author essay/forecast on progress measures and alignment auditing rather than a released technical artifact; keep as negative space.",
+      "scope_tags": [
+        "research-agenda",
+        "essay",
+        "forecast"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-lean-riemann-hypothesis",
+      "decision": "KEEP",
+      "reason": "Lean FRO and Mathlib joint statement certifies a 17-million-line Lean proof of the Riemann Hypothesis after statement comparison and multi-checker kernel validation; major formal-methods/mathematics claim, with community-certification and non-peer-review limits.",
+      "scope_tags": [
+        "research",
+        "formal-methods",
+        "mathematics",
+        "lean"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Lean FRO/Mathlib joint statement date, proof scale, statement matching, checker validation, and certification limits from captured bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-us-house-prc-open-weight-report",
+      "decision": "MAYBE",
+      "reason": "House joint report on PRC open-weight models is an in-window policy signal with 12 recommendations and direct open-weight ecosystem implications, but it is policy context rather than a technical artifact; retain as verified context only.",
+      "scope_tags": [
+        "policy",
+        "open-weights",
+        "security",
+        "government"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify House report date, 12 recommendations, federal/critical-infrastructure scope, and DeepSeek reference from captured House bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-metr-q4-capability-update",
+      "decision": "KEEP",
+      "reason": "METR Q4 2026 update reports frontier models matching/outperforming recruited skilled humans on its coding/optimization tasks and introduces Lifecycle Cost, material evaluation/capability-measurement context with methodology limits.",
+      "scope_tags": [
+        "evaluation",
+        "capability",
+        "measurement",
+        "metr"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify METR Q4 update date, main findings, Lifecycle Cost measure, and measurement limitations from captured METR bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-nvidia-alpamayo-platform",
+      "decision": "INSPECT",
+      "reason": "NVIDIA Alpamayo official page documents an open VLA platform (2B Edge, 34B Super, AlpaSim/AlpaGym, datasets), but the page is undated and in-window timing rests only on a DailyX X observation; inspect before promotion to primary evidence.",
+      "scope_tags": [
+        "robotics",
+        "vla",
+        "autonomous-vehicles",
+        "nvidia"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Alpamayo model/framework/dataset claims from captured NVIDIA bytes and resolve undated/timing limitation."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-robbyant-lingbot-navi",
+      "decision": "KEEP",
+      "reason": "Robbyant LingBot-Navi is an in-window open-source spatial-memory robot navigation release with README/project page and dataset details; material embodied-AI/robotics lane subject to project-reported benchmark limits.",
+      "scope_tags": [
+        "robotics",
+        "embodied-ai",
+        "navigation",
+        "open-source",
+        "ant-group"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify LingBot-Navi release date, spatial-memory architecture, dataset scale, and project-reported benchmark results from captured Robbyant bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-robbyant-lingbot-map-v2",
+      "decision": "KEEP",
+      "reason": "Robbyant LingBot-Map 2.0 is an in-window streaming 3D reconstruction model with internal reconsolidation claims and reported trajectory-error reductions; material robotics mapping lane with project-reported/uncaptured-report limits.",
+      "scope_tags": [
+        "robotics",
+        "3d-reconstruction",
+        "embodied-ai",
+        "open-source",
+        "ant-group"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify LingBot-Map 2.0 design, benchmark claims, and release timing from captured Robbyant bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-sensetime-roborsi-27b",
+      "decision": "KEEP",
+      "reason": "SenseTime SenseNova-RoboRSI-27B full release is an open-weight 27B embodied model combining VLA and Code as Policy with reported simulation/real-robot results; material robotics lane with vendor-reported limits.",
+      "scope_tags": [
+        "robotics",
+        "embodied-ai",
+        "open-weights",
+        "vla",
+        "sensetime"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify SenseNova-RoboRSI-27B release, architecture, license/availability signals, and vendor-reported RoboDojo/real-robot results from captured bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-tencent-dfly2-angelspec",
+      "decision": "KEEP",
+      "reason": "Tencent Hunyuan AngelSpec/DFly2 is an in-window open-source speculative-decoding drafter release reusing target sparse KV cache/top-k indices with multiple MoE drafters; material inference-infrastructure evidence with unverified DailyX throughput claims.",
+      "scope_tags": [
+        "infrastructure",
+        "inference",
+        "speculative-decoding",
+        "open-source",
+        "tencent"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify DFly2 release date, sparse KV reuse claim, supported models, and limits of DailyX throughput claims from captured AngelSpec bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-mistral-voxtral-aa-speech",
+      "decision": "INSPECT",
+      "reason": "Mistral X claim that five Voxtral models rank top-40 in Artificial Analysis non-streaming speech-to-text is in-window but the captured leaderboard is dynamic and static bytes do not establish the multilingual top-40 claim; inspect only.",
+      "scope_tags": [
+        "speech",
+        "benchmark",
+        "mistral",
+        "evaluation"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Voxtral entries on captured AA speech leaderboard and determine whether the multilingual top-40 claim is supported."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-axios-unreleased-model-safety",
+      "decision": "INSPECT",
+      "reason": "Axios report on OpenAI/Anthropic unreleased-model safety concerns is potentially significant but the direct Axios URL returned HTTP 403 in capture and no primary internal material exists; hold unresolved rather than promote.",
+      "scope_tags": [
+        "safety",
+        "policy",
+        "report",
+        "secondary"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Axios article accessibility/content and distinguish reported employee claims from verified facts from available bytes."
+      ],
+      "confidence": "low"
+    },
+    {
+      "discovery_id": "w48-openai-gpt-6-2-billing-error-fix",
+      "decision": "DROP",
+      "reason": "GPT-6.2 Astra/Sol usage-billing error fix is social-only DailyX discussion with no official primary announcement in captured OpenAI RSS; also product/billing rather than core technical artifact.",
+      "scope_tags": [
+        "billing",
+        "product",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-hungerg-unknown-model",
+      "decision": "DROP",
+      "reason": "HungerG is an unverified social leak/speculation with no official announcement or primary source.",
+      "scope_tags": [
+        "leak",
+        "unverified",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-nvidia-sea-shipment-pause",
+      "decision": "DROP",
+      "reason": "Reported NVIDIA Southeast Asia AI-server shipment pause is unverified secondary/social reporting with no NVIDIA or government primary statement captured.",
+      "scope_tags": [
+        "policy",
+        "hardware",
+        "report",
+        "unverified"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-bank-of-england-ai-stability",
+      "decision": "DROP",
+      "reason": "Bank of England AI financing warning is a secondary/social daily-brief summary without captured primary report text; financial-policy negative space.",
+      "scope_tags": [
+        "policy",
+        "finance",
+        "secondary"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-december-model-rumor-list",
+      "decision": "DROP",
+      "reason": "December 2026 model release list is explicitly rumor/speculation with no official confirmation.",
+      "scope_tags": [
+        "rumor",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-theo-agent-telemetry",
+      "decision": "DROP",
+      "reason": "Theo agent telemetry analysis is an unverified social report with no captured raw telemetry or methodology.",
+      "scope_tags": [
+        "community",
+        "agents",
+        "social"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-flashinfer-v0-7-6",
+      "decision": "KEEP",
+      "reason": "FlashInfer v0.7.6 is a fresh in-window inference-kernel release and W47 v0.7.5 follow-up bringing Rubin NVFP4/MXFP8 MoE, batch-invariant extensions, state-pool kernels, and DeepSeek-V4 sparse MLA; material serving-infrastructure evidence.",
+      "scope_tags": [
+        "infrastructure",
+        "inference",
+        "kernels",
+        "flashinfer",
+        "nvidia"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify FlashInfer v0.7.6 release date, highlight features, and project-reported limits from captured GitHub release bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-transformers-v5-24-0",
+      "decision": "KEEP",
+      "reason": "Transformers v5.24.0 is an in-window framework release adding Inkling 2 Mini, Dory, HY4-VL, Omnilingual ASR, and other model support; material open-weight infrastructure context.",
+      "scope_tags": [
+        "infrastructure",
+        "open-weights",
+        "transformers",
+        "huggingface"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify Transformers v5.24.0 release date and model additions from captured GitHub release bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-comfyui-w47-hold-recheck",
+      "decision": "DROP",
+      "reason": "W47 HOLD ComfyUI recheck found 0 in-window W48 releases in the GitHub collector and no DailyX mention; no new W48 signal, W47 HOLD remains a W47 conclusion.",
+      "scope_tags": [
+        "recheck",
+        "comfyui",
+        "w47"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-nebius-mlperf-w47-inspect-recheck",
+      "decision": "DROP",
+      "reason": "W47 INSPECT Nebius MLPerf Training v6.1 recheck found the refreshed capture unchanged (2026-11-16) and no W48 DailyX/collector signal; W47 INSPECT remains a W47 conclusion.",
+      "scope_tags": [
+        "recheck",
+        "mlperf",
+        "nebius",
+        "w47"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-artificialanalysis-coding-agent-index-recheck",
+      "decision": "DROP",
+      "reason": "W47 HOLD Artificial Analysis Coding Agent Index recheck found unchanged v2.1 methodology/interactive-leaderboard limits and no new W48 index update signal; W47 HOLD remains a W47 conclusion.",
+      "scope_tags": [
+        "recheck",
+        "benchmark",
+        "coding-agents",
+        "w47"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-gemini-4-neon-w47-followup",
+      "decision": "DROP",
+      "reason": "W47 selected Gemini 4 Neon W48 follow-up consists of social demo posts only (Turing lab 3D and Rube Goldberg) with no new primary technical artifact; W47 Evidence remains authority.",
+      "scope_tags": [
+        "followup",
+        "gemini",
+        "social",
+        "w47"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-28704-zero-trust-formal-methods",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.28704 proposes zero-trust AI-agent-built verified checkers for untrusted solvers with reported SMT/answer-set certification and checker/solver defect findings; relevant formal-methods and agent-verification research at abstract level.",
+      "scope_tags": [
+        "research",
+        "formal-methods",
+        "agents",
+        "security",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.28704 identity and abstract-reported results/limits from captured Atom bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-28543-weight-space-backdoors",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.28543 studies sparse weight-space backdoors in open-weight LLMs across architectures and forensic triage; relevant open-weight supply-chain security research at abstract level.",
+      "scope_tags": [
+        "research",
+        "security",
+        "open-weights",
+        "backdoors",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.28543 identity and abstract-reported attack/forensics results and limits from captured Atom bytes."
+      ],
+      "confidence": "high"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-35712-looped-transformers-survey",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.35712v2 provides a unified analysis of looped Transformer architecture/training/inference trade-offs, directly relevant to the W48 looped-transformer trend; abstract level with post-cutoff update.",
+      "scope_tags": [
+        "research",
+        "architecture",
+        "looped-transformer",
+        "survey",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.35712v2 identity, abstract findings, and post-cutoff update limitation from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-38273-looped-transformers-weight-rewriting",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.38273 proposes agent-driven weight rewriting to scale looped transformers without training and reports depth-scaling gains; relevant novel looped-architecture research at abstract level.",
+      "scope_tags": [
+        "research",
+        "architecture",
+        "looped-transformer",
+        "agents",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.38273 identity and abstract-reported weight-rewriting results/limits from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-37439-parallel-parallel-speculative",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.37439 proposes PaPaSpec concurrent speculative drafting/verification with looped drafter refinement and reports decoding speedups over DFlash/D-PACE; relevant inference-efficiency research at abstract level.",
+      "scope_tags": [
+        "research",
+        "inference",
+        "speculative-decoding",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.37439 identity and abstract-reported speedup claims and limits from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-37711-sana-video-2-5",
+      "decision": "KEEP",
+      "reason": "arXiv 2611.37711 describes SANA-Video 2.5, a 16B hybrid linear-attention audio-video model with reported fast single-GPU generation; relevant generative-video research at abstract level.",
+      "scope_tags": [
+        "research",
+        "video-generation",
+        "efficiency",
+        "audio-video",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.37711 identity and abstract-reported model/performance claims and limits from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "discovery_id": "w48-arxiv-2611-37942-pocketrl",
+      "decision": "MAYBE",
+      "reason": "arXiv 2611.37942 PocketRL reports memory-efficient RLVR training of 7B/27B models on consumer GPUs with ActGRA and error-preserving 16-bit weights; potentially relevant local-training efficiency but abstract-only and single-author claims limit promotion.",
+      "scope_tags": [
+        "research",
+        "training",
+        "rlvr",
+        "efficiency",
+        "arxiv"
+      ],
+      "duplicate_group": null,
+      "verification_targets": [
+        "Verify arXiv 2611.37942 identity and abstract-reported memory/cost claims and limits from captured Atom bytes."
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

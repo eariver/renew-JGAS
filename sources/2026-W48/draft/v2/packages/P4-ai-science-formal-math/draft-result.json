@@ -1,0 +1,503 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-ai-science-formal-math",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "911bb88ce9310107f79bc3ebdfa12e7eccda924fcb69613f9a80c13fa13bcfa8",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w48-drafting-synthesis-layout-correction-20261221",
+    "generated_at": "2026-12-21T23:22:50Z",
+    "run_reference": "w48-drafting-synthesis-layout-correction-20261221"
+  },
+  "headline": "AI for scienceと形式数学",
+  "deck": "Google DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善とLean形式検証、OpenAI GPT-6 intrinsic protein designのwet-lab結果、Lean FRO/Mathlib共同体によるRiemann HypothesisのLean検証声明が、科学的発見と形式検証の境界を提示した。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "deepmind-quantum-agents",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "deepmind-quantum-agents",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gpt-6-protein-design",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "lean-riemann-hypothesis",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "lean-riemann-hypothesis",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p4-heading",
+      "block_type": "HEADING",
+      "text": "AI for scienceと形式数学",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p4-deepmind-quantum",
+      "block_type": "PARAGRAPH",
+      "text": "Google DeepMindは2026-11-23T17:00:00Z、別々のGemini 4エージェントチームが既知の量子アルゴリズムを改善し、回路改善をLeanで形式的に証明したと発表し、Leanライブラリ・問題仕様・検証済み解をGitHubでオープンソース化したと述べた。DeepMindの報告では、エージェントチームが必要な計算資源（qubitsとoperations）を11.8x削減し、fusion ignition問題でerror-corrected qubit memoryを5,650から4,338へ下げ、一般的な光感受性分子シミュレーションを8x安価にしたとされる。ただし11.8x・4,338 qubit・8x削減はGoogle報告で独立再現されておらず、リンク先の論文やGitHubのLeanライブラリ/仕様は未取得で、形式検証範囲を独立確認できない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-gpt-6-protein",
+      "block_type": "PARAGRAPH",
+      "text": "OpenAIは2026-11-24T13:00:00Z、GPT-6ファミリーのモデルが専用生物学モデルを使わずにreasoningとcodeで新しいprotein構造・配列を設計し、Onavaがwet-labテストを行ったとするpreprint報告を公開した。OpenAIの報告では、5標的（PD-L1、IL-7Ra、TrkA、VEGF-A、IL-17A）に対する322 minibindersのうち35（10.9%）がbinding陽性、IL-4Ra設計182件中128件（70%）にbinding signs、再設計抗体断片272件中179件（66%）がPD-1/PD-L1 bindingを維持したとされる。ただしwet-lab結果はOpenAI/Onava報告でpreprint PDFと独立reviewは未取得、binding evidenceはpost-binding機能を確立せず、specialized modelsも配列提供と候補選択を補助しており、hit rateの独立再現やspecialized手法との比較はキャプチャ済みバイトにない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-lean-riemann",
+      "block_type": "PARAGRAPH",
+      "text": "Lean FROとMathlib Initiativeの共同声明（2026-11-21付）は、Levent Alpogeが2026-11-20にRiemann HypothesisのLeanライブラリを公開したとし、その証明が正しいとfull confidenceで述べた。ライブラリは1,700万行規模とされ、定理statementは2つの独立ツール（comparatorとcon-leche --compare）でMathlibのRiemann Hypothesis statementと比較され、exported proofはLean kernelに加えてcon-leche、con-ron、第三者のcheckerでも検証されたとされる。ライブラリ公開は2026-11-20（window開始前）、共同声明は2026-11-21（窓内）という年代境界を明示する。ただしこれは共同体認証声明でpeer-reviewedな数学解説ではなく、1,700万行ライブラリやcomparator/checker実行を独立確認しておらず、DailyXのClaude支援主張はキャプチャした声明に記載がなく、数学的意義は専門家レビューと独立理解を待つ。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、Google DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善とLean形式検証、OpenAI GPT-6 familyのintrinsic protein design、Lean FRO/Mathlib共同体によるRiemann HypothesisのLean検証声明を、AI for scienceと形式数学の三つの事例として整理した。いずれも、エージェントによる科学・数学成果という主張の大きさに対して、キャプチャ済みバイトはベンダー/共同体の自己報告、未取得の論文・Leanライブラリ・wet-lab詳細、非peer-reviewの限定を含む。Lean Riemannは窓前のライブラリ公開と窓内声明の境界、GPT-6はbinding evidenceとpost-binding functionの区別、DeepMindは報告数値と形式検証範囲の未確認を保って読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P4-ai-science-formal-math-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: Riemann HypothesisのLeanライブラリ公開は2026-11-20（W48 window開始前）であり、Lean FRO/Mathlib共同声明は2026-11-21付。窓前公開と窓内声明の境界を明示し、2026-11-21声明をW48の一次材料として扱う。共同体認証声明でありpeer-reviewed数学解説ではない。 / DeepMindの量子アルゴリズム改善・Lean形式検証結果はGoogle報告で、11.8xコスト削減・5,650→4,338 qubit memory・8xシミュレーション削減は独立再現されておらず、linked paperとGitHub Lean library/specificationsは未取得で形式検証範囲を独立確認できない。 / GPT-6 protein designのwet-lab結果はOpenAI/Onava報告でpreprint PDFと独立reviewは未取得。binding evidenceはpost-binding functionを確立せず、specialized modelsも配列提供と候補選択を補助しており、hit rateの独立再現やspecialized手法との比較はない。 / Lean Riemannは17百万行ライブラリとcomparator/checker実行を独立検証しておらず、DailyXのClaude支援主張はキャプチャ済みLean FRO/Mathlib声明に記載がなく、数学的意義は専門家レビューと独立理解を待つ。 / The 11.8x cost, 4,338-qubit, and 8x simulation-savings figures are Google-reported and were not independently reproduced. / The linked paper and GitHub Lean library/specifications were not captured; formal-verification scope could not be independently checked. / Wet-lab results are OpenAI/Onava-reported; the preprint PDF and independent review were not captured. / Binding evidence does not establish post-binding function; specialized models still supplied sequences and selected candidates. / No independent replication of hit rates or comparison to specialized methods beyond page statements is available in captured bytes. / This is a community certification statement, not peer-reviewed mathematical exposition; we did not independently check the 17-million-line library or comparator runs. / DailyX claims about Claude assistance are social/secondary and are not stated in the captured Lean FRO/Mathlib statement. / The mathematical significance for broader number theory awaits expert review and independent comprehension.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:60d739bc39911222",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "deepmind-quantum-agents",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:d6198638f9883e61",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gpt-6-protein-design",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:71d83b205f116af0",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "lean-riemann-hypothesis",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance DeepMind量子アルゴリズム（2026-11-23T17:00:00Z）、OpenAI GPT-6 intrinsic protein design（2026-11-24T13:00:00Z）、Lean Riemann Hypothesis（ライブラリ公開2026-11-20、Lean FRO/Mathlib共同声明2026-11-21）をW48のAI-for-science・形式数学の文脈として整理する",
+      "block_ids": [
+        "p4-deepmind-quantum",
+        "p4-gpt-6-protein",
+        "p4-lean-riemann",
+        "p4-synthesis-note",
+        "P4-ai-science-formal-math-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善・Lean形式検証・Lean library/specs/solutions公開と計算コスト11.8x削減・error-corrected qubit memory 5,650→4,338・分子シミュレーション8x安価化主張、GPT-6 protein designのreasoning/codeによる新規protein構造・配列設計とOnava wet-labテスト、35/322 minibinders（10.9%）binding・128/182（70%）IL-4Ra binding signs・179/272（66%）抗体断片binding維持、Lean Riemannの17百万行ライブラリ・2独立ツールによるstatement比較・Lean kernel/con-leche/con-ron/第三者checker検証・「full confidence」共同体声明を各報告主体の主張として区別する",
+      "block_ids": [
+        "p4-deepmind-quantum",
+        "p4-gpt-6-protein",
+        "p4-lean-riemann",
+        "p4-synthesis-note",
+        "P4-ai-science-formal-math-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits DeepMindの11.8x/4,338-qubit/8x数値はGoogle報告で独立再現なし・linked paper/GitHub Lean library未取得、GPT-6 protein designはOpenAI/Onava報告でpreprint PDF/独立review未取得・bindingはpost-binding機能を確立せずspecialized modelsも配列/候補選択を補助、Lean Riemannはpeer-reviewed数学解説ではなく共同体認証声明で17百万行ライブラリ/comparator実行を独立確認しておらずDailyXのClaude支援主張は声明にないこと、Riemannの数学的意義は専門家レビュー待ちであることを明記する",
+      "block_ids": [
+        "p4-deepmind-quantum",
+        "p4-gpt-6-protein",
+        "p4-lean-riemann",
+        "p4-synthesis-note",
+        "P4-ai-science-formal-math-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "Riemann HypothesisのLeanライブラリ公開は2026-11-20（W48 window開始前）であり、Lean FRO/Mathlib共同声明は2026-11-21付。窓前公開と窓内声明の境界を明示し、2026-11-21声明をW48の一次材料として扱う。共同体認証声明でありpeer-reviewed数学解説ではない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "DeepMindの量子アルゴリズム改善・Lean形式検証結果はGoogle報告で、11.8xコスト削減・5,650→4,338 qubit memory・8xシミュレーション削減は独立再現されておらず、linked paperとGitHub Lean library/specificationsは未取得で形式検証範囲を独立確認できない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "GPT-6 protein designのwet-lab結果はOpenAI/Onava報告でpreprint PDFと独立reviewは未取得。binding evidenceはpost-binding functionを確立せず、specialized modelsも配列提供と候補選択を補助しており、hit rateの独立再現やspecialized手法との比較はない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Lean Riemannは17百万行ライブラリとcomparator/checker実行を独立検証しておらず、DailyXのClaude支援主張はキャプチャ済みLean FRO/Mathlib声明に記載がなく、数学的意義は専門家レビューと独立理解を待つ。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The 11.8x cost, 4,338-qubit, and 8x simulation-savings figures are Google-reported and were not independently reproduced.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The linked paper and GitHub Lean library/specifications were not captured; formal-verification scope could not be independently checked.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Wet-lab results are OpenAI/Onava-reported; the preprint PDF and independent review were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Binding evidence does not establish post-binding function; specialized models still supplied sequences and selected candidates.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "No independent replication of hit rates or comparison to specialized methods beyond page statements is available in captured bytes.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is a community certification statement, not peer-reviewed mathematical exposition; we did not independently check the 17-million-line library or comparator runs.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "DailyX claims about Claude assistance are social/secondary and are not stated in the captured Lean FRO/Mathlib statement.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The mathematical significance for broader number theory awaits expert review and independent comprehension.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-ai-science-formal-math-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "科学・形式数学"
+  }
+}

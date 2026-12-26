@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:c236c5a713f6fa47",
+  "basis": {
+    "task_sha256": "a1fd6d351f68266f61b7f4c48c7d5c940092739b74ed51599962498b5d8c2d35",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "shirudo",
+      "canonical_name": "Shirudo",
+      "entity_type": "PRODUCT",
+      "organization": "OpenAI and Cisco",
+      "canonical_url": "https://openai.com/index/introducing-shirudo/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "shirudo",
+    "artifact_type": "SECURITY_EVENT",
+    "canonical_name": "Shirudo",
+    "canonical_url": "https://openai.com/index/introducing-shirudo/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-23T21:20:00Z",
+        "subject_id": "shirudo",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/introducing-shirudo/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI and Cisco Shirudo open-source eBPF Linux runtime protection",
+      "published_at": "2026-11-23T21:20:00Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI and Cisco introduced Shirudo on 2026-11-23 as an open-source runtime where a guardian agent uses eBPF shields to protect running Linux systems without waiting for patches or restarts.",
+      "subject_id": "shirudo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Shirudo article date and overview."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Shirudo uses cryptographically signed shields verified before loading, Linux eBPF verifier checks, and TPM-backed records; OpenAI reports a controlled test in which a Codex-generated shield blocked a Java4Shell exploit against Elasticsearch without restart.",
+      "subject_id": "shirudo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "OpenAI Shirudo technical and test sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The controlled Java4Shell test and security guarantees are OpenAI/Cisco-reported and were not independently reproduced.",
+      "subject_id": "shirudo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The linked technical walkthrough, repository code, and deployment/kernel/TPM requirements were not captured.",
+      "subject_id": "shirudo",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Shirudo architecture, eBPF/TPM signing, controlled Java4Shell test, and open-source claims from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI article dated 2026-11-23 confirms Shirudo, OpenAI/Cisco collaboration, eBPF shield mechanism, signed shields/TPM verification, and the reported controlled Java4Shell test.",
+        "subject_ids": [
+          "shirudo"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

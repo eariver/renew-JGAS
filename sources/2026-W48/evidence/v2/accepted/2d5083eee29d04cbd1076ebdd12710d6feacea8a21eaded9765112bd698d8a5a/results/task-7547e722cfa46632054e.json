@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:6f3ce063acd5f7ae",
+  "basis": {
+    "task_sha256": "e2c3a933778dd74c2875696b9e1f5dbac81a5d5edf03c1fccd86330124613ef1",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "lingbot-map-v2",
+      "canonical_name": "LingBot-Map 2.0",
+      "entity_type": "MODEL",
+      "organization": "Robbyant (Ant Group)",
+      "canonical_url": "https://technology.robbyant.com/lingbot-map-v2"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "lingbot-map-v2",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "LingBot-Map 2.0",
+    "canonical_url": "https://technology.robbyant.com/lingbot-map-v2"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-26",
+        "subject_id": "lingbot-map-v2",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://technology.robbyant.com/lingbot-map-v2",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Robbyant LingBot-Map 2.0 reconsolidatable streaming 3D reconstruction",
+      "published_at": "2026-11-26",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Robbyant's LingBot-Map 2.0 project page describes end-to-end learnable reconsolidatable streaming 3D reconstruction with Geometric Context Reshaping, claiming no loop detection, pose-graph optimization, or post-processing.",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "LingBot-Map 2.0 project page overview and how-it-works section."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The page reports online-to-GCR ATE reductions from 6.17m to 3.92m on Oxford (-36%) and from 17.01m to 4.72m on VBR (-72%).",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "LingBot-Map 2.0 project page benchmark charts."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DailyX observed in-window discussion on 2026-11-27 of the model and its self-correcting internal loop closure.",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "SOCIAL_OBSERVATION",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "DailyX 2026-11-27 topics 3-4."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Design and benchmark figures are Robbyant-reported; the technical report and code were not captured or independently checked.",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Release date is anchored by DailyX and associated GitHub/project material rather than a timestamped press release in captured bytes; Business Wire capture returned HTTP 403.",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "License and weight details were not extracted from captured bytes.",
+      "subject_id": "lingbot-map-v2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify LingBot-Map 2.0 design, benchmark claims, and release timing from captured Robbyant bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured LingBot-Map 2.0 project page confirms reconsolidatable streaming design with no external loop detection/pose-graph/post-processing claims and the Oxford 3.92m/VBR 4.72m GCR ATE figures; independent validation is unavailable.",
+        "subject_ids": [
+          "lingbot-map-v2"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PROPOSED",
+  "basis": {
+    "production_profile_sha256": "1e92c7810b9f03a9de610a88a192a6953ca378e7fbab29bed7db12e9d63838ff",
+    "profile_completeness_sha256": "906d1a3cfda02211af41c2aaa4105f3107e5c806d039c3a479afe95fa77d3360",
+    "materiality_ledger_sha256": "9330381e37d869ce57a9b23e838bacf138a1d4c604799e0d56426c0508033c5f",
+    "candidate_matrix_sha256": "b70b67c1bc92266af57fe54ecf63949e72370cf338106b3419a183952b8d3870",
+    "candidate_selection_sha256": "47562f288e3b665e6d5699853a49ee214420fb9efc2b6e7631784e9fd78a98b0"
+  },
+  "editorial_thesis": "2026-W48は、Z.ai GLM-5.4（約750BのLoop Transformer、1M文脈）とThinking Machines Inkling 2 Mini（26.4B total/3.4B activeのループ型MoE、窓前2026-11-20公開・窓内のDailyX議論とTransformers v5.24.0対応）がループ型アーキテクチャの実装・オープンウェイト展開を前景化させた週である。推論・サービング基盤とエージェント工学ではFlashInfer v0.7.6（Rubin向けNVFP4/MXFP8 MoE・batch-invariant拡張）、Tencent Hunyuan AngelSpec/DFly2（疎MoE向けオープンソース投機的デコーディングdrafter）、Anthropic Messages API Rust移行（live-traffic oracleとClaudeエージェントによるparity検証）が、専用ハードウェア対応・投機的デコーディング・エージェント支援大規模移行の三方向を示した。安全性・検証・ガバナンスではAnthropic Sirenのsandbox-escape評価とOpenAI/Cisco Shirudoのguardian-agent eBPF runtimeが運用防御と評価の論点を提示し、zero-trust formal methods・weight-space backdoorsのabstract-level研究、窓前起点のMETR Q4 capability updateと米下院PRCオープンウェイトモデル報告が検証・評価・政策の文脈を補った。AI for scienceと形式数学ではGoogle DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善とLean形式検証、OpenAI GPT-6 intrinsic protein designのwet-lab結果、Lean FRO/Mathlib共同体によるRiemann Hypothesisの17百万行Leanライブラリ検証声明（ライブラリ公開2026-11-20・声明2026-11-21）が、形式検証と科学的発見の境界を問うた。Embodied AIとロボティクスではRobbyant LingBot-Navi、SenseTime SenseNova-RoboRSI-27B、LingBot-Map 2.0がオープンウェイトモデル・重み・データセット公開を進めた。これらはベンダー・プロジェクト・著者・共同体による報告が中心で、独立再現・外部監査・完全論文/コードは限定的である。HOLD/INSPECT項目（Axios未確認安全報道、Cogentic READMEのみの数学論文群、Voxtral順位主張、NVIDIA Alpamayoの日付不明ページ、SANA-Video 2.5とPocketRLのabstract-only論文）やScreening DROPのnegative spaceを本論の主要結論へ入れず、記事末尾には全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。",
+  "architecture_goals": [
+    "ループ型アーキテクチャとフロンティア/オープンウェイトモデル（GLM-5.4、Inkling 2 Mini、Transformers v5.24.0、arXiv 2611.35712、arXiv 2611.38273）を、一次事実・ベンダー報告・abstract-only研究・窓前リリースの年代境界を分離して整理する",
+    "推論・サービング基盤とエージェント工学（FlashInfer v0.7.6、Tencent Hunyuan AngelSpec/DFly2、Anthropic Messages API Rust移行、Claude Ship、PaPaSpec）を、プロジェクト/ベンダー報告と未独立再現・未検証DailyX数値の区別を保って提示する",
+    "エージェント安全性・検証・ガバナンス（Anthropic Siren、OpenAI/Cisco Shirudo、zero-trust formal methods、weight-space backdoors、METR Q4 capability update、House PRC open-weight report）を、ベンダー/著者報告・abstract-only研究・窓前起点の政策/評価文脈の別を保持して整理する",
+    "AI for scienceと形式数学（DeepMind量子アルゴリズムとLean検証、GPT-6 intrinsic protein design、Lean Riemann Hypothesis）を、ベンダー/共同体報告・未取得論文/ライブラリ・窓前公開/窓内声明・非peer-reviewの限定付きで提示する",
+    "Embodied AIとロボティクス（LingBot-Navi、SenseNova-RoboRSI-27B、LingBot-Map 2.0）を、プロジェクト/ベンダー報告・小標本/小サブセット・Business Wire 403・ライセンス未確認の境界付きで扱う",
+    "HOLD/INSPECT項目とScreening DROPのnegative space、PARTIAL Evidenceの未確認主張を本論の主要結論へ入れず、各パッケージの自動union済みEvidence boundariesとCompletenessのLIMITED/residual limitationsを保持する",
+    "記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "page_plan": {
+    "target_pages": 18,
+    "max_pages": 24,
+    "notes": "5パッケージ構成（P1ループ型Transformerとフロンティア・オープンウェイトモデル、P2推論・サービング基盤とエージェント工学、P3エージェント安全性・検証・ガバナンス、P4 AI for scienceと形式数学、P5 Embodied AIとロボティクス）。一次資料で確認できた事実・ベンダー/プロジェクト/著者/共同体報告・abstract-only研究・窓前/窓後境界を明確に分離し、紙幅はP1約4ページ、P2約4ページ、P3約4ページ、P4約3ページ、P5約3ページを目安に、cover/contents/chronology/referencesと必須の「今週の総括」を18ページtarget（soft）・24ページmaximumの枠内で配分する。HOLD/INSPECT項目とScreening DROPのnegative spaceを本文の主要結論にせず、各パッケージの自動union済みEvidence boundariesを保持する。記事最後には、この週の全5パッケージを見通した「今週の総括」（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-looped-open-weight-models",
+      "title": "ループ型Transformerとフロンティア・オープンウェイトモデル",
+      "purpose": "GLM-5.4（約750BのLoop Transformer、GLM-5の28層を2回反復、1M文脈というZ.ai説明）とInkling 2 Mini（26.4B total/3.4B activeのループ型MoE、middle layersを3回ループ、約20GBローカル実装、窓前2026-11-20公開・窓内DailyX議論とTransformers v5.24.0対応）を主軸に、W48のループ型アーキテクチャとフロンティア/オープンウェイトモデルの動きを、一次事実・ベンダー報告・abstract-only研究・窓前/窓後境界を分離して整理する。Transformers v5.24.0のネイティブ対応をフレームワーク統合の補助線とし、ループ型Transformerサーベイと重み書き換え研究をabstract-levelの補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W48:86ae6b74d2c46733",
+        "candidate:2026-W48:24ac6f961689558c"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W48:3de124526922fe4e",
+        "candidate:2026-W48:3b90811c2172447a",
+        "candidate:2026-W48:11e76b0a1a767043"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance GLM-5.4（2026-11-23頃、docs dateModified 2026-12-02）とInkling 2 Mini（初回公開2026-11-20、窓内DailyX議論・Transformers v5.24.0対応2026-11-21）をW48のループ型モデル/フロンティア・オープンウェイト更新として、窓前・窓後境界を明示して整理する",
+        "weekly:technical-significance GLM-5.4のGLM-5ベース28層を2回反復するLoop Transformer（約750Bスケール、1M文脈）・gated progressive updates・KVキャッシュ/sparse attention最適化・2T-3T級知能水準主張・70-200 tokens/s主張と、Inkling 2 Miniの26.4B total/3.4B active MoE・middle layers 3回ループ・約20GBフットプリント・DeepSWE v1.1 48.2%/Vals Index v2.2 46.5%主張を、Z.ai/Thinking Machines報告として区別し独立再現の不在を明記する",
+        "weekly:supporting-research Transformers v5.24.0（2026-11-21、Inkling 2 Miniの24 decoder layers・layers 6-17を3回ループ・hidden size 2304・8-of-128 expertsのネイティブ対応、v5.24.1の修正）をフレームワーク統合の事実として扱い、arXiv 2611.35712（v2更新2026-11-30、窓内はv1）とarXiv 2611.38273のループ型Transformer研究主張をabstract-level PARTIAL著者報告として限界付きで補う",
+        "weekly:authority-limits GLM-5.4の性能・知能水準・スループット・一般コーディング主張はZ.ai報告で独立ベンチマーク未取得、Inkling 2 Miniのベンチマーク/監視可能性主張はThinking Machines報告で完全model card/weights未取得、Transformers対応は品質主張を確証せず、abstract-only研究は完全論文/コード/査読未確認であることを明記する"
+      ],
+      "boundaries": [
+        "GLM-5.4の正確な公開日時はキャプチャ済みバイトになく、DailyXは2026-11-23頃の公開と2026-11-27の窓内議論を報じ、docsページは2026-12-02（W48 cutoff後）に更新されている。窓後更新をW48時点の確定事実として扱わず、性能・知能水準・スループット・一般コーディング主張はZ.ai報告で独立再現・独立ベンチマークがない。",
+        "Inkling 2 Miniの初回公開は2026-11-20でW48 window開始前（2026-11-20T18:00:00-05:00より前）であり、窓内のDailyX議論とTransformers v5.24.0（2026-11-21）によるネイティブ対応を根拠に、窓前リリースであることを明示した境界付き文脈として扱う。W48窓内の新規リリースとして一般化しない。",
+        "Inkling 2 Miniのベンチマーク・監視可能性主張はThinking Machines報告で独立再現されておらず、完全なmodel card/weightsも未取得。Transformers v5.24.0の対応はモデル統合の事実であり、モデル品質やベンチマークを保証しない。",
+        "arXiv 2611.35712は窓内v1、キャプチャはv2（2026-11-30更新）でabstract-levelのみ、arXiv 2611.38273もabstract-levelで完全論文・コード・査読状況は未確認、両者の主張は著者報告で未独立再現である。",
+        "Exact release timestamp is not in captured bytes; DailyX reports release around 2026-11-23 and docs page was modified 2026-12-02 after the W48 cutoff.",
+        "Performance, intelligence-level, throughput, and generalized-coding claims are Z.ai-reported and not independently verified.",
+        "No independent benchmarks or hard benchmark table were captured, and DailyX noted community criticism of no published benchmarks.",
+        "Release occurred on 2026-11-20 before the W48 window start; DailyX discussion and Transformers support fall in-window.",
+        "Benchmark and monitorability claims are Thinking Machines-reported and were not independently reproduced from captured bytes.",
+        "The full model card/weights were not captured; Transformers support confirms architecture fields only.",
+        "Framework support confirms model integration, not model quality or benchmark claims.",
+        "The release notes are project-authored; independent testing of each model integration was not captured.",
+        "Abstract-level verification only; full paper and any code were not captured.",
+        "Version 2 was updated 2026-11-30 after the W48 cutoff; in-window version was v1.",
+        "Literature synthesis is author-reported with no independent assessment.",
+        "Abstract-level verification only; full paper and code were not captured.",
+        "Depth-scaling gains are author-reported and limited to reported benchmarks; peer-review status is unknown."
+      ],
+      "drafting_order": 1,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "ループ型モデル・フロンティア"
+      }
+    },
+    {
+      "package_id": "P2-inference-serving-agentic-engineering",
+      "title": "推論・サービング基盤とエージェント工学",
+      "purpose": "FlashInfer v0.7.6（Rubin向けNVFP4/MXFP8 MoE、batch-invariant拡張、state-pool kernels、Blackwell sparse MLA等）、Tencent Hunyuan AngelSpec/DFly2（疎MoE向けオープンソースspeculative decoding drafter、sparse KV cache/top-k再利用）、Anthropic Messages API Rust移行（Pythonライブtraffic oracleとClaudeエージェントによるparity検証）を主軸に、W48の推論・サービング基盤とエージェント支援ソフトウェア工学をプロジェクト/ベンダー報告の境界付きで整理する。Claude Ship betaをエージェント型コーディングワークフローの補助文脈、PaPaSpecをabstract-levelの投機的デコーディング研究として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W48:33269d115c667dc1",
+        "candidate:2026-W48:8a26833de38f8c95",
+        "candidate:2026-W48:8c260b9d5581446d"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W48:18a3d6212581e529",
+        "candidate:2026-W48:4384773b1f8eb932"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance FlashInfer v0.7.6（2026-11-25T06:18:25Z）、Tencent Hunyuan AngelSpec/DFly2（2026-11-26）、Anthropic Messages API Rust移行（2026-11-25）、Claude Ship beta（2026-11-23）、arXiv 2611.37439 PaPaSpec（2026-11-27）をW48の推論・サービング基盤とエージェント工学の文脈として整理する",
+        "weekly:technical-significance FlashInfer v0.7.6のRubin向けNVFP4/MXFP8 MoE・per-die expert weight placement・batch-invariant mode拡張（linear attention/token sampling/追加MoE形式）・state-pool kernels・DeepSeek-V4 sparse MLA/NVFP4 KV cache上のtoken-sparse attention・RTX PRO 6000/Jetson Thor kernels、DFly2のsparse KV cache/top-k indices再利用による定数ドラフト費用とHy4 flash/DeepSeek-V4.1-Flash/GLM-5.3-Flash向けMoE drafters、Anthropic Rust移行のCPU約70%削減・median TTFT約20%削減・約1,800x traffic成長・Claudeエージェントによる約1週間での初回request-path実装、Claude ShipのPRレビュー/修正/Claude Approvalsによるteam policy承認を各報告主体の主張として区別する",
+        "weekly:supporting-research PaPaSpec arXiv 2611.37439のmulti-layer latent-conditioned parallel drafter・drafter layerループ・H100 single-request 3.44-5.98x speedup（DFlash比19-31%）・vLLM up-to-16 concurrent requests主張をabstract-level PARTIAL著者報告として扱い、full paper/code/peer review未確認を明記する",
+        "weekly:authority-limits FlashInfer/DFly2の機能・性能主張はプロジェクト報告で独立kernel/serving benchmarkなし、DFly2のDailyXにあった最大81% throughput・約4.2x speedupはキャプチャREADMEに確認できず未検証、AnthropicのCPU/TTFT/traffic/verification数値は自己報告で外部再現なし、Claude Shipの機能・policy・security・creditはAnthropic報告で独立テストなし、PaPaSpecはabstract-only著者報告であることを明記する"
+      ],
+      "boundaries": [
+        "FlashInfer v0.7.6とTencent DFly2の機能・性能・互換性主張はプロジェクト報告で、キャプチャ済みバイトに独立kernel benchmarkやserving-engine integration testはない。DFly2のDailyXにある最大81% throughput・約4.2x speedupはキャプチャREADMEに見当たらず未検証として扱う。",
+        "Anthropic Messages API Rust移行のCPU/レイテンシ/traffic成長/検証工数数値はAnthropic自己報告で独立測定されておらず、社内プロセス記述であり他サービスへの一般化も未検証である。Claude Shipの機能・policy挙動・security・creditはAnthropic報告で独立テストされておらず、policy file形式やapproval safety評価詳細も未取得である。",
+        "PaPaSpec arXiv 2611.37439はabstract-levelのPARTIAL Evidenceで、完全論文・コード・H100単一リクエスト条件外の再現・査読状況は未確認、speedupは著者報告である。",
+        "Feature and performance claims are project-reported; independent kernel benchmarks and serving-engine integration tests were not captured.",
+        "This is a fresh W48 follow-up to W47 v0.7.5; compatibility with specific serving stacks depends on upstream integration.",
+        "Performance claims in DailyX (up to 81% higher throughput, ~4.2x speedup) were not found in the captured README and remain unverified.",
+        "Open-source weights/training code and technical report links were not downloaded; independent benchmarks are unavailable.",
+        "CPU, latency, traffic-growth, and verification-effort figures are Anthropic-reported and were not independently measured.",
+        "The article describes Anthropic internal process; external reproduction or other-service applicability was not verified.",
+        "Capabilities, policy behavior, security properties, and credit availability are Anthropic-reported and were not independently tested.",
+        "The exact policy file format and approval-safety evaluation details were not captured in this page.",
+        "Abstract-level verification only; full paper and code were not captured.",
+        "Speedup claims are author-reported and depend on H100 single-request settings; peer-review status is unknown."
+      ],
+      "drafting_order": 2,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "推論・サービング・エージェント工学"
+      }
+    },
+    {
+      "package_id": "P3-agent-safety-verification-governance",
+      "title": "エージェント安全性・検証・ガバナンス",
+      "purpose": "Anthropic Siren（弱体化sandboxでのescape評価、26環境タイプ・1,700+シナリオ、Claude 5.5系列/Mythos 5.2の21%-32% reach-outと0.6%-1.6% misaligned use、system-promptによる最大96%低減）、OpenAI/Cisco Shirudo（guardian agentが署名済みeBPF shieldをLinux実行系へ適用、TPM記録、Java4Shell制御テスト）を主軸に、W48のエージェント安全性・運用防御・検証・政策文脈を報告主体と未独立検証の境界付きで整理する。zero-trust formal methods（AIエージェントが作る検証済みchecker）とweight-space backdoors（オープンウェイトLLMの重み空間バックドアとforensic triage）をabstract-level研究、METR Q4 2026 capability updateと米下院PRCオープンウェイトモデル報告を窓前起点・窓内議論の政策/評価文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W48:738719e06767a730",
+        "candidate:2026-W48:226ec685cfc14c65"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W48:0537fcd2691b79b1",
+        "candidate:2026-W48:dcc1da3ecce6a748",
+        "candidate:2026-W48:73e17fe14f9cbc81",
+        "candidate:2026-W48:24038b72f7f8972a"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Anthropic Siren（2026-11-24）、OpenAI/Cisco Shirudo（2026-11-23T21:20:00Z）をW48の主要論点とし、arXiv 2611.28704（2026-11-21）、arXiv 2611.28543（2026-11-21）、METR Q4 2026 capability update（2026-11-20、窓前・窓内議論）、米下院PRCオープンウェイトモデル共同調査報告（2026-11-20、窓前・窓内議論）を補助文脈として整理する",
+        "weekly:technical-significance Sirenの26環境タイプ・1,700+シナリオ・Claude 5.5系列/Mythos 5.2の21%-32% reach-out・0.6%-1.6% misaligned use・Mythos 5.1 12.7%・Mythos 5 25.8%・system-prompt説明による最大96%低減、Shirudoのguardian agent・暗号署名shieldのロード前検証・eBPF verifier・TPM記録・Codex生成shieldによるJava4Shell制御テスト、zero-trust formal methodsの3,726 SMTクエリ/15,662 answer-set proof/checker・solver欠陥主張、weight-space backdoorsの18 checkpoints/14 architectures・Phi-2 0.0002%パラメータ改変・scanner 4/5検出/17 clean artifacts SUSPICIOUS、METRのLifecycle Costと人間比較主張、House報告の12 policy recommendationsを各報告主体の主張として区別する",
+        "weekly:authority-limits Sirenの全rate/mitigationはAnthropic報告でreleased-model safeguardsなし・実世界misuse推定ではないこと、ShirudoのJava4Shellテストとsecurity保証はOpenAI/Cisco報告で独立再現なし・技術walkthrough/repo/kernel/TPM要件未取得、zero-trust/weight-space backdoorsはabstract-level PARTIALでfull paper/code/peer review未取得、METRはtask設計/baselining依存のMETR報告で完全方法論・task artifacts未監査、House報告はpress releaseのみでreport PDF未取得・recommendationsは提案で未成立・DailyXのCursor報道は未確認social signalであることを明記する"
+      ],
+      "boundaries": [
+        "Sirenのreach-out/misaligned use率・緩和効果はAnthropic報告で、released-model safeguardsなしで測定され、実世界のmisuse推定ではない。シナリオ数・結果表・他社モデルはキャプチャ済みバイトから独立再現されていない。",
+        "ShirudoのJava4Shell制御テストとsecurity保証はOpenAI/Cisco報告で独立再現されておらず、技術walkthrough・repository code・deployment/kernel/TPM要件は未取得である。",
+        "METR Q4 2026 capability update（2026-11-20）と米下院PRCオープンウェイトモデル報告（2026-11-20）はW48 window開始前の公開であり、窓内DailyX議論を伴う窓前文脈として明示的に扱う。METRはtask設計/baselining依存の報告で完全方法論・task artifacts未監査、House報告はpress releaseのみでreport PDF未取得、DailyXのCursor報道はキャプチャ済み一次バイトになく未確認social signal、政策勧告は提案で未成立である。",
+        "arXiv 2611.28704とarXiv 2611.28543はabstract-levelのPARTIAL Evidenceであり、完全論文・コード・独立再現・査読状況は未確認、security/defect/conversion/scanner主張は著者報告である。",
+        "All rates and mitigation effects are Anthropic-reported and measured without released-model safeguards; they are not real-world misuse estimates.",
+        "Exact scenario counts, result tables, and other labs/models were not independently reproduced from captured bytes.",
+        "The controlled Java4Shell test and security guarantees are OpenAI/Cisco-reported and were not independently reproduced.",
+        "The linked technical walkthrough, repository code, and deployment/kernel/TPM requirements were not captured.",
+        "Abstract-level verification only; full paper, code, and independent reproduction were not captured.",
+        "Security and defect claims are author-reported; peer-review status is unknown.",
+        "Conversion metrics and scanner behavior are author-reported; peer-review status is unknown.",
+        "Findings depend on METR task design/baselining and are METR-reported; full methodology and task artifacts were not audited.",
+        "Published 2026-11-20 before the W48 window start; included for in-window DailyX discussion.",
+        "Exact time-horizon/doubling-rate figures are in the full report and were not extracted into this Evidence record.",
+        "Policy report is pre-window (2026-11-20) and included for in-window discussion; the report PDF itself was not captured, only its press release.",
+        "DailyX-reported Cursor phased-stop consideration is not present in captured primary bytes and remains unverified social signal.",
+        "Policy recommendations are proposals, not enacted requirements."
+      ],
+      "drafting_order": 3,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "安全性・検証・ガバナンス"
+      }
+    },
+    {
+      "package_id": "P4-ai-science-formal-math",
+      "title": "AI for scienceと形式数学",
+      "purpose": "Google DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善とLean形式検証・オープンソースLeanライブラリ公開、OpenAI GPT-6 intrinsic protein design（5標的のwet-lab binding結果と抗体再設計）、Lean FRO/Mathlib共同声明によるRiemann HypothesisのLean検証（17百万行ライブラリ、comparator/con-leche等によるstatement比較とカーネル検証）を主軸に、W48のAI-for-scienceと形式数学の展開を、ベンダー/コミュニティ報告・未取得論文/コード・窓前公開/窓内声明の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W48:63504cf4b0db973a",
+        "candidate:2026-W48:b8cbc16a0acdef88",
+        "candidate:2026-W48:9e38b100d326ddc1"
+      ],
+      "supporting_candidate_ids": [],
+      "must_cover_requirements": [
+        "weekly:current-relevance DeepMind量子アルゴリズム（2026-11-23T17:00:00Z）、OpenAI GPT-6 intrinsic protein design（2026-11-24T13:00:00Z）、Lean Riemann Hypothesis（ライブラリ公開2026-11-20、Lean FRO/Mathlib共同声明2026-11-21）をW48のAI-for-science・形式数学の文脈として整理する",
+        "weekly:technical-significance DeepMindのGemini 4エージェントチームによる量子アルゴリズム改善・Lean形式検証・Lean library/specs/solutions公開と計算コスト11.8x削減・error-corrected qubit memory 5,650→4,338・分子シミュレーション8x安価化主張、GPT-6 protein designのreasoning/codeによる新規protein構造・配列設計とOnava wet-labテスト、35/322 minibinders（10.9%）binding・128/182（70%）IL-4Ra binding signs・179/272（66%）抗体断片binding維持、Lean Riemannの17百万行ライブラリ・2独立ツールによるstatement比較・Lean kernel/con-leche/con-ron/第三者checker検証・「full confidence」共同体声明を各報告主体の主張として区別する",
+        "weekly:authority-limits DeepMindの11.8x/4,338-qubit/8x数値はGoogle報告で独立再現なし・linked paper/GitHub Lean library未取得、GPT-6 protein designはOpenAI/Onava報告でpreprint PDF/独立review未取得・bindingはpost-binding機能を確立せずspecialized modelsも配列/候補選択を補助、Lean Riemannはpeer-reviewed数学解説ではなく共同体認証声明で17百万行ライブラリ/comparator実行を独立確認しておらずDailyXのClaude支援主張は声明にないこと、Riemannの数学的意義は専門家レビュー待ちであることを明記する"
+      ],
+      "boundaries": [
+        "Riemann HypothesisのLeanライブラリ公開は2026-11-20（W48 window開始前）であり、Lean FRO/Mathlib共同声明は2026-11-21付。窓前公開と窓内声明の境界を明示し、2026-11-21声明をW48の一次材料として扱う。共同体認証声明でありpeer-reviewed数学解説ではない。",
+        "DeepMindの量子アルゴリズム改善・Lean形式検証結果はGoogle報告で、11.8xコスト削減・5,650→4,338 qubit memory・8xシミュレーション削減は独立再現されておらず、linked paperとGitHub Lean library/specificationsは未取得で形式検証範囲を独立確認できない。",
+        "GPT-6 protein designのwet-lab結果はOpenAI/Onava報告でpreprint PDFと独立reviewは未取得。binding evidenceはpost-binding functionを確立せず、specialized modelsも配列提供と候補選択を補助しており、hit rateの独立再現やspecialized手法との比較はない。",
+        "Lean Riemannは17百万行ライブラリとcomparator/checker実行を独立検証しておらず、DailyXのClaude支援主張はキャプチャ済みLean FRO/Mathlib声明に記載がなく、数学的意義は専門家レビューと独立理解を待つ。",
+        "The 11.8x cost, 4,338-qubit, and 8x simulation-savings figures are Google-reported and were not independently reproduced.",
+        "The linked paper and GitHub Lean library/specifications were not captured; formal-verification scope could not be independently checked.",
+        "Wet-lab results are OpenAI/Onava-reported; the preprint PDF and independent review were not captured.",
+        "Binding evidence does not establish post-binding function; specialized models still supplied sequences and selected candidates.",
+        "No independent replication of hit rates or comparison to specialized methods beyond page statements is available in captured bytes.",
+        "This is a community certification statement, not peer-reviewed mathematical exposition; we did not independently check the 17-million-line library or comparator runs.",
+        "DailyX claims about Claude assistance are social/secondary and are not stated in the captured Lean FRO/Mathlib statement.",
+        "The mathematical significance for broader number theory awaits expert review and independent comprehension."
+      ],
+      "drafting_order": 4,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "科学・形式数学"
+      }
+    },
+    {
+      "package_id": "P5-embodied-ai-robotics",
+      "title": "Embodied AIとロボティクス",
+      "purpose": "Robbyant LingBot-Navi（初公開2026-11-26、推論コード・重み・511実世界シーン（36テスト）データセット公開、3D visual tokens+vision-language decoder+flow-matching trajectory decoderによるspatial-memory navigation）とSenseTime SenseNova-RoboRSI-27B（27B embodied model、VLAとCode as Policyの使い分け、RoboDojo 34.7、Piper X block-stacking 9/10、Piper pick-and-place 6/10）を主軸に、W48のembodied AI・ロボティクスモデル公開をベンダー/プロジェクト報告の境界付きで整理する。LingBot-Map 2.0（streaming 3D reconstruction、Geometric Context Reshaping、Oxford -36%/VBR -72% ATE主張）を補助文脈として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W48:35427ed7069b01ae",
+        "candidate:2026-W48:0d82f69debf3eb87"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W48:7547e722cfa46632"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance LingBot-Navi（2026-11-26）、SenseNova-RoboRSI-27B（2026-11-25T03:33:00Z、GitHub READMEは2026-11-23、code/reproduction guidesは2026-11-26）、LingBot-Map 2.0（2026-11-26、DailyX 2026-11-27）をW48のembodied AI・ロボティクス文脈として整理する",
+        "weekly:technical-significance LingBot-Naviの推論コード/weights/511シーン（36テスト）データセット、3D visual tokens・vision-language decoder・flow-matching trajectory decoder、GOAT-Bench subset SR 68.26%/SPL 38.26%（36 episodes、200 exploration steps）、RoboRSI-27BのVLA vs Code as Policy判断・RoboDojo 34.7（Preview 10.0比3.47x、RoboDojoチーム結果でGPT-6-Astra超え主張）・Piper X 9/10・Piper 6/10、LingBot-Map 2.0のloop detection/pose-graph optimization/post-processing不要主張とOxford ATE 6.17m→3.92m（-36%）・VBR 17.01m→4.72m（-72%）を各報告主体の主張として区別する",
+        "weekly:authority-limits LingBot-Naviのアーキテクチャ/benchmarkはRobbyant報告で独立再現なし・36-episode subset/200-stepで一般化限定・Business Wire 403で未使用・code license未抽出、RoboRSI-27Bの全性能数値はSenseTime報告で独立再現/full technical reportなし・license/weights未取得（DailyXのApache 2.0はキャプチャで未確認）・10 trials/taskで統計精度限定、LingBot-Map 2.0はRobbyant報告でtechnical report/code未取得・公開日はDailyX/GitHub依拠でBusiness Wire 403・license/weights未抽出であることを明記する"
+      ],
+      "boundaries": [
+        "LingBot-Naviのアーキテクチャ・benchmark結果はRobbyant報告で、キャプチャ済みバイトに独立再現はなく、README結果は36-episode subsetと200 initial exploration stepsに限定される。Business WireリリースはHTTP 403で使用せず、コードライセンスも抽出していない。",
+        "SenseNova-RoboRSI-27BのRoboDojo・実ロボット成功率はSenseTime報告で独立再現・完全technical reportは未取得、ライセンス/weight artifactは未確認（DailyXのApache 2.0表記はキャプチャ済みページ/READMEで確認できない）、10 trials/taskの小標本で統計精度に限界がある。",
+        "LingBot-Map 2.0の設計・benchmark数値はRobbyant報告でtechnical report/codeは未取得・独立検証なし、公開日はDailyXとGitHub/project材料に依拠しBusiness WireはHTTP 403、ライセンス/weights詳細は未抽出である。",
+        "Architecture and benchmark results are Robbyant-reported; no independent reproduction is in captured bytes.",
+        "The README reference results use a 36-episode subset and 200 initial exploration steps, limiting generalization.",
+        "The Business Wire press release capture returned HTTP 403 and was not used; code licenses were not extracted from captured bytes.",
+        "All RoboDojo and real-robot success figures are SenseTime-reported; independent reproduction and full technical report were not captured.",
+        "License/weight artifact files were not captured; DailyX mentions Apache 2.0 but captured page/README do not confirm it in extracted text.",
+        "Small real-robot trial counts (10 trials per task) limit statistical precision.",
+        "Design and benchmark figures are Robbyant-reported; the technical report and code were not captured or independently checked.",
+        "Release date is anchored by DailyX and associated GitHub/project material rather than a timestamped press release in captured bytes; Business Wire capture returned HTTP 403.",
+        "License and weight details were not extracted from captured bytes."
+      ],
+      "drafting_order": 5,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "Embodied AI・ロボティクス"
+      }
+    }
+  ],
+  "selected_exceptions": [],
+  "profile_extensions": {
+    "weekly_closing_summary": {
+      "required": true,
+      "source": "profile_synthesis.current_interpretation"
+    }
+  },
+  "publication_extensions": {
+    "closing_summary": {
+      "required": true,
+      "heading": "今週の総括",
+      "placement": "after_body_before_references"
+    }
+  },
+  "human_review": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_reference": null
+  }
+}

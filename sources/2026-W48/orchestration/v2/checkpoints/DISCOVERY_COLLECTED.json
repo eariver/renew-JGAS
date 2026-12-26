@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "from_state": "DISCOVERY_COLLECTED",
+  "to_state": "CANDIDATES_NORMALIZED",
+  "checkpoints": [
+    "screening"
+  ],
+  "recorded_at": "2026-12-21T16:33:34Z",
+  "implementation": {
+    "repository_commit_sha": "c7bb807b5ca2ce2a07cedbd76b5a42a0c8361368",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "screening-acceptance",
+      "path": "sources/2026-W48/screening/v2/accepted/8a0acc4cc2ae4e72a6a7bc1e472f1de9f3322b5d0b9edcfb899dca0f525ff9ca/screening-accepted.json",
+      "sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Screening accepted result set validated through Core",
+      "result": {
+        "path": "sources/2026-W48/orchestration/v2/stage-validation/DISCOVERY_COLLECTED-report.json",
+        "sha256": "9898b7982a77e6569ce07e3b680ed08f48db2a2c9a4226f96c571d14eca7c172"
+      }
+    }
+  ],
+  "summary": "Advance DISCOVERY_COLLECTED -> CANDIDATES_NORMALIZED: 40 Screening decisions (KEEP=22, MAYBE=2, INSPECT=4, DROP=12; 28 non-DROP Evidence tasks) validated through canonical Core."
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:d9129d29a0f883da",
+  "basis": {
+    "task_sha256": "d538082c922e5d84ee43d22d22ceb2a09f633e22daadfd56ef2c50e27a5f9f19",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "arxiv-2611.37942",
+      "canonical_name": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2611.37942"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "arxiv-2611.37942",
+    "artifact_type": "PAPER",
+    "canonical_name": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+    "canonical_url": "https://arxiv.org/abs/2611.37942"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-27T18:58:10Z",
+        "subject_id": "arxiv-2611.37942",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2611.37942v1",
+      "source_class": "PRIMARY_PAPER",
+      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "published_at": "2026-11-27T18:58:10Z",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv 2611.37942v1 (Stephen Chung and Wenyu Du, published 2026-11-27) introduces PocketRL, combining ActGRA low-rank gradient/optimizer projection with 16-bit-plus-error weights to train LLMs with RLVR on consumer GPUs without CPU offloading.",
+      "subject_id": "arxiv-2611.37942",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The abstract reports 84% lower training memory, training a competitive 7B model in under 8 hours on one RTX 5090 for $4.71, more than 77% lower cost per 27B training step, and open-sourced code.",
+      "subject_id": "arxiv-2611.37942",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "arXiv abstract; full paper and code unread."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Abstract-level verification only; full paper and code were not captured.",
+      "subject_id": "arxiv-2611.37942",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Memory/cost/quality claims are author-reported; peer-review status and independent reproduction are unknown.",
+      "subject_id": "arxiv-2611.37942",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv 2611.37942 identity and abstract-reported memory/cost claims and limits from captured Atom bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv Atom record confirms identifier 2611.37942v1, 2026-11-27T18:58:10Z publication, ActGRA/16-bit-error-weight design, and the 84% memory, $4.71, and 77% step-cost claims.",
+        "subject_ids": [
+          "arxiv-2611.37942"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

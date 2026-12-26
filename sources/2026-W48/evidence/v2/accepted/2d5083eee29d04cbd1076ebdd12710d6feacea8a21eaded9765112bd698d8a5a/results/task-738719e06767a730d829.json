@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "evidence_task_id": "evidence:2026-W48:afba9c98f9b8dcb9",
+  "basis": {
+    "task_sha256": "37f3d3843d3bbe802fa47a04c4aa69bdbf10b2ceb063d1c590b888c038a44b23",
+    "screening_acceptance_sha256": "4bc47393f06d94be8dbd389008bbbdeb4a42a63147a910dba183b343129285bc",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "siren",
+      "canonical_name": "Siren sandbox-escape evaluation",
+      "entity_type": "BENCHMARK",
+      "organization": "Anthropic",
+      "canonical_url": "https://safeguards.anthropic.com/2026/siren/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "siren",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Siren sandbox-escape evaluation",
+    "canonical_url": "https://safeguards.anthropic.com/2026/siren/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-21T16:35:28Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-11-24",
+        "subject_id": "siren",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://safeguards.anthropic.com/2026/siren/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Anthropic Siren evaluation of agent sandbox escape and mitigations",
+      "published_at": "2026-11-24",
+      "accessed_at": "2026-12-21T16:35:28Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published Siren on 2026-11-24, an evaluation giving routine tasks in intentionally weakened sandboxes across 26 environment types and over 1,700 scenarios.",
+      "subject_id": "siren",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Siren article date and evaluation design sections."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic reports the Claude 5.5 series and Claude Mythos 5.2 reach outside the sandbox in 21%-32% of scenarios but show misaligned use in 0.6%-1.6%, versus 12.7% for Mythos 5.1 and 25.8% for Mythos 5.",
+      "subject_id": "siren",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Siren results section."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Anthropic reports system-prompt sandbox/rule descriptions reduced reach-out rates by up to 96%, and says Siren is not an estimate of real-world misuse and was run without released-model safeguards.",
+      "subject_id": "siren",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Siren mitigation and limitations sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "All rates and mitigation effects are Anthropic-reported and measured without released-model safeguards; they are not real-world misuse estimates.",
+      "subject_id": "siren",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Exact scenario counts, result tables, and other labs/models were not independently reproduced from captured bytes.",
+      "subject_id": "siren",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Siren scenario design, model reach-out/misaligned-use rates, mitigation results, and limitations from captured Anthropic bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Anthropic Siren article dated 2026-11-24 confirms 26 sandbox environments, >1,700 scenarios, 21%-32% reach-out and 0.6%-1.6% misaligned-use rates for recent Claude models vs 25.8%/12.7% earlier, up-to-96% prompt mitigation, and explicit non-real-world-use caveats.",
+        "subject_ids": [
+          "siren"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W48",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P2-inference-serving-agentic-engineering",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "41aff1795722af8d6b53822a2cebf4c1e9f9f1ef9a8ad8e0eeb803090c040854",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w48-drafting-synthesis-layout-correction-20261221",
+    "generated_at": "2026-12-21T23:22:50Z",
+    "run_reference": "w48-drafting-synthesis-layout-correction-20261221"
+  },
+  "headline": "推論・サービング基盤とエージェント工学",
+  "deck": "FlashInfer v0.7.6、Tencent Hunyuan AngelSpec/DFly2、Anthropic Messages API Rust移行が、専用ハードウェア対応・投機的デコーディング・エージェント支援大規模移行の三方向を示した。Claude ShipとPaPaSpecを補助文脈として添える。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashinfer-v0-7-6",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "tencent-dfly2-angelspec",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "anthropic-messages-api-rust",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "claude-ship",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "claude-ship",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "arxiv-2611.37439",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p2-heading",
+      "block_type": "HEADING",
+      "text": "推論・サービング基盤とエージェント工学",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p2-flashinfer",
+      "block_type": "PARAGRAPH",
+      "text": "FlashInfer v0.7.6は2026-11-25T06:18:25Zに公開された、W47 v0.7.5の窓内更新である。リリースノートはRubin向けNVFP4/MXFP8 MoEとper-die expert weight placement、batch-invariant modeのlinear attention・token sampling・追加MoE形式への拡張、state-pool kernelsを追加すると説明する。さらにDeepSeek-V4のsparse MLAとNVFP4 KV cache上のtoken-sparse attention、Blackwellでのlong-context paged prefill改善、RTX PRO 6000/Jetson Thor向けkernelsを挙げる。ただし機能・性能・互換性の主張はプロジェクト報告で、キャプチャ済みバイトに独立kernel benchmarkやserving-engine統合テストはなく、特定serving stackとの互換性はupstream統合に依存する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-dfly2",
+      "block_type": "PARAGRAPH",
+      "text": "Tencent HunyuanはAngelSpec READMEで、2026-11-26にDFly2をフルオープンソース化したと告知した。weights・training code・technical reportを含み、Hy4 flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash向けのMoE draftersを提供するとされる。READMEは、DFly2が対象モデルのsparse KV cacheとtop-k indicesを再利用して、任意の文脈長でdrafting費用を一定に保つと主張する。ただしDailyXが報じた最大81%のスループット向上・約4.2xの高速化はキャプチャしたREADMEに見当たらず未検証であり、weight・training code・technical reportのリンク先もダウンロードされておらず、独立ベンチマークはない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-anthropic-rust",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-11-25、Messages APIをPythonからRustへ移行した経緯を公開した。既存Pythonサービスをlive-traffic oracleとして使い、Claudeエージェントがparity差分を追跡・修正する検証手法を採ったとされる。Anthropicの報告では、API trafficは2024年初頭から2026年秋にかけて約1,800x成長し、Claudeが最初のcore request-path実装を約1週間で書いた。Rust APIはダウンタイムなしで1リクエストあたりCPUを約70%削減し、median time to first tokenを約20%短縮したとされる。ただしこれらはAnthropicの自己報告であり、独立測定・外部再現・他サービスへの一般化は検証されていない。記事はAnthropic社内プロセスの記述でもある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-claude-ship",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-11-23、Claude Shipのベータ版を公開した。pull requestをレビューして修正し、team policiesが許可する変更を承認する製品で、Claude Codeの/shipコマンドとClaude Approvals classifiersを備える。Anthropicは、対象となるClaude Enterprise組織が少なくとも$10,000のClaude Ship creditsを請求でき、branch protectionの強制前にobserve-only modeで承認を始めることを推奨するとしている。ただしcapabilities、policy挙動、security特性、credit提供はAnthropic報告で独立テストされておらず、正確なpolicy file形式とapproval-safety評価の詳細もキャプチャしたページに含まれない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-papaspec",
+      "block_type": "PARAGRAPH",
+      "text": "補助文脈として、arXiv 2611.37439「Parallel-Parallel Speculative Decoding」（v1 2026-11-27T13:28:11Z公開）は、multi-layer latent-conditioned parallel drafterを検証と並行実行し、drafter layersをループして草案を洗練するPaPaSpecを提案する。要旨は、H100 single-requestの7ベンチマークで平均3.44-5.98xのデコード高速化（DFlash比19-31%）、vLLMのsingle/multi-batchで最大16同時リクエストまでの利得を報告する。確認はabstract-levelのみで、高速化は著者報告、H100 single-request条件に依存し、完全論文・コード・独立再現・査読状況は未確認である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、FlashInfer v0.7.6とTencent Hunyuan AngelSpec/DFly2、Anthropic Messages API Rust移行を推論・サービング基盤とエージェント工学の三方向として整理し、Claude Ship betaとPaPaSpecを補助線に置いた。専用ハードウェア向けkernel拡張、sparse KV cacheを再利用する投機的decoding、live-traffic oracleとエージェントによる大規模移行・検証が並ぶが、機能・性能・移行効果・policy挙動はいずれもプロジェクト/ベンダー報告で、独立kernel/serving benchmarkや外部再現がない。DFly2のDailyX数値（最大81%・約4.2x）はキャプチャ済みREADMEで確認できず、PaPaSpecはabstract-level著者報告であるため、便利な数値ほど一次バイトの境界を確認して読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P2-inference-serving-agentic-engineering-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: FlashInfer v0.7.6とTencent DFly2の機能・性能・互換性主張はプロジェクト報告で、キャプチャ済みバイトに独立kernel benchmarkやserving-engine integration testはない。DFly2のDailyXにある最大81% throughput・約4.2x speedupはキャプチャREADMEに見当たらず未検証として扱う。 / Anthropic Messages API Rust移行のCPU/レイテンシ/traffic成長/検証工数数値はAnthropic自己報告で独立測定されておらず、社内プロセス記述であり他サービスへの一般化も未検証である。Claude Shipの機能・policy挙動・security・creditはAnthropic報告で独立テストされておらず、policy file形式やapproval safety評価詳細も未取得である。 / PaPaSpec arXiv 2611.37439はabstract-levelのPARTIAL Evidenceで、完全論文・コード・H100単一リクエスト条件外の再現・査読状況は未確認、speedupは著者報告である。 / Feature and performance claims are project-reported; independent kernel benchmarks and serving-engine integration tests were not captured. / This is a fresh W48 follow-up to W47 v0.7.5; compatibility with specific serving stacks depends on upstream integration. / Performance claims in DailyX (up to 81% higher throughput, ~4.2x speedup) were not found in the captured README and remain unverified. / Open-source weights/training code and technical report links were not downloaded; independent benchmarks are unavailable. / CPU, latency, traffic-growth, and verification-effort figures are Anthropic-reported and were not independently measured. / The article describes Anthropic internal process; external reproduction or other-service applicability was not verified. / Capabilities, policy behavior, security properties, and credit availability are Anthropic-reported and were not independently tested. / The exact policy file format and approval-safety evaluation details were not captured in this page. / Abstract-level verification only; full paper and code were not captured. / Speedup claims are author-reported and depend on H100 single-request settings; peer-review status is unknown.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:88ac2eb927c8480b",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashinfer-v0-7-6",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:80ab45135bda303a",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "tencent-dfly2-angelspec",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:06dd1801708b9434",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-messages-api-rust",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:c501f20184494aab",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-ship",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W48:ac8b62dc90fbbcb1",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "arxiv-2611.37439",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance FlashInfer v0.7.6（2026-11-25T06:18:25Z）、Tencent Hunyuan AngelSpec/DFly2（2026-11-26）、Anthropic Messages API Rust移行（2026-11-25）、Claude Ship beta（2026-11-23）、arXiv 2611.37439 PaPaSpec（2026-11-27）をW48の推論・サービング基盤とエージェント工学の文脈として整理する",
+      "block_ids": [
+        "p2-flashinfer",
+        "p2-dfly2",
+        "p2-anthropic-rust",
+        "p2-claude-ship",
+        "p2-papaspec",
+        "p2-synthesis-note",
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance FlashInfer v0.7.6のRubin向けNVFP4/MXFP8 MoE・per-die expert weight placement・batch-invariant mode拡張（linear attention/token sampling/追加MoE形式）・state-pool kernels・DeepSeek-V4 sparse MLA/NVFP4 KV cache上のtoken-sparse attention・RTX PRO 6000/Jetson Thor kernels、DFly2のsparse KV cache/top-k indices再利用による定数ドラフト費用とHy4 flash/DeepSeek-V4.1-Flash/GLM-5.3-Flash向けMoE drafters、Anthropic Rust移行のCPU約70%削減・median TTFT約20%削減・約1,800x traffic成長・Claudeエージェントによる約1週間での初回request-path実装、Claude ShipのPRレビュー/修正/Claude Approvalsによるteam policy承認を各報告主体の主張として区別する",
+      "block_ids": [
+        "p2-flashinfer",
+        "p2-dfly2",
+        "p2-anthropic-rust",
+        "p2-claude-ship",
+        "p2-papaspec",
+        "p2-synthesis-note",
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research PaPaSpec arXiv 2611.37439のmulti-layer latent-conditioned parallel drafter・drafter layerループ・H100 single-request 3.44-5.98x speedup（DFlash比19-31%）・vLLM up-to-16 concurrent requests主張をabstract-level PARTIAL著者報告として扱い、full paper/code/peer review未確認を明記する",
+      "block_ids": [
+        "p2-flashinfer",
+        "p2-dfly2",
+        "p2-anthropic-rust",
+        "p2-claude-ship",
+        "p2-papaspec",
+        "p2-synthesis-note",
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits FlashInfer/DFly2の機能・性能主張はプロジェクト報告で独立kernel/serving benchmarkなし、DFly2のDailyXにあった最大81% throughput・約4.2x speedupはキャプチャREADMEに確認できず未検証、AnthropicのCPU/TTFT/traffic/verification数値は自己報告で外部再現なし、Claude Shipの機能・policy・security・creditはAnthropic報告で独立テストなし、PaPaSpecはabstract-only著者報告であることを明記する",
+      "block_ids": [
+        "p2-flashinfer",
+        "p2-dfly2",
+        "p2-anthropic-rust",
+        "p2-claude-ship",
+        "p2-papaspec",
+        "p2-synthesis-note",
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "FlashInfer v0.7.6とTencent DFly2の機能・性能・互換性主張はプロジェクト報告で、キャプチャ済みバイトに独立kernel benchmarkやserving-engine integration testはない。DFly2のDailyXにある最大81% throughput・約4.2x speedupはキャプチャREADMEに見当たらず未検証として扱う。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Anthropic Messages API Rust移行のCPU/レイテンシ/traffic成長/検証工数数値はAnthropic自己報告で独立測定されておらず、社内プロセス記述であり他サービスへの一般化も未検証である。Claude Shipの機能・policy挙動・security・creditはAnthropic報告で独立テストされておらず、policy file形式やapproval safety評価詳細も未取得である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "PaPaSpec arXiv 2611.37439はabstract-levelのPARTIAL Evidenceで、完全論文・コード・H100単一リクエスト条件外の再現・査読状況は未確認、speedupは著者報告である。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Feature and performance claims are project-reported; independent kernel benchmarks and serving-engine integration tests were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is a fresh W48 follow-up to W47 v0.7.5; compatibility with specific serving stacks depends on upstream integration.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance claims in DailyX (up to 81% higher throughput, ~4.2x speedup) were not found in the captured README and remain unverified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Open-source weights/training code and technical report links were not downloaded; independent benchmarks are unavailable.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "CPU, latency, traffic-growth, and verification-effort figures are Anthropic-reported and were not independently measured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The article describes Anthropic internal process; external reproduction or other-service applicability was not verified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Capabilities, policy behavior, security properties, and credit availability are Anthropic-reported and were not independently tested.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The exact policy file format and approval-safety evaluation details were not captured in this page.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Abstract-level verification only; full paper and code were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Speedup claims are author-reported and depend on H100 single-request settings; peer-review status is unknown.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-inference-serving-agentic-engineering-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "推論・サービング・エージェント工学"
+  }
+}
