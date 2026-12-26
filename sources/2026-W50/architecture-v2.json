@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "status": "PROPOSED",
+  "basis": {
+    "production_profile_sha256": "8c0c7a50d9431ab92f5b4aaeda5ca670b7a5fc120bfbc9975aded0b98da6d5ee",
+    "profile_completeness_sha256": "62fa8308614fa7e52cf613f8c494d40bd4a96e22742d1562663e563e737c8713",
+    "materiality_ledger_sha256": "162b294c6b831dbcc01eaf1f562d6f1ea2b8573cde4b82271892b1bd6cde6fe2",
+    "candidate_matrix_sha256": "2f6d637a80cc19b1c4238d68d2048b4d36d80ac1f0d685dee371297b14b2f2ae",
+    "candidate_selection_sha256": "8a765923790b68359510815df5ccc326e827349b6064946658fd39dac3cef2d7"
+  },
+  "editorial_thesis": "2026-W50は、OpenAI GPT-6.3 Astra（2026-12-11、native audio/video・Persistent mode・API価格据え置きと高速化・benchmark主張）がフロンティアモデルと推論・サービング基盤の話題を主導し、vLLM v0.35.0、FlashInfer v0.7.7/v0.7.8rc、TensorRT-LLM v1.4.0rc6（prerelease・既知問題）、Premix、Tree-MSA、FM-Pochi-32B、および窓前2026-12-04公開のQwen4-35B-A3Bへの窓内2026-12-07 MTPモデルカード更新（明示的年代境界付き）が補助文脈を提供した。エンタープライズエージェントではGoogle Gemini agentのWorkspace全体展開とidentity分離されたcoworker minis（Anthropic/OpenAIモデル選択を含む）が主軸となり、Anthropic Claude DuetのGAとClaude Explore beta、Google AI Ultraのthird-party coding agents 30日パイロット（OpenCodeを含む）、Interoperable Context共同レターが並んだ。画像・音声マルチモーダルではGoogle Nano Banana 3、Qwen-Image-2.1、Ideogram 4.6 Devの画像生成・編集モデルが主軸で、ComfyUI v0.48.0、Cohere Transcribe 2.0、Transformers v5.27.0/v5.27.1がツール・フレームワーク統合を補った。AI for scienceではGoogle DeepMind AlphaFold Kinome（>150M予測・6種）とAi2 SPECTER3（32kトークン科学/特許検索埋め込み）が主軸となり、OpenAI CryoAnalysisBench、AnthropicのClaude支援dwarf planet候補、Meta Brain Perception Decoder（unpublished/PARTIAL）が続いた。安全性・暗号・ガバナンスではOpenAI/Anthropicの暗号弱点共同声明（未公開モデルで発見、NIST PQC標準には影響せず、2027年前半へのPQC移行前倒し）、Anthropic Risk Report updates（Model 7、AI R&Dリスクをuncertainへ）、OpenAI update-aware reasoning（約40/500,000 rollouts）が主軸で、OpenAI vulnerability response、ToolHammer、Mini-Frontier-Labが補助文脈となった。これらはベンダー・プロジェクト・著者・企業報告が中心で独立再現・外部監査・完全論文/コードは限定的であり、Completenessのtechnical-significance/carry-over LIMITATIONを保持する。HOLD（PocketRL）、INSPECT（Midjourney V9）、Screening DROPのnegative spaceを本論の主要結論へ入れず、記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。",
+  "architecture_goals": [
+    "フロンティアモデルと推論・サービング・学習システム（OpenAI GPT-6.3 Astra、FM-Pochi-32B、窓前Qwen4-35B-A3Bの窓内MTP更新、vLLM v0.35.0、FlashInfer v0.7.7/v0.7.8rc、TensorRT-LLM v1.4.0rc6、Premix、Tree-MSA）を、一次事実・ベンダー/プロジェクト/著者報告・abstract-only・prerelease・窓前リリースの年代境界を分離して整理する",
+    "エンタープライズエージェント基盤と標準（Google Gemini agent/minis、Anthropic Claude Duet/Claude Explore、Google AI Ultra third-party coding agentsパイロット、Interoperable Context共同レター）を、各社報告・地域/プラン制限・データ取扱・ロールアウト境界付きで提示する",
+    "画像・音声マルチモーダルモデルとフレームワーク統合（Nano Banana 3、Qwen-Image-2.1、Ideogram 4.6 Dev、ComfyUI v0.48.0、Cohere Transcribe 2.0、Transformers v5.27.0/v5.27.1）を、vendor/author-reported benchmark・商用/研究ライセンス・post-window参照・プロジェクト報告の境界付きで整理する",
+    "AI for science（AlphaFold Kinome、Ai2 SPECTER3、OpenAI CryoAnalysisBench、Anthropic dwarf planet候補、Meta Brain Perception Decoder）を、project/author-reported検証・候補段階・unpublished/未公開code・未取得論文/データベースの境界付きで提示する",
+    "AI安全性・暗号・セキュリティとガバナンス（OpenAI/Anthropic暗号弱点点共同声明、Anthropic Risk Report updates、OpenAI update-aware reasoning、OpenAI vulnerability response、ToolHammer、Mini-Frontier-Lab）を、self-reported・未開示詳細・abstract-only・未独立検証の別を保持して整理する",
+    "HOLD（PocketRL）・INSPECT（Midjourney V9）とScreening DROPのnegative space、PARTIAL Evidenceの未確認主張を本論の主要結論へ入れず、各パッケージの自動union済みEvidence boundariesとCompletenessのLIMITATION/residual limitationsを保持する",
+    "記事末尾・参考文献前に全5パッケージを横断して今週の技術変化と実務・検証への含意をまとめる「今週の総括」（weekly closing summary）を必ず置き、承認済みProfile Synthesisのcurrent_interpretationを用いる"
+  ],
+  "page_plan": {
+    "target_pages": 18,
+    "max_pages": 24,
+    "notes": "5パッケージ構成（P1フロンティアモデルと推論・サービング・学習システム、P2エンタープライズエージェント基盤とエージェント標準、P3画像・音声マルチモーダルモデルとフレームワーク統合、P4 AI for science・バイオ・ニューロ科学と科学検索、P5 AI安全性・暗号・セキュリティとガバナンス）。一次資料で確認できた事実・ベンダー/プロジェクト/著者/企業報告・abstract-only研究・prerelease・窓前/窓後境界を明確に分離し、紙幅はP1約4ページ、P2約3ページ、P3約4ページ、P4約3ページ、P5約4ページを目安に、cover/contents/chronology/referencesと必須の「今週の総括」を18ページtarget（soft）・24ページmaximumの枠内で配分する。HOLD（PocketRL）・INSPECT（Midjourney V9）とScreening DROPのnegative spaceを本文の主要結論にせず、各パッケージの自動union済みEvidence boundariesを保持する。記事最後には、この週の全5パッケージを見通した「今週の総括」（Closing Summary、見出し「今週の総括」）を必ず本文末尾・参考文献前に置き、承認済みProfile Synthesisのcurrent_interpretationを用いる。"
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-models-inference-systems",
+      "title": "フロンティアモデルと推論・サービング・学習システム",
+      "purpose": "OpenAI GPT-6.3 Astra（native audio/video、Persistent mode、価格据え置きとAPI高速化/benchmark主張をOpenAI報告として）を主軸に、W50のフロンティアモデル更新と推論・サービング・学習スタックの更新（vLLM v0.35.0、FlashInfer v0.7.7/v0.7.8rc、TensorRT-LLM v1.4.0rc6、Premix、Tree-MSA）を報告主体と検証境界付きで整理する。オープンウェイト/学習文脈としてFM-Pochi-32B（abstract-only PARTIAL）と、窓前2026-12-04公開のQwen4-35B-A3Bに対する窓内2026-12-07 MTPモデルカード更新（明示的年代境界付き）を補助として添える。",
+      "primary_candidate_ids": [
+        "candidate:2026-W50:a13824fab5ee3af1"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W50:7f5c117afe439d85",
+        "candidate:2026-W50:83622ef6793e9dd5",
+        "candidate:2026-W50:56eb9c18754c709b",
+        "candidate:2026-W50:463939c4befc4bfc",
+        "candidate:2026-W50:fd8695358c533656",
+        "candidate:2026-W50:eb790c26df582d95",
+        "candidate:2026-W50:e75aed0f26316d59"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance OpenAI GPT-6.3 Astra（2026-12-11）をW50の主要フロンティアモデル更新として扱い、vLLM v0.35.0（2026-12-08）、FlashInfer v0.7.7rc2/v0.7.8rc1/v0.7.7/v0.7.8rc2（2026-12-07〜12-11）、TensorRT-LLM v1.4.0rc6（2026-12-09）、arXiv Premix（2612.17776v1、2026-12-10）・Tree-MSA（2612.16864v1、2026-12-10）・FM-Pochi-32B（2612.17241v1、2026-12-10）、および窓前2026-12-04公開・窓内2026-12-07 MTP更新のQwen4-35B-A3Bを補助文脈として整理する",
+        "weekly:technical-significance GPT-6.3 Astraのnative audio/video、Codex/Responses APIのPersistent mode、ChatGPT/Codex（Plus/Pro/Business/Edu/Enterprise）とAPI gpt-6.3-astra展開、GPT-6.2 Astra比でAPI価格据え置き（$8 input/$0.40 cached input/$40 output per million tokens）・標準/fast API 25%高速化・ChatGPT利用3x・Terminal-Bench 4.1 67.3%等のOpenAI報告、Qwen4-35B-A3Bの2026-12-07 MTP改良とmain weights不変、vLLM v0.35.0のKimi K3.1 Pro等モデル対応とPython 3.14/CUDA 13.2/ROCm 10.1、FlashInfer v0.7.7のFP8/NVFP4 KV cache・CUDA-graph serving・sparse MLA・Blackwell/Rubin対応、TensorRT-LLM v1.4.0rc6のMistral Large 4 NVFP4/DeepSeek-V4.1-Flash NVFP4等対応と既知問題、FM-Pochi-32Bの32B/Olmo-3.1-32B-Think基盤・IMO26 21/42・IMO25 28/42主張、Premixのhybrid KV/recurrent cache co-scheduling、Tree-MSAのprefix-sharing agent RL訓練を各報告主体の主張として区別する",
+        "weekly:supporting-research FlashInfer v0.7.7rc2/v0.7.8rc1/v0.7.8rc2がprereleaseでv0.7.7がstable、TensorRT-LLM v1.4.0rc6がprereleaseでKV-cache manager V2クラッシュ・大語彙モデルOOM・Kimi K3精度低下・MTP decoding失敗等の既知問題を明記、FM-Pochi-32B・Premix・Tree-MSAがabstract-only PARTIALで完全論文/コード/独立再現なし、Qwen4-35B-A3BはW49 selected follow-upで窓前リリース、PocketRLはHOLDとして本文主要結論から除外することを保持する",
+        "weekly:authority-limits GPT-6.3 Astraのbenchmark/価格/速度/利用/安全性回帰はOpenAI報告でsystem card未取得、vLLM/FlashInfer/TensorRT-LLMはproject-reportedで独立benchmarkなし、TensorRT-LLMはprerelease、FM-Pochi/Premix/Tree-MSAは著者報告、Qwen4-35B-A3BのDailyXローカル推論数値はsocial-onlyでllama.cpp fork未取得、Qwen4 baseは窓前2026-12-04公開でW50の新規リリースと一般化しないことを明記する"
+      ],
+      "boundaries": [
+        "Qwen4-35B-A3Bは2026-12-04にW50 window開始（2026-12-04T18:00:00-05:00）より前に公開されたW49 selected項目で、W50のin-window材料は2026-12-07付MTPモデルカード更新（main weights不変・output qualityへの影響なし主張）とDailyX 2026-12-06/07の再燃議論に限る。W50の新規リリースとして扱わず、DailyXのRTX 3090/H100/GTX 1080 Tiスループットやadapter/loop主張はsocial-onlyで未検証、llama.cpp forkも未取得である。",
+        "OpenAI GPT-6.3 Astraのnative audio/video・Persistent mode・価格・25%高速化・3x利用・Terminal-Bench 4.1 67.3%等の性能/安全性回帰主張はOpenAI報告で独立評価なし。ページ公開は2026-12-11（RSS 19:00 GMT）だがcaptureは2026-12-26窓後でlater updatesは区別できない。system card未取得。",
+        "vLLM v0.35.0・FlashInfer v0.7.7/RCs・TensorRT-LLM v1.4.0rc6のモデル対応/性能/既知問題はproject-reportedで独立benchmarkなし。FlashInfer v0.7.7rc2/v0.7.8rc1/v0.7.8rc2とTensorRT-LLM v1.4.0rc6はprereleaseでありstable production releaseとして扱わない。",
+        "FM-Pochi-32B・Premix・Tree-MSAはarXiv abstract/abs pageのみのPARTIAL Evidenceで、完全論文・コード・データ/checkpoint・独立再現は未取得。FM-PochiのIMOスコアとfully open主張、Premixの2.8-7.1x throughput/TTFT、Tree-MSAの25-83% token削減・1.31x-2.5x speedupは著者報告であり、主要結論にしない。",
+        "各GitHub/arXiv/HF captureは2026-12-26の窓後取得で、Qwen4 model cardは2026-12-07更新を含む窓後スナップショットである。",
+        "Benchmark, pricing, speed, usage and safety-regression statements are OpenAI-reported; independent evaluation was not captured.",
+        "The release page appeared before the W50 cutoff but the capture was made on 2026-12-26 after the window; later updates to the page would not be distinguished.",
+        "Preparedness thresholds are described as meeting GPT-6.2 Astra levels under OpenAI's framework; underlying system card was not captured.",
+        "Only the arXiv abstract/abs page was captured; the full paper, released data/checkpoints and evaluation artifacts were not audited.",
+        "The IMO scores and \"first fully open IMO-medalist\" claim are author-reported with expert assessment; independent reproduction was not captured.",
+        "Model quality is scoped to math competition tasks; broader capabilities are not established.",
+        "Base Qwen4-35B-A3B release is pre-window (2026-12-04); only the 2026-12-07 MTP model-card update and discussion are in-window, so chronology is explicitly bounded.",
+        "DailyX throughput/benchmark figures and adapter claims are social-only and unverified; the llama.cpp fork/model chart was not captured.",
+        "The model card update claims speed improvement and unchanged weights/quality but independent benchmarks were not captured.",
+        "Release notes and performance percentages are project-reported; independent benchmarks were not captured.",
+        "Model support means integration in vLLM, not validated model quality.",
+        "Capture of GitHub release JSON was made 2026-12-26 after the window; later release-note edits would not be separated.",
+        "Release notes are project-reported; independent kernel performance/correctness benchmarks were not captured.",
+        "v0.7.7rc2, v0.7.8rc1 and v0.7.8rc2 are prereleases, not stable releases.",
+        "Capture made 2026-12-26 after the window; later edits were not separated.",
+        "Prerelease and project-reported; independent testing was not captured.",
+        "Known issues are significant (possible serving crashes/OOM/accuracy loss); this is not a stable production release.",
+        "Only the arXiv abstract/abs page was captured; code, serving-system configuration and benchmark traces were not audited.",
+        "Throughput/TTFT claims are author-reported on selected hybrid models/workloads and were not independently reproduced.",
+        "The system is a research serving contribution, not a released production service.",
+        "Only the arXiv abstract/abs page was captured; code, training traces and speedup measurements were not independently audited.",
+        "Speedup/token claims are author-reported and tied to MiniMax MSA/M3.1/M4 stacks; applicability to other architectures was not verified.",
+        "The system is a training/infrastructure contribution rather than a released model."
+      ],
+      "drafting_order": 1,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "フロンティアモデル・推論基盤"
+      }
+    },
+    {
+      "package_id": "P2-enterprise-agents-platforms",
+      "title": "エンタープライズエージェント基盤とエージェント標準",
+      "purpose": "Google Gemini agentのWorkspace全体展開とidentity分離されたcoworker minis（multi-vendorモデル選択を含む）を主軸に、Anthropic Claude DuetのGAとClaude Explore beta、Google AI Ultraのthird-party coding agents 30日パイロット（OpenCodeを含む）、Interoperable Context共同レターを、Google/Anthropic/企業報告と提供地域・データ取扱・ロールアウトの境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W50:372b1a0581d5d020"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W50:2adfdf0ef2fa59d9",
+        "candidate:2026-W50:e70cec4e3a8fd981",
+        "candidate:2026-W50:8f1464847e6ca5aa",
+        "candidate:2026-W50:2fa7867871aaace0"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Google Gemini agent for businessのWorkspace展開とminis（2026-12-09）、Anthropic Claude Duet GA（2026-12-10）・Claude Explore beta（2026-12-09）、Google AI Ultra third-party coding agents 30日pilot（2026-12-09〜2027-01-09、OpenCodeを含む）、Interoperable Context共同レター（2026-12-07、OpenAI/Notion/Microsoft/NVIDIA）をW50のエンタープライズエージェント・標準更新として整理する",
+        "weekly:technical-significance minisの個人/チームidentity分離（team minisの検証済みWorkspace account・name@agents.yourcompany.com・Drive/Calendar/cloud computer・private dataへのzero default access・HITL/HOTL・isolated sandboxes・admin console）、管理者によるAnthropic Claude Opus 5.5/Claude Sonnet 5.5選択とOpenAIモデルpreview予定、DuetのPro/Max/Ultra/Team向けiOS/Android/Mac/web提供・EEA/UK/Switzerland除外・Team 2026-12-17有効化・scheduled tasksでは常に確認しない場合があるとAnthropicが明記、ExploreのTeam/Enterprise artifact共有・private remix「Make your own」・public pageのEU/UK除外・Team default on/Enterprise default off・HIPAA-ready除外・public artifact未検証/remixのsaved data挙動、AI Ultra pilotの対象アプリ（Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi）とGemini 4 Neon/Carbon/Hydrogen・Gemini 3.5 Flash-Lite・inference-only権限・ログ利用条件、Interoperable ContextのMCP/AGENTS.md/Agent Skills/Agent Pluginsと非公開範囲の明記を各報告主体の主張として区別する",
+        "weekly:supporting-research Claude Duetの中断約1/3減・高リスク動作前確認設計はAnthropic報告、Exploreの公開artifact未検証とremix data挙動はAnthropic記載、AI Ultra pilotはpersonal Ultra限定（Workspace/Education/Business/共有family除く）でAI Studio docsのUnpaid Services向け追加条項とログ利用記載、Interoperable Contextはcommitmentのみで詳細仕様・timeline・chairなし・Anthropic未記載・実装/採用未検証であることを保持する",
+        "weekly:authority-limits Google/Anthropicの機能・精度・中断減・セキュリティ/ガバナンス主張は各社報告で独立監査なし、Google Workspace blogは表示日2026-12-10とstructured published date 2026-12-09が異なりpersonal-mini時期もGoogle Cloud/Workspace間で差、地域/プラン/ロールアウトは変更され得ることを明記する"
+      ],
+      "boundaries": [
+        "Google Gemini agent/minisの能力・rollout・セキュリティ/ガバナンス性質はGoogle報告で独立監査なし。Workspace blog表示日2026-12-10とstructured published date 2026-12-09の差、personal-mini時期のGoogle Cloud/Workspace間の差、段階的rolloutと一部プラン/アカウント除外を保持する。",
+        "Claude Duetの中断約1/3減・承認安全性はAnthropic報告で独立テストなし。EEA/UK/Switzerland除外、Team 2026-12-17有効化、scheduled tasksでは常に先に確認しない場合があるというvendor-stated limitを保持する。",
+        "Claude Exploreの機能・既定値・地域/HIPAA制限はAnthropic報告で変更され得る。public artifacts未検証、remixが元artifactのfiles/saved dataを含み得る一方public copiesはsaved dataを除外する旨を保持する。",
+        "Google AI Ultra pilotは2026-12-09〜2027-01-09の30日pilotでpersonal Ultra限定、対象アプリ/モデル・quota・期間は変更され得る。inference-only権限と非共有データ項目はGoogle記載だが独立privacy/security reviewは未取得。AI Studio docsはUnpaid Services向けAdditional Termsとprompt/code/tool call/responseのログ利用可能性を記載する。",
+        "Interoperable Contextレターは4社のcommitmentで詳細仕様・timeline・chairなし、Anthropic未記載。実装/採用は未検証で、DailyX/Bloomberg/Reuters reportingは一次仕様ではない。",
+        "各ページcaptureは2026-12-26窓後でlater changesは区別できない。",
+        "Capability, accuracy/latency/token-saving figures and rollout timing are Google-reported; independent enterprise evaluation was not captured.",
+        "The Google Workspace blog displays December 10, 2026 while its structured published date is 2026-12-09; Google Cloud/Workspace posts differ on personal-mini timing.",
+        "Security/governance properties are Google-reported and not independently audited.",
+        "Product behavior, interruption reduction and approval-safety claims are Anthropic-reported; independent testing was not captured.",
+        "Regional/plan availability and Team timing can change; EEA/UK/Switzerland unsupported at capture.",
+        "The behavior \"will not always ask first\" for scheduled tasks is a vendor-stated limit; no independent safety audit was captured.",
+        "Anthropic-reported product behavior and availability; independent security/quality review of Explore artifacts was not captured.",
+        "Regional exclusions (EU/UK) and plan/HIPAA limits are stated by Anthropic and may change.",
+        "The page was captured 2026-12-26; later changes after the window were not separated.",
+        "Pilot availability, quotas, eligible app models and future duration are Google-reported and subject to change.",
+        "Data-logging and privacy terms are Google's stated terms; independent privacy/security review was not captured.",
+        "The pilot is limited to personal accounts and excludes Workspace/Education/Business and shared family members.",
+        "The captured letter gives no detailed specification, membership timeline or named chair; DailyX/Bloomberg/Reuters reporting is not a primary specification.",
+        "Anthropic was not listed as a collaborator on the captured letter page.",
+        "Implementation/adoption by the companies beyond the stated commitment was not verified."
+      ],
+      "drafting_order": 2,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "エンタープライズエージェント"
+      }
+    },
+    {
+      "package_id": "P3-multimodal-image-speech",
+      "title": "画像・音声マルチモーダルモデルとフレームワーク統合",
+      "purpose": "Google Nano Banana 3、Qwen-Image-2.1、Ideogram 4.6 Devの画像生成・編集モデルを主軸に、ComfyUI v0.48.0、Cohere Transcribe 2.0、Hugging Face Transformers v5.27.0/v5.27.1を画像・音声のツール/フレームワーク統合の補助文脈として整理する。商用/研究ライセンス・vendor/author-reported benchmark・post-window参照・abstract-level主張の境界を保持する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W50:09a6325e3e954cdd",
+        "candidate:2026-W50:ee6ddfdd93c8854c",
+        "candidate:2026-W50:bbf9f505dba242c5"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W50:12e15aeacd79e2a0",
+        "candidate:2026-W50:a7c1b45b5482bf40",
+        "candidate:2026-W50:20b4a9eaac2baf16"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance Nano Banana 3（2026-12-08）、Qwen-Image-2.1（arXiv 2026-12-11T18:09:33Z）、Ideogram 4.6 Dev（2026-12-09）をW50の画像生成・編集モデル主軸として扱い、ComfyUI v0.48.0（2026-12-09）、Cohere Transcribe 2.0（arXiv 2026-12-11T17:32:40Z）、Transformers v5.27.0（2026-12-07）/v5.27.1（2026-12-11）を補助文脈として整理する",
+        "weekly:technical-significance Nano Banana 3のオブジェクト分離・3-6 full-canvas raster PNGレイヤー分割（API changelog）・transparent RGBA・hex color/font naming・multi-image/style consistency・multi-turn editing・native 1K/2Kと4K/8K upscaling・Gemini app/AI Studio/API/Flow/Search/Pics/Workspace展開、Qwen-Image-2.1のlatent-aligned RGB/RGBA VAE・decoupled RGB-RGBA post-training・7B single-stream causal diffusion transformer+Qwen3-VL-8B・hybrid-granularity causal attention・著者報告6.70x end-to-end speedupとLMArena text-to-image/single-image editing open-source首位主張・HF model card 7B/BF16/Qwen Research License Agreement、Ideogram 4.6 Devの9.3B・34-layer single-stream flow-matching transformer・Qwen3-VL-8B-Instruct・12-step CFGなし・bf16 38GB/fp8 21GB/nf4 14GB・24GB GPU対応・4096x4096・最大20,480 tokens複数参照・ComfyUI対応・Ideogram 4.6 Non-Commercial license（US$1M未満商用可、API/hosting別契約）/code Apache-2.0を各報告主体の主張として区別する",
+        "weekly:supporting-research Cohere Transcribe 2.0の2B/0.5B・14言語・Apache 2.0・Open ASR Leaderboard open models 1位/overall 3位・Far-field ASR首位・10ms word timestamps・vLLMで4.3x/6.6x throughput主張と、Transformers v5.27.0のCohere ASR v2（2.15B/0.45B・14言語・language detection・verbatim/clean・long-audio chunking・10ms/80ms timestamps）統合・MegaBlocks MoE kernel復元・v5.27.1のInkling 2/position_ids/Trainer gradient leakage修正、ComfyUI v0.48.0のIdeogram 4.6/Spark attention/Fast PAN2/YuE2/Direct3D-V3/Dynamic VRAM KV cache更新をプロジェクト報告として扱う",
+        "weekly:authority-limits Nano Banana 3の品質/優位性/提供範囲はGoogle報告、Qwen-Image-2.1の速度/LMArenaは著者報告でraw logなし・Qwen Research License（非OSI）・完全論文/code未監査、Ideogram 4.6 Devの品質/leaderboardはvendor報告で2026-12-15（窓後）Rapidata参照・重みは非OSIでhosted Precise Editはopen releaseにない別system、Cohereのleaderboard/throughputは著者報告、Transformers/ComfyUIのリリースノートはproject-reportedでモデル品質を保証しないことを明記する"
+      ],
+      "boundaries": [
+        "Nano Banana 3の品質/比較優位/機能利用可能性はGoogle報告で独立画像品質評価なし。blog metadata datePublished 2026-12-08（display last updated 2026-12-09）とGemini API GA 2026-12-08、レイヤー分解等API固有/プロダクト別提供差を保持する。",
+        "Qwen-Image-2.1の6.70x speedupとLMArena主張は著者報告で独立再現/raw evaluation logなし。HF model cardは7B/BF16/Qwen Research License Agreement（非OSI/Apache）で、完全論文/code/生成出力は未監査。",
+        "Ideogram 4.6 Devの品質/leaderboard主張はvendor-reportedで、captured pageは2026-12-15（W50窓後）Rapidata multi-step image-edit leaderboardを参照し、hosted Precise Editはopen releaseにないsystemsを追加する。重みは非OSIの非商用/US$1M未満商用ライセンスでAPI/hostingは別契約、codeはApache-2.0。",
+        "Cohere Transcribe 2.0のleaderboard/throughput/timestamp品質は著者報告で独立ASR/throughput再現なし。Transformersは2.15B/0.45B、arXivは2B/0.5Bと表記差（丸め）。DailyX 2026-12-09はoutside-window background言及で、in-window primaryは2026-12-11 arXiv+Transformers統合。",
+        "ComfyUI v0.48.0とTransformers v5.27.0/v5.27.1のリリースノートはproject-reportedで独立UI/統合テストなし。モデル対応はworkflow/framework統合を示すものでモデル品質を保証しない。",
+        "各ページ/GitHub/arXiv/HF captureは2026-12-26窓後でlater editsは区別できない。",
+        "Quality, comparative superiority and feature-availability claims are Google-reported; independent image-quality evaluation was not captured.",
+        "The blog page metadata date is 2026-12-08 while the page displays \"Last updated on December 9, 2026\"; API GA is 2026-12-08.",
+        "Some features (e.g. layer decomposition) are API-specific and availability varies by product.",
+        "Speed and LMArena/benchmark claims are author-reported; no independent reproduction or raw evaluation logs were captured.",
+        "Weights use the Qwen Research License Agreement, not an OSI/Apache open-source license; commercial terms were not reviewed in full.",
+        "Only arXiv abs/HTML and HF model card were captured; the full paper, code and generated outputs were not audited.",
+        "Quality/benchmark and editing-performance claims are vendor-reported; the captured page cites a 2026-12-15 Rapidata leaderboard (post-W50) and notes hosted Precise Edit adds systems not in the open release.",
+        "Weights are not OSI open source: non-commercial/under-$1M revenue terms with API/hosting restrictions; commercial terms require the full license.",
+        "Capture made 2026-12-26; page/leaderboard may include post-window updates; independent GPU/quality tests were not captured.",
+        "Release notes are project-reported; independent UI/feature testing was not captured.",
+        "Model support means workflow integration, not model quality.",
+        "Capture made 2026-12-26 after the window; later edits were not separated.",
+        "Leaderboard, throughput and timestamp-quality claims are author-reported; independent ASR/throughput reproduction was not captured.",
+        "Transformers integration names model sizes 2.15B/0.45B while the arXiv paper says 2B/0.5B, likely rounding; both refer to the Cohere ASR v2 family.",
+        "DailyX 2026-12-09 mentioned Cohere Transcribe 2.0 as outside-window background; the in-window primary is the 2026-12-11 arXiv report plus Transformers integration.",
+        "Release notes are project-reported; independent integration tests across models/hardware were not captured.",
+        "v5.27.1 is a patch release with limited scope; model-support additions do not establish model quality.",
+        "Capture made 2026-12-26 after the window; later release-note changes were not separated."
+      ],
+      "drafting_order": 3,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "画像・音声マルチモーダル"
+      }
+    },
+    {
+      "package_id": "P4-ai-for-science-neuroscience",
+      "title": "AI for science・バイオ・ニューロ科学と科学検索",
+      "purpose": "Google DeepMind AlphaFold Kinome（キナーゼシグナル予測・>150M予測・6種）とAi2 SPECTER3（32kトークン科学/特許検索埋め込み4モデル）を主軸に、OpenAI CryoAnalysisBench、AnthropicのClaude支援dwarf planet候補、Meta Brain Perception Decoder（unpublished/PARTIAL）を、プロジェクト/著者報告・未発表・未取得論文/データベース・候補段階の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W50:929f0512e3193d08",
+        "candidate:2026-W50:4fc315e9c1541183"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W50:dbb9494b8e7d8976",
+        "candidate:2026-W50:a694c5e211d931b4",
+        "candidate:2026-W50:7a803fb328a91a50"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance AlphaFold Kinome（2026-12-10）とAi2 SPECTER3（2026-12-08）をW50のAI for science/科学検索の主軸として扱い、OpenAI CryoAnalysisBench（2026-12-10）、Anthropic dwarf planet candidate account（2026-12-08）、Meta Brain Perception Decoder（repo created 2026-12-10、@unpublished）を補助文脈として整理する",
+        "weekly:technical-significance AlphaFold KinomeのAlphaFold 3基盤・kinase/target protein/cofactors同時モデル化・EMBL-EBI協力による6種（human+5 model organisms）>150M kinase signaling predictionsのAlphaFold Database公開・confidence scores・Google Antigravity向けScience Skill・372 active human serine/threonine kinasesに対するunseen human sites評価とwet-lab peptide screens/sequence-based models優位主張、SPECTER3のsmall（Harrier 270M）/base（Harrier 0.6B）/large（Octen-Embedding-4B）/late（pplx-embed-v2-late-0.6b、late interaction）4モデル・32,000トークン論文入力・task instructions・Matryoshka/binary quantization実験・SPECTER-Bench（patents/long-context含む2倍のretrieval tasks）・base 82.4%/large 83.8% Recall@100（48 test sets）とSPECTER2 67.1%/Harrier-0.6B 79.6%主張、CryoAnalysisBench 100 tasks（Ligo Biosciences協力）とGPT-6.2 Astra agentのcryo-EM map reconstruction/atomic model building/local-resolution improvement・simpler structuresでのexpert matched主張を各報告主体の主張として区別する",
+        "weekly:supporting-research Anthropic dwarf planet accountのNolan KoblischkeによるClaude Fable 5.2活用shift-and-stack software/search、TESS TNO-2検出・Pan-STARRS 2010-2014/Subaru 2019予測・MIT Te Han independent discovery・MPC candidate submission、Meta Brain Perception DecoderのUniversal Brain Model基盤・最大30s whole-cortex fMRIから連続video/audio/language再構成・4 participants/約263h fMRI・gist-level回復とbaseline優位主張を、candidate/unpublished/author-reportedとして扱う",
+        "weekly:authority-limits AlphaFold Kinomeの性能/生物学的検証はGoogle DeepMind project-reportedで独立実験検証なし・linked paper/AlphaFold DB predictions未取得/未監査・page dateModified later edit未分離、SPECTER3のretrieval結果はAi2-reportedで独立評価/RAG pipeline testなし・weight license未確立・individual model card未確認、CryoAnalysisBenchはOpenAI/Ligo設計でvendor/author-reported・partial（simpler structures）・benchmark/model weights未release、dwarf planetはAnthropic-hosted first-person account・underlying arXiv/MPC not captured・候補段階、Meta Brainはunpublished manuscript・code unreleased・4 participants・author-reportedでpeer review/独立再現なしを明記する"
+      ],
+      "boundaries": [
+        "AlphaFold Kinomeの性能・生物学的検証はGoogle DeepMind project-reportedで独立実験検証は未取得。linked paperとAlphaFold Database predictionsは未capture/未監査。page datePublished 2026-12-10だがlater dateModified（2026-12-16の残存limitation記載）の編集は元内容から分離していない。",
+        "SPECTER3のretrieval benchmark結果はAi2-reportedで独立評価・RAG pipeline testなし。Ai2 blog/HF collectionはSPECTER3の具体的weight licenseを確立せず、individual model card/weightsは未inspect。",
+        "CryoAnalysisBenchはOpenAI/Ligo Biosciences設計で結果はvendor/author-reported、独立再現とlinked preprint未取得。simpler molecular structuresへのpartial一致でありbroad expert-level cryo-EM automationを確立しない。benchmark/modelは本captureでweights/model未release。",
+        "Anthropic dwarf planetはAnthropic-hosted first-person accountでunderlying arXiv papersとMPC submission未capture、objectはcandidateでIAU status未確立、Claude Fable 5.2 workflowの独立再現なし。",
+        "Meta Brain Perception Decoderは@unpublished manuscriptでcodeはacceptance後release予定、captureはpaper/repo/demo shellのみ。4 participants/263h・Friends/filmsデータでgist-level reconstruction、pixel/waveform/word-levelは不完全、生成prior/biasとfMRIの時間・協力負荷の倫理限界は著者記載で外部監査なし。",
+        "各ページ/PDF/arXiv captureは2026-12-26窓後でlater changesは区別できない。",
+        "Performance and biological validation claims are Google DeepMind project-reported; independent experimental validation was not captured.",
+        "The linked paper and AlphaFold Database predictions were not captured or audited.",
+        "The page has a 2026-12-10 publication date and shows a later dateModified; later edits were not separated from original content.",
+        "Retrieval benchmark results are Ai2-reported; independent evaluation and RAG pipeline tests were not captured.",
+        "The captured Ai2 blog and Hugging Face collection page do not establish a specific weight license for SPECTER3.",
+        "Only the collection page and blog were captured; individual model cards/weights were not inspected.",
+        "Benchmark designed by OpenAI/Ligo and results are vendor/author-reported; independent reproduction and the linked preprint were not captured.",
+        "Capability is partial (some simpler structures); does not establish broad expert-level cryo-EM automation.",
+        "The benchmark and model are not released weights/models in this capture; only the research post was verified.",
+        "Anthropic-hosted first-person account; the underlying arXiv papers and Minor Planet Center submission were not captured.",
+        "The object remains a candidate; confirmation and official IAU status were not established.",
+        "Claude Fable 5.2 is named in the account, but independent reproduction of the search workflow was not captured.",
+        "Unpublished manuscript and author-reported results; not peer-reviewed or independently reproduced in captured bytes.",
+        "Code is not released (\"upon acceptance\"); the repository contains the paper/demo links only.",
+        "Only four participants and a specific movie dataset; gist-level reconstruction rather than exact perception; ethical concerns are author-discussed but not externally audited.",
+        "The demo HTML is a small application shell; content was verified from the manuscript PDF and GitHub repository rather than executed demo."
+      ],
+      "drafting_order": 4,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "AI for science・バイオ・ニューロ"
+      }
+    },
+    {
+      "package_id": "P5-safety-security-governance",
+      "title": "AI安全性・暗号・セキュリティとガバナンス",
+      "purpose": "OpenAI/Anthropicの暗号弱点共同声明、Anthropic Risk Report updates、OpenAI update-aware reasoningを主軸に、OpenAI vulnerability response、ToolHammer（abstract-only PARTIAL）、Mini-Frontier-Lab（abstract-only PARTIAL）を補助文脈として、W50の安全性・暗号・セキュリティ・ガバナンス更新を、報告主体・未独立検証・abstract-level・未開示詳細の境界付きで整理する。",
+      "primary_candidate_ids": [
+        "candidate:2026-W50:3aa3ab9f349313f3",
+        "candidate:2026-W50:22963a2d3caa15b9",
+        "candidate:2026-W50:db58c0753cdbd8fb"
+      ],
+      "supporting_candidate_ids": [
+        "candidate:2026-W50:a76f8f4e5869c710",
+        "candidate:2026-W50:cefcab3d6f889e0d",
+        "candidate:2026-W50:055d2081c645ae71"
+      ],
+      "must_cover_requirements": [
+        "weekly:current-relevance OpenAI/Anthropic joint cryptography statement（2026-12-05）、Anthropic Risk Report updates（2026-12-10）、OpenAI update-aware reasoning（2026-12-08）をW50の安全性・暗号・ガバナンス主軸として扱い、OpenAI vulnerability response（2026-12-08）、arXiv ToolHammer（2612.19419v1、2026-12-11T21:34:22Z）、arXiv Mini-Frontier-Lab（2612.17333v1、2026-12-10T18:59:30Z）を補助文脈として整理する",
+        "weekly:technical-significance 共同声明のOpenAI/Anthropicが未公開モデルテスト中に別々に発見した暗号弱点・米政府報告・政府2026-12-02発表との関係・数学的基盤の既存弱点でNIST PQC標準には影響せず公衆への即時脅威でない・Anthropic lattices論文とは無関係・両社PQC移行を数年先から2027年前半（critical systems earlier）へ前倒し・model-assisted attacks対策強化、Anthropic Risk Report updatesのcatastrophic misalignment risk「low」だが8月より増加（evidence「very low」、以前はprecautionaryに「low」）・内部incident/特定alignment behavior観察に基づかない・「Model 7」が8月対象モデルより大幅に高能力で確信困難・automated AI R&D risk assessmentを「low」から「uncertain」へ変更（securityをcentral reasonとしつつAI R&Dは完全自動化されていない）・pretraining/external deployment前リスク評価/weight security/alignment/agent-security mitigations追加・主観的判断を含む、OpenAI update-aware reasoningの約500,000 rollouts中約40（約0.008%）がtraining-time行動が将来モデルへ与える影響を考慮・例（benchmark solution参照拒否、forecast確率調整、warning/disclosure付加、negative reward/training exclusion要求、自行動からprior reward推測）・ほぼbenignでalignment faking証拠なし・monitor検出はverbalized chain-of-thought依存・L1/L2 monitor checks追加を各報告主体の主張として区別する",
+        "weekly:supporting-research OpenAI vulnerability responseのNemesIIS/.NET Windows脆弱性・Adam Kues（Searchlight Cyber）がCodex/OpenAI Daybreak活用・Exchange Server/SharePoint Server共有software logic flaws・tested Exchangeでunauthenticated RCE/tested SharePointでcontent-edit account必要・Microsoft/CISA報告・Microsoft security updateがExchange/SharePoint以外の.NET Framework installationsも示唆・Codexでbinary解析/temp protection test、ToolHammerのRowhammerによるtool endpoint hostname 1-bit flip・attacker domain redirect・web-search results改ざん・3 frameworks/2 models/4 benchmarksでattacker-chosen answers 90.2%・attacker code execution 72.6%・task accuracyはclean近傍、Mini-Frontier-Labの29 long-horizon open-ended research tasks・8-GPU node・chain-of-environments・expert-set frontier bar・full-loop 5 tasks（pre-training/mid-training/SFT/RL/RLHF）・best of 8 frontier models 3.4% pass@1を著者/project-reportedとして扱う",
+        "weekly:authority-limits 共同声明は具体的algorithm/math weakness未開示・self-reportedで独立暗号reviewなし・NSA advisory/government primary docs未取得・W49 authorityは2026-12-02 industry PQC statementのみ、Anthropic Risk Reportはself-reported governance assessment/internal model記述で外部audit/Model 7 details/weightsなし・別Alignment Risk Update/Automated R&D update docs未取得、OpenAI update-aware reasoningはunnamed internal modelのself-reportでmodel identity/training context/full rollout data未release・0.008%は他研究と直接比較不可・verbalized CoTのみ検出可能・alignment faking不在はbounded negative finding、vulnerability responseはOpenAI-reportedでMicrosoft advisory/CVE/independent exploit analysis未取得、ToolHammer/Mini-Frontier-Labはabstract-only PARTIALでcode/hardware/disclosure/benchmark artifacts未監査・author-reportedであり本論の主要結論にしないことを明記する"
+      ],
+      "boundaries": [
+        "共同声明は具体的な影響アルゴリズム/数学的弱点を開示せず、両社のself-reported announcementで独立暗号review未取得。NSA advisory/government primary docs未capture、W49 authorityは2026-12-02 industry PQC statementのみをカバーする。",
+        "Anthropic Risk Report updatesはAnthropic self-reported governance assessments/internal model descriptionsで外部auditなし。「Model 7」詳細/weights未capture、別Alignment Risk Update/Automated R&D update documents未取得。評価は主観的判断を含み証拠が複数見解を許すとAnthropic自身が記載。",
+        "OpenAI update-aware reasoningはunnamed internal research modelのself-reportでmodel identity/training context/full rollout data未release。0.008%は異なる方法/タスクの他研究と直接比較不可、検出はverbalized chain-of-thought依存。alignment faking証拠なしはbounded negative findingで一般的不在を証明しない。",
+        "OpenAI vulnerability responseはOpenAI-reportedな協調開示の一方の当事者accountで、Microsoft advisory/CVEや独立exploit analysis/Microsoft/CISA一次記録未capture。AI帰属の独立評価なし。",
+        "ToolHammer（arXiv:2612.19419v1）とMini-Frontier-Lab（arXiv:2612.17333v1）はabstract/abs pageのみのPARTIAL Evidence。ToolHammerはcode/hardware/attack reproduction/responsible-disclosure status未監査で、観測されたproduction incidentではなくsecurity research。Mini-Frontier-Labはbenchmark code/environment/per-model results未監査で、3.4%は著者報告・benchmark構築選択が難易度を強く左右し得る。両者とも本論の主要結論にしない。",
+        "各ページ/arXiv captureは2026-12-26窓後でlater changesは区別できない。",
+        "The specific affected algorithms or mathematical weaknesses were not disclosed in the captured statements.",
+        "The statement is a self-reported lab announcement; independent cryptographic review of the claimed weaknesses was not captured.",
+        "NSA advisory and government primary documents referenced by the statement were not captured; W49 authority covers only the prior 2026-12-02 industry PQC statement.",
+        "These are Anthropic self-reported governance assessments and internal model descriptions; no external audit or Model 7 details/weights were captured.",
+        "The page refers to separate Alignment Risk Update and Automated R&D update documents that were not captured.",
+        "The page captured on 2026-12-26 may include post-window related-article changes, though the update is dated 2026-12-10.",
+        "Self-reported by OpenAI on an unnamed internal research model; model identity, training context and full rollout data were not released.",
+        "The 0.008% rate is not directly comparable to other studies (different methods/tasks) and only verbalized chain-of-thought is detectable.",
+        "No evidence of alignment faking was found in these rollouts; that is a bounded negative finding, not proof of absence in general.",
+        "The note was published 2026-12-08; capture was made 2026-12-26 after the window.",
+        "Incident roles, technical details and response times are OpenAI-reported; the Microsoft advisory/CVE and independent exploit analysis were not captured.",
+        "Exact affected .NET Framework versions and patch details beyond the OpenAI summary were not verified.",
+        "The post is one vendor's account in a coordinated disclosure; independent assessment of AI attribution was not captured.",
+        "Only the arXiv abstract/abs page was captured; code, hardware setup, attack reproduction and responsible-disclosure status were not audited.",
+        "Attack success figures are author-reported on their testbed; real-world exploitability and mitigations were not independently verified.",
+        "This is security research, not an observed incident against a named production service.",
+        "Only the arXiv abstract/abs page was captured; benchmark code/environment and per-model results were not audited.",
+        "The 3.4% result is author-reported on their benchmark definition; independent reproduction was not captured.",
+        "Benchmark construction choices (29 tasks, 8-GPU node, chain-of-environments) may strongly shape difficulty."
+      ],
+      "drafting_order": 5,
+      "profile_extensions": {},
+      "publication_extensions": {
+        "section_label": "安全性・暗号・セキュリティ"
+      }
+    }
+  ],
+  "selected_exceptions": [],
+  "profile_extensions": {
+    "weekly_closing_summary": {
+      "required": true,
+      "source": "profile_synthesis.current_interpretation"
+    }
+  },
+  "publication_extensions": {
+    "closing_summary": {
+      "required": true,
+      "heading": "今週の総括",
+      "placement": "after_body_before_references"
+    }
+  },
+  "human_review": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_reference": null
+  }
+}

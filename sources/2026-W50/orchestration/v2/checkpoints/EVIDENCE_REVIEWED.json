@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "from_state": "EVIDENCE_REVIEWED",
+  "to_state": "SELECTION_COMPLETE",
+  "checkpoints": [
+    "selection"
+  ],
+  "recorded_at": "2026-12-26T10:34:07Z",
+  "implementation": {
+    "repository_commit_sha": "c862b9705d8db2fe34cbbfa356a411c6fd4f4b8e",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "candidate-matrix",
+      "path": "sources/2026-W50/candidate-matrix-v2.json",
+      "sha256": "2f6d637a80cc19b1c4238d68d2048b4d36d80ac1f0d685dee371297b14b2f2ae"
+    },
+    {
+      "name": "candidate-selection",
+      "path": "sources/2026-W50/candidate-selection-v2.json",
+      "sha256": "8a765923790b68359510815df5ccc326e827349b6064946658fd39dac3cef2d7"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Candidate Matrix (32 candidates: MATERIAL=10, CONTEXT=22; VERIFIED=25, PARTIAL=7) and Candidate Selection (SELECTED=30 [10 PRIMARY, 20 SUPPORTING], HOLD=1, INSPECT=1, REJECT=0) validated through Core against accepted Evidence/Views/Materiality/Completeness; every Matrix candidate assigned exactly once",
+      "result": {
+        "path": "sources/2026-W50/orchestration/v2/stage-validation/EVIDENCE_REVIEWED-report.json",
+        "sha256": "9d0fc9c1ddbe5ca5b3a269a0d1390dfb22d648d92daac934767b9e3d5762c76b"
+      }
+    }
+  ],
+  "summary": "Advance EVIDENCE_REVIEWED -> SELECTION_COMPLETE: 32 Matrix candidates assigned exactly once (SELECTED=30 [10 PRIMARY MATERIAL, 20 SUPPORTING CONTEXT]; HOLD=1 PocketRL; INSPECT=1 Midjourney V9; REJECT=0) with closing-summary canonical fields and 5-package PROPOSED architecture."
+}
