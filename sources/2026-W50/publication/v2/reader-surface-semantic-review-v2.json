@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W50/publication/v2/reader-surface-input-v2.json",
+    "sha256": "c2740ea502cbd39f19634719dbe6ca120ec420e9b7f12685bf7998c547c0aac6"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The structured reader surface is projected independently from the approved 2026-W50 Architecture, the five established Draft Packages/Results, and the established Profile Synthesis. Cover, deck, frontmatter heading/lede, five scope notes, five package headlines/decks, package prose, claim-boundary blocks, and the closing summary read as natural Japanese publication prose for an ordinary technical reader. The surface states the 2026-12-04 18:00 to 2026-12-11 18:00 America/New_York half-open window and cutoff, distinguishes primary-source documentation from DailyX community observations, explains the DailyX 07:00-08:00 JST cutoff gap and unused 2026-12-13 corpus, separates report-subject and abstract-level/PARTIAL limits, preserves non-OSI and unestablished licenses, and does not require internal production-pipeline knowledge. The structured reader-surface lexical scan over the exact materialized surface reports zero findings (zero blocking and zero warning findings). The exact approved profile synthesis current_interpretation (7,281 characters across six internal paragraph breaks) is preserved as the closing synthesis paragraph.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:closing_synthesis",
+        "reader-surface-input-v2.json:packages:P1-frontier-models-inference-systems:blocks",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-platforms:blocks",
+        "reader-surface-input-v2.json:packages:P3-multimodal-image-speech:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-neuroscience:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains three substantive Japanese paragraphs rendered after all five section bodies and before references. Paragraph 1 preserves the exact approved profile synthesis current_interpretation character-for-character (7,281 characters across six internal paragraph breaks). Paragraph 2 synthesizes all five packages: frontier models and inference/serving/learning systems (OpenAI GPT-6.3 Astra, vLLM v0.35.0, FlashInfer v0.7.7/v0.7.8rcs, TensorRT-LLM v1.4.0rc6, abstract-only FM-Pochi-32B, Premix and Tree-MSA, pre-window 2026-12-04 Qwen4-35B-A3B with 2026-12-07 MTP update); enterprise agents and standards (Google Gemini agent/Workspace minis, Anthropic Claude Duet GA, Claude Explore beta, Google AI Ultra coding agents 30-day pilot, Interoperable Context letter); image/audio multimodal models and framework integration (Google Nano Banana 3, Qwen-Image-2.1, Ideogram 4.6 Dev, ComfyUI v0.48.0, Cohere Transcribe 2.0, Transformers v5.27.0/v5.27.1); AI for science, biology, neuroscience and scientific search (Google DeepMind AlphaFold Kinome, Ai2 SPECTER3, OpenAI CryoAnalysisBench, Anthropic dwarf planet candidate, Meta Brain Perception Decoder); and safety, cryptography, security and governance (OpenAI/Anthropic joint cryptography statement, Anthropic August 2026 Risk Report updates, OpenAI update-aware reasoning, OpenAI vulnerability response, ToolHammer, Mini-Frontier-Lab). Paragraph 3 adds practical verification implications across all five areas, report-subject and abstract/PARTIAL limits, pre-window/window-boundary and DailyX cutoff-gap boundaries, post-window captures/updates, non-OSI/unestablished licenses, exclusion of insufficiently supported topics from main conclusions, and W50 technical-significance/carry-over completeness limitations.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, author, employee, company and academic-partner attribution boundaries: OpenAI-reported GPT-6.3 Astra benchmarks/pricing/speed/usage/safety-regression and unavailable system card; project-reported vLLM/FlashInfer/TensorRT-LLM releases and TensorRT-LLM prerelease known issues; author-reported abstract-only FM-Pochi-32B/Premix/Tree-MSA and pre-window Qwen4-35B-A3B 2026-12-07 MTP update with social-only DailyX claims; Google-reported Gemini agent/minis capability, security and rollout with blog date discrepancy; Anthropic-reported Claude Duet/Explore behavior, scheduled-task approval limit, regional/HIPAA limits and untested public artifacts; Google-reported AI Ultra pilot terms/logging and Interoperable Context commitment without specification or Anthropic participation; Google-reported Nano Banana 3 availability and post-window capture caveats; author-reported Qwen-Image-2.1 and Cohere Transcribe 2.0 benchmarks/size discrepancies; vendor-reported Ideogram 4.6 Dev benchmark with post-window 2026-12-15 Rapidata leaderboard and separate hosted Precise Edit system; project-reported ComfyUI/Transformers integration not guaranteeing quality; project-reported AlphaFold Kinome with uncaptured linked paper/database and later dateModified; Ai2-reported SPECTER3 retrieval results with unestablished weight license; OpenAI/Ligo-reported partial CryoAnalysisBench; Anthropic-hosted candidate-stage dwarf planet account with uncaptured papers/MPC; unpublished Meta Brain Perception Decoder with unreleased code and four participants; and self-reported/partially abstract-only safety and cryptography items. Chronology and negative-space boundaries are explicit: Qwen4-35B-A3B base release 2026-12-04 pre-window with in-window 2026-12-07 MTP update; DailyX observation through 2026-12-12 07:00 JST with a 07:00-08:00 JST gap before the 08:00 JST cutoff and no 2026-12-13 corpus; post-window captures 2026-12-26 and post-window updates/references (Qwen4 2026-12-07 note inside the post-window snapshot, Ideogram 2026-12-15 Rapidata, DeepMind 2026-12-16 dateModified); Midjourney V9 official page HTTP 403 with no primary bytes or legitimate mirror; non-OSI Ideogram/Qwen Research licenses and unestablished SPECTER3 weight license; and items with insufficient primary documentation (Dario Amodei/AIFP California AI-bill commentary, December model-release rumors, SemiAnalysis Rubin NVL72 claim, W49 byte-identical rechecks NVIDIA Israel AI factories/NVIDIA Nemotron 4/Telegram Dictator/MiniMax M4/Cogentic papers recheck, PocketRL) and Midjourney V9 are not promoted into main conclusions; W50 technical-significance and carry-over limitations remain explicit.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover:deck",
+        "reader-surface-input-v2.json:frontmatter:lede",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:4",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:5",
+        "reader-surface-input-v2.json:packages:P1-frontier-models-inference-systems:blocks",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-platforms:blocks",
+        "reader-surface-input-v2.json:packages:P3-multimodal-image-speech:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-neuroscience:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 30 public source records with only public title, author, URL and urldate fields. Every deck and block citation key maps exactly to a bibliography entry (30 defined keys, 30 used keys, zero missing or unused keys across 30 deck citation references and 60 block citation references), and no excluded or unverified item is promoted into the reader-facing surface. All 30 cited discovery records have distinct identities and public URLs across the five sections.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-models-inference-systems:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-platforms:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-multimodal-image-speech:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-neuroscience:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-safety-security-governance:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-27T11:16:02Z",
+  "recorded_at": "2026-12-27T11:16:02Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact 2026-W50 structured reader surface reviewed before TeX materialization: reader-pipeline independence with zero lexical findings, end-of-issue closing summary completeness with the exact approved 7,281-character current_interpretation plus two substantive whole-issue paragraphs, source attribution and chronology/scope boundary preservation including non-OSI licenses and HTTP 403 exclusion, and bibliography/citation integrity across 30 cited public sources all pass with no unresolved findings.",
+  "review_sha256": "74dc9edbcf1b12fe4e588fce6691e5bd605d7209f1ec63fa71de5afd2953cd67"
+}

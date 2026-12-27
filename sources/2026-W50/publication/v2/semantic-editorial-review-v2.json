@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W50/production-profile.json",
+    "sha256": "8c0c7a50d9431ab92f5b4aaeda5ca670b7a5fc120bfbc9975aded0b98da6d5ee"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W50/publication/v2/reader-manuscript-v2.json",
+    "sha256": "3ef660340424c2b03e64ace3683403b05baec997a630f5fd7c146ba6ce8fa0ee"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W50/main.tex",
+    "sha256": "eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc",
+    "byte_count": 80630
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W50/main.pdf",
+    "sha256": "38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df",
+    "byte_count": 410626
+  },
+  "page_count": 20,
+  "checks": [
+    {
+      "check_id": "ARCHITECTURE_CONTENT_FIDELITY",
+      "status": "PASS",
+      "detail": "All five approved 2026-W50 Architecture sections appear in order and cover all twenty must-cover requirements. Section 1 covers OpenAI GPT-6.3 Astra, vLLM v0.35.0, FlashInfer v0.7.7/v0.7.8rcs, TensorRT-LLM v1.4.0rc6, abstract-only FM-Pochi-32B/Premix/Tree-MSA and pre-window Qwen4-35B-A3B 2026-12-07 MTP update with dates, license and authority boundaries; Section 2 covers Google Gemini agent/Workspace minis, Anthropic Claude Duet GA, Claude Explore beta, Google AI Ultra coding agents 30-day pilot and Interoperable Context letter with rollout/data boundaries; Section 3 covers Nano Banana 3, Qwen-Image-2.1, Ideogram 4.6 Dev, ComfyUI v0.48.0, Cohere Transcribe 2.0 and Transformers v5.27.0/v5.27.1 with license/benchmark/post-window boundaries; Section 4 covers AlphaFold Kinome, SPECTER3, CryoAnalysisBench, Claude-assisted dwarf planet candidate and Meta Brain Perception Decoder with project/author-report, candidate/unpublished and uncaptured-paper boundaries; Section 5 covers OpenAI/Anthropic cryptography statement, Anthropic Risk Report updates, OpenAI update-aware reasoning, OpenAI vulnerability response, ToolHammer and Mini-Frontier-Lab with self-report/abstract-only/undisclosed-detail boundaries.",
+      "evidence_locations": [
+        "main.tex:section 1 lines 29-45",
+        "main.tex:section 2 lines 46-59",
+        "main.tex:section 3 lines 60-74",
+        "main.tex:section 4 lines 75-88",
+        "main.tex:section 5 lines 89-103",
+        "main.pdf:pages 3-14"
+      ]
+    },
+    {
+      "check_id": "FINAL_SYNTHESIS_QUALITY",
+      "status": "PASS",
+      "detail": "The closing section 今週の総括 is placed after all five sections and before references. It contains three substantive Japanese paragraphs. Paragraph 1 preserves the exact approved Profile Synthesis current_interpretation character-for-character (7,281 characters across six internal paragraph breaks; only TeX escaping of special characters applied). Paragraphs 2-3 synthesize all five packages with key figures, dates, report subjects and explicit verification/chronology/scope limits. The three paragraphs render in one-column pages 15-18 without clipping or empty filler pages; page 18 completes paragraph 3 and references begin on page 19.",
+      "evidence_locations": [
+        "main.tex:section 6 lines 106-123",
+        "main.tex:lines 109-121 (exact approved 7,281-character current_interpretation across six internal paragraph breaks)",
+        "main.tex:lines 122-123 (two additional whole-issue synthesis paragraphs)",
+        "main.pdf:pages 15-18",
+        "main.tex:line 106 (section heading 今週の総括)"
+      ]
+    },
+    {
+      "check_id": "POST_TRANSFORM_SEMANTIC_REVALIDATION",
+      "status": "PASS",
+      "detail": "Re-inspected the exact rendered main.tex, references.bib, 20-page PDF and final build logs against the reviewed structured reader surface. TeX escaping, section ordering, section headings/kickers, bold decks, citation placement, claim-boundary boxes and closing summary remain semantically consistent with no dropped blocks, truncated claims or newly introduced internal terminology. Final main.log contains zero undefined-reference, undefined-citation, biblatex-rerun, overfull/underfull hbox or missing-character warnings. The exact generated source SHA-256 eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc and PDF SHA-256 38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df were verified after the final build.",
+      "evidence_locations": [
+        "main.tex:lines 1-127 (full rendered source)",
+        "main.pdf:pages 1-20 (full rendered PDF text and page images)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W50/publication/v2/tex-build-logs/r1/04-lualatex.log (final build log)",
+        "main.pdf.sha256:38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df"
+      ]
+    },
+    {
+      "check_id": "PUBLICATION_BOUNDARY",
+      "status": "PASS",
+      "detail": "The frontmatter scope boundary and all five section claim-boundary boxes preserve source-type, date and verification limits in reader-facing prose. Scope notes state the 2026-12-04 18:00 to 2026-12-11 18:00 America/New_York half-open window; pre-window 2026-12-04 Qwen4-35B-A3B base release with in-window 2026-12-07 MTP model-card update and DailyX 2026-12-06/07 discussion boundary; distinction between primary documents and DailyX community observations; DailyX 07:00-08:00 JST cutoff gap with no 2026-12-13 corpus; vendor/project/author/company/academic-partner attribution limits; abstract/abs-page-only arXiv items (2612.17241, 2612.17776, 2612.16864, 2612.19419, 2612.17333), unpublished Brain Perception Decoder and partial CryoAnalysisBench; excluded insufficiently documented items (Dario Amodei/AIFP California AI-bill commentary, December model-release rumors, SemiAnalysis Rubin NVL72 claim, W49 rechecks NVIDIA Israel/NVIDIA Nemotron 4/Telegram Dictator/MiniMax M4/Cogentic papers, PocketRL) and Midjourney V9 HTTP 403; W50 technical-significance/carry-over LIMITATION; post-window capture 2026-12-26 and post-window updates/references (Qwen4 model card 2026-12-07 inside the post-window snapshot, Ideogram 2026-12-15 Rapidata/Precise Edit, DeepMind 2026-12-16 dateModified); and non-OSI Ideogram/Qwen Research licenses plus unestablished SPECTER3 weight license. No internal production metadata or workflow identifiers are introduced in reader-facing prose.",
+      "evidence_locations": [
+        "main.tex:frontmatter lines 21-25 (scope and source boundary)",
+        "main.tex:lines 43-45 (section 1 claim boundary)",
+        "main.tex:lines 57-59 (section 2 claim boundary)",
+        "main.tex:lines 72-74 (section 3 claim boundary)",
+        "main.tex:lines 86-88 (section 4 claim boundary)",
+        "main.tex:lines 101-103 (section 5 claim boundary)",
+        "main.pdf:page 2 (scope boundary box)",
+        "main.pdf:pages 3-14 (claim boundary boxes)"
+      ]
+    },
+    {
+      "check_id": "SOURCE_SPECIFIC_FAIL_CLOSED_NOTES",
+      "status": "PASS",
+      "detail": "Each section states source-specific limits: Section 1 records OpenAI-reported GPT-6.3 Astra benchmarks/pricing/speed/safety regressions with unavailable system card, project-reported vLLM/FlashInfer/TensorRT-LLM releases, TensorRT-LLM prerelease crash/OOM/accuracy/MTP known issues, abstract-only FM-Pochi/Premix/Tree-MSA, and pre-window Qwen4 2026-12-07 MTP update with social-only DailyX claims and uncaptured llama.cpp fork; Section 2 records Google/Anthropic company-reported capabilities, accuracy/latency/token-saving, security/governance and rollout, Workspace blog date discrepancy, Duet scheduled-task vendor limit, Explore untested public artifacts/remix data/EU-UK/HIPAA limits, AI Ultra personal-only pilot and logging terms, and Interoperable Context commitment without specification or Anthropic participation; Section 3 records Google-reported Nano Banana 3 quality/availability/API-specific layers and post-window capture, author-reported Qwen-Image-2.1 speed/LMArena with non-OSI Qwen Research License and unaudited full paper/code, vendor-reported Ideogram with post-window Rapidata/hosted Precise Edit and non-OSI weight license/Apache-2.0 code, author-reported Cohere leaderboard/throughput and size rounding, and project-reported Transformers/ComfyUI integration not quality; Section 4 records Google DeepMind-reported AlphaFold Kinome with uncaptured linked paper/DB and later dateModified, Ai2-reported SPECTER3 without established weight license, OpenAI/Ligo partial CryoAnalysisBench without released weights, Anthropic-hosted candidate-stage dwarf planet with uncaptured arXiv/MPC and no independent reproduction, and unpublished author-reported Brain Perception Decoder with unreleased code and four participants; Section 5 records the self-reported joint cryptography statement with undisclosed algorithms/no independent cryptographic review/no NSA primary documents and prior 2026-12-02 PQC statement-only authority, self-reported Anthropic Risk Report with Model 7 details/weights uncaptured and companion updates absent/subjective judgment, unnamed internal-model update-aware reasoning self-report with non-comparable 0.008% and verbalized-CoT-only detection, one-party OpenAI vulnerability response without Microsoft/CVE/independent exploit record, and abstract-only author-reported ToolHammer and Mini-Frontier-Lab.",
+      "evidence_locations": [
+        "main.tex:lines 34-45 (section 1 authority limits)",
+        "main.tex:lines 51-59 (section 2 authority limits)",
+        "main.tex:lines 65-74 (section 3 authority limits)",
+        "main.tex:lines 80-88 (section 4 authority limits)",
+        "main.tex:lines 94-103 (section 5 authority limits)"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_METADATA",
+      "status": "PASS",
+      "detail": "references.bib contains 30 complete public @online entries with title, author, URL and urldate fields. All 30 citation keys defined in the bibliography are cited by the deck and block citation commands with no missing or unused keys (30 defined keys, 30 used keys across 30 deck citation references and 60 block citation references). The rendered PDF pages 19-20 list all 30 numbered entries (entries 1-24 on page 19; entries 25-30 on page 20) without internal provenance or materiality tags. No excluded or unverified item is promoted into the bibliography.",
+      "evidence_locations": [
+        "references.bib:entries 1-30",
+        "main.tex:citation commands throughout lines 32-123",
+        "main.pdf:pages 19-20 (References / Source Notes with 30 numbered entries)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_COMMUNITY_MOVEMENT",
+      "status": "PASS",
+      "detail": "Community reaction is represented as discovery clues and social observations rather than technical authority: frontmatter line 22 distinguishes DailyX community observations from primary sources and explains the 07:00-08:00 JST gap before the 2026-12-12 08:00 JST cutoff with no 2026-12-13 corpus; closing summary lines 109-123 reiterates the observation limit and verification posture. Technical claims across all five sections are grounded in captured primary documents, and no DailyX social claim is promoted as verified technical fact; Qwen4-35B-A3B DailyX local throughput/adapter claims are explicitly social-only and unverified.",
+      "evidence_locations": [
+        "main.tex:line 22 (DailyX community boundary and cutoff gap)",
+        "main.tex:lines 109-123 (closing summary DailyX and verification limits)",
+        "main.tex:lines 34-103 (primary-document grounding across sections 1-5)",
+        "main.pdf:page 2 (scope notes)",
+        "main.pdf:pages 15-18 (closing summary)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WHY_THIS_ISSUE",
+      "status": "PASS",
+      "detail": "The cover and frontmatter lede explain why 2026-W50 matters across all five themes, and each section deck ties its items to the current window or explicit pre-window/abstract-level boundary context: frontier models and inference/serving/learning systems; enterprise agent platforms and standards; image/audio multimodal models and framework integration; AI for science, biology, neuroscience and scientific search; and AI safety, cryptography, security and governance.",
+      "evidence_locations": [
+        "main.tex:line 7 (cover story and issue framing)",
+        "main.tex:line 18 (frontmatter lede across the whole issue)",
+        "main.tex:line 32 (section 1 deck)",
+        "main.tex:line 49 (section 2 deck)",
+        "main.tex:line 63 (section 3 deck)",
+        "main.tex:line 78 (section 4 deck)",
+        "main.tex:line 92 (section 5 deck)",
+        "main.pdf:pages 1-2 and section openings"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_LATE_BREAKING_SINGLE_HOME",
+      "status": "PASS",
+      "detail": "Window-edge and post-window items have one reader-facing home each and no separate late-breaking section is created: pre-window Qwen4-35B-A3B base release 2026-12-04 with 2026-12-07 MTP update is handled inside Section 1; FlashInfer RCs and TensorRT-LLM prerelease known issues are inside Section 1; Ideogram post-window 2026-12-15 Rapidata reference and hosted Precise Edit boundary are inside Section 3; DeepMind AlphaFold Kinome 2026-12-16 dateModified is inside Section 4; post-window capture/update facts are confined to the frontmatter scope notes and closing summary with explicit separation from W50 facts.",
+      "evidence_locations": [
+        "main.tex:lines 21-25 (window and post-window boundary)",
+        "main.tex:lines 34-45 (section 1 Qwen4/FlashInfer/TensorRT-LLM boundaries)",
+        "main.tex:lines 65-74 (section 3 Ideogram post-window boundary)",
+        "main.tex:lines 80-88 (section 4 AlphaFold Kinome dateModified boundary)",
+        "main.tex:lines 106-123 (closing summary boundary recap)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_WATCHLIST_READER_SEMANTICS",
+      "status": "PASS",
+      "detail": "No separate Watchlist section is created and forward-looking constraints are not serialized as internal queue management. Unresolved future availability, pricing, GA, licensing, testing or updating statuses are stated as reader-facing limitation context inside the relevant thematic sections (for example AI Ultra 30-day pilot duration, Gemini minis OpenAI model preview, preview/GA limits, SPECTER3 weight license unestablished, Brain Perception Decoder code release upon acceptance), and the closing summary ends with a forward-looking verification posture without promising unpublished items.",
+      "evidence_locations": [
+        "main.tex:lines 21-25 (scope limitations and post-window boundaries)",
+        "main.tex:lines 43-45 (section 1 boundaries)",
+        "main.tex:lines 57-59 (section 2 boundaries)",
+        "main.tex:lines 72-74 (section 3 boundaries)",
+        "main.tex:lines 86-88 (section 4 boundaries)",
+        "main.tex:lines 101-103 (section 5 boundaries)",
+        "main.tex:lines 122-123 (forward-looking verification posture)"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_CARRY_OVER_DISPOSITION",
+      "status": "PASS",
+      "detail": "The frontmatter states W49 rechecks (NVIDIA Israel AI factories, NVIDIA Nemotron 4, Telegram Dictator, MiniMax M4, Cogentic papers recheck) produced byte-identical captures with no new W50 signal and remain out of W50 main conclusions; PocketRL (pre-window 2026-11-27) has no new W50 code/release capture and is held out of main claims; Qwen4-35B-A3B is treated as a W49 selected pre-window follow-up with explicit 2026-12-07 MTP update and DailyX discussion boundary; FlashInfer v0.7.7/v0.7.8rcs and Transformers v5.27.0/v5.27.1 are fresh in-window follow-ups; no released W44-W49 artifacts or prior-line states/approvals are reused as W50 authority; technical-significance and carry-over limitations are retained.",
+      "evidence_locations": [
+        "main.tex:line 24 (W49 rechecks and PocketRL non-promotion)",
+        "main.tex:lines 36,38,42,44 (Qwen4 pre-window and FlashInfer/Transformers follow-ups)",
+        "main.tex:line 70 (Transformers v5.27 fresh follow-up)",
+        "main.tex:lines 122-123 (closing summary carry-over/completeness limit)"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "recorded_at": "2026-12-27T11:21:31Z",
+  "review_sha256": "7780c6eb0b72ec5ed02bf324dfe50bd23adb6454168d35ced945c86868a4a377"
+}

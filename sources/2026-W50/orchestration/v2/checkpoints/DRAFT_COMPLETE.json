@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "from_state": "DRAFT_COMPLETE",
+  "to_state": "VALIDATED_DRAFT",
+  "checkpoints": [
+    "validation"
+  ],
+  "recorded_at": "2026-12-27T11:22:49Z",
+  "implementation": {
+    "repository_commit_sha": "8de8a67da8cd04da0c3c7a7b2c69f4a0554fd396",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-pdf",
+      "path": "surveys/weekly/2026-W50/main.pdf",
+      "sha256": "38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df"
+    },
+    {
+      "name": "quality-regression-bundle",
+      "path": "sources/2026-W50/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "d13cb6b56978a7b199b6eccf529f9c67d58c7a6deb5747fbdfb8ba85227c9fa8"
+    },
+    {
+      "name": "reader-manuscript",
+      "path": "sources/2026-W50/publication/v2/reader-manuscript-v2.json",
+      "sha256": "3ef660340424c2b03e64ace3683403b05baec997a630f5fd7c146ba6ce8fa0ee"
+    },
+    {
+      "name": "reader-surface-gate",
+      "path": "sources/2026-W50/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "88c3e14bf65b4dd31683cdfadf66603d6bcefbda8ce7e5b65526694607edafa9"
+    },
+    {
+      "name": "semantic-review",
+      "path": "sources/2026-W50/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "0e3b0cd89a8147e0f07e1b57ec9594739ae023b725094407ac33b1ffae18843c"
+    },
+    {
+      "name": "validated-source",
+      "path": "surveys/weekly/2026-W50/main.tex",
+      "sha256": "eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc"
+    },
+    {
+      "name": "visual-review",
+      "path": "sources/2026-W50/publication/v2/visual-review-v2.json",
+      "sha256": "f7d202272b06e72e60fcad63fe7474d033ea6dca6abd3aa0dbcd16e51ce33113"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; validated Weekly reader manuscript (20 approved Architecture must-cover requirements, FINAL_SYNTHESIS and WEEKLY_COMMUNITY_MOVEMENT FULFILLED), exact validated main.tex SHA-256 eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc, real 20-page/410,626-byte LuaLaTeX/Biber PDF SHA-256 38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df with clean final log, deterministic quality bundle SHA-256 d13cb6b56978a7b199b6eccf529f9c67d58c7a6deb5747fbdfb8ba85227c9fa8, semantic-editorial review (11 expected checks PASS) SHA-256 0e3b0cd89a8147e0f07e1b57ec9594739ae023b725094407ac33b1ffae18843c, visual review (2 expected checks PASS) SHA-256 f7d202272b06e72e60fcad63fe7474d033ea6dca6abd3aa0dbcd16e51ce33113, and reader-surface gate (PASSED, zero findings) SHA-256 88c3e14bf65b4dd31683cdfadf66603d6bcefbda8ce7e5b65526694607edafa9; closing summary 今週の総括 before references with three paragraphs preserving the exact approved 7,281-character current_interpretation (TeX escaping only)",
+      "result": {
+        "path": "sources/2026-W50/orchestration/v2/stage-validation/DRAFT_COMPLETE-report.json",
+        "sha256": "e63c62df5b0c7d39c0c563f72adf6c94643b8235f8f7508b1b552a45df3cdafe"
+      }
+    }
+  ],
+  "summary": "Advance 2026-W50 DRAFT_COMPLETE to VALIDATED_DRAFT after deterministic PDF/QA, semantic-editorial and visual reviews, and reader-surface gate PASS; publication_preview remains pending."
+}

@@ -27,6 +27,7 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Follow the exact named publication artifact in State-bound checkpoints or active Preview approval.
 - Candidate/PDF bytes and review validity must be checked by existing Core before action.
+- Current publication validation status: State is `VALIDATED_DRAFT` (`next_action=stage:publication-candidate`, `terminal_reason=null`), validated source `surveys/weekly/2026-W50/main.tex` SHA-256 `eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc`, real 20-page/410,626-byte PDF `surveys/weekly/2026-W50/main.pdf` SHA-256 `38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df`; no Publication Candidate has been built yet and no Publication Preview approval has been recorded or inferred.
 
 ## Grok/X
 
@@ -40,6 +41,7 @@ This file records run context and navigation. Read current machine facts from `s
 ## Deviations
 
 - See session `sessions/w50-init-20261226.md`: DailyX 07:00/08:00 JST cutoff boundary observation; removed stray root `source-intake-report.json` invocation note; Midjourney official Version 9 page HTTP 403 truthful capture (no primary mirror); DeepMind AlphaFold Kinome gzip capture followed by decoded recapture; W49 HOLD/INSPECT fresh recheck captures byte-identical with no W50 signal.
+- Edition-local publication layout correction: an initial pre-commit PDF build spilled the long cover deck/frontmatter onto extra sparse pages; the edition-local authored cover/lede/scope notes were tightened (no facts, boundaries, approved Architecture/Evidence, or exact 7,281-character `current_interpretation` changed) and the surface, semantic review, source, and PDF were regenerated. Final PDF is 20 pages (soft target 18, max 24) with no blank/sparse filler pages.
 
 ## Shared Core defects
 
@@ -51,4 +53,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Latest session stopped at `DRAFT_COMPLETE` (`next_action=stage:reader-publication-validation`, `terminal_reason=null`) with `architecture_review=approved` (Human `ARCHITECTURE_REVIEW` r1 approval recorded against exact reviewed commit `40e39bef5b93653e0089d954196cd6befad63d72`) and `publication_preview=pending`; Drafting/Synthesis and stage validation are complete with exact artifact hashes recorded in `sessions/w50-init-20261226.md`, and no publication render, PDF, Publication Candidate, or Publication Preview approval has been produced or inferred.
+See session records and Production State. Latest session stopped at `VALIDATED_DRAFT` (`next_action=stage:publication-candidate`, `terminal_reason=null`) with `architecture_review=approved` (Human `ARCHITECTURE_REVIEW` r1 approval recorded against exact reviewed commit `40e39bef5b93653e0089d954196cd6befad63d72`) and `publication_preview=pending`; reader-facing source, real 20-page `main.pdf` SHA-256 `38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df`, deterministic QA bundle, semantic-editorial and visual reviews, and reader-surface gate are complete with exact artifact hashes recorded in `sessions/w50-init-20261226.md` and `orchestration/v2/stage-validation/DRAFT_COMPLETE-report.json` (SHA-256 `e63c62df5b0c7d39c0c563f72adf6c94643b8235f8f7508b1b552a45df3cdafe`). No Publication Candidate, Freeze, Release, or Publication Preview approval has been produced or inferred.

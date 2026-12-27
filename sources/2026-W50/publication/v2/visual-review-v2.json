@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "VISUAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W50/production-profile.json",
+    "sha256": "8c0c7a50d9431ab92f5b4aaeda5ca670b7a5fc120bfbc9975aded0b98da6d5ee"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W50/publication/v2/reader-manuscript-v2.json",
+    "sha256": "3ef660340424c2b03e64ace3683403b05baec997a630f5fd7c146ba6ce8fa0ee"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W50/main.tex",
+    "sha256": "eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc",
+    "byte_count": 80630
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W50/main.pdf",
+    "sha256": "38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df",
+    "byte_count": 410626
+  },
+  "page_count": 20,
+  "checks": [
+    {
+      "check_id": "EXACT_PDF_VISUAL_REVIEW",
+      "status": "PASS",
+      "detail": "Inspected the exact 20-page A4 PDF (595.276 x 841.89 pt) produced by LuaLaTeX/Biber, including rendered page images and extracted text across all 20 pages: embedded Latin and HaranoAji Japanese fonts, cover page 1 with headline/deck/anchors/cutoff/repository/build and strapline fully fitting without spill, frontmatter page 2 with issue heading/lede/five scope notes in the Evidence / scope boundary box fully fitting, two-column body pages 3-14 with section headings, blue kickers, bold decks, citations and claim-boundary boxes, one-column closing summary pages 15-18, and references pages 19-20. Text is legible with no clipping, overlap, missing glyphs or broken URLs; section headings fit above blue kickers, decks wrap cleanly, and claim-boundary boxes contain their Japanese and English boundary text. Page 14 is the final partial two-column body page carrying the Section 5 claim-boundary continuation with the right column shorter than the left, and page 18 completes the closing summary with the right/lower area of the single-column page open; page 20 completes references 25-30. No page is blank or an empty filler page. Final main.log reports zero overfull/underfull box, missing-character, undefined-reference, undefined-citation or biblatex-rerun warnings.",
+      "evidence_locations": [
+        "main.pdf:pages 1-20",
+        "main.pdf:page 1 (cover with full headline/deck/anchors/metadata/strapline)",
+        "main.pdf:page 2 (frontmatter heading, lede and five scope notes)",
+        "main.pdf:pages 3-14 (two-column body, section headings and claim-boundary boxes)",
+        "main.pdf:pages 15-18 (one-column closing summary with exact 7,281-character current_interpretation and two additional paragraphs)",
+        "main.pdf:pages 19-20 (References / Source Notes entries 1-30)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W50/publication/v2/tex-build-logs/r1/04-lualatex.log",
+        "main.pdf.sha256:38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_RENDERED_PAGE_REVIEW",
+      "status": "PASS",
+      "detail": "Page-by-page rendered review confirms page 1 cover title/deck/anchors/cutoff/repository/build labels; page 2 issue heading/lede/five scope notes box; pages 3-14 numbered sections 1-5 with kickers, bold decks, citations and claim-boundary boxes; pages 15-18 section 6 今週の総括 with three paragraphs including the exact approved 7,281-character current_interpretation; pages 19-20 References / Source Notes with 30 entries. The PDF is 20 pages versus the Architecture soft target of 18 and maximum of 24; all approved content is present, no blank filler pages were added, and every page has readable non-empty text. The 20-page layout includes a four-page one-column closing summary because of the exact approved synthesis length plus two additional whole-issue paragraphs, with no overflow or clipping, and the cover/frontmatter were tightened edition-locally so each fits its single page.",
+      "evidence_locations": [
+        "main.pdf:page 1 (cover layout)",
+        "main.pdf:page 2 (frontmatter and scope box layout)",
+        "main.pdf:pages 3-14 (sections 1-5 body layout)",
+        "main.pdf:pages 15-18 (closing summary layout)",
+        "main.pdf:pages 19-20 (bibliography layout)",
+        "main.pdf:text extraction:page count 20, 410,626 bytes verified with pypdf and pdftotext"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek visual reviewer",
+  "recorded_at": "2026-12-27T11:21:48Z",
+  "review_sha256": "c235506abb119c3e2079c388fb99fdc4c1cc0e16b7497110a36c65151e5e5c3a"
+}
