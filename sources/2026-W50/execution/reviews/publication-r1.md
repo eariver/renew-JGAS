@@ -77,15 +77,15 @@
 
 ## Human decision
 
-`PENDING` — `2026-W50` Publication Preview r1 の Human decision はまだ記録されていない。Human approval は受領・記録されておらず、沈黙を承認とみなさず、承認・変更要求・却下のいずれも推定していない。Production State は `human_gates.publication_preview=pending`、`human_gate_provenance.publication_preview=null` のままであり、本 phase では Publication Preview approval record / gate review record / Freeze / Release を作成していない。Human が exact pushed commit の bytes を直接レビューし、canonical Human Gate tooling で明示的に判断する必要がある。
+`APPROVED` — Human が 2026-12-27（UTC）に `2026-W50` Publication Preview r1 を承認し、リリースを依頼した（review reference: `chat: Human APPROVED 2026-W50 Publication Preview r1 and requested release (承認します、リリースしてください。)`、reviewed_by: `Human`、reviewed_at: `2026-12-27T22:24:27Z`）。exact reviewed commit は `19af8aaa720d6183f9611fb32f7028097971a000`、reviewed State SHA-256 は `c957a8a914ebb9ff5521c61fb1b987c776db202e381d340b50c09851eb217ca8`、reviewed Candidate file SHA-256 は `a8203b1a8587f2f7dccacf32a7935a12c11cd5cae0cce7be2939b414365aa669`、reviewed PDF SHA-256 は `38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df`（20 pages、410,626 bytes）で、これらの exact bytes は変更していない。canonical Human Gate 記録は `sources/2026-W50/gates/reviews/publication-r1.json`（SHA-256 `2bbf4c5b58ff413e81ce7b8d5fb56b808b7d5f54e1daa601a31e8c91f5408366`）、approval snapshot は `sources/2026-W50/gates/publication-preview-approval.json`（SHA-256 `a2adea8079c441dfb6781b4adb04fe01c8bf253f4f5c60abbd081e6a66cbcb3b`、approval_id `publication-preview:2026-W50:f189057a0e32a57f2f48`）。
 
 ## Requested changes
 
-`PENDING` — Human requested changes はまだ記録されていない（Human decision が `PENDING` のため）。変更要求・却下・承認のいずれも記録しておらず、いかなる requested changes も捏造していない。
+なし。Human requested changes は記録されていない。
 
 ## Regeneration boundary
 
-`PENDING` — Human decision がまだないため、regeneration boundary は選択・記録されていない。現在の Publication Candidate は source / PDF / reader-manuscript / quality bundle / semantic review / visual review / reader-surface gate の exact bytes を SHA-256 で拘束している。Human が変更要求を出す場合は canonical Human Gate tooling を通じて regeneration boundary を記録する必要があり、本 phase では承認・変更・再生成境界を推定・記録していない。承認後に Freeze・Release へ進む場合も、同一 source / PDF bytes の deterministic sequence に限られる。
+該当しない（APPROVED のため）。承認は提示した exact source / PDF bytes に SHA-bind され、後続の Freeze・merge・Release は同一 bytes の deterministic sequence に限られる。
 
 ## Shared-Core implication
 
@@ -93,4 +93,4 @@
 
 ## Recommendation
 
-編集・機械検証（TinyTeX QA、deterministic QA、semantic/editorial review、exact-PDF visual review、reader-surface semantic review/gate、stage validation、raw provenance、Production State / execution record validation）はすべて PASS しており、作業者としての編纂上の推奨は `APPROVE` である。ただしこれは editorial recommendation であり、Human の明示的な `Publication Preview` 決定は `PENDING` のままである。本 dossier 自体も Human approval ではなく、沈黙を承認とみなさない。承認・変更要求・却下、Freeze、Release はいずれも本 phase で記録していない。
+編集・機械検証（TinyTeX QA、deterministic QA、semantic/editorial review、exact-PDF visual review、reader-surface semantic review/gate、stage validation、raw provenance、Production State / execution record validation）はすべて PASS しており、作業者としての編纂上の推奨は `APPROVE` であった。その後、Human の明示的な `Publication Preview` 承認が受領され、canonical Human Gate tooling を通じて上記のとおり記録された。本 dossier 自体は Human approval ではなく、Human approval は記録された approval snapshot と review record によってのみ証す。Freeze・merge・Release は承認済み exact source / PDF bytes の deterministic sequence に限られる。
