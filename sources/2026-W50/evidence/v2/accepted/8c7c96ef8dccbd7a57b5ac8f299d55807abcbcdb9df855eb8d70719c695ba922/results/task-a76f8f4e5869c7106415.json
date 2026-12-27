@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:9f325b378432d934",
+  "basis": {
+    "task_sha256": "b7353496863afbd6f17b54a3ff0678243507177f93669fffc147974c0dd1beae",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "nemesiis-vulnerability-response",
+      "canonical_name": "NemesIIS .NET vulnerability response (Codex/Daybreak)",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/vulnerability-response-with-ai/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "nemesiis-vulnerability-response",
+    "artifact_type": "SECURITY_EVENT",
+    "canonical_name": "NemesIIS .NET vulnerability response (Codex/Daybreak)",
+    "canonical_url": "https://openai.com/index/vulnerability-response-with-ai/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-08",
+        "subject_id": "nemesiis-vulnerability-response",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/vulnerability-response-with-ai/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Codex-coordinated vulnerability response for .NET/Exchange/SharePoint NemesIIS flaw",
+      "published_at": "2026-12-08",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published a security post on 2026-12-08 describing coordinated vulnerability response using Codex and frontier models, including a serious .NET on Windows vulnerability found by Adam Kues of Searchlight Cyber using Codex and OpenAI Daybreak.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI vulnerability-response page dated 2026-12-08."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says the vulnerability, NemesIIS, was a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server, with unauthenticated remote code execution on the tested Exchange server but a content-edit account required on the tested SharePoint server.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI post NemesIIS technical description."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI says findings were reported with Searchlight Cyber to Microsoft and CISA, Microsoft released a security update indicating affected .NET Framework installations beyond Exchange/SharePoint, and Codex was used to analyze binaries and test temporary protections.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI post reporting/response and Microsoft Update paragraph."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Incident roles, technical details and response times are OpenAI-reported; the Microsoft advisory/CVE and independent exploit analysis were not captured.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Exact affected .NET Framework versions and patch details beyond the OpenAI summary were not verified.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The post is one vendor's account in a coordinated disclosure; independent assessment of AI attribution was not captured.",
+      "subject_id": "nemesiis-vulnerability-response",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify the NemesIIS/.NET description, Codex/Daybreak/Searchlight Cyber roles, Exchange/SharePoint impact distinction and Microsoft/CISA reporting claims from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-12-08 date, .NET/NemesIIS Exchange/SharePoint description, Searchlight Cyber/Codex/Daybreak roles, Microsoft/CISA reporting and temporary-protection work.",
+        "subject_ids": [
+          "nemesiis-vulnerability-response"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

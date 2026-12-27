@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:a6c8f5349cfcc128",
+  "discovery_ids": [
+    "w50-premix-hybrid-caching"
+  ],
+  "source_records": [
+    {
+      "source_type": "arxiv_primary",
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W50-20261226T100015Z",
+      "observed_at": "2026-12-26T10:00:15Z",
+      "title": "Premix cache co-scheduling for hybrid LLM serving (arXiv:2612.17776)",
+      "locator": "https://arxiv.org/abs/2612.17776",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/premix-arxiv.html",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-dc.atom",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-ai.atom"
+      ],
+      "published_at": "2026-12-10T23:24:48Z",
+      "summary_text": "arXiv:2612.17776 was submitted 2026-12-10T23:24:48Z and presents Premix, a serving system that co-schedules KV-cache and recurrent-state caches for hybrid attention/linear/sliding-window LLMs on RadixGraph, targeting near-optimal cache eviction, tiered memory, request scheduling and data-parallel replicas. The authors report 2.8-7.1x higher throughput, 1.9-2.0x lower mean TTFT and 2.2-3.5x lower P99 TTFT on average than state-of-the-art serving systems on three hybrid LLMs/agentic workloads, closing 59-99% of the cache-miss gap between vLLM and an offline optimal cache. Only arXiv abstract/Atom and abs page were captured; claims are author-reported and code/reproduction was not captured.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "technical_evidence_accepted": false,
+        "arxiv_id": "2612.17776v1",
+        "system": "Premix"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Premix arXiv date, RadixGraph hybrid-cache design and 2.8-7.1x throughput/TTFT claims from captured arXiv bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-premix-hybrid-caching",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "serving",
+          "caching",
+          "arxiv",
+          "hybrid-llm"
+        ]
+      }
+    ]
+  }
+}

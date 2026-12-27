@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:85c1e676c25443e0",
+  "basis": {
+    "task_sha256": "13086b788e96e839d6d7b9b9b113e09a5062c7ee8f97a5d31f38996ef54cda16",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "cryoanalysisbench",
+      "canonical_name": "CryoAnalysisBench",
+      "entity_type": "BENCHMARK",
+      "organization": "OpenAI / Ligo Biosciences",
+      "canonical_url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "cryoanalysisbench",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "CryoAnalysisBench",
+    "canonical_url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10",
+        "subject_id": "cryoanalysisbench",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "source_class": "PRIMARY_PAPER",
+      "title": "OpenAI and Ligo Biosciences CryoAnalysisBench with GPT-6.2 Astra",
+      "published_at": "2026-12-10",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published on 2026-12-10 a research post introducing CryoAnalysisBench, a benchmark of 100 tasks built with Ligo Biosciences spanning cryo-EM map reconstruction, atomic model building and local-resolution improvement.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI CryoAnalysisBench page dated 2026-12-10."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says GPT-6.2 Astra-based agents can reconstruct density maps from raw microscope movies and build atomic models from supplied maps and sequences without specialized tools such as RELION or Coot, approaching or matching experts on some tasks.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI post introducing CryoAnalysisBench and describing GPT-6.2 Astra results."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The post says GPT-6.2 Astra matched expert results on some simpler molecular structures, with limits where expert performance remains higher.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI post Results/limits sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark designed by OpenAI/Ligo and results are vendor/author-reported; independent reproduction and the linked preprint were not captured.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Capability is partial (some simpler structures); does not establish broad expert-level cryo-EM automation.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The benchmark and model are not released weights/models in this capture; only the research post was verified.",
+      "subject_id": "cryoanalysisbench",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify CryoAnalysisBench 100-task construction with Ligo, GPT-6.2 Astra cryo-EM capabilities and reported expert-comparison limits from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-12-10 date, 100-task CryoAnalysisBench with Ligo, GPT-6.2 Astra map/atomic-model claims and explicit partial/simpler-structure limits.",
+        "subject_ids": [
+          "cryoanalysisbench"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

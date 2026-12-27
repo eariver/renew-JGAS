@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "from_state": "VALIDATED_DRAFT",
+  "to_state": "RELEASE_CANDIDATE",
+  "checkpoints": [],
+  "recorded_at": "2026-12-27T11:28:52Z",
+  "implementation": {
+    "repository_commit_sha": "337b8673fd499342aa3d923838b66f78b8e63813",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-candidate",
+      "path": "sources/2026-W50/publication/v2/publication-candidate-v2.json",
+      "sha256": "a8203b1a8587f2f7dccacf32a7935a12c11cd5cae0cce7be2939b414365aa669"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes for VALIDATED_DRAFT -> RELEASE_CANDIDATE; Publication Candidate sources/2026-W50/publication/v2/publication-candidate-v2.json SHA-256 a8203b1a8587f2f7dccacf32a7935a12c11cd5cae0cce7be2939b414365aa669 (status READY_FOR_PUBLICATION_PREVIEW, candidate_sha256 7461b519ea5e223f191da265f70a59be910c0b22671e74a412148467c3bc4373) binds exact reader manuscript SHA-256 3ef660340424c2b03e64ace3683403b05baec997a630f5fd7c146ba6ce8fa0ee, validated source main.tex SHA-256 eacca3f41d19e1fad5b93d3aa38e3c6dc68c9ebeb6717782d4c011b5b00237cc, real 20-page/410,626-byte LuaLaTeX/Biber PDF main.pdf SHA-256 38e69f184bb129fdaeb0499c88ce3448d7a91debfa1393415f5315e36592a9df, deterministic quality bundle SHA-256 d13cb6b56978a7b199b6eccf529f9c67d58c7a6deb5747fbdfb8ba85227c9fa8, semantic-editorial review SHA-256 0e3b0cd89a8147e0f07e1b57ec9594739ae023b725094407ac33b1ffae18843c, visual review SHA-256 f7d202272b06e72e60fcad63fe7474d033ea6dca6abd3aa0dbcd16e51ce33113, and reader-surface gate SHA-256 88c3e14bf65b4dd31683cdfadf66603d6bcefbda8ce7e5b65526694607edafa9; closing summary 今週の総括 before references preserves the exact approved 7,281-character current_interpretation across six internal paragraph breaks (TeX escaping only) plus two required paragraphs; architecture_review=approved and publication_preview=pending, no Human Publication Preview decision inferred",
+      "result": {
+        "path": "sources/2026-W50/orchestration/v2/stage-validation/VALIDATED_DRAFT-report.json",
+        "sha256": "5a0fe79a250d526b17317d1bc527f0197903d40cdcda40a2d64477ff88326874"
+      }
+    }
+  ],
+  "summary": "Advance 2026-W50 VALIDATED_DRAFT to RELEASE_CANDIDATE after canonical Publication Candidate READY_FOR_PUBLICATION_PREVIEW and deterministic CORE_STAGE_CONTRACT stage validation PASS; publication_preview remains pending pending Human decision."
+}

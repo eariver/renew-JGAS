@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "from_state": "ISSUE_INITIALIZED",
+  "to_state": "DISCOVERY_COLLECTED",
+  "checkpoints": [
+    "discovery"
+  ],
+  "recorded_at": "2026-12-26T10:18:10Z",
+  "implementation": {
+    "repository_commit_sha": "c384f8041c8074cf2fb295be683f78f9fa35eda3",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "discovery-acceptance",
+      "path": "sources/2026-W50/discovery/discovery-accepted-v2.json",
+      "sha256": "f602c67302d2f1d219bfde17b2844f81bbd974d85f49143e7f1bb0cda0db2443"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; DailyX provenance, X Source Intake v2 manifest, Discovery acceptance (40 BASE records), and raw-index verification (87/87) validated through Core",
+      "result": {
+        "path": "sources/2026-W50/orchestration/v2/stage-validation/ISSUE_INITIALIZED-report.json",
+        "sha256": "604a913118e096745890c025182309ed075fc95c1494d2acfc488f21cc48fe70"
+      }
+    }
+  ],
+  "summary": "Advance ISSUE_INITIALIZED -> DISCOVERY_COLLECTED: 40 BASE W50 Discovery records with Human-placed DailyX provenance (7 files), X Source Intake v2 manifest COMPLETE/NOT_REQUIRED, and 87/87 raw-index verification accepted through Core."
+}

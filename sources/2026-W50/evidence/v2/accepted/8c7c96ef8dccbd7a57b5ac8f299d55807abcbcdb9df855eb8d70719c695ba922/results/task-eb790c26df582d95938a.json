@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:a6c8f5349cfcc128",
+  "basis": {
+    "task_sha256": "f40000362f9eed7ca46ab6c0348713f98314faa9520018fe5948a8b82fc09f7c",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "premix",
+      "canonical_name": "Premix",
+      "entity_type": "FRAMEWORK",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.17776"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "premix",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Premix",
+    "canonical_url": "https://arxiv.org/abs/2612.17776"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10T23:24:48Z",
+        "subject_id": "premix",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.17776",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Premix cache co-scheduling for hybrid LLM serving (arXiv:2612.17776)",
+      "published_at": "2026-12-10T23:24:48Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.17776 was submitted 2026-12-10T23:24:48Z and presents Premix, a serving system that co-schedules KV-cache and recurrent-state caches for hybrid LLMs on RadixGraph, targeting near-optimal cache eviction, tiered memory, request scheduling and data-parallel replicas.",
+      "subject_id": "premix",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.17776."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report 2.8-7.1x higher throughput, 1.9-2.0x lower mean TTFT and 2.2-3.5x lower P99 TTFT than state-of-the-art serving systems on three hybrid LLMs/agentic workloads, closing 59-99% of the vLLM-to-offline-optimal cache-miss gap.",
+      "subject_id": "premix",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.17776."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the arXiv abstract/abs page was captured; code, serving-system configuration and benchmark traces were not audited.",
+      "subject_id": "premix",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Throughput/TTFT claims are author-reported on selected hybrid models/workloads and were not independently reproduced.",
+      "subject_id": "premix",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The system is a research serving contribution, not a released production service.",
+      "subject_id": "premix",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Premix arXiv date, RadixGraph hybrid-cache design and 2.8-7.1x throughput/TTFT claims from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/Atom confirm the 2026-12-10 submission, RadixGraph hybrid-cache design and reported 2.8-7.1x throughput / TTFT claims; artifacts were not captured.",
+        "subject_ids": [
+          "premix"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

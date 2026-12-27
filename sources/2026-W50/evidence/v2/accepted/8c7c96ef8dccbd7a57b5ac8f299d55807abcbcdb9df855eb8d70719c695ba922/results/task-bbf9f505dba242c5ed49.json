@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:fab488f2847c0b54",
+  "basis": {
+    "task_sha256": "fa2f89b7647a158ca8b5642824c549c40f4b8bb73fb7de66a365043af5480d29",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "ideogram-4-6-dev",
+      "canonical_name": "Ideogram 4.6 Dev",
+      "entity_type": "MODEL",
+      "organization": "Ideogram",
+      "canonical_url": "https://ideogram.ai/models/4.6-dev/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ideogram-4-6-dev",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Ideogram 4.6 Dev",
+    "canonical_url": "https://ideogram.ai/models/4.6-dev/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-09",
+        "subject_id": "ideogram-4-6-dev",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://ideogram.ai/models/4.6-dev/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Ideogram 4.6 Dev open-weights 9.3B image editing model",
+      "published_at": "2026-12-09",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Ideogram released Ideogram 4.6 Dev on 2026-12-09 as a 9.3B-parameter open-weights image generation/editing model with a 34-layer single-stream flow-matching transformer, Qwen3-VL-8B-Instruct text encoder and 12-step sampling without classifier-free guidance.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ideogram 4.6 Dev page and Hugging Face model card."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release provides bf16 (38 GB), fp8 (21 GB) and nf4 (14 GB) weights with fp8/nf4 fitting a single 24 GB GPU, supports up to 4096x4096 pixels and multiple reference images up to 20,480 tokens, and is supported in ComfyUI.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ideogram page parameter/weight/ComfyUI sections and HF model card."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Weights use the Ideogram 4.6 Non-Commercial license (non-commercial use plus commercial use under US$1M annual revenue; API/hosting requires a separate agreement), code is Apache-2.0, and the page reports hosted Ideogram 4.6 first on a Rapidata multi-step image-edit leaderboard with a post-window 2026-12-15 reference.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ideogram page license/FAQ/benchmark text and HF model card license section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Quality/benchmark and editing-performance claims are vendor-reported; the captured page cites a 2026-12-15 Rapidata leaderboard (post-W50) and notes hosted Precise Edit adds systems not in the open release.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Weights are not OSI open source: non-commercial/under-$1M revenue terms with API/hosting restrictions; commercial terms require the full license.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Capture made 2026-12-26; page/leaderboard may include post-window updates; independent GPU/quality tests were not captured.",
+      "subject_id": "ideogram-4-6-dev",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Ideogram 4.6 Dev release date, 9.3B architecture, weight sizes/licenses, 4K/multi-reference capabilities and benchmark/ComfyUI claims from captured Ideogram/HF bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Ideogram/HF bytes confirm the 2026-12-09 release, 9.3B architecture, weight formats/sizes, 4K/reference limits, ComfyUI support, non-commercial-under-$1M weight license and Apache-2.0 code; benchmark claims remain vendor-reported/post-window.",
+        "subject_ids": [
+          "ideogram-4-6-dev"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

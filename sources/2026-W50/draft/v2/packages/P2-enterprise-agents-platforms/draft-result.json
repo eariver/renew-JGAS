@@ -1,0 +1,945 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P2-enterprise-agents-platforms",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "7df35ae607478310466388838ce984ce5a90d83c5d8d0c760055da8a7345dd31",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w50-drafting-synthesis-20261227",
+    "generated_at": "2026-12-27T10:58:30Z",
+    "run_reference": "w50-drafting-synthesis-20261227"
+  },
+  "headline": "エンタープライズエージェント基盤とエージェント標準",
+  "deck": "Google Gemini agentのWorkspace全体展開とidentity分離されたcoworker minis（Anthropic/OpenAIモデル選択を含む）が主軸となり、Anthropic Claude DuetのGA、Claude Explore beta、Google AI Ultraのthird-party coding agents 30日pilot、Interoperable Context共同レターが並んだ。機能・提供地域・データ取扱・ロールアウトの主張は各社報告で、独立監査は限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "gemini-agent-minis",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "claude-duet",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "claude-duet",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "claude-duet",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "claude-explore",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "claude-explore",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "claude-explore",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "google-ai-ultra-coding-agents-pilot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "google-ai-ultra-coding-agents-pilot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "google-ai-ultra-coding-agents-pilot",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "interoperable-context",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "interoperable-context",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "interoperable-context",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p2-heading",
+      "block_type": "HEADING",
+      "text": "エンタープライズエージェント基盤とエージェント標準",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p2-gemini-agent",
+      "block_type": "PARAGRAPH",
+      "text": "Googleは2026-12-09、法人向けGemini agentのWorkspace全体展開を発表した。Gmail、Chat、Docs、Sheets、Slides、Driveに統合し、MCPで企業ツールへ接続する。coworker agent「minis」も導入し、personal minisは個人Workspace identityの下で動作、team minisは検証済みWorkspace accountとemail（name@agents.yourcompany.com）、Drive/Calendar/cloud computerを持ちprivate dataへのdefault accessはゼロ、HITL/HOTL、isolated sandbox、admin consoleを備える。管理者はGemini 4に加えAnthropic Claude Opus 5.5/Sonnet 5.5を現時点で選べ、OpenAIモデルはpreview予定とされる。能力・精度・遅延・token削減・rollout時期はGoogle報告で独立企業評価はなく、security/governanceも独立監査されていない。Workspace blog表示日2026-12-10とstructured published date 2026-12-09の差、personal-mini時期のCloud/Workspace差があり、段階rolloutは一部プラン/アカウントを除外する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-claude-duet",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-12-10、email/calendarツールを確認してタスクを拾うproactive agent「Claude Duet」がresearch previewを終え、Pro/Max/Ultra/Team向けにiOS、Android、Mac、webで待機リストなしで提供開始したと発表した。EEA、UK、Switzerlandは除外され、Teamは2026-12-17有効化（ownerは前倒し・無効維持可）。Anthropicは作業完了が進みemail/calendar/document作業前の中断が約3分の1減りClaude製品との統合が深まったとし、支払い・削除など高リスク動作前は確認する設計だがscheduled tasksでは常に先に確認するわけではないと明記する。製品挙動・中断削減・承認安全性はAnthropic報告で独立テストはなく、地域/プランとTeam時期は変更され得る。scheduled tasksの挙動はvendor-stated limitで独立安全監査もない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-claude-explore",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-12-09、webとdesktopでClaude Exploreのbetaを開始した。Team/Enterprise組織が同僚の共有artifactを見つけて再利用し「Make your own」でprivate remixを作れる。public pageはloginなしで閲覧できるがEU/UKでは利用不可、Teamはdefault on、Enterpriseはowner有効化までdefault off、HIPAA-ready組織は利用不可である。Anthropicによるとpublic artifactsは検証されておらず、remixには元artifactのfilesとcoworkerが見られるsaved dataが含まれ得る一方public copiesはsaved dataを除外する。Anthropic報告の製品挙動・提供条件で独立security/quality reviewはなく、地域/プラン/HIPAA制限は変更され得る。page captureは2026-12-26の窓後。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-ai-ultra-pilot",
+      "block_type": "PARAGRAPH",
+      "text": "Googleは2026-12-09から2027-01-09まで、対象の個人Google AI Ultra subscriberが別枠の月次allowanceでAmp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi内のGemini 4 Neon/Carbon/HydrogenとGemini 3.5 Flash-Liteを使える30日pilotを開始した。接続すると対象アプリにinference-only権限が付与され、Gmail、Drive、Chat、Gemini app chat、Cloud Billing、Gemini API keyは共有されず、対象はpersonal Ultraに限られWorkspace/Education/Business/shared family memberは除外される。AI Studio docsはthird-party app requestがGemini API Additional Terms for Unpaid Servicesに従い、prompt、code context、tool call、responseがログされGoogle製品・モデル改善に使われ得ると記載する。pilot提供・quota・対象アプリ/モデル・期間はGoogle報告で変更され得て、data logging/privacy条件はGoogle記載で独立privacy/security reviewはない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-interoperable-context",
+      "block_type": "PARAGRAPH",
+      "text": "2026-12-07付の公開レターがinteroperable-context.orgで公開され、OpenAI、Notion、Microsoft、NVIDIAが相互運用可能なagent contextを可能にする標準のサポート拡大にコミットした。MCP、AGENTS.md、Agent Skills、Agent Pluginsを採用・拡張すべき既存標準として挙げ、存在しない標準は共同開発し他パートナーにも参加を呼びかける。一方で会話履歴・memory・personalization等のinternal stateはagent/host platform内でprivateのままでよく、providerはproprietaryなmodel/system情報を保護する必要があり得るとし、全データの相互運用は不要とする。詳細仕様、membership timeline、named chairはなく、Anthropicは協力者に記載されていない。実装・採用は約束を超えて未検証で、DailyX/Bloomberg/Reuters報道は一次仕様ではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p2-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、Google Gemini agentのWorkspace展開とidentity分離されたminisを主軸に、Claude DuetのGA、Claude Explore beta、Google AI Ultraのcoding agents 30日pilot、Interoperable Contextレターを並べた。論点は、エージェントに組織内のidentity・権限・隔離環境・監査consoleを与えつつ、複数ベンダーのモデル選択や外部ツール接続をどう統治するかにある。機能・性能・安全性・提供条件は各社の自己報告に留まり、地域・プラン除外、scheduled tasksの承認挙動、Exploreのpublic artifact/remix data挙動、pilotのログ条件、レターの仕様不在を併記して読む必要がある。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P2-enterprise-agents-platforms-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: Google Gemini agent/minisの能力・rollout・セキュリティ/ガバナンス性質はGoogle報告で独立監査なし。Workspace blog表示日2026-12-10とstructured published date 2026-12-09の差、personal-mini時期のGoogle Cloud/Workspace間の差、段階的rolloutと一部プラン/アカウント除外を保持する。 / Claude Duetの中断約1/3減・承認安全性はAnthropic報告で独立テストなし。EEA/UK/Switzerland除外、Team 2026-12-17有効化、scheduled tasksでは常に先に確認しない場合があるというvendor-stated limitを保持する。 / Claude Exploreの機能・既定値・地域/HIPAA制限はAnthropic報告で変更され得る。public artifacts未検証、remixが元artifactのfiles/saved dataを含み得る一方public copiesはsaved dataを除外する旨を保持する。 / Google AI Ultra pilotは2026-12-09〜2027-01-09の30日pilotでpersonal Ultra限定、対象アプリ/モデル・quota・期間は変更され得る。inference-only権限と非共有データ項目はGoogle記載だが独立privacy/security reviewは未取得。AI Studio docsはUnpaid Services向けAdditional Termsとprompt/code/tool call/responseのログ利用可能性を記載する。 / Interoperable Contextレターは4社のcommitmentで詳細仕様・timeline・chairなし、Anthropic未記載。実装/採用は未検証で、DailyX/Bloomberg/Reuters reportingは一次仕様ではない。 / 各ページcaptureは2026-12-26窓後でlater changesは区別できない。 / Capability, accuracy/latency/token-saving figures and rollout timing are Google-reported; independent enterprise evaluation was not captured. / The Google Workspace blog displays December 10, 2026 while its structured published date is 2026-12-09; Google Cloud/Workspace posts differ on personal-mini timing. / Security/governance properties are Google-reported and not independently audited. / Product behavior, interruption reduction and approval-safety claims are Anthropic-reported; independent testing was not captured. / Regional/plan availability and Team timing can change; EEA/UK/Switzerland unsupported at capture. / The behavior \"will not always ask first\" for scheduled tasks is a vendor-stated limit; no independent safety audit was captured. / Anthropic-reported product behavior and availability; independent security/quality review of Explore artifacts was not captured. / Regional exclusions (EU/UK) and plan/HIPAA limits are stated by Anthropic and may change. / The page was captured 2026-12-26; later changes after the window were not separated. / Pilot availability, quotas, eligible app models and future duration are Google-reported and subject to change. / Data-logging and privacy terms are Google's stated terms; independent privacy/security review was not captured. / The pilot is limited to personal accounts and excludes Workspace/Education/Business and shared family members. / The captured letter gives no detailed specification, membership timeline or named chair; DailyX/Bloomberg/Reuters reporting is not a primary specification. / Anthropic was not listed as a collaborator on the captured letter page. / Implementation/adoption by the companies beyond the stated commitment was not verified.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:0fa72fd5379cc451",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-agent-minis",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:a73e8df05d69ba7c",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-duet",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:ad1c314a1d1ea630",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "claude-explore",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:72d28ff3417c63ad",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "google-ai-ultra-coding-agents-pilot",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W50:879675e1cf7311b9",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "interoperable-context",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance Google Gemini agent for businessのWorkspace展開とminis（2026-12-09）、Anthropic Claude Duet GA（2026-12-10）・Claude Explore beta（2026-12-09）、Google AI Ultra third-party coding agents 30日pilot（2026-12-09〜2027-01-09、OpenCodeを含む）、Interoperable Context共同レター（2026-12-07、OpenAI/Notion/Microsoft/NVIDIA）をW50のエンタープライズエージェント・標準更新として整理する",
+      "block_ids": [
+        "p2-gemini-agent",
+        "p2-claude-duet",
+        "p2-claude-explore",
+        "p2-ai-ultra-pilot",
+        "p2-interoperable-context",
+        "p2-synthesis-note",
+        "P2-enterprise-agents-platforms-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance minisの個人/チームidentity分離（team minisの検証済みWorkspace account・name@agents.yourcompany.com・Drive/Calendar/cloud computer・private dataへのzero default access・HITL/HOTL・isolated sandboxes・admin console）、管理者によるAnthropic Claude Opus 5.5/Claude Sonnet 5.5選択とOpenAIモデルpreview予定、DuetのPro/Max/Ultra/Team向けiOS/Android/Mac/web提供・EEA/UK/Switzerland除外・Team 2026-12-17有効化・scheduled tasksでは常に確認しない場合があるとAnthropicが明記、ExploreのTeam/Enterprise artifact共有・private remix「Make your own」・public pageのEU/UK除外・Team default on/Enterprise default off・HIPAA-ready除外・public artifact未検証/remixのsaved data挙動、AI Ultra pilotの対象アプリ（Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi）とGemini 4 Neon/Carbon/Hydrogen・Gemini 3.5 Flash-Lite・inference-only権限・ログ利用条件、Interoperable ContextのMCP/AGENTS.md/Agent Skills/Agent Pluginsと非公開範囲の明記を各報告主体の主張として区別する",
+      "block_ids": [
+        "p2-gemini-agent",
+        "p2-claude-duet",
+        "p2-claude-explore",
+        "p2-ai-ultra-pilot",
+        "p2-interoperable-context",
+        "p2-synthesis-note",
+        "P2-enterprise-agents-platforms-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research Claude Duetの中断約1/3減・高リスク動作前確認設計はAnthropic報告、Exploreの公開artifact未検証とremix data挙動はAnthropic記載、AI Ultra pilotはpersonal Ultra限定（Workspace/Education/Business/共有family除く）でAI Studio docsのUnpaid Services向け追加条項とログ利用記載、Interoperable Contextはcommitmentのみで詳細仕様・timeline・chairなし・Anthropic未記載・実装/採用未検証であることを保持する",
+      "block_ids": [
+        "p2-gemini-agent",
+        "p2-claude-duet",
+        "p2-claude-explore",
+        "p2-ai-ultra-pilot",
+        "p2-interoperable-context",
+        "p2-synthesis-note",
+        "P2-enterprise-agents-platforms-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits Google/Anthropicの機能・精度・中断減・セキュリティ/ガバナンス主張は各社報告で独立監査なし、Google Workspace blogは表示日2026-12-10とstructured published date 2026-12-09が異なりpersonal-mini時期もGoogle Cloud/Workspace間で差、地域/プラン/ロールアウトは変更され得ることを明記する",
+      "block_ids": [
+        "p2-gemini-agent",
+        "p2-claude-duet",
+        "p2-claude-explore",
+        "p2-ai-ultra-pilot",
+        "p2-interoperable-context",
+        "p2-synthesis-note",
+        "P2-enterprise-agents-platforms-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "Google Gemini agent/minisの能力・rollout・セキュリティ/ガバナンス性質はGoogle報告で独立監査なし。Workspace blog表示日2026-12-10とstructured published date 2026-12-09の差、personal-mini時期のGoogle Cloud/Workspace間の差、段階的rolloutと一部プラン/アカウント除外を保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Claude Duetの中断約1/3減・承認安全性はAnthropic報告で独立テストなし。EEA/UK/Switzerland除外、Team 2026-12-17有効化、scheduled tasksでは常に先に確認しない場合があるというvendor-stated limitを保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Claude Exploreの機能・既定値・地域/HIPAA制限はAnthropic報告で変更され得る。public artifacts未検証、remixが元artifactのfiles/saved dataを含み得る一方public copiesはsaved dataを除外する旨を保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Google AI Ultra pilotは2026-12-09〜2027-01-09の30日pilotでpersonal Ultra限定、対象アプリ/モデル・quota・期間は変更され得る。inference-only権限と非共有データ項目はGoogle記載だが独立privacy/security reviewは未取得。AI Studio docsはUnpaid Services向けAdditional Termsとprompt/code/tool call/responseのログ利用可能性を記載する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Interoperable Contextレターは4社のcommitmentで詳細仕様・timeline・chairなし、Anthropic未記載。実装/採用は未検証で、DailyX/Bloomberg/Reuters reportingは一次仕様ではない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "各ページcaptureは2026-12-26窓後でlater changesは区別できない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Capability, accuracy/latency/token-saving figures and rollout timing are Google-reported; independent enterprise evaluation was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The Google Workspace blog displays December 10, 2026 while its structured published date is 2026-12-09; Google Cloud/Workspace posts differ on personal-mini timing.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Security/governance properties are Google-reported and not independently audited.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Product behavior, interruption reduction and approval-safety claims are Anthropic-reported; independent testing was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Regional/plan availability and Team timing can change; EEA/UK/Switzerland unsupported at capture.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The behavior \"will not always ask first\" for scheduled tasks is a vendor-stated limit; no independent safety audit was captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Anthropic-reported product behavior and availability; independent security/quality review of Explore artifacts was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Regional exclusions (EU/UK) and plan/HIPAA limits are stated by Anthropic and may change.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The page was captured 2026-12-26; later changes after the window were not separated.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Pilot availability, quotas, eligible app models and future duration are Google-reported and subject to change.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Data-logging and privacy terms are Google's stated terms; independent privacy/security review was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The pilot is limited to personal accounts and excludes Workspace/Education/Business and shared family members.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The captured letter gives no detailed specification, membership timeline or named chair; DailyX/Bloomberg/Reuters reporting is not a primary specification.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Anthropic was not listed as a collaborator on the captured letter page.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Implementation/adoption by the companies beyond the stated commitment was not verified.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P2-enterprise-agents-platforms-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "エンタープライズエージェント"
+  }
+}

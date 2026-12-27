@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:6867747ae7d4e33d",
+  "basis": {
+    "task_sha256": "6a1c57d3382497abf1f7ca4c4bccb56d70ec6bae5881d1e8e6b2411701ef6f85",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "brain-perception-decoder",
+      "canonical_name": "Brain Perception Decoder",
+      "entity_type": "PAPER",
+      "organization": "Meta FAIR",
+      "canonical_url": "https://github.com/facebookresearch/brain-perception-decoder"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "brain-perception-decoder",
+    "artifact_type": "PAPER",
+    "canonical_name": "Brain Perception Decoder",
+    "canonical_url": "https://github.com/facebookresearch/brain-perception-decoder"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-10",
+        "subject_id": "brain-perception-decoder",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/facebookresearch/brain-perception-decoder",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Meta FAIR Brain Perception Decoder: reconstructing video, audio and language from fMRI",
+      "published_at": "2026-12-10",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Meta FAIR published a GitHub repository (created 2026-12-10) and manuscript \"Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from fMRI\", with the repository citing the work as @unpublished and saying code will be released upon acceptance.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub repository page/README and citation."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The manuscript describes a multimodal generative decoder that reconstructs continuous video, audio and language from up to 30 s of whole-cortex fMRI in four participants (about 263 h of fMRI across Friends and films), built on Universal Brain Model, and reports it often recovers scene gist and outperforms baselines on most metrics.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Brain Perception Decoder manuscript abstract/introduction and results sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The authors state reconstructions are imperfect at pixel/waveform/word level, the study has only four participants, and generations inherit generative priors/biases; ethical limits note fMRI requires hours of scanning and participant cooperation.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured manuscript limitations, generative-bias and ethical-consideration sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Unpublished manuscript and author-reported results; not peer-reviewed or independently reproduced in captured bytes.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Code is not released (\"upon acceptance\"); the repository contains the paper/demo links only.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only four participants and a specific movie dataset; gist-level reconstruction rather than exact perception; ethical concerns are author-discussed but not externally audited.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-4",
+      "text": "The demo HTML is a small application shell; content was verified from the manuscript PDF and GitHub repository rather than executed demo.",
+      "subject_id": "brain-perception-decoder",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Brain Perception Decoder manuscript/repo timing, 30-second fMRI reconstruction and 4-participant/263-hour scope, gist-level limitations and unreleased-code status from captured Meta bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured repo/manuscript confirm creation/publication timing, 30 s fMRI reconstruction design, four-participant/263 h dataset, reported results and explicit gist/participant/generative-bias limitations; code remains unreleased and work unpublished.",
+        "subject_ids": [
+          "brain-perception-decoder"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

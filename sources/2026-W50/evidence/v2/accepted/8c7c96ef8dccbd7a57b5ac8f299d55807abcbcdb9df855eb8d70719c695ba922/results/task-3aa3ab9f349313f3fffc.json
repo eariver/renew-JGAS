@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:ba5cd7eb35c3d6ea",
+  "basis": {
+    "task_sha256": "613ffbb86183a72d7191083ff4a673112ac60b69d974c3f574c39c4967a6694e",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-anthropic-cryptography-statement",
+      "canonical_name": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "entity_type": "OTHER",
+      "organization": "OpenAI and Anthropic",
+      "canonical_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-anthropic-cryptography-statement",
+    "artifact_type": "OTHER",
+    "canonical_name": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "canonical_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-05",
+        "subject_id": "openai-anthropic-cryptography-statement",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "published_at": "2026-12-05",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "On 2026-12-05 OpenAI and Anthropic published a joint statement saying researchers at the two labs separately found weaknesses in cryptography protecting the internet while testing unreleased models; they reported the findings to the US government and say the weaknesses relate to the government's December 2 announcement.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI and Anthropic joint-statement pages dated 2026-12-05."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The statement says the weaknesses are in underlying mathematics and have always existed, do not affect NIST post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's recent lattice-cryptography papers.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI and Anthropic joint-statement pages, security and post-quantum paragraphs."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Both labs say they support faster post-quantum migration, are bringing forward migration of their own systems from several years out to the first half of 2027 (critical systems earlier), and are increasing safeguards against model-assisted attacks.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured joint-statement pages, migration and safeguards paragraphs."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The specific affected algorithms or mathematical weaknesses were not disclosed in the captured statements.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The statement is a self-reported lab announcement; independent cryptographic review of the claimed weaknesses was not captured.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "NSA advisory and government primary documents referenced by the statement were not captured; W49 authority covers only the prior 2026-12-02 industry PQC statement.",
+      "subject_id": "openai-anthropic-cryptography-statement",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify the 2026-12-05 joint statement claims on weaknesses, NIST post-quantum standards, government reporting, 2027 migration timeline and lattice-paper distinction from captured OpenAI and Anthropic bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI and Anthropic pages confirm the 2026-12-05 joint statement, NIST-unaffected/no-immediate-threat caveats, government reporting, 2027 PQC migration acceleration and the explicit distinction from Anthropic lattice papers.",
+        "subject_ids": [
+          "openai-anthropic-cryptography-statement"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

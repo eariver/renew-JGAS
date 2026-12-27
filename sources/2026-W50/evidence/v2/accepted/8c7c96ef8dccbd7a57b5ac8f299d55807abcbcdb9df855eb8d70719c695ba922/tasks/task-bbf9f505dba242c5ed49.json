@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:fab488f2847c0b54",
+  "discovery_ids": [
+    "w50-ideogram-4-6-dev"
+  ],
+  "source_records": [
+    {
+      "source_type": "first_party_vendor_blog",
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261226T100856Z",
+      "observed_at": "2026-12-26T10:09:08Z",
+      "title": "Ideogram 4.6 Dev open-weights 9.3B image editing model",
+      "locator": "https://ideogram.ai/models/4.6-dev/",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/ideogram-4-6-dev.html",
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/ideogram-4-6-dev-hf.html",
+        "sources/2026-W50/external/x/dailyx/raw/2026-12-11_0700.md"
+      ],
+      "published_at": "2026-12-09",
+      "summary_text": "Ideogram released Ideogram 4.6 Dev on 2026-12-09 as an open-weights image generation/editing model: a 9.3B-parameter flow-matching transformer (34 single-stream layers) with Qwen3-VL-8B-Instruct text encoder, 12 sampling steps without classifier-free guidance, up to 4096x4096 pixels (sides 256-8192), multiple reference images up to 20,480 tokens, bf16/fp8/nf4 weights (38/21/14 GB; fp8/nf4 fit a 24 GB GPU). Weights are under the Ideogram 4.6 Non-Commercial license (non-commercial plus commercial use under US$1M annual revenue; API/hosting needs separate agreement), while code is Apache-2.0. Hosted Ideogram 4.6 reported first on Rapidata Multi-step Image Edit leaderboard (page captured 2026-12-26 cites a 2026-12-15 leaderboard; open Dev differs in harness); ComfyUI v0.48.0 lists Ideogram 4.6 support. Benchmark and license summaries are vendor-reported.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-11_0700.md"
+        ],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "open-weight-image",
+        "technical_evidence_accepted": false,
+        "vendor": "Ideogram",
+        "model": "Ideogram 4.6 Dev",
+        "license": "Ideogram 4.6 Non-Commercial (weights); Apache-2.0 (code)"
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Ideogram 4.6 Dev release date, 9.3B architecture, weight sizes/licenses, 4K/multi-reference capabilities and benchmark/ComfyUI claims from captured Ideogram/HF bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-ideogram-4-6-dev",
+        "decision": "KEEP",
+        "scope_tags": [
+          "models",
+          "image",
+          "open-weights",
+          "ideogram",
+          "editing"
+        ]
+      }
+    ]
+  }
+}

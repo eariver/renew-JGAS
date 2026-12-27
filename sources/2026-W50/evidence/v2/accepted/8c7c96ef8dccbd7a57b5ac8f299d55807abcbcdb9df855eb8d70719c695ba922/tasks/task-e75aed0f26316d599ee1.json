@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:4502ae380be71bf7",
+  "discovery_ids": [
+    "w50-tree-msa"
+  ],
+  "source_records": [
+    {
+      "source_type": "arxiv_primary",
+      "collector_id": "arxiv-api-collector",
+      "collector_run_id": "arxiv-api-2026-W50-20261226T100015Z",
+      "observed_at": "2026-12-26T10:00:15Z",
+      "title": "Tree-MSA prefix-sharing training system for agent RL with MiniMax Sparse Attention (arXiv:2612.16864)",
+      "locator": "https://arxiv.org/abs/2612.16864",
+      "raw_paths": [
+        "sources/2026-W50/collectors/primary/runs/20261226T100856Z/raw/tree-msa-arxiv.html",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-ai.atom",
+        "sources/2026-W50/collectors/arxiv/runs/20261226T100015Z/raw/cs-lg.atom"
+      ],
+      "published_at": "2026-12-10T14:50:17Z",
+      "summary_text": "arXiv:2612.16864 was submitted 2026-12-10T14:50:17Z and presents Tree-MSA, a prefix-sharing training system for long-context agent RL with MiniMax Sparse Attention. Tree-MSA packs block-aligned prefix trees into fixed-capacity inputs, recovers per-call losses and equivalent gradients from one forward/backward pass, balances indexer scans across GPUs and precompiles tile masks for sparse-attention kernels. The authors report 25-83% fewer training tokens from prefix sharing, 1.31x (up to 1.77x per step) faster 192K-context agent RL on MiniMax-M3.1 matching reward curves, and 1.4x-2.5x per-step speedups in large-scale MiniMax-M4 post-training at up to 1M context. Only arXiv abstract/Atom and abs page were captured; claims are author-reported and not independently reproduced.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "agent-rl-systems",
+        "technical_evidence_accepted": false,
+        "arxiv_id": "2612.16864v1",
+        "systems": [
+          "Tree-MSA",
+          "MiniMax Sparse Attention"
+        ]
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify Tree-MSA arXiv date, prefix-tree/MSA design and 25-83% token / 1.31x-2.5x speedup claims from captured arXiv bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-tree-msa",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "agent-rl",
+          "sparse-attention",
+          "arxiv",
+          "minimax"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:e8575b7f2dde78da",
+  "discovery_ids": [
+    "w50-tensorrt-llm-v1-4-0rc6"
+  ],
+  "source_records": [
+    {
+      "source_type": "github_release_api_response",
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W50-20261226T100217Z",
+      "observed_at": "2026-12-26T10:02:17Z",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc6 prerelease",
+      "locator": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+      "raw_paths": [
+        "sources/2026-W50/collectors/github-releases/runs/20261226T100217Z/raw/nvidia__tensorrt-llm.json"
+      ],
+      "published_at": "2026-12-09T15:19:16Z",
+      "summary_text": "NVIDIA published TensorRT-LLM v1.4.0rc6 on 2026-12-09T15:19:16Z as a prerelease. Notes list model-support additions (Mistral Large 4 NVFP4, DeepSeek-V4.1-Flash NVFP4, Qwen3.8-27B-NVFP4, Inkling 2, FLUX.3 klein), API changes (NGC PyTorch 26.11/CUDA 13.5/Python 3.12, parallel_tool_calls default, KV cache manager V2 sleep/wake, structured memory reports) and known issues including potential KV-cache manager V2 crashes, startup OOM for large-vocabulary models on an 80 GB GPU, Kimi K3 suffix-automaton accuracy loss, MTP decoding failures and Mooncake unsupported in NGC container. Prerelease and project-reported; not a stable release.",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-04T18:00:00-05:00, 2026-12-11T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "technical_evidence_accepted": false,
+        "project": "TensorRT-LLM",
+        "release": "v1.4.0rc6",
+        "prerelease": true
+      }
+    }
+  ],
+  "verification_targets": [
+    "Verify TensorRT-LLM v1.4.0rc6 date, model-support/API changes and known-issues statements from captured GitHub release bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "decisions": [
+      {
+        "discovery_id": "w50-tensorrt-llm-v1-4-0rc6",
+        "decision": "KEEP",
+        "scope_tags": [
+          "infrastructure",
+          "serving",
+          "tensorrt-llm",
+          "prerelease",
+          "release"
+        ]
+      }
+    ]
+  }
+}

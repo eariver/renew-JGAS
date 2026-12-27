@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:5083449c88361f18",
+  "basis": {
+    "task_sha256": "e8ea1554d38cb0ce57e139454ff78f91313b2774b58d218e7951f0ff16de8c3d",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "specter3",
+      "canonical_name": "SPECTER3",
+      "entity_type": "MODEL_FAMILY",
+      "organization": "Ai2",
+      "canonical_url": "https://allenai.org/blog/specter3"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "specter3",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "SPECTER3",
+    "canonical_url": "https://allenai.org/blog/specter3"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-08",
+        "subject_id": "specter3",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://allenai.org/blog/specter3",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Ai2 SPECTER3 scientific and patent retrieval embedding model family",
+      "published_at": "2026-12-08",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Ai2 introduced SPECTER3 on 2026-12-08 as four embedding models for scientific papers and patents: SPECTER3-small (Harrier 270M), base (Harrier 0.6B), large (Octen-Embedding-4B) and late (pplx-embed-v2-late-0.6b, late interaction), alongside SPECTER-Bench.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ai2 SPECTER3 blog page dated 2026-12-08."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "SPECTER3 reads whole papers up to 32,000 tokens (versus 512 for SPECTER2), follows task instructions, and the blog describes Matryoshka and binary-quantization experiments and a SPECTER-Bench with twice as many retrieval tasks including patents and long-context retrieval.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ai2 blog model design and SPECTER-Bench sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Ai2 reports SPECTER3-base averaged 82.4% Recall@100 across 48 test sets versus 67.1% for SPECTER2 and 79.6% for Harrier-0.6B, and SPECTER3-large 83.8%, the highest among tested embedding models.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Ai2 blog Results section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Retrieval benchmark results are Ai2-reported; independent evaluation and RAG pipeline tests were not captured.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The captured Ai2 blog and Hugging Face collection page do not establish a specific weight license for SPECTER3.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only the collection page and blog were captured; individual model cards/weights were not inspected.",
+      "subject_id": "specter3",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify SPECTER3 model sizes/sources, 32k context, SPECTER-Bench and reported Recall@100 figures from captured Ai2/Hugging Face bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Ai2 blog and HF collection confirm the 2026-12-08 release, four SPECTER3 variants/model sources, 32k-token context, SPECTER-Bench and reported Recall@100 comparisons; license details remain unverified.",
+        "subject_ids": [
+          "specter3"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

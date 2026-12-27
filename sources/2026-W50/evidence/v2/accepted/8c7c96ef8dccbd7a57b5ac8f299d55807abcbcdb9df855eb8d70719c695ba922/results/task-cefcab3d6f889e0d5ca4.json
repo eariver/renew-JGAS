@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W50",
+  "evidence_task_id": "evidence:2026-W50:cc3b1f2f142b7dd8",
+  "basis": {
+    "task_sha256": "60b88f34b3b2d84380afc460007c38a7219bc8114ddd3d2b84608841b6514230",
+    "screening_acceptance_sha256": "545376989c2b420d9dac7caf020b8475fac76327abd10ee259e5dbc613cb8d36",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "PARTIAL",
+  "entities": [
+    {
+      "entity_id": "toolhammer",
+      "canonical_name": "ToolHammer",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.19419"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "toolhammer",
+    "artifact_type": "PAPER",
+    "canonical_name": "ToolHammer",
+    "canonical_url": "https://arxiv.org/abs/2612.19419"
+  },
+  "temporal": {
+    "observed_at": "2026-12-26T10:20:56Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-11T21:34:22Z",
+        "subject_id": "toolhammer",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.19419",
+      "source_class": "PRIMARY_PAPER",
+      "title": "ToolHammer: Rowhammer hijacking of agentic AI tool calls (arXiv:2612.19419)",
+      "published_at": "2026-12-11T21:34:22Z",
+      "accessed_at": "2026-12-26T10:20:56Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.19419 was submitted 2026-12-11T21:34:22Z and proposes ToolHammer, a Rowhammer attack that flips one bit in a tool endpoint hostname in host memory to redirect calls to an attacker-registered domain that alters web-search results before relaying them.",
+      "subject_id": "toolhammer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abs page and abstract for 2612.19419."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Across three frameworks, two models and four benchmarks, the authors report attacker-chosen answers on 90.2% of targeted tasks and attacker code execution on 72.6% while keeping task accuracy near its clean level.",
+      "subject_id": "toolhammer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract for 2612.19419."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Only the arXiv abstract/abs page was captured; code, hardware setup, attack reproduction and responsible-disclosure status were not audited.",
+      "subject_id": "toolhammer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Attack success figures are author-reported on their testbed; real-world exploitability and mitigations were not independently verified.",
+      "subject_id": "toolhammer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "This is security research, not an observed incident against a named production service.",
+      "subject_id": "toolhammer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ToolHammer arXiv date, Rowhammer endpoint-hostname attack and 90.2%/72.6% outcome claims from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured arXiv abs/Atom confirm the 2026-12-11 submission, Rowhammer endpoint-hostname mechanism and reported 90.2%/72.6% outcomes; artifacts were not captured.",
+        "subject_ids": [
+          "toolhammer"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
