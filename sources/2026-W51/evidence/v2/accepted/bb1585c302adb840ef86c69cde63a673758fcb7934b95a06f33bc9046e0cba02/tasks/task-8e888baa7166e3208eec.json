@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+  "discovery_ids": [
+    "w51-anthropic-flashprove"
+  ],
+  "source_records": [
+    {
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261227T223855Z",
+      "locator": "https://www.anthropic.com/research/progress-on-flashprove",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-19_0700.md"
+        ],
+        "issue_window": "[2026-12-11T18:00:00-05:00, 2026-12-18T18:00:00-05:00)",
+        "lane": "research-safety",
+        "organization": "Anthropic",
+        "project": "FlashProve",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-27T22:38:55Z",
+      "published_at": "2026-12-17",
+      "raw_paths": [
+        "sources/2026-W51/collectors/primary/runs/20261227T223855Z/raw/anthropic-progress-on-flashprove.html",
+        "sources/2026-W51/external/x/dailyx/raw/2026-12-19_0700.md"
+      ],
+      "source_type": "first_party_research_publication",
+      "summary_text": "Anthropic published \"Progress on FlashProve\" on 2026-12-17 (page updated 2026-12-22 after the W51 window) describing efficiency and feature updates to its open-source verifiable-inference research prototype. Anthropic reports up to 30x higher proving throughput than its prior release (up to 3,680 tokens/sec per H100 on 1k-token requests, 2,900 with architecture hiding), estimated overhead of 3-5x vLLM prefill (4-7x with architecture hiding), verification in 0.3-0.6 seconds on one CPU core, context windows up to 8k in short-context mode or 256k in long-context mode, a bf16-weight commitment proof of concept, and formally verified Lean/Rust verifier logic. The page lists limitations and open problems; FlashProve remains a research prototype, and benchmark/security claims are author-reported.",
+      "title": "Anthropic FlashProve progress update on verifiable inference efficiency"
+    }
+  ],
+  "verification_targets": [
+    "Verify FlashProve progress publication date/update, 30x throughput/3,680 tok/s, 3-5x prefill overhead, context windows, bf16 proof and verifier claims from captured Anthropic bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "decisions": [
+      {
+        "discovery_id": "w51-anthropic-flashprove",
+        "decision": "KEEP",
+        "scope_tags": [
+          "research",
+          "safety",
+          "verification",
+          "anthropic"
+        ]
+      }
+    ]
+  }
+}

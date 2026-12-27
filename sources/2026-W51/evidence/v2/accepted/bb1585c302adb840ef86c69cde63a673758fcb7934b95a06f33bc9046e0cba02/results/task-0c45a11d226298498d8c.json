@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:e71a51489c0059f1",
+  "basis": {
+    "task_sha256": "50ab65866862a4533df3b95684681221efa59e84d7e42f5a4d22fa9fa66e67f4",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "tensorrt-llm-v1-4-0rc7",
+      "canonical_name": "NVIDIA TensorRT-LLM v1.4.0rc7",
+      "entity_type": "FRAMEWORK",
+      "organization": "NVIDIA",
+      "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tensorrt-llm-v1-4-0rc7",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "NVIDIA TensorRT-LLM v1.4.0rc7",
+    "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-15T06:42:19Z",
+        "subject_id": "tensorrt-llm-v1-4-0rc7",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc7 prerelease (W50 release-line follow-up)",
+      "published_at": "2026-12-15T06:42:19Z",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA published TensorRT-LLM v1.4.0rc7 as a prerelease on 2026-12-15T06:42:19Z, following the W50-selected v1.4.0rc6 line.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON matching release v1.4.0rc7."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release notes list model-support additions including Qwen4-35B-A3B RTX PRO 6000 recipes, DeepSeek-V4.1-Flash Modeling V2 targets on four RTX PRO 6000 GPUs and GB300 layouts, Nemotron shortcut NVSA sparse attention/GDP layers, Kimi K3 NVFP4 Helix16 on Rubin, Inkling-2-Small on GB300 and MiniMax-H3 NVFP4/FP8 checkpoints.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes body."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The notes list known issues including KV cache manager V2 crash/OOM risk, Kimi K3 suffix-automaton accuracy loss, MTP speculative-decoding failures and Mooncake unsupported in the NGC release container, plus API changes such as requiring openai>=1.108.1.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are NVIDIA/project-reported; independent performance/support validation was not captured.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "This is a prerelease, not a stable release, and known issues/limitations are explicitly listed.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only captured API JSON release-note text was used; linked PRs/issues were not independently retrieved.",
+      "subject_id": "tensorrt-llm-v1-4-0rc7",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify TensorRT-LLM v1.4.0rc7 publication/prerelease status, model-support additions and known issues from captured GitHub release API bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API JSON confirms v1.4.0rc7 publication 2026-12-15T06:42:19Z, prerelease=true, listed model-support additions and known issues; release-note claims are project-reported.",
+        "subject_ids": [
+          "tensorrt-llm-v1-4-0rc7"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+  "basis": {
+    "task_sha256": "713e4dd41b7a521990e280e26a4908db76d681e11b71efe6b1108f6394b6ccf3",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "epoch-ai-distillation-report",
+      "canonical_name": "Epoch AI evidence of distillation in model outputs",
+      "entity_type": "PAPER",
+      "organization": "Epoch AI",
+      "canonical_url": "https://epoch.ai/publications/evidence-of-distillation"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "epoch-ai-distillation-report",
+    "artifact_type": "PAPER",
+    "canonical_name": "Epoch AI evidence of distillation in model outputs",
+    "canonical_url": "https://epoch.ai/publications/evidence-of-distillation"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-18",
+        "subject_id": "epoch-ai-distillation-report",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://epoch.ai/publications/evidence-of-distillation",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Epoch AI report on output similarity and potential distillation across 131 models",
+      "published_at": "2026-12-18",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Epoch AI published \"Evidence of distillation in AI models' outputs\" on 2026-12-18, comparing writing patterns of 131 AI models by training a small analog language model for each and testing how well it predicts other models' outputs.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Epoch AI report page dated Dec. 18, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Epoch reports OpenAI, Anthropic, Google DeepMind and ByteDance models are typically most similar to their own predecessors, while Kimi K3 and GLM-5.3 show strong similarity to Claude Fable 5 and DeepSeek-V4-Pro varies by domain.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Epoch AI report overview/results sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Epoch explicitly cautions that unusually high similarity is a sign of potential distillation, but its method cannot confirm that distillation is the cause or how much it contributes to capabilities, and notes alternative explanations such as larger models/more compute.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Epoch AI report overview/results sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The report is independent research but not a regulatory/audit finding.",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Epoch AI report date, 131-model ALM method, Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat from captured Epoch bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Epoch AI page confirms the 2026-12-18 publication, 131-model ALM output-similarity method, reported Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat; findings are author-reported and method-limited.",
+        "subject_ids": [
+          "epoch-ai-distillation-report"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
