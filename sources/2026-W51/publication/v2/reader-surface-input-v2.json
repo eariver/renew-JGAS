@@ -1,0 +1,1004 @@
+{
+  "schema_version": "2.0-rc1",
+  "route": "WEEKLY_GENERATED_V2",
+  "issue_id": "2026-W51",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "issue_metadata": {
+    "title": "Japanese Generative AI Technical Survey",
+    "display_date": "2026-12-18",
+    "window_boundary": "Window: 2026-12-11 18:00 - 2026-12-18 18:00 America/New_York"
+  },
+  "visible_text": {
+    "frontmatter_boundary": "Evidence / scope boundary",
+    "claim_boundary": "Claim boundary",
+    "summary_kicker": "WEEKLY SYNTHESIS",
+    "references_title": "References / Source Notes",
+    "cover_cutoff_label": "Editorial cutoff",
+    "cover_repository_label": "Repository",
+    "cover_build_label": "Build",
+    "repository_value": "eariver/japanese-generative-ai-survey",
+    "build_value": "LuaLaTeX / jlreq / LuaTeX-ja",
+    "edition_descriptor": "週刊Technical Survey",
+    "strapline": "一次情報・論文・OSS・X上の技術反応を分離し、検証可能なEvidence chainとして編成する"
+  },
+  "cover": {
+    "headline": "フロンティアモデルの効率化とオープンウェイト、エージェント運用・リアルタイム生成・科学研究・検証が並行した週",
+    "deck": "2026-W51は、フロンティア・オープンウェイトモデルの更新と推論基盤（Google Gemini Helium、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Mistral 5 Nano/Flash preview、Perplexity Hydra 1 Flash、窓前のOpenAI GPT-6.3 Astra、W50継続のTensorRT-LLM v1.4.0rc7とFlashInfer v0.7.8）が主導し、Anthropicの大規模内部エージェント運用報告とOpenAI Skydiveを主軸に、Replit-Cline、OpenAI Enterprise Signals、窓前のGoogle Gemini agent、Fin Apex 3がエンタープライズを形成した。リアルタイム生成ではGemini Live 1/Duplex 1、GPT-Live-1.2、Muse Image 2/Video 2、Lyria 4、Muse Realtime Voice、ComfyUI v0.49.0が、AI for science・ロボティクスではClaude Conjectures、Mochi 2、EmbeddingGemma for Biomedicine、Model Specializerが、安全性・検証ではGemini Titanium、FlashProve、embedded evaluators、Epoch AI distillation reportが並んだ。各主張はベンダー・プロジェクト・著者・企業の自己報告が中心で、独立再現・外部監査・完全な論文/コードは限定的である。",
+    "anchors": [
+      "フロンティアモデル・推論基盤",
+      "エンタープライズエージェントと開発ツール",
+      "リアルタイム音声・画像・音楽",
+      "AI for science・バイオ・ロボティクス",
+      "安全性・サイバー防衛・検証・ガバナンス"
+    ]
+  },
+  "frontmatter": {
+    "heading": "2026-W51 週刊技術レビュー",
+    "lede": "2026-W51は、フロンティア・オープンウェイトモデルの更新と推論基盤、エンタープライズエージェント・開発ツールと導入、リアルタイム音声・動画・画像・音楽生成、AI for science・バイオ・ロボティクス・研究自動化、AI安全性・サイバー防衛・検証・ガバナンスの5領域で開発が並行した週である。フロンティアではGemini Helium、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Mistral 5 Nano/Flash preview、Perplexity Hydra 1 Flashが主軸で、窓前のGPT-6.3 AstraとW50継続のTensorRT-LLM v1.4.0rc7・FlashInfer v0.7.8が補助となった。エンタープライズではAnthropicの大規模内部エージェント運用報告とOpenAI Skydiveが主軸で、Replit-Cline、OpenAI Enterprise Signals、窓前のGoogle Gemini agent、Fin Apex 3が続いた。リアルタイム生成、AI for science・ロボティクス、安全性・検証ではGemini Live 1/Duplex 1、GPT-Live-1.2、Muse Image 2/Video 2、Lyria 4、Claude Conjectures、Mochi 2、Gemini Titanium、FlashProve等が並んだ。各主張は各社・著者の自己報告が中心で、独立再現・外部監査・完全な論文/コードは限定的である。",
+    "scope_notes": [
+      "対象期間は2026年12月11日18:00から12月18日18:00（America/New_York）の半開区間で、窓直前・窓境界は発表日時と日付の制約を明示して扱う。GPT-6.3 Astraは2026-12-11T19:00Z公開（窓開始前、リリース本体の基準はW50）でW51はDailyX 2026-12-13/14議論のみ、Google Gemini agentはstructured 2026-12-09（表示Dec 10）の窓前公開でW51はDailyX 2026-12-13議論のみとする。",
+      "公式発表、モデルカード、論文、リポジトリ文書などの一次資料を中心に、DailyX上のコミュニティ観察や社会反応は発見の手がかり・反応の記録として区別し、技術的な裏付けは一次資料で確認する。DailyXの各日記録は07:00 JSTまでで、W51カットオフの2026年12月19日08:00 JSTとの間に1時間の空白があり、2026年12月20日の窓後コーパスも未使用である。",
+      "ベンチマーク、性能、価格、提供、ライセンス、品質、科学的・臨床的有用性、物理制御、サイバー防衛、検証の主張は各報告主体の自己報告が中心で、独立再現・外部監査・完全な論文/コードは限られる。Physical Intelligence π1（HTTP 429）とPerplexity for Engineering（HTTP 403）は取得範囲が限定的な補助扱いとし主要な結論から除外し、Perplexity Hydra 1 Flashも公式ブログHTTP 403のためHF model cardとreport PDFを一次材料とする。要旨やHTTP制約によるPARTIAL項目は完全な一次検証がない限り主要な根拠にしない。W50から再確認したPocketRLとMidjourney V9、新規の公式更新が確認できなかったQwen4-35B-A3BとFM-Pochi-32Bの再言及、その他の対象外項目も主要な主張に含めない。技術的意義と持ち越し確認の評価はW51でもLIMITATIONに留まる。",
+      "一次資料の取得は2026-12-27の窓後captureで、後続更新や窓後参照は元の窓内内容と分離できない。取得にはHeliumの2026-12-23 modification、FlashProveの2026-12-22更新、Skydiveの2026-12-18更新、Claude Conjecturesの2026-12-18付更新、Gemini API release notesの12月後半変更等を含む。完全なmodel card・weights・論文・コード・生成出力・ベンチマーク詳細が未取得の範囲は各節の境界に明記する。Midjourney V9の公式ページはHTTP 403で一次バイトを取得できず、残る言及はコミュニティ情報に限られる。",
+      "Mistral 5 Nano/Flashはmodified MITのpreviewで商用規模条件とpreview価格があり、TensorRT-LLM v1.4.0rc7とFlashInfer v0.7.8rc3-rc5はprerelease、Hydra 1 FlashとDeepSeek-V4.1-Flash-1214はMIT、EmbeddingGemma for BiomedicineはHAI-DEF Terms、Model Specializerはexperimental/early-accessの研究prototypeである。Lyria 4とMuse Video 2の権利・音声同期・provenanceは各社報告で独立評価・法務reviewはなく、提供はプラン・地域・rollout段階に依存する。供給・価格・ライセンス条件と独立再現・外部監査が未取得の範囲を併記する。"
+    ]
+  },
+  "closing_synthesis": "2026-W51は、フロンティア・オープンウェイトモデルの更新と推論基盤、エンタープライズエージェント・開発ツールと導入、リアルタイム音声・動画・画像・音楽生成、AI for science・バイオ・ロボティクス・研究自動化、AI安全性・サイバー防衛・検証・ガバナンスの5領域で開発が並行した週である。ただしW51の技術的主張の多くはベンダー・プロジェクト・著者・企業による自己報告で、独立再現・外部監査・完全な論文/コードは取得バイトに限定的であり、技術的意義（weekly:technical-significance）とcarry-over（weekly:carry-over）のCompletenessはLIMITATIONのままである。能力の変化と検証範囲、年代境界、提供・ライセンス制約を切り分けて読む必要がある。\n\nフロンティア・オープンウェイトモデルと推論基盤では、Googleが2026-12-18にGemini Heliumを公開した。1Mトークンのコンテキスト窓を持ち、GoogleはArtificial Analysis Intelligence Index v5.1のxhighで55（Hydrogen 50）、Hydrogen比で出力トークン40%以上削減、Agents' Last Exam 74.3%、GraphWalks 256k-1M 86.8%、間接プロンプトインジェクション成功率1.3%を報告し、入力$1.50/出力$7.50 per million tokensでGemini API、AI Studio、Antigravity、Gemini for business、Gemini app、SearchのAI Modeへ展開、API changelogはfree/paid両tierのGAを記載する。2026-12-15のGemini Decision 2はtext・image・audio・video・PDFをGemini Decisions APIでネイティブ評価し、出力トークン生成なしで確率・スコアを返す設計で、256K context、120-170ms latency、AI StudioとGemini for business public preview、AA Decision Index 79（+13）首位タイ、$0.10/百万入力・$0出力、300億件超の採点をGoogleは報告した。DeepSeekは2026-12-14、既存DeepSeek-V4.1-Flashの1214版を公開し、NVIDIAとAscend 950DTでの共同学習、MIT license、Web/App/APIでmethod・価格維持、parallel tool callsによるround trip削減、Terminal-Bench 4.1 61.1・OSWorld V2.1 83.3（公式offline 82-task subset）・Claude Code harness使用等のDeepSeek報告を提示した。Mistralは2026-12-17、NVIDIA/Nemotron Coalition協力のpreview「NemoChonks」としてMistral 5 Nano（95B/7B active）とFlash（422B/24B active）をmodified MITのpreview open-weightで公開し、preview価格（Flash $0.21/$0.025/$0.60、Nano $0.105/$0.0125/$0.30）、Nanoの単一Hopper GPU動作、FlashのAA Index 40.4等を報告した。Perplexityは2026-12-16、MITの321B MoE（8/288 experts）Hydra 1 FlashをGLM-5.3-Flash基盤・非同期RLで公開し、WANDR 65.5%、K=1→4 scaling 80.6%、latency 97→69.3分、Vals AI Legal Research Bench v2 55.77%首位・Finance Agent v2.1 63.52%を報告したが、公式blogはHTTP 403でHF model card/report PDFが一次材料、WANDRは自社benchmark、Vals AIは法務・財務harnessに限定される。補助では、窓直前2026-12-11T19:00Z公開のGPT-6.3 Astra（native audio/video、Persistent mode、API価格据え置き、25%高速化、Terminal-Bench 4.1 67.3%のOpenAI報告）を、W51はDailyX 2026-12-13/14の議論のみ・W50がauthorityという明示的年代境界で扱い、W50継続のTensorRT-LLM v1.4.0rc7（prerelease、モデル対応追加とKV cache manager V2 crash/OOM・Kimi K3精度低下・MTP失敗・Mooncake未対応の既知問題）とFlashInfer v0.7.8rc3-rc5/v0.7.8（block-sparse indexer、NVFP4 MoE、SM103/Blackwell/Hopper/RTX PRO 6000向けkernel追加、RCはprereleaseでv0.7.8のみstable）をproject-reportedとして並べた。Heliumは2026-12-23 modification、TensorRT-LLM/FlashInfer/DeepSeek/Mistral/Hydraは各報告主体の自己報告で独立再現はなく、Mistral previewとTensorRT-LLM/FlashInfer RCの未成熟性、GPT-6.3 Astraの窓前性を保持する。\n\nエンタープライズエージェント・開発ツールと導入では、Anthropicが2026-12-15「Evidence from scaling agents at Anthropic」で8か月の社内agent-team展開を報告した。2026年10月時点で最も使う内部agent platformに約43,000のagentが同時稼働し従業員約5,300人を上回ること、agentの約4分の3が10人以上のチームで働くこと、人が1週間以上かける作業が出力に占める割合が3月の4%から約70%へ増えたこと、明確な仕様のないsessionが41%へ増えたこと、team-scalingで大規模チームがわずかに多いトークンで速く性能へ到達したこと、traceable identity・sandboxed code・default-blocked outbound traffic・sensitive-work compartments・agent self-checkingといった統制をAnthropicは述べるが、すべて自己申告の内部観測で外部監査はなく他組織へ一般化できるとは限らない。OpenAI Skydiveは2026-12-14公開のmacOS向けChatGPTデスクトップinterfaceで、音声/テキストで画面を見てclick・type・navigateし、Windows対応が2026-12-18に追記された。OpenAIは既存computer-use比10倍超の速度、graphics overlay、利用者入力・中断の優先、送信等の前確認、画面画像/動画・microphone音声の非保存（安全checkが懸念を検出した場合の制約付きtranscript/summary/action recordを除く）を報告するが、独立評価・安全監査はなく12月18日更新は窓後変更を含み得る。補助では、ReplitによるCline買収（2026-12-16、チーム全員即時参加・財務条件未開示、Apache 2.0継続、download 1,500万件超・DAU 10万人超・Samsung/SAP/Oracle利用、Terminal-Bench 2.1で77.5%→88.8%のReplit報告）、OpenAI Enterprise Signals（2026-12-15、典型企業のAI利用2倍超、frontier対典型の利用格差4.9x→8.1x、agent利用7倍、OpenAI従業員75%超がbrowser/computer tool常用対frontier 15%・典型2%、agentic製品が全業種で出力トークン半分超の自己申告）、窓前Google Gemini agent（structured datePublished 2026-12-09・表示Dec 10、W51はDailyX 2026-12-13議論のみでW50と重複する窓前文脈、persistent cloud execution・MCP・specialized minis・third-party model choice・Anthropic Opus 5.5/Sonnet 5.5 opt-in・OpenAIモデルpreviewのGoogle報告）、Fin Apex 3（2026-12-17、customer service向けfrom-scratch事前学習、Apex 2比hard resolution 12.3%増・hallucination 50%減・19%高速化、Apex Flash 3は8.4%増・31%減のFin自社データ報告）が並んだ。DailyXのhosted-service終了・credit日程はsocial contextに留め、各社の数値・能力・導入・価格・安全性は独立監査されていない。\n\nリアルタイム音声・動画・画像生成と音楽制作では、Googleが2026-12-16にGemini Live 1とGemini Live Duplex 1を発表した。Duplex 1はGoogle初のfull-duplex modelとしてsee・listen・speakを同時に行い主に英語最適化・2,000超voice、Live 1は本番リアルタイム対話モデルを70超言語・2,000超voice・多言語タスク完了・multi-step tool useへ更新し、AI StudioとLive Interactions API（Live 1はmobile Gemini appも）で提供、AA Speech-to-Speech IndexでDuplex 1が1位・Live 1が3位、Hume Real World VoiceEQで両者が首位とGoogleは報告する。OpenAIは2026-12-18、GPT-Live-1.2 with full-duplex videoを公開し、listen・speak・seeを同時に行いiOS/Androidでlive videoとscreen sharingに対応、ChatGPTのPlus/Pro/Business/Enterprise既定voice（Free/GoはGPT-Live-1.2 Quip）、Codex voiceとdot通話、ChatGPT 15新voiceで計41 voices/11 languages、OpenAI APIでfull-duplex video・40 API voices・speech_eagerness controlを提供する。Metaは2026-12-16にMuse Image 2とMuse Video 2を発表し、Video 2は最大30秒のsynchronized audio付き動画をtextと参照画像/動画/音声から生成してmulti-shot story・clip extension・character/style reference・自然言語編集を備え、Image 2は参照入力で生成・編集し、Muse/Meta AI/Instagram/Edits/WhatsAppとMeta Model API/Muse Codeで提供、$0.08/秒（video input/output）・$0.01/画像と記載する。Google DeepMindのLyria 4は2026-12-15、45秒-5分のtimestamp付きsong planning、利用者recording、会話形式のsection/lyrics/stem編集を備え、Flow Music・Gemini API・AI Studio・eligible Ultra向けGemini app（businessはAPI private preview）で展開、paid APIは$0.10/request（edit turn含む）、48kHz stereo、opt-in 48kHz WAV、SynthID/C2PA metadata、全trackへのSynthID watermarkをGoogleは説明する。補助では、Muse Realtime Voice（2026-12-17、Meta Model APIのspeech-to-speech、lookup/reasoning/actionの非同期委譲、200超voice・11言語、$0.02/min+reasoning tokens、最長60分session、AA Speech-to-Speech 87の引用）と、W50 v0.48.0継続のComfyUI v0.49.0（2026-12-15、ACE Music V1 Flash、seamless tiling、NVIDIA 20/16-series Spark attention、CUDA graph対応等のproject報告）が加わった。品質・latency・価格・提供範囲・権利・provenanceは各社報告で独立評価・法務reviewはなく、提供はplan・地域・rollout段階に依存し、Muse newsroomのDec 16/17表示日差も保持する。\n\nAI for science・バイオ・ロボティクスと研究自動化では、Anthropicが2026-12-17にClaude Conjecturesを発表した。Claude agentが公開genomics dataを2か月解析して生んだ数万件の候補発見から選んだ数百件のcurated biology hypothesesのopen catalogを公開し、最大$100 millionのgrant programを設け、2026-12-18付更新で採択あたり最大$20,000間接費を含む$120,000初期cashと$100,000 Claude credits、6か月以内の公の進捗に応じた追加funding可能性を説明する。Anthropicは検証preprintと細菌enzyme・coral DNA-cutting enzyme等の例を挙げ科学者らが品質をunusually highと評価したと報告するが、仮説の科学的妥当性・新規性・品質はAnthropic/著者報告で独立実験検証を要し、page自体が研究者向けのideaと位置づけ、$100 millionはprogram ceilingである。Genmoは2026-12-14、45B sparse MoEのcausal next-frame prediction world model Mochi 2を公開し、egocentric/robot videoを含む70超human/robot embodimentで学習、タスク固有teleoperation/fine-tuningなしのzero-shot robot control、WorldJudge 9 model盲検pairwise首位、held-out YAMで2分self-forced simulation後1.2cm median end-effector error、MolmoSpaces 59.6% zero-shot（次の学習policy+10.1pt）をGenmo/著者報告として提示した。ただし独立再現・物理安全性評価はなく、YAM/Unitree等の実験室環境・選択タスク依存で、チームメンバーのAmazon Frontier AI & Robotics (FAR)移籍が将来のmaintenanceに影響し得る。補助では、GoogleのEmbeddingGemma for Biomedicine（2026-12-17、EmbeddingGemma 2/Gemma 4基盤、270M text-only/440M text+vision active、740M unified checkpoint、768次元shared space、8,192 tokens、約550/880MB、LiteRT-LM 200MB未満、32/33 primary benchmark・26/27 MedSigLIP task・6 single-cell probeのGoogle報告、HF/Gemini platform/KaggleのHAI-DEF Terms提供）と、Google ResearchのModel Specializer（2026-12-18、experimental autonomous model-adaptation agent、automated data check/prompt optimization/fine-tuning、sound ML practice 98%、76% run改善、5 core taskでopen-weight +11.7pt・API +7.5pt、single-pass構成がrandom gridを上回りblind human expertと平均5%以内の著者報告）が並び、臨床検証・規制status・研究prototype・比較設計への依存を保持する。\n\nAI安全性・サイバー防衛・検証・ガバナンスでは、Googleが2026-12-16にGemini Titaniumを発表した。追加vetting/security controlを伴うFairwind Beacon tierで承認済みpartnerへ提供し、Chrome/CodeMenderテストで未発見Chromium脆弱性140件（同class競合比verified 5倍、97%超で高品質patch）、早期5研究者テストでresponsible disclosure下のcritical system zero-day 100超、Wiz Red Agentの15分cloud-access bypass、Google SecOpsのreal customer alert benchmark 85.2% accuracy・simulated root-cause 79.9%・latency 2.3倍超低減、$6/$30 per million tokens、段階的partner/API展開とCodeMender/Wiz統合予定をGoogleは報告する。ただしGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、vetted Fairwind Beacon partner/public-sectorの段階展開に限定され一般availabilityや実世界のmisuse controlは未確立で、dual-use modelでもある。Anthropicは2026-12-17にFlashProveの更新を公開し（pageは2026-12-22窓後更新）、prior release比最大30倍のproving throughput（1k-token requestでH100あたり最大3,680 tok/s、architecture hiding時2,900）、vLLM prefill比推定3-5倍overhead（hiding時4-7倍）、1 CPU coreでのverification 0.3-0.6秒、8k short/256k long context対応、自社rounding ruleを固定したbf16 weight-commitment proof of concept、formally verified Lean verifierとLeanに関連付けられたRust verifier、limitations/open problemsを著者報告として示した。研究prototypeで特定model/configuration依存かつdeployment選択を要する。補助では、Anthropicのembedded evaluators政策原則（2026-12-15、defined catastrophic risks・IVO評価・政府権限・独立性・access/confidentiality/security・scoped thresholds・IVO母集団拡大等7原則、報酬/終了・政府evaluator・trade secret access・評価科学初期段階を論じるcompany proposalで法律・規制標準・独立監査ではない）と、Epoch AIのdistillation report（2026-12-18、131 modelのwriting patternをmodelごとのsmall analog language modelで比較し、OpenAI/Anthropic/Google DeepMind/ByteDanceは自社前身に最も類似、Kimi K3/GLM-5.3はClaude Fable 5に強く類似、DeepSeek-V4-Proはdomain差、と報告しつつ、手法はoutput-pattern similarityでtraining-data provenanceやdistillation発生・能力移転・寄与度を確認できず、より大きいmodel/より多いcompute等の代替説明を排除できず、131 model・4 task type・access依存で独立再現なしの独立研究と明記）が並んだ。\n\n全体としてW51は、フロンティアモデルの効率・長文脈・判断API・オープンウェイト化、エンタープライズでのagent運用・デスクトップcomputer-use・開発ツール統合、リアルタイムfull-duplex音声/動画と音楽・画像編集、ロボットworld modelとバイオメディカルembedding、サイバー防衛モデルとverifiable inference・評価制度・distillation研究が同時に進んだ週である。しかし能力・性能・価格・速度・安全性・セキュリティ・科学的品質・臨床有用性・物理制御の主張は各ベンダー・プロジェクト・著者・企業の自己報告が中心で、独立再現・外部監査・完全な論文/コードは取得バイトに限定的である。CompletenessはLIMITEDでweekly:technical-significanceとweekly:carry-overがLIMITATIONのままであり、W51 INSPECTのPhysical Intelligence π1（HTTP 429）とPerplexity for Engineering（HTTP 403）ならびにScreening DROP 10件、W50 HOLD/INSPECT・新規公式更新なしrecheckは本文の主要な主張に含めていない。年代境界としてGPT-6.3 Astraの窓前2026-12-11T19:00Z公開（W51はDailyX 2026-12-13/14議論のみ、W50がauthority）、Google Gemini agentの窓前2026-12-09/表示Dec 10（W51はDailyX 2026-12-13議論のみ、W50重複回避）、DailyX observationの2026-12-12 07:00 JST〜2026-12-19 07:00 JSTとcutoff 2026-12-19 08:00 JSTの1時間ギャップ、2026-12-27の窓後primary capture（Helium 2026-12-23 modification、FlashProve 2026-12-22更新、Skydive 2026-12-18更新等）を併記する。能力の伸びを実務・検証・ガバナンスへ接続するには、報告主体・preview/prerelease・窓前/窓後・提供/ライセンス制約・手法限界を分離した検証が不可欠である。",
+  "final_summary": {
+    "heading": "今週の総括",
+    "paragraphs": [
+      "2026-W51は、フロンティア・オープンウェイトモデルの更新と推論基盤、エンタープライズエージェント・開発ツールと導入、リアルタイム音声・動画・画像・音楽生成、AI for science・バイオ・ロボティクス・研究自動化、AI安全性・サイバー防衛・検証・ガバナンスの5領域で開発が並行した週である。ただしW51の技術的主張の多くはベンダー・プロジェクト・著者・企業による自己報告で、独立再現・外部監査・完全な論文/コードは取得バイトに限定的であり、技術的意義（weekly:technical-significance）とcarry-over（weekly:carry-over）のCompletenessはLIMITATIONのままである。能力の変化と検証範囲、年代境界、提供・ライセンス制約を切り分けて読む必要がある。\n\nフロンティア・オープンウェイトモデルと推論基盤では、Googleが2026-12-18にGemini Heliumを公開した。1Mトークンのコンテキスト窓を持ち、GoogleはArtificial Analysis Intelligence Index v5.1のxhighで55（Hydrogen 50）、Hydrogen比で出力トークン40%以上削減、Agents' Last Exam 74.3%、GraphWalks 256k-1M 86.8%、間接プロンプトインジェクション成功率1.3%を報告し、入力$1.50/出力$7.50 per million tokensでGemini API、AI Studio、Antigravity、Gemini for business、Gemini app、SearchのAI Modeへ展開、API changelogはfree/paid両tierのGAを記載する。2026-12-15のGemini Decision 2はtext・image・audio・video・PDFをGemini Decisions APIでネイティブ評価し、出力トークン生成なしで確率・スコアを返す設計で、256K context、120-170ms latency、AI StudioとGemini for business public preview、AA Decision Index 79（+13）首位タイ、$0.10/百万入力・$0出力、300億件超の採点をGoogleは報告した。DeepSeekは2026-12-14、既存DeepSeek-V4.1-Flashの1214版を公開し、NVIDIAとAscend 950DTでの共同学習、MIT license、Web/App/APIでmethod・価格維持、parallel tool callsによるround trip削減、Terminal-Bench 4.1 61.1・OSWorld V2.1 83.3（公式offline 82-task subset）・Claude Code harness使用等のDeepSeek報告を提示した。Mistralは2026-12-17、NVIDIA/Nemotron Coalition協力のpreview「NemoChonks」としてMistral 5 Nano（95B/7B active）とFlash（422B/24B active）をmodified MITのpreview open-weightで公開し、preview価格（Flash $0.21/$0.025/$0.60、Nano $0.105/$0.0125/$0.30）、Nanoの単一Hopper GPU動作、FlashのAA Index 40.4等を報告した。Perplexityは2026-12-16、MITの321B MoE（8/288 experts）Hydra 1 FlashをGLM-5.3-Flash基盤・非同期RLで公開し、WANDR 65.5%、K=1→4 scaling 80.6%、latency 97→69.3分、Vals AI Legal Research Bench v2 55.77%首位・Finance Agent v2.1 63.52%を報告したが、公式blogはHTTP 403でHF model card/report PDFが一次材料、WANDRは自社benchmark、Vals AIは法務・財務harnessに限定される。補助では、窓直前2026-12-11T19:00Z公開のGPT-6.3 Astra（native audio/video、Persistent mode、API価格据え置き、25%高速化、Terminal-Bench 4.1 67.3%のOpenAI報告）を、W51はDailyX 2026-12-13/14の議論のみ・W50がauthorityという明示的年代境界で扱い、W50継続のTensorRT-LLM v1.4.0rc7（prerelease、モデル対応追加とKV cache manager V2 crash/OOM・Kimi K3精度低下・MTP失敗・Mooncake未対応の既知問題）とFlashInfer v0.7.8rc3-rc5/v0.7.8（block-sparse indexer、NVFP4 MoE、SM103/Blackwell/Hopper/RTX PRO 6000向けkernel追加、RCはprereleaseでv0.7.8のみstable）をproject-reportedとして並べた。Heliumは2026-12-23 modification、TensorRT-LLM/FlashInfer/DeepSeek/Mistral/Hydraは各報告主体の自己報告で独立再現はなく、Mistral previewとTensorRT-LLM/FlashInfer RCの未成熟性、GPT-6.3 Astraの窓前性を保持する。\n\nエンタープライズエージェント・開発ツールと導入では、Anthropicが2026-12-15「Evidence from scaling agents at Anthropic」で8か月の社内agent-team展開を報告した。2026年10月時点で最も使う内部agent platformに約43,000のagentが同時稼働し従業員約5,300人を上回ること、agentの約4分の3が10人以上のチームで働くこと、人が1週間以上かける作業が出力に占める割合が3月の4%から約70%へ増えたこと、明確な仕様のないsessionが41%へ増えたこと、team-scalingで大規模チームがわずかに多いトークンで速く性能へ到達したこと、traceable identity・sandboxed code・default-blocked outbound traffic・sensitive-work compartments・agent self-checkingといった統制をAnthropicは述べるが、すべて自己申告の内部観測で外部監査はなく他組織へ一般化できるとは限らない。OpenAI Skydiveは2026-12-14公開のmacOS向けChatGPTデスクトップinterfaceで、音声/テキストで画面を見てclick・type・navigateし、Windows対応が2026-12-18に追記された。OpenAIは既存computer-use比10倍超の速度、graphics overlay、利用者入力・中断の優先、送信等の前確認、画面画像/動画・microphone音声の非保存（安全checkが懸念を検出した場合の制約付きtranscript/summary/action recordを除く）を報告するが、独立評価・安全監査はなく12月18日更新は窓後変更を含み得る。補助では、ReplitによるCline買収（2026-12-16、チーム全員即時参加・財務条件未開示、Apache 2.0継続、download 1,500万件超・DAU 10万人超・Samsung/SAP/Oracle利用、Terminal-Bench 2.1で77.5%→88.8%のReplit報告）、OpenAI Enterprise Signals（2026-12-15、典型企業のAI利用2倍超、frontier対典型の利用格差4.9x→8.1x、agent利用7倍、OpenAI従業員75%超がbrowser/computer tool常用対frontier 15%・典型2%、agentic製品が全業種で出力トークン半分超の自己申告）、窓前Google Gemini agent（structured datePublished 2026-12-09・表示Dec 10、W51はDailyX 2026-12-13議論のみでW50と重複する窓前文脈、persistent cloud execution・MCP・specialized minis・third-party model choice・Anthropic Opus 5.5/Sonnet 5.5 opt-in・OpenAIモデルpreviewのGoogle報告）、Fin Apex 3（2026-12-17、customer service向けfrom-scratch事前学習、Apex 2比hard resolution 12.3%増・hallucination 50%減・19%高速化、Apex Flash 3は8.4%増・31%減のFin自社データ報告）が並んだ。DailyXのhosted-service終了・credit日程はsocial contextに留め、各社の数値・能力・導入・価格・安全性は独立監査されていない。\n\nリアルタイム音声・動画・画像生成と音楽制作では、Googleが2026-12-16にGemini Live 1とGemini Live Duplex 1を発表した。Duplex 1はGoogle初のfull-duplex modelとしてsee・listen・speakを同時に行い主に英語最適化・2,000超voice、Live 1は本番リアルタイム対話モデルを70超言語・2,000超voice・多言語タスク完了・multi-step tool useへ更新し、AI StudioとLive Interactions API（Live 1はmobile Gemini appも）で提供、AA Speech-to-Speech IndexでDuplex 1が1位・Live 1が3位、Hume Real World VoiceEQで両者が首位とGoogleは報告する。OpenAIは2026-12-18、GPT-Live-1.2 with full-duplex videoを公開し、listen・speak・seeを同時に行いiOS/Androidでlive videoとscreen sharingに対応、ChatGPTのPlus/Pro/Business/Enterprise既定voice（Free/GoはGPT-Live-1.2 Quip）、Codex voiceとdot通話、ChatGPT 15新voiceで計41 voices/11 languages、OpenAI APIでfull-duplex video・40 API voices・speech_eagerness controlを提供する。Metaは2026-12-16にMuse Image 2とMuse Video 2を発表し、Video 2は最大30秒のsynchronized audio付き動画をtextと参照画像/動画/音声から生成してmulti-shot story・clip extension・character/style reference・自然言語編集を備え、Image 2は参照入力で生成・編集し、Muse/Meta AI/Instagram/Edits/WhatsAppとMeta Model API/Muse Codeで提供、$0.08/秒（video input/output）・$0.01/画像と記載する。Google DeepMindのLyria 4は2026-12-15、45秒-5分のtimestamp付きsong planning、利用者recording、会話形式のsection/lyrics/stem編集を備え、Flow Music・Gemini API・AI Studio・eligible Ultra向けGemini app（businessはAPI private preview）で展開、paid APIは$0.10/request（edit turn含む）、48kHz stereo、opt-in 48kHz WAV、SynthID/C2PA metadata、全trackへのSynthID watermarkをGoogleは説明する。補助では、Muse Realtime Voice（2026-12-17、Meta Model APIのspeech-to-speech、lookup/reasoning/actionの非同期委譲、200超voice・11言語、$0.02/min+reasoning tokens、最長60分session、AA Speech-to-Speech 87の引用）と、W50 v0.48.0継続のComfyUI v0.49.0（2026-12-15、ACE Music V1 Flash、seamless tiling、NVIDIA 20/16-series Spark attention、CUDA graph対応等のproject報告）が加わった。品質・latency・価格・提供範囲・権利・provenanceは各社報告で独立評価・法務reviewはなく、提供はplan・地域・rollout段階に依存し、Muse newsroomのDec 16/17表示日差も保持する。\n\nAI for science・バイオ・ロボティクスと研究自動化では、Anthropicが2026-12-17にClaude Conjecturesを発表した。Claude agentが公開genomics dataを2か月解析して生んだ数万件の候補発見から選んだ数百件のcurated biology hypothesesのopen catalogを公開し、最大$100 millionのgrant programを設け、2026-12-18付更新で採択あたり最大$20,000間接費を含む$120,000初期cashと$100,000 Claude credits、6か月以内の公の進捗に応じた追加funding可能性を説明する。Anthropicは検証preprintと細菌enzyme・coral DNA-cutting enzyme等の例を挙げ科学者らが品質をunusually highと評価したと報告するが、仮説の科学的妥当性・新規性・品質はAnthropic/著者報告で独立実験検証を要し、page自体が研究者向けのideaと位置づけ、$100 millionはprogram ceilingである。Genmoは2026-12-14、45B sparse MoEのcausal next-frame prediction world model Mochi 2を公開し、egocentric/robot videoを含む70超human/robot embodimentで学習、タスク固有teleoperation/fine-tuningなしのzero-shot robot control、WorldJudge 9 model盲検pairwise首位、held-out YAMで2分self-forced simulation後1.2cm median end-effector error、MolmoSpaces 59.6% zero-shot（次の学習policy+10.1pt）をGenmo/著者報告として提示した。ただし独立再現・物理安全性評価はなく、YAM/Unitree等の実験室環境・選択タスク依存で、チームメンバーのAmazon Frontier AI & Robotics (FAR)移籍が将来のmaintenanceに影響し得る。補助では、GoogleのEmbeddingGemma for Biomedicine（2026-12-17、EmbeddingGemma 2/Gemma 4基盤、270M text-only/440M text+vision active、740M unified checkpoint、768次元shared space、8,192 tokens、約550/880MB、LiteRT-LM 200MB未満、32/33 primary benchmark・26/27 MedSigLIP task・6 single-cell probeのGoogle報告、HF/Gemini platform/KaggleのHAI-DEF Terms提供）と、Google ResearchのModel Specializer（2026-12-18、experimental autonomous model-adaptation agent、automated data check/prompt optimization/fine-tuning、sound ML practice 98%、76% run改善、5 core taskでopen-weight +11.7pt・API +7.5pt、single-pass構成がrandom gridを上回りblind human expertと平均5%以内の著者報告）が並び、臨床検証・規制status・研究prototype・比較設計への依存を保持する。\n\nAI安全性・サイバー防衛・検証・ガバナンスでは、Googleが2026-12-16にGemini Titaniumを発表した。追加vetting/security controlを伴うFairwind Beacon tierで承認済みpartnerへ提供し、Chrome/CodeMenderテストで未発見Chromium脆弱性140件（同class競合比verified 5倍、97%超で高品質patch）、早期5研究者テストでresponsible disclosure下のcritical system zero-day 100超、Wiz Red Agentの15分cloud-access bypass、Google SecOpsのreal customer alert benchmark 85.2% accuracy・simulated root-cause 79.9%・latency 2.3倍超低減、$6/$30 per million tokens、段階的partner/API展開とCodeMender/Wiz統合予定をGoogleは報告する。ただしGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、vetted Fairwind Beacon partner/public-sectorの段階展開に限定され一般availabilityや実世界のmisuse controlは未確立で、dual-use modelでもある。Anthropicは2026-12-17にFlashProveの更新を公開し（pageは2026-12-22窓後更新）、prior release比最大30倍のproving throughput（1k-token requestでH100あたり最大3,680 tok/s、architecture hiding時2,900）、vLLM prefill比推定3-5倍overhead（hiding時4-7倍）、1 CPU coreでのverification 0.3-0.6秒、8k short/256k long context対応、自社rounding ruleを固定したbf16 weight-commitment proof of concept、formally verified Lean verifierとLeanに関連付けられたRust verifier、limitations/open problemsを著者報告として示した。研究prototypeで特定model/configuration依存かつdeployment選択を要する。補助では、Anthropicのembedded evaluators政策原則（2026-12-15、defined catastrophic risks・IVO評価・政府権限・独立性・access/confidentiality/security・scoped thresholds・IVO母集団拡大等7原則、報酬/終了・政府evaluator・trade secret access・評価科学初期段階を論じるcompany proposalで法律・規制標準・独立監査ではない）と、Epoch AIのdistillation report（2026-12-18、131 modelのwriting patternをmodelごとのsmall analog language modelで比較し、OpenAI/Anthropic/Google DeepMind/ByteDanceは自社前身に最も類似、Kimi K3/GLM-5.3はClaude Fable 5に強く類似、DeepSeek-V4-Proはdomain差、と報告しつつ、手法はoutput-pattern similarityでtraining-data provenanceやdistillation発生・能力移転・寄与度を確認できず、より大きいmodel/より多いcompute等の代替説明を排除できず、131 model・4 task type・access依存で独立再現なしの独立研究と明記）が並んだ。\n\n全体としてW51は、フロンティアモデルの効率・長文脈・判断API・オープンウェイト化、エンタープライズでのagent運用・デスクトップcomputer-use・開発ツール統合、リアルタイムfull-duplex音声/動画と音楽・画像編集、ロボットworld modelとバイオメディカルembedding、サイバー防衛モデルとverifiable inference・評価制度・distillation研究が同時に進んだ週である。しかし能力・性能・価格・速度・安全性・セキュリティ・科学的品質・臨床有用性・物理制御の主張は各ベンダー・プロジェクト・著者・企業の自己報告が中心で、独立再現・外部監査・完全な論文/コードは取得バイトに限定的である。CompletenessはLIMITEDでweekly:technical-significanceとweekly:carry-overがLIMITATIONのままであり、W51 INSPECTのPhysical Intelligence π1（HTTP 429）とPerplexity for Engineering（HTTP 403）ならびにScreening DROP 10件、W50 HOLD/INSPECT・新規公式更新なしrecheckは本文の主要な主張に含めていない。年代境界としてGPT-6.3 Astraの窓前2026-12-11T19:00Z公開（W51はDailyX 2026-12-13/14議論のみ、W50がauthority）、Google Gemini agentの窓前2026-12-09/表示Dec 10（W51はDailyX 2026-12-13議論のみ、W50重複回避）、DailyX observationの2026-12-12 07:00 JST〜2026-12-19 07:00 JSTとcutoff 2026-12-19 08:00 JSTの1時間ギャップ、2026-12-27の窓後primary capture（Helium 2026-12-23 modification、FlashProve 2026-12-22更新、Skydive 2026-12-18更新等）を併記する。能力の伸びを実務・検証・ガバナンスへ接続するには、報告主体・preview/prerelease・窓前/窓後・提供/ライセンス制約・手法限界を分離した検証が不可欠である。",
+      "5つの領域を横断すると、2026-W51はフロンティア・オープンウェイトモデルの効率・長文脈・判断API・オープンウェイト化、エンタープライズでのagent運用・デスクトップcomputer-use・開発ツール統合、リアルタイムfull-duplex音声/動画と音楽・画像編集、ロボットworld modelとバイオメディカルembedding、サイバー防衛モデルとverifiable inference・評価制度・distillation研究が同じ週に進んだ週と読める。フロンティアモデルと推論基盤では、Google Gemini Helium（2026-12-18、1M context、AA Intelligence Index 55、$1.50/$7.50）、Gemini Decision 2（2026-12-15、Decisions API、256K、120-170ms、$0.10/$0）、DeepSeek-V4.1-Flash-1214（2026-12-14、MIT、NVIDIA/Ascend 950DT共同学習）、Mistral 5 Nano/Flash preview（2026-12-17、95B/7B・422B/24B active、modified MIT）、Perplexity Hydra 1 Flash（2026-12-16、MIT 321B MoE、GLM-5.3-Flash基盤、WANDR 65.5%・Vals AI法務/財務評価）が並び、窓前2026-12-11T19:00Z公開でW50がリリース本体の基準となるOpenAI GPT-6.3 Astra（W51はDailyX 2026-12-13/14議論のみ）とW50継続のNVIDIA TensorRT-LLM v1.4.0rc7（prerelease・既知問題）、FlashInfer v0.7.8rc3-rc5/v0.7.8が補助となった。エンタープライズエージェントと開発ツールでは、Anthropicの大規模内部agent運用報告（2026-12-15、約43,000同時agents、1週間相当作業4%→約70%、自己申告）、OpenAI Skydive（2026-12-14、macOS voice/text screen control、2026-12-18 Windows追記、>10x速度主張）、ReplitによるCline買収（2026-12-16、Apache 2.0継続、条件未開示）、OpenAI Enterprise Signals（2026-12-15、4.9x→8.1x格差）、窓前2026-12-09/表示Dec 10のGoogle Gemini agent（W51はDailyX 2026-12-13議論のみ）、Fin Apex 3（2026-12-17、自社データでhard resolution 12.3%増等）が並んだ。リアルタイム音声・動画・画像・音楽では、Gemini Live 1/Live Duplex 1（2026-12-16、full-duplex see/listen/speak、2,000超voice）、GPT-Live-1.2（2026-12-18、full-duplex video・screen sharing、41 ChatGPT voices/11 languages）、Muse Image 2/Video 2（2026-12-16、最大30秒synchronized-audio video、$0.08/秒・$0.01/画像）、Lyria 4（2026-12-15、45秒-5分song planning、section/lyrics/stem編集、$0.10/request、SynthID/C2PA）、Muse Realtime Voice（2026-12-17、非同期委譲、200超voice）、ComfyUI v0.49.0（2026-12-15、ACE Music V1 Flash等）が並んだ。AI for science・バイオ・ロボティクスでは、Claude Conjectures（2026-12-17、数百件のcurated biology hypotheses、最大$100M grant program）、Genmo Mochi 2（2026-12-14、45B sparse MoE world model、70超embodiments、zero-shot robot control）、EmbeddingGemma for Biomedicine（2026-12-17、270M/440M active、740M checkpoint、768次元shared space、HAI-DEF Terms）、Model Specializer（2026-12-18、experimental autonomous model-adaptation agent）が並んだ。安全性・サイバー防衛・検証・ガバナンスでは、Gemini Titanium（2026-12-16、Fairwind Beacon vetted partner向け、Chromium 140脆弱性、100超zero-day、$6/$30）、Anthropic FlashProve（2026-12-17、page更新2026-12-22、最大30x proving throughput、1 CPU core 0.3-0.6秒verification）、embedded evaluators政策原則（2026-12-15、7原則）、Epoch AI distillation report（2026-12-18、131モデル出力類似性、distillation確認不可のcaveat）が並んだ。",
+      "実務の観点では、5つの領域すべてで発表日時・窓境界・提供範囲・ライセンス・検証状況を同じ重みで確認する必要がある。性能・価格・速度・提供・安全性・セキュリティ・科学的品質・臨床有用性・物理制御の主張は、ベンダー・プロジェクト・著者・企業による自己報告が中心で、取得資料に独立再現・外部監査・完全な論文/コードは限られる。Physical Intelligence π1（公式ページHTTP 429）とPerplexity for Engineering（HTTP 403）は一次資料の取得が限定的な補助扱いで主要な結論から除外し、Perplexity Hydra 1 Flashの公式ブログ（HTTP 403）はHF model cardとreport PDFを一次材料とし、Midjourney V9は公式ページHTTP 403で一次資料未取得のため主要な結論に含めない。W50から再確認した項目で新規の公式更新・一次資料が確認できなかったPocketRL、Midjourney V9、Qwen4-35B-A3B、FM-Pochi-32Bの再言及も主要な主張に含めない。窓前・窓境界ではGPT-6.3 Astra（2026-12-11T19:00Z、W51はDailyX 2026-12-13/14議論のみ、W50がリリース本体の基準）とGoogle Gemini agent（structured 2026-12-09/表示Dec 10、W51はDailyX 2026-12-13議論のみ、W50と重複する窓前文脈）を明示し、DailyXの観察は2026-12-12 07:00 JSTから2026-12-19 07:00 JSTまでで、cutoffの2026-12-19 08:00 JSTとの間に1時間の空白があり、2026-12-20の窓後コーパスも使用していない。窓後取得（2026-12-27）や窓後の更新・参照（Heliumの2026-12-23 modification、FlashProveの2026-12-22更新、Skydiveの2026-12-18更新、Claude Conjecturesの2026-12-18付更新、Gemini API release notesの12月後半変更等）はW51時点の確定事実と分離する。Mistral 5 Nano/Flashはmodified MITのpreviewで商用規模条件とpreview価格があり、TensorRT-LLM v1.4.0rc7とFlashInfer v0.7.8rc3-rc5はprerelease、EmbeddingGemma for BiomedicineはHAI-DEF Terms、Model Specializerはexperimental/early-accessの研究prototype、Lyria 4とMuse Video 2の権利・provenanceは各社報告で独立評価・法務reviewはない。技術的意義と持ち越し確認の評価はW51でもLIMITATIONに留まり、独立再現・外部監査・完全な一次検証が未取得の範囲は各節の境界に明記した。来週以降も、一次資料の更新と独立再現の有無を確認しながら、確認できた事実と未検証の主張を分けて読む姿勢を続けたい。"
+    ]
+  },
+  "packages": [
+    {
+      "package_id": "P1-frontier-open-models-inference",
+      "section_label": "フロンティアモデル・推論基盤",
+      "headline": "フロンティア・オープンウェイトモデルと推論基盤",
+      "deck": "Google Gemini Helium、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Mistral 5 Nano/Flash preview、Perplexity Hydra 1 FlashがW51のモデル・推論基盤を主導し、窓直前2026-12-11T19:00Z公開でW51は窓内議論のみのOpenAI GPT-6.3 Astra（W50がリリース本体のauthority）とW50継続のNVIDIA TensorRT-LLM v1.4.0rc7・FlashInfer v0.7.8が補助文脈となった。性能・効率・価格・安全性・ベンチマークの主張はGoogle/DeepSeek/Mistral/Perplexity/NVIDIA/プロジェクト報告やOpenAI報告で、独立再現は限定的である。",
+      "deck_citations": [
+        {
+          "discovery_id": "w51-google-gemini-helium",
+          "key": "w2026-W51w51-google-gemini-helium"
+        },
+        {
+          "discovery_id": "w51-google-gemini-decision-2",
+          "key": "w2026-W51w51-google-gemini-decision-2"
+        },
+        {
+          "discovery_id": "w51-deepseek-v4-1-flash-1214",
+          "key": "w2026-W51w51-deepseek-v4-1-flash-1214"
+        },
+        {
+          "discovery_id": "w51-mistral-5-nano-flash",
+          "key": "w2026-W51w51-mistral-5-nano-flash"
+        },
+        {
+          "discovery_id": "w51-perplexity-hydra-1-flash",
+          "key": "w2026-W51w51-perplexity-hydra-1-flash"
+        },
+        {
+          "discovery_id": "w51-openai-gpt-6-3-astra-pre-window-boundary",
+          "key": "w2026-W51w51-openai-gpt-6-3-astra-pre-window-boundary"
+        },
+        {
+          "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+          "key": "w2026-W51w51-tensorrt-llm-v1-4-0rc7"
+        },
+        {
+          "discovery_id": "w51-flashinfer-v0-7-8",
+          "key": "w2026-W51w51-flashinfer-v0-7-8"
+        }
+      ],
+      "blocks": [
+        {
+          "block_id": "p1-heading",
+          "block_type": "HEADING",
+          "text": "フロンティア・オープンウェイトモデルと推論基盤",
+          "attribution_mode": "NONE",
+          "citations": []
+        },
+        {
+          "block_id": "p1-gemini-helium",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026-12-18、Gemini Hydrogenを引き継ぐ高ボリューム効率モデル「Gemini Helium」を公開した（page metadata datePublished 2026-12-18T16:00:00Z）。1Mトークンのコンテキスト窓を持ち、GoogleはArtificial Analysis Intelligence Index v5.1のxhigh設定で55（Hydrogenは50）、Hydrogen比で出力トークンを40%以上削減、Agents' Last Exam 74.3%、GraphWalks 256k-1M 86.8%、間接プロンプトインジェクション成功率1.3%を報告する。価格は入力100万トークンあたり$1.50、出力$7.50で、Gemini API、Google AI Studio、Google Antigravity、Gemini for business、Gemini app、Google SearchのAI Modeへ展開し、API changelogはfree/paid両tierのGAを記載する。ただしこれらはGoogle報告で独立評価はなく、page metadataはW51窓後の2026-12-23 modificationを含むため、後続変更が窓内時点の詳細に影響し得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-helium",
+              "key": "w2026-W51w51-google-gemini-helium"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-gemini-decision-2",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026-12-15、判断特化型マルチモーダルモデル「Gemini Decision 2」を公開した（page metadata datePublished 2026-12-15T21:00:00Z）。テキスト・画像・音声・動画・PDFをGemini Decisions APIでネイティブに評価し、出力トークン生成なしで選択肢の確率・スコアを返す設計で、最大256Kトークンのコンテキスト、エンドツーエンドAPI latency 120-170ms、Google AI Studioでの提供とGemini for businessでのpublic previewをGoogleは説明する。さらにArtificial Analysis Decision Indexで79（前回比+13）の首位タイ、入力100万トークンあたり$0.10・出力$0、Decisions APIで300億件超の判断を採点したと報告する。品質・latency・index・価格はGoogle報告で独立した本番評価はなく、Gemini API release notesのcaptureは窓後で12月後半の変更を含むため、年代はpage日付とDailyX観測に依存する。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-decision-2",
+              "key": "w2026-W51w51-google-gemini-decision-2"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-deepseek-v4-1-flash-1214",
+          "block_type": "PARAGRAPH",
+          "text": "DeepSeekは2026-12-14、既存のDeepSeek-V4.1-Flashを更新した「DeepSeek-V4.1-Flash-1214」を公開した。NVIDIA GPUとAscend 950DTで共同学習したとし、Web・App・APIで提供、APIは従来のmethodと価格を維持してdeepseek-flashとして提供すると述べる。Hugging Face model cardはMIT licenseで、agentic・computer-use能力の改善、並列tool callsによるtool-call round tripと待ち時間の削減（総出力長は同程度）を記載する。DeepSeekはTerminal-Bench 4.1 61.1、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（公式offline 82-task subset）、THU-ResearchMath 65.7を報告し、coding-agentスコアはClaude Code harnessを使用したと注記する。これらはDeepSeek報告で独立再現・実運用信頼性は未取得であり、OSWorldのoffline subsetと固有harnessが直接比較を制限する。本件は新規モデルファミリーではなく2026-12-14のversioned updateである。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-deepseek-v4-1-flash-1214",
+              "key": "w2026-W51w51-deepseek-v4-1-flash-1214"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-mistral-5-nano-flash",
+          "block_type": "PARAGRAPH",
+          "text": "Mistralは2026-12-17、Mistral 5ファミリーのpreview「NemoChonks」としてMistral 5 Nano（総パラメータ95B/active 7B）とMistral 5 Flash（422B/24B active）を発表した。NVIDIAおよびNemotron Coalitionとの緊密な協力で開発したとし、Hugging Face、OpenRouter、Mistral platformでmodified MITのMistral 5 licenseによるpreview open-weightとして提供、API preview価格はFlashが入力/キャッシュ/出力あたり$0.21/$0.025/$0.60、Nanoが$0.105/$0.0125/$0.30としている。MistralはNanoが単一NVIDIA Hopper GPUで動き平均フロンティアモデルの約10分の1のサイズでfrontier-class intelligenceを提供すると主張し、FlashはArtificial Analysis Intelligence Index 40.4でDeepSeek/GLM/Qwen系モデルに小さいサイズで匹敵するとし、cyber-defenseとrefusal性能も強調する。性能・効率・サイバー防衛・refusal・benchmarkはMistral報告で独立評価はなく、preview releaseかつ商用scale条件付きmodified MITのため、本番 readinessとlicense影響の確認が必要であり、preview価格は変更され得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-mistral-5-nano-flash",
+              "key": "w2026-W51w51-mistral-5-nano-flash"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-perplexity-hydra-1-flash",
+          "block_type": "PARAGRAPH",
+          "text": "Perplexityは2026-12-16、MIT licenseの321BパラメータMoEモデル「Hydra 1 Flash」（288 expert中8 active）を公開した。GLM-5.3-Flashをベースにsingle-agent・multi-agent web research向けの非同期強化学習でpost-trainingしたとし、model cardはpolicy weightを共有するpeerがJavaScript sandboxでweb searchとcodeを実行し共有message boardで協調する構成、standalone Rust harness/CLI、技術レポートarXiv:2612.35149を記載する。PerplexityはWANDR single-agent high-effort reward 65.5%、チームscaling K=1→K=4 high-effortで平均reward 80.6%、モデル化latency 97→69.3分を報告し、Vals AIのLegal Research Bench v2でopen-weight首位55.77%（$0.09、GLM-5.3-Flashは47.60%・$0.23）、Finance Agent v2.1で63.52%（同60.59%）を外部評価として引用する。Perplexity公式blogはHTTP 403のためHF model cardとreport PDFが一次材料であり、WANDRはPerplexity自社benchmark、Vals AIは法務・財務harnessに限定され、広い研究品質や安全性は評価されていない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-perplexity-hydra-1-flash",
+              "key": "w2026-W51w51-perplexity-hydra-1-flash"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-openai-gpt-6-3-astra-pre-window",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026-12-11T19:00:00Z（OpenAI RSS pubDate 2026-12-11 19:00 GMT）にGPT-6.3 Astraを公開したが、これはW51 window開始2026-12-11T23:00:00Zの約4時間前であり、窓前リリースとして明示的な年代境界を置く。OpenAIはnative audio/video知覚、CodexのPersistent mode、Plus/Pro/Business向けChatGPT利用3x、API serving 25%高速化、API価格据え置き（入力$8/キャッシュ$0.40/出力$40 per million tokens）、Terminal-Bench 4.1 67.3%を報告する。W51の窓内材料はDailyX 2026-12-13/14で確認されたコミュニティのdemo・比較・コスト議論のみで、新規のW51公式releaseやmodel-card更新は取得されていない。したがってリリース本体のauthorityはW50にあり、本稿では窓内議論の文脈に限定する。OpenAI報告であり独立評価はなく、DailyXのdemo・コスト比較はsocial observationに留める。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-openai-gpt-6-3-astra-pre-window-boundary",
+              "key": "w2026-W51w51-openai-gpt-6-3-astra-pre-window-boundary"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-tensorrt-llm-v1-4-0rc7",
+          "block_type": "PARAGRAPH",
+          "text": "NVIDIAは2026-12-15T06:42:19Z、W50で扱ったv1.4.0rc6系列を継続するTensorRT-LLM v1.4.0rc7をprereleaseとして公開した。release notesはQwen4-35B-A3BのRTX PRO 6000 recipes、4台のRTX PRO 6000 GPUとGB300 layout向けDeepSeek-V4.1-Flash Modeling V2 targets、Nemotron shortcut NVSA sparse attention/GDP layers、Rubin向けKimi K3 NVFP4 Helix16、GB300向けInkling-2-Small、MiniMax-H3 NVFP4/FP8 checkpoints等のモデル対応追加を挙げる。既知問題にはKV cache manager V2のcrash/OOMリスク、Kimi K3 suffix-automaton精度低下、MTP speculative-decoding失敗、NGC release containerでMooncake未対応があり、API変更としてopenai>=1.108.1必須化等を記載する。NVIDIA/project報告で独立した性能・対応検証はなく、prereleaseであり重大な既知問題が明記されるためstable production releaseとして扱えない。取得はAPI JSONのrelease-noteテキストのみで、リンク先PR/issueは独立取得していない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+              "key": "w2026-W51w51-tensorrt-llm-v1-4-0rc7"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-flashinfer-v0-7-8",
+          "block_type": "PARAGRAPH",
+          "text": "FlashInferは2026-12-12にv0.7.8rc3、12-15にrc4、12-16にrc5、同12-16T19:04:09Zにv0.7.8 stableを公開し、W50で扱ったrelease lineを継続した。v0.7.8のrelease notesはblock-sparse attention indexer、Rubin向けexperimental NVFP4 MoEとDeCo-Attention、SM103向けspecialized sparse attention/MLA prefill/MoE/allreduce kernel、Blackwellのblock-scaled MoE/Gated DeltaProduct/KDA prefill高速化、batch-invariant NVFP4対応を挙げる。さらにHopper向けDeepSeek-style sparse MLA/FP8 MLA decodeとMoE kernel、RTX PRO 6000のMamba2 prefill/W4A4 MegaMoE/Sage attention、その他のkernel/backend項目を列挙する。project-reportedで独立したkernel正しさ・性能検証はなく、rcはprereleaseでstableはv0.7.8のみであり、対応GPUと性能はcaptureで検証されていないhardware/driver構成に依存する。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-flashinfer-v0-7-8",
+              "key": "w2026-W51w51-flashinfer-v0-7-8"
+            }
+          ]
+        },
+        {
+          "block_id": "p1-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、Google Gemini Helium、Gemini Decision 2、DeepSeek-V4.1-Flash-1214、Mistral 5 Nano/Flash preview、Perplexity Hydra 1 FlashをPRIMARYとし、窓前2026-12-11T19:00Z公開でW50がauthorityのGPT-6.3 Astra（W51はDailyX議論のみ）、W50継続のTensorRT-LLM v1.4.0rc7とFlashInfer v0.7.8rc3-rc5/v0.7.8をSUPPORTINGとして整理した。性能・価格・latency・効率・安全性・ベンチマークはすべて各報告主体の自己報告で、独立再現・外部監査は取得されていない。CompletenessはLIMITEDで、weekly:technical-significanceとweekly:carry-overはLIMITATIONのままである。W51 INSPECTのPhysical Intelligence π1とPerplexity for Engineering、Screening DROP 10件、W50 HOLD/INSPECTおよび新規公式更新のないrecheckは本節の主要な主張に含めない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-helium",
+              "key": "w2026-W51w51-google-gemini-helium"
+            },
+            {
+              "discovery_id": "w51-google-gemini-decision-2",
+              "key": "w2026-W51w51-google-gemini-decision-2"
+            },
+            {
+              "discovery_id": "w51-deepseek-v4-1-flash-1214",
+              "key": "w2026-W51w51-deepseek-v4-1-flash-1214"
+            },
+            {
+              "discovery_id": "w51-mistral-5-nano-flash",
+              "key": "w2026-W51w51-mistral-5-nano-flash"
+            },
+            {
+              "discovery_id": "w51-perplexity-hydra-1-flash",
+              "key": "w2026-W51w51-perplexity-hydra-1-flash"
+            },
+            {
+              "discovery_id": "w51-openai-gpt-6-3-astra-pre-window-boundary",
+              "key": "w2026-W51w51-openai-gpt-6-3-astra-pre-window-boundary"
+            },
+            {
+              "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+              "key": "w2026-W51w51-tensorrt-llm-v1-4-0rc7"
+            },
+            {
+              "discovery_id": "w51-flashinfer-v0-7-8",
+              "key": "w2026-W51w51-flashinfer-v0-7-8"
+            }
+          ]
+        },
+        {
+          "block_id": "P1-frontier-open-models-inference-boundaries",
+          "block_type": "CLAIM_BOUNDARY",
+          "text": "この節の読解上の境界: P1の主軸はW51窓内（2026-12-11T18:00:00-05:00〜2026-12-18T18:00:00-05:00、UTC 2026-12-11T23:00Z〜2026-12-18T23:00Z）のEvidenceに限定し、GPT-6.3 Astraは2026-12-11T19:00Z公開（窓開始約4時間前）でW51は2026-12-13/14の窓内DailyX議論のみ、W50がリリース本体のauthorityであることを明示する。 / FlashInfer v0.7.8rc3/rc4/rc5はprereleaseでv0.7.8のみstable、TensorRT-LLM v1.4.0rc7はprereleaseで既知問題付き、いずれもproject-reportedで独立性能検証はない。 / Perplexity Hydra 1 FlashはPerplexity公式blogがHTTP 403でHF model card/report PDFを一次材料とし、WANDR/team-scaling/training主張はPerplexity報告、Vals AI評価は法務・財務benchmarkに限定される。 / CompletenessはLIMITED（weekly:current-relevance SATISFIED、weekly:technical-significance/carry-over LIMITATION）で、W51 Evidenceはベンダー/プロジェクト/著者報告と窓後capture（2026-12-27）に依存する。 / W51でINSPECTのPhysical Intelligence π1（HTTP 429）とPerplexity for Engineering（HTTP 403）はP1/P2いずれの本文主要結論にも含めない。 / Benchmark, token-efficiency, safety and pricing figures are Google-reported; independent evaluation was not captured. / Page metadata shows a 2026-12-23 modification after the W51 window; later edits could affect post-cutoff details. / Quality, latency, index-score and pricing claims are Google-reported; independent production evaluation was not captured. / The Gemini API release notes were captured after the window and include later December changes; chronology relies on page dates and DailyX observation. / Benchmark, efficiency, agentic and computer-use claims are DeepSeek-reported; independent reproduction and real-world reliability were not captured. / The OSWorld figure is on the official offline subset and coding-agent scores used a specific Claude Code harness, limiting direct comparability. / The model is a versioned update to pre-existing DeepSeek-V4.1-Flash rather than a wholly new model family; W51 material is the 2026-12-14 1214 release. / Performance, efficiency, cyber-defense, refusal and benchmark claims are Mistral-reported; independent evaluation was not captured. / These are preview releases under a modified MIT license with commercial-scale conditions; full production readiness and license implications require review. / Pricing is preview pricing and may change. / WANDR/training/team-scaling results are Perplexity-reported; WANDR is Perplexity's own benchmark and no full independent replication was captured. / Vals AI legal/finance evaluations are external but limited to those harnesses/benchmarks; broader research quality and safety were not assessed. / The Perplexity blog page returned HTTP 403; model card and report PDF provide the captured primary HYDRA material. / GPT-6.3 Astra was released before the W51 window; only in-window community discussion is W51 material, so W50 remains primary issue authority for the release. / Feature, benchmark, pricing, speed and usage claims are OpenAI-reported; independent evaluation was not captured. / DailyX community demos/cost comparisons are social observations only. / Release notes are NVIDIA/project-reported; independent performance/support validation was not captured. / This is a prerelease, not a stable release, and known issues/limitations are explicitly listed. / Only captured API JSON release-note text was used; linked PRs/issues were not independently retrieved. / Release notes are project-reported; independent kernel correctness/performance validation was not captured. / The rc releases are prereleases; only v0.7.8 is stable. / Specific GPU support and performance depend on hardware/driver configuration not tested in captured bytes.",
+          "attribution_mode": "INFERENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "package_id": "P2-enterprise-agents-applications",
+      "section_label": "エンタープライズエージェント",
+      "headline": "エンタープライズエージェント・開発ツールと導入",
+      "deck": "Anthropicの大規模内部エージェント運用報告とOpenAI Skydiveのデスクトップcomputer-useが主軸となり、ReplitによるCline買収、OpenAI Enterprise Signals、窓直前Google Gemini agentの企業展開（明示的年代境界）、Fin Apex 3が補助文脈となった。数値・能力・導入・価格・安全性は各社/著者報告で、独立監査・再現・財務開示は限定的である。",
+      "deck_citations": [
+        {
+          "discovery_id": "w51-anthropic-scaling-agents",
+          "key": "w2026-W51w51-anthropic-scaling-agents"
+        },
+        {
+          "discovery_id": "w51-openai-skydive",
+          "key": "w2026-W51w51-openai-skydive"
+        },
+        {
+          "discovery_id": "w51-replit-acquires-cline",
+          "key": "w2026-W51w51-replit-acquires-cline"
+        },
+        {
+          "discovery_id": "w51-openai-enterprise-signals",
+          "key": "w2026-W51w51-openai-enterprise-signals"
+        },
+        {
+          "discovery_id": "w51-google-gemini-agent-pre-window-boundary",
+          "key": "w2026-W51w51-google-gemini-agent-pre-window-boundary"
+        },
+        {
+          "discovery_id": "w51-fin-apex-3",
+          "key": "w2026-W51w51-fin-apex-3"
+        }
+      ],
+      "blocks": [
+        {
+          "block_id": "p2-heading",
+          "block_type": "HEADING",
+          "text": "エンタープライズエージェント・開発ツールと導入",
+          "attribution_mode": "NONE",
+          "citations": []
+        },
+        {
+          "block_id": "p2-anthropic-scaling-agents",
+          "block_type": "PARAGRAPH",
+          "text": "Anthropicは2026-12-15、「Evidence from scaling agents at Anthropic」を公開し、社内で8か月間進めたagent-team運用の観測を報告した。Anthropicによれば、最も使われる内部agent platformでは2026年10月時点で約43,000のagentが同時に稼働し、従業員約5,300人を大きく上回る。agentの約4分の3が10人以上のチームで働き、人が1週間以上かける作業がagent出力に占める割合は3月から10月にかけて4%から約70%へ増え、明確な仕様のないsessionは41%に増えたという。team-scalingテストでは大きいチームがわずかに多いトークンでより速く性能に到達したとし、traceable identity、sandboxed code、default-blocked outbound traffic、sensitive-work compartments、agent self-checkingといった統制を説明する。ただしこれらはAnthropicの自己申告による内部展開の観測値・選択指標であり、基盤データ・定義・方法は外部監査されておらず、他組織へ一般化できるとは限らず、安全・統制の記述も独立検証されていない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-scaling-agents",
+              "key": "w2026-W51w51-anthropic-scaling-agents"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-openai-skydive",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026-12-14「Meet Skydive」を公開し、macOS上のChatGPTデスクトップ・インターフェースとして音声またはテキストで画面を見てクリック・入力・アプリ操作を行う機能を説明した。pageは2026-12-18に更新されWindows対応が追記されている。OpenAIは既存のChatGPT computer-useより10倍超高速でリアルタイムに動き、graphicsを重ねて表示でき、agent入力より利用者の入力・中断を優先し、メッセージ送信など特定操作の前に確認を求めると主張する。またSkydive利用中は画面画像・動画やmicrophone音声を保存せず、安全checkが懸念を検出した場合に限り制約付きのtranscript・summary・action recordを残すと述べる。速度・安全・privacyはOpenAI報告で独立評価・安全監査・完全なavailability/limitationは取得されておらず、12月18日更新は窓後変更を含む可能性がある。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-openai-skydive",
+              "key": "w2026-W51w51-openai-skydive"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-replit-acquires-cline",
+          "block_type": "PARAGRAPH",
+          "text": "Replitは2026-12-16、オープンソースAI coding agentを開発するClineを買収したと発表した。Clineチーム全員が即時Replitに加わり、財務条件は開示されていない。ReplitはClineがソフトウェアdownload 1,500万件超、日次active user 10万人超、Samsung・SAP・Oracleのエンジニアリング利用を持つとし、ClineはApache 2.0の下でオープンソースを継続し、on-premises技術がReplitのcloud agentsを補完すると説明する。社内Terminal-Bench 2.1評価では、Clineがagent-harness改善だけでopen-weightモデルのスコアを77.5%から88.8%へ引き上げたとReplitは引用する。これらはReplit報告で独立監査はなく、DailyX 2026-12-18のhosted-service終了・credit日程に関する議論はcommunity情報でありcaptureされたReplit pageに基づかないsocial contextに留める。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-replit-acquires-cline",
+              "key": "w2026-W51w51-replit-acquires-cline"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-openai-enterprise-signals",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026-12-15、Enterprise Signalsと企業AI導入およびfrontier企業と典型企業の格差拡大に関する12月15日付レポートを公開した。OpenAIによれば、典型企業のAI利用は2026年に2倍超へ増えた一方、典型企業対frontier企業の利用格差は5月の4.9倍から11月の8.1倍へ拡大した。web site閲覧やソフトウェア操作のためAI agentを定常利用する比率はfrontier企業が典型企業の7倍で、OpenAI従業員の75%超がbrowser/computer toolを定常利用するのに対しfrontier企業は15%、典型企業は2%だったという。またagentic製品は2026年11月に調査した全業種で出力トークンの半分超を生んだと報告する。これらはOpenAIの自己申告・匿名化測定であり、定義・標本構成・方法は独立監査されておらず、4.9倍-8.1倍や7倍はベンチマーク統計ではなくvendor-reportedな指標として読む必要がある。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-openai-enterprise-signals",
+              "key": "w2026-W51w51-openai-enterprise-signals"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-google-gemini-agent-pre-window",
+          "block_type": "PARAGRAPH",
+          "text": "Google Cloudの「Whats new with the Gemini agent」は、global rollout、persistent cloud execution、web/mobile/CLI/Workspace/Slackからの呼び出し、open MCP interoperability、specialized minis、third-party model choiceを説明するが、page表示日は2026年12月10日、structured datePublished metadataは2026-12-09であり、いずれもW51 window開始2026-12-11T23:00:00Zより前の窓前公開である。Google Cloudは管理者がAnthropic Claude Opus 5.5とSonnet 5.5をすでにopt inでき、OpenAIモデルはpreviewでrollout中とし、企業向けにgoverned shared skillsとminisを説明する。W51の窓内材料はDailyX 2026-12-13が報じたGoogle Cloud X postと本発表に関する議論のみで、新規のW51 releaseではない。W50との重複を避け窓前文脈として明示し、rollout・model choice・governance・availabilityはGoogle報告で独立した企業評価はなく、DailyXはdiscovery/community signalであり技術的主張の根拠にしない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-agent-pre-window-boundary",
+              "key": "w2026-W51w51-google-gemini-agent-pre-window-boundary"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-fin-apex-3",
+          "block_type": "PARAGRAPH",
+          "text": "Finは2026-12-17、Apex 3とApex Flash 3を発表した。Apex 3はcustomer service専用にfrom scratchで事前学習した最初のモデルであるとし、過去1か月にFinの会話の過半数を処理したと述べる。FinによればApex 3はApex 2比で「hard resolutions」（customerが問題解決を明示的に確認した会話）を12.3%増やし、hallucinationを50%減らし、応答を19%高速化した。Apex Flash 3はApex Flash 2比で顧客call解決を8.4%増やし、hallucinationを31%減らしたという。すべてFinの自社service dataに基づく報告で、baseline詳細・評価protocol・独立benchmarkは取得されておらず、「hard resolution」は外部標準化された指標ではなくcustomer acknowledgmentに依存するvendor定義である。captured pageは完全なmodel architecture、training data、cost economicsを開示していない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-fin-apex-3",
+              "key": "w2026-W51w51-fin-apex-3"
+            }
+          ]
+        },
+        {
+          "block_id": "p2-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、Anthropic scaling agentsとOpenAI SkydiveをPRIMARYとし、ReplitによるCline買収、OpenAI Enterprise Signals、窓前2026-12-09/表示Dec 10のGoogle Gemini agent（W51はDailyX 2026-12-13議論のみ、W50と重複する窓前文脈）、Fin Apex 3をSUPPORTINGとして整理した。各社の数値・能力・導入・価格・安全性は自己報告または著者報告で、独立監査・再現・財務開示はなく、DailyXのhosted-service終了等はsocial contextに留める。CompletenessはLIMITEDでweekly:technical-significanceとweekly:carry-overがLIMITATIONのままであり、W51 INSPECTのPerplexity for Engineering（HTTP 403）とPhysical Intelligence π1（HTTP 429）は本節の主要な主張から除外する。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-scaling-agents",
+              "key": "w2026-W51w51-anthropic-scaling-agents"
+            },
+            {
+              "discovery_id": "w51-openai-skydive",
+              "key": "w2026-W51w51-openai-skydive"
+            },
+            {
+              "discovery_id": "w51-replit-acquires-cline",
+              "key": "w2026-W51w51-replit-acquires-cline"
+            },
+            {
+              "discovery_id": "w51-openai-enterprise-signals",
+              "key": "w2026-W51w51-openai-enterprise-signals"
+            },
+            {
+              "discovery_id": "w51-google-gemini-agent-pre-window-boundary",
+              "key": "w2026-W51w51-google-gemini-agent-pre-window-boundary"
+            },
+            {
+              "discovery_id": "w51-fin-apex-3",
+              "key": "w2026-W51w51-fin-apex-3"
+            }
+          ]
+        },
+        {
+          "block_id": "P2-enterprise-agents-applications-boundaries",
+          "block_type": "CLAIM_BOUNDARY",
+          "text": "この節の読解上の境界: P2の主軸はW51窓内のEvidenceに限定し、Google Gemini agentはstructured date 2026-12-09（表示Dec 10）でW51 window開始前、W51 DailyX 2026-12-13の窓内議論のみでありW50との重複を避けて窓前文脈として明示する。 / Anthropic scaling agents、Skydive、Replit-Cline、Enterprise Signals、Fin Apex 3、Gemini agentの数値・能力・導入・価格・安全性主張はすべて各社/著者報告で独立監査・再現・財務開示はなく、DailyXのhosted-service wind-down等はsocial contextに留める。 / W51 INSPECTのPerplexity for Engineering（HTTP 403 Cloudflare）とPhysical Intelligence π1（HTTP 429）は本文主要結論から除外し、PARTIAL/CONTEXTのまま保持する。 / Completeness LIMITATION（technical-significance/carry-over）と窓後capture 2026-12-27・Skydive 2026-12-18更新の境界を保持する。 / These are Anthropic self-reported internal deployment observations and selected metrics; underlying data, definitions and methodology were not externally audited. / Agent-count and work-share figures are Anthropic platform measurements and may not generalize to other organizations. / Safety/control descriptions are Anthropic-reported and were not independently verified. / Speed, safety and privacy claims are OpenAI-reported; independent evaluation, safety audit and full availability/limitations were not captured. / The page was updated after initial publication (Dec 18 Windows availability); post-cutoff changes may not be distinguished. / Adoption, enterprise customer, benchmark and business-synergy claims are Replit-reported; financial terms were not disclosed and no independent audit was captured. / DailyX 2026-12-18 additionally discusses hosted-service wind-down/credit timeline as community information; that is social context and not grounded in the captured Replit page. / All enterprise usage figures are OpenAI self-reported/anonymized measurements; definitions, sample construction and methodology were not independently audited. / The 4.9x-8.1x gap and 7x capability-use figures should be read as vendor-reported indicators, not benchmarked independent statistics. / The Google Cloud post is pre-window (structured date 2026-12-09; displayed Dec 10), overlapping W50; W51 in-window material is discussion only, not a new W51 release. / Rollout, model choice, governance and availability claims are Google-reported; independent enterprise evaluation was not captured. / DailyX is discovery/community signal only and was not treated as technical Evidence authority. / All performance comparisons are Fin-reported on its own service data; baseline details, evaluation protocol and independent benchmarks were not captured. / \"Hard resolution\" is a vendor-defined outcome based on explicit customer acknowledgment, not an externally standardized metric. / The blog does not disclose full model architecture, training data or cost economics in the captured page.",
+          "attribution_mode": "INFERENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "package_id": "P3-real-time-media-music",
+      "section_label": "リアルタイム音声・画像・音楽",
+      "headline": "リアルタイム音声・動画・画像生成と音楽制作",
+      "deck": "Google Gemini Live 1/Live Duplex 1、OpenAI GPT-Live-1.2、Meta Muse Image 2/Video 2、Google Lyria 4がW51のリアルタイム音声・動画・画像・音楽生成を主導し、Meta Muse Realtime VoiceとComfyUI v0.49.0が制作・音声基盤を補った。品質・latency・価格・提供範囲・権利の主張は各社/プロジェクト報告で、独立評価・法務reviewは限定的である。",
+      "deck_citations": [
+        {
+          "discovery_id": "w51-google-gemini-live-duplex-1",
+          "key": "w2026-W51w51-google-gemini-live-duplex-1"
+        },
+        {
+          "discovery_id": "w51-openai-gpt-live-1-2",
+          "key": "w2026-W51w51-openai-gpt-live-1-2"
+        },
+        {
+          "discovery_id": "w51-meta-muse-image-video-2",
+          "key": "w2026-W51w51-meta-muse-image-video-2"
+        },
+        {
+          "discovery_id": "w51-google-lyria-4",
+          "key": "w2026-W51w51-google-lyria-4"
+        },
+        {
+          "discovery_id": "w51-meta-muse-realtime-voice",
+          "key": "w2026-W51w51-meta-muse-realtime-voice"
+        },
+        {
+          "discovery_id": "w51-comfyui-v0-49-0",
+          "key": "w2026-W51w51-comfyui-v0-49-0"
+        }
+      ],
+      "blocks": [
+        {
+          "block_id": "p3-heading",
+          "block_type": "HEADING",
+          "text": "リアルタイム音声・動画・画像生成と音楽制作",
+          "attribution_mode": "NONE",
+          "citations": []
+        },
+        {
+          "block_id": "p3-gemini-live-duplex",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026-12-16、Gemini Live 1とGemini Live Duplex 1を発表した。Gemini Live Duplex 1はGoogle初のfull-duplex modelで、見る・聞く・話すを同時に行え、主に英語向けに最適化され2,000超のvoiceを持つとされる。Gemini Live 1は本番向けリアルタイム対話モデルを更新し、70超の言語と2,000超のvoice、多言語タスク完了、multi-step tool useを備える。両モデルはGoogle AI StudioとLive Interactions APIで利用でき、Gemini Live 1はGemini appのmobileでも提供される。GoogleはDuplex 1がArtificial Analysis Speech-to-Speech Indexで初登場1位、Live 1が3位、両者がHume Real World VoiceEQで首位を取ると報告する。latency・benchmark・voice数・品質はGoogle報告で独立したlatency/品質試験はなく、DailyX 2026-12-17〜19の二次議論・rollout報告は背景として区別し、release日付の根拠はcaptured Google bytesに置く。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-live-duplex-1",
+              "key": "w2026-W51w51-google-gemini-live-duplex-1"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-openai-gpt-live-1-2",
+          "block_type": "PARAGRAPH",
+          "text": "OpenAIは2026-12-18、「Introducing GPT-Live-1.2 with full-duplex video」を公開した。音声モデルがlisten・speak・seeを同時に行い、iOSとAndroidでlive videoとscreen sharingに対応する。OpenAIによればGPT-Live-1.2はChatGPTのPlus/Pro/Business/Enterpriseで既定voiceモデル（Free/Go向けにはGPT-Live-1.2 Quip）、Codexのvoiceとdotとの通話を担い、ChatGPTに15の新voiceを追加して11言語で計41 voiceを提供する。OpenAI APIでもfull-duplex video、40 API voices、speech_eagerness controlを備える。GPT-Live-1のfull-duplex audio構成をnative videoとscreen sharingへ拡張し、cameraはlive videoをonにした時だけ動作すると説明する。自然さ・品質・既定rollout・API availabilityはOpenAI報告で独立評価や実際のuser rollout coverageはなく、page/RSSは窓後captureで後続変更を含む可能性がある。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-openai-gpt-live-1-2",
+              "key": "w2026-W51w51-openai-gpt-live-1-2"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-meta-muse-image-video-2",
+          "block_type": "PARAGRAPH",
+          "text": "Metaは2026-12-16、research blogとnewsroomでMuse Image 2とMuse Video 2を発表した。Muse Video 2はtextと参照画像・動画・音声から最大30秒のsynchronized audio付き動画を生成し、multi-shot story、clip extension、character/style reference、自然言語による動画編集を備える。Muse Image 2は参照入力で画像生成・編集を行う。両モデルはMuse/Meta AI/Instagram/Edits/WhatsAppで利用でき、開発者向けにMeta Model APIとMuse Codeを提供し、価格は動画のinput/output 1秒あたり$0.08、画像1枚あたり$0.01と記載する。能力・音声/動画品質・価格・app availabilityはMeta報告で独立評価はなく、newsroom pageはDec 16とDec 17の両方を表示する一方research blogとDailyXはDec 16を指すため、正確なpublic rollout時期は変動し得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-meta-muse-image-video-2",
+              "key": "w2026-W51w51-meta-muse-image-video-2"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-google-lyria-4",
+          "block_type": "PARAGRAPH",
+          "text": "Google DeepMindは2026-12-15、音楽co-productionモデル「Lyria 4」を発表した。timestamp付きsong planning、利用者提供のrecording対応、会話形式でのsection/lyrics/stem編集、45秒から5分のtrack生成を特徴とする。Google Flow Music、Gemini API、Google AI Studio、Gemini appのeligible Google AI Ultra加入者向けにrolloutし、Gemini for businessではAPI経由のprivate previewとされる。Gemini API changelogはpaid tierでGA、1 requestあたり$0.10（各edit turnを含む）、48kHz stereo full-length songs、opt-in 48kHz WAV、SynthID/C2PA provenance metadataを記載する。生成・編集した全trackに知覚困難なSynthID audio watermarkを埋め込み、trainingにはGoogleが利用権を持つ素材を使うと説明する。音声品質・編集忠実度・provenance実効性・著作権/権利はGoogle報告で独立音声評価・法務reviewはなく、availabilityはpaid API・eligible Ultra・business private preview等のplan/段階制約があり変更され得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-lyria-4",
+              "key": "w2026-W51w51-google-lyria-4"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-meta-muse-realtime-voice",
+          "block_type": "PARAGRAPH",
+          "text": "Metaは2026-12-17、agentic voice applications向けのspeech-to-speechモデル「Muse Realtime Voice」をMeta Model APIで公開した。Metaによれば、音声会話を担いながらlookup・reasoning・actionを開発者自身のagentまたはMuseモデルへ非同期的に委譲する。200超のvoiceと11言語、session時間1分あたり$0.02にreasoning tokenを加えた価格、最長60分のsessionを提供する。agentic voice taskで低costかつtop-tier性能を主張し、2026-12-16時点でMuse Ember 1.0 Max backendを使ったArtificial Analysis Speech-to-Speech score 87（$1.41/hour）を引用する。性能・latency・benchmark・costはMeta報告/引用で独立再現はなく、Meta Model API経由の提供は地域・account制約があり得、本番信頼性やprivacy挙動は独立検証されていない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-meta-muse-realtime-voice",
+              "key": "w2026-W51w51-meta-muse-realtime-voice"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-comfyui-v0-49-0",
+          "block_type": "PARAGRAPH",
+          "text": "ComfyUIは2026-12-15T01:20:26Z、W50で扱ったv0.48.0を継続するv0.49.0を公開した。release highlightsはACE Music V1 Flash、Flux・Ideogram・Krea・MOSS・Qwen Image・Z image・Minimax Imageを支えるseamless tiling node、NVIDIA 20/16-series GPUでのSpark attention対応、各種fix・最適化を挙げる。さらにworkflow template更新、LTXAV/Qwen Image 2.1/Krea2向けCUDA graph対応、partner node追加、bug fix/optimizationを記載する。release notesはproject報告で独立したUI/品質試験はなく、機能availabilityはmodel/partner nodeとGPU世代に依存し、性能benchmarkは独立検証されていない。取得はAPI release-noteテキストのみで、リンク先PRは独立監査されていない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-comfyui-v0-49-0",
+              "key": "w2026-W51w51-comfyui-v0-49-0"
+            }
+          ]
+        },
+        {
+          "block_id": "p3-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、Gemini Live 1/Duplex 1、GPT-Live-1.2、Muse Image 2/Video 2、Lyria 4をPRIMARYとし、Muse Realtime VoiceとW50継続のComfyUI v0.49.0をSUPPORTINGとして整理した。品質・latency・価格・availability・権利・provenanceはすべてGoogle/OpenAI/Meta/プロジェクト報告で独立評価・法務reviewはなく、提供はplan・地域・rollout段階に依存する。Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT 2件とDROP 10件、W50 HOLD/INSPECTの新規更新なしrecheckを本節の主要な主張に含めない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-live-duplex-1",
+              "key": "w2026-W51w51-google-gemini-live-duplex-1"
+            },
+            {
+              "discovery_id": "w51-openai-gpt-live-1-2",
+              "key": "w2026-W51w51-openai-gpt-live-1-2"
+            },
+            {
+              "discovery_id": "w51-meta-muse-image-video-2",
+              "key": "w2026-W51w51-meta-muse-image-video-2"
+            },
+            {
+              "discovery_id": "w51-google-lyria-4",
+              "key": "w2026-W51w51-google-lyria-4"
+            },
+            {
+              "discovery_id": "w51-meta-muse-realtime-voice",
+              "key": "w2026-W51w51-meta-muse-realtime-voice"
+            },
+            {
+              "discovery_id": "w51-comfyui-v0-49-0",
+              "key": "w2026-W51w51-comfyui-v0-49-0"
+            }
+          ]
+        },
+        {
+          "block_id": "P3-real-time-media-music-boundaries",
+          "block_type": "CLAIM_BOUNDARY",
+          "text": "この節の読解上の境界: P3のモデル品質・latency・音声/画像/動画/音楽品質・価格・提供範囲・権利主張はGoogle/OpenAI/Meta各社報告で独立評価・法務reviewはなく、Lyria 4とMuse Video 2の権利/音声同期評価もvendor-reportedに留める。 / 提供はプラン/地域/段階rollout依存（Lyria 4はpaid API・eligible AI Ultra等、Gemini LiveはAI Studio/API/mobile、GPT-Live-1.2はChatGPT/API、MuseはMeta apps/API）で変更され得る。 / ComfyUI v0.49.0はW50-selected v0.48.0の継続リリースでproject-reported、Spark attentionはNVIDIA 20/16-series等のGPU/ノード依存がある。 / Meta Muse Image 2/Video 2のnewsroom表示はDec 16/17日付差があり、DailyXの二次議論はsocial contextに留める。 / Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-27、INSPECT 2件/DROP 10件の本文除外を保持する。 / Latency, benchmark, voice-count and quality claims are Google-reported; independent latency/quality testing was not captured. / DailyX 2026-12-17..19 contains secondary discussion and rollout reports; primary release/date details rely on captured Google bytes. / Naturalness, quality, default-rollout and API-availability claims are OpenAI-reported; independent evaluation and actual user rollout coverage were not captured. / The page and RSS capture were made after the window; page content may include later changes. / Capability, audio/video quality, pricing and app availability claims are Meta-reported; independent evaluation was not captured. / The newsroom page displays both Dec 16 and Dec 17 dates, while the research blog and DailyX point to Dec 16; exact public rollout timing may vary. / Audio quality, editing fidelity, provenance effectiveness and copyright/rights claims are Google-reported; independent audio evaluation and legal review were not captured. / Availability is staged/plan-restricted (paid API tier, eligible Ultra subscribers, private preview in business); product availability may change after capture. / Performance, latency, benchmark and cost claims are Meta-reported/cited; independent reproduction was not captured. / Availability is through Meta Model API and may be region/account-gated; full production reliability and privacy behavior were not independently verified. / Release notes are project-reported; independent UI/quality testing was not captured. / Feature availability depends on model/partner nodes and GPU generation; no performance benchmarks were independently verified. / Only API release-note text was captured; linked PRs were not independently audited.",
+          "attribution_mode": "INFERENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "package_id": "P4-ai-for-science-robotics-research",
+      "section_label": "AI for science・バイオ・ロボティクス",
+      "headline": "AI for science・バイオ・ロボティクスと研究自動化",
+      "deck": "Anthropic Claude ConjecturesとGenmo Mochi 2がW51のAI for science・ロボティクスを主導し、Google EmbeddingGemma for BiomedicineとGoogle Research Model Specializerがバイオ・研究自動化を補った。科学的検証・独立再現・物理安全性評価・臨床検証・研究段階の境界を保持する。",
+      "deck_citations": [
+        {
+          "discovery_id": "w51-anthropic-claude-conjectures",
+          "key": "w2026-W51w51-anthropic-claude-conjectures"
+        },
+        {
+          "discovery_id": "w51-genmo-mochi-2",
+          "key": "w2026-W51w51-genmo-mochi-2"
+        },
+        {
+          "discovery_id": "w51-google-embeddinggemma-biomed",
+          "key": "w2026-W51w51-google-embeddinggemma-biomed"
+        },
+        {
+          "discovery_id": "w51-google-research-model-specializer",
+          "key": "w2026-W51w51-google-research-model-specializer"
+        }
+      ],
+      "blocks": [
+        {
+          "block_id": "p4-heading",
+          "block_type": "HEADING",
+          "text": "AI for science・バイオ・ロボティクスと研究自動化",
+          "attribution_mode": "NONE",
+          "citations": []
+        },
+        {
+          "block_id": "p4-claude-conjectures",
+          "block_type": "PARAGRAPH",
+          "text": "Anthropicは2026-12-17、Claude Conjecturesを発表した。Claude agentが公開genomics dataを2か月解析して生んだ数万件の候補発見から選んだ、数百件のcurated biology hypothesesのopen catalogを公開し、最大$100 millionのgrant programを設ける。2026-12-18付更新では、採択プロジェクトごとに最大$20,000の間接費を含む$120,000の初期cashと$100,000のClaude creditsを提供し、6か月以内に公の進捗があれば追加fundingの可能性があると説明する。Anthropicは仮説検証のpreprintを出し、細菌enzymeやcoral DNA-cutting enzyme等の例を挙げて科学者らが品質をunusually highと評価したと報告する。ただし仮説の科学的妥当性・新規性・品質はAnthropic/著者報告で独立した実験検証を要し、page自体が研究者向けのideaと位置づける。$100 millionはprogram ceilingで個別採択やeligibility条件は変更され得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-claude-conjectures",
+              "key": "w2026-W51w51-anthropic-claude-conjectures"
+            }
+          ]
+        },
+        {
+          "block_id": "p4-genmo-mochi-2",
+          "block_type": "PARAGRAPH",
+          "text": "Genmoは2026-12-14、45 billionパラメータのsparse mixture-of-experts causal next-frame prediction world model「Mochi 2」を公開した。egocentric videoとrobot videoを含む70超のhuman/robot embodimentのvideoで学習したとし、タスク固有のteleoperation dataやfine-tuningなしのzero-shot robot controlを可能にすると主張する。Genmoはbimanual manipulation向けのWorldJudge blind pairwise benchmarkで9つのfrontier video model中1位、held-out YAM trajectoryで2分間のself-forced simulation後にmedian end-effector error 1.2cm、MolmoSpaces評価でzero-shot成功59.6%（次の学習policyより10.1 point高）を報告する。benchmarkとzero-shot制御結果はすべてGenmo/著者報告で独立再現・物理安全性評価は取得されておらず、評価はYAM/Unitree platformと選択タスクに限定される実験室固有のもので一般化できるとは限らない。pageはチームメンバーがAmazon Frontier AI & Robotics (FAR)へ移籍したとも記し、将来のmaintenance/supportに影響し得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-genmo-mochi-2",
+              "key": "w2026-W51w51-genmo-mochi-2"
+            }
+          ]
+        },
+        {
+          "block_id": "p4-google-embeddinggemma-biomed",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026-12-17、EmbeddingGemma 2/Gemma 4 architectureを基盤とするopenで軽量なmultimodal embedding model「EmbeddingGemma for Biomedicine」を公開した。medical image、clinical text、single-cell expression profileをshared 768次元空間へ写像し、270Mのtext-onlyまたは440Mのtext+vision active parameterを740M unified checkpointに収め、8,192-token context window、weight memory約550MB/880MB、さらに200MB未満のon-device LiteRT-LM variantを備える。Googleは32/33のprimary biomedical benchmarkでbaselineを上回り、26/27のimaging/clinical-text taskでMedSigLIPを超え、6つのsingle-cell linear-probe benchmarkでscFoundation/Geneformerを上回ると報告する。Hugging Face、Gemini platform、KaggleでHAI-DEF Terms of Useの下に提供される。benchmark比較と臨床domain有用性はGoogle報告で独立臨床検証・deployment safetyはなく、HAI-DEF Termsの下でのavailability/利用条件やmedical-device規制statusは独立reviewされておらず、pageのdemoは未完成・未承認製品と明記されている。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-embeddinggemma-biomed",
+              "key": "w2026-W51w51-google-embeddinggemma-biomed"
+            }
+          ]
+        },
+        {
+          "block_id": "p4-google-research-model-specializer",
+          "block_type": "PARAGRAPH",
+          "text": "Google Researchは2026-12-18、experimentalなautonomous agent research system「Model Specializer」を公開した。domain expertが自データでLLMをadaptできるよう、automated data check、prompt optimization、fine-tuningを組み合わせ、論文とearly-access sign-upを用意する。著者らはproblem定義・data準備・modeling strategy推奨を含むsound ML practiceを98%の時間で実践し、5つのcore taskで76%のrunの性能を改善（untuned baseline比でopen-weight model +11.7 percentage points、API model +7.5 points）したと報告する。5つのprimary benchmarkでのcontrolled sweepでは、single-pass構成がrandom grid searchを上回り、single-shot blind human ML expertのhyperparameter選択と平均5%以内で一致したという。これらはauthor-reportedな研究prototype結果で独立再現・dataset横断robustnessは取得されておらず、experimentalかつearly-accessで一般的なproduction serviceではなく、baseline選択・task選択・human expert比較設計が結果に影響し得る。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-research-model-specializer",
+              "key": "w2026-W51w51-google-research-model-specializer"
+            }
+          ]
+        },
+        {
+          "block_id": "p4-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、Claude ConjecturesとMochi 2をPRIMARYとし、EmbeddingGemma for BiomedicineとModel SpecializerをSUPPORTINGとして整理した。4件すべてがベンダー/著者報告で独立再現・外部監査・完全な一次検証はなく、科学的検証・物理安全性・臨床安全性・研究prototype段階の境界を明示した。Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT（Physical Intelligence π1、Perplexity for Engineering）とScreening DROP 10件、W50 HOLD/INSPECT・新規更新なしrecheckを本節の主要な主張に含めない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-claude-conjectures",
+              "key": "w2026-W51w51-anthropic-claude-conjectures"
+            },
+            {
+              "discovery_id": "w51-genmo-mochi-2",
+              "key": "w2026-W51w51-genmo-mochi-2"
+            },
+            {
+              "discovery_id": "w51-google-embeddinggemma-biomed",
+              "key": "w2026-W51w51-google-embeddinggemma-biomed"
+            },
+            {
+              "discovery_id": "w51-google-research-model-specializer",
+              "key": "w2026-W51w51-google-research-model-specializer"
+            }
+          ]
+        },
+        {
+          "block_id": "P4-ai-for-science-robotics-research-boundaries",
+          "block_type": "CLAIM_BOUNDARY",
+          "text": "この節の読解上の境界: Claude Conjecturesの科学的品質・新規性・有意性とpreprint内容はAnthropic/著者報告で独立実験検証はなく、grantは最大$100Mのprogram ceilingで個別採択を保証しない。2026-12-18付更新を含むcaptureである。 / Mochi 2のzero-shot制御・WorldJudge・YAM/MolmoSpaces結果はGenmo/著者報告で独立再現・物理安全性評価はなく、YAM/Unitree等の実験室環境・選択タスクに限定され、チームメンバーのAmazon FAR移籍が保守性に影響し得る。 / EmbeddingGemma Biomedの32/33・26/27・single-cell benchmark主張はGoogle報告で独立臨床検証・規制status確認はなくHAI-DEF Terms of Useに従い、Model Specializerはexperimental/early-accessの研究prototypeで作者報告の結果は独立再現されていない。 / Completeness LIMITATION（technical-significance/carry-over）と窓後capture 2026-12-27を保持し、W51 INSPECT（π1、Perplexity Engineering）とDROP 10件を本文主要結論へ入れない。 / Scientific validity, novelty and quality of the conjectures are Anthropic-reported and require independent experimental validation; the page itself frames them as ideas for researchers to pursue. / The $100 million figure is a program ceiling; individual awards and eligibility conditions are described on the page and may change. / Page was updated on 2026-12-18 (inside W51 window) to clarify the cash/credit split and preprint link. / All benchmark and zero-shot robot-control results are Genmo/author-reported; independent reproduction and physical-safety evaluation were not captured. / The page notes team members have joined Amazon Frontier AI & Robotics (FAR), a material organizational context for future maintenance/support. / The evaluation is laboratory-specific (YAM/Unitree platforms and selected tasks) and may not generalize. / Benchmark comparisons and clinical-domain utility are Google-reported; independent clinical validation and deployment safety were not captured. / Model availability/terms are governed by HAI-DEF Terms of Use; license/medical-device regulatory status was not independently reviewed. / The page includes illustrative demonstrations explicitly marked as not finished/approved products. / Reported gains are author-reported research-prototype results; independent reproduction and robustness across datasets were not captured. / The system is experimental with early-access sign-up, not a generally available production service. / Baseline choice, task selection and human-expert comparison design could affect reported results.",
+          "attribution_mode": "INFERENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "package_id": "P5-safety-security-verification-governance",
+      "section_label": "安全性・サイバー防衛・検証・ガバナンス",
+      "headline": "AI安全性・サイバー防衛・検証・ガバナンス",
+      "deck": "Google Gemini Titanium（vetted Fairwind Beacon経由のcyber-defenseモデル）とAnthropic FlashProve（verifiable inference研究prototype更新）がW51の安全性・サイバー防衛・検証を主導し、Anthropicのembedded evaluators政策原則とEpoch AIの131モデル出力類似性レポートがガバナンスと手法限界の文脈を補った。独立したセキュリティ監査・法的効力・完全再現は限定的である。",
+      "deck_citations": [
+        {
+          "discovery_id": "w51-google-gemini-titanium",
+          "key": "w2026-W51w51-google-gemini-titanium"
+        },
+        {
+          "discovery_id": "w51-anthropic-flashprove",
+          "key": "w2026-W51w51-anthropic-flashprove"
+        },
+        {
+          "discovery_id": "w51-anthropic-embedded-evaluators",
+          "key": "w2026-W51w51-anthropic-embedded-evaluators"
+        },
+        {
+          "discovery_id": "w51-epoch-ai-distillation-report",
+          "key": "w2026-W51w51-epoch-ai-distillation-report"
+        }
+      ],
+      "blocks": [
+        {
+          "block_id": "p5-heading",
+          "block_type": "HEADING",
+          "text": "AI安全性・サイバー防衛・検証・ガバナンス",
+          "attribution_mode": "NONE",
+          "citations": []
+        },
+        {
+          "block_id": "p5-google-gemini-titanium",
+          "block_type": "PARAGRAPH",
+          "text": "Googleは2026-12-16、frontier cybersecurity model「Gemini Titanium」を発表し、追加のvettingとsecurity controlを伴う新tier「Fairwind Beacon」を通じて承認済みpartnerへ提供するとした。GoogleはChrome/CodeMenderでのテストで未発見のChromium脆弱性140件を見つけ、同classの競合model比でverified脆弱性5倍、97%超のケースで高品質patchを出したと報告する。早期の5研究者テストではresponsible disclosureの下でcritical systemのzero-dayを100超報告し、Wiz Red Agentは15分でcloud-access bypassを発見したという。Google Security Operationsはreal customer alert benchmarkでaccuracy 85.2%、simulated root-cause accuracy 79.9%をlatency 2.3倍超低減で測定し、価格は入力/出力100万トークンあたり$6/$30、段階的なpartner/API展開とCodeMender/Wiz統合を予定するとする。脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、accessはvetted Fairwind Beacon partner/public-sectorの段階展開に限定され一般availabilityや実世界のmisuse controlは確立されていない。Titaniumはdual-use cyber modelであり、本記録は防御的結果とaccess制約の報告であって独立security auditingではない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-titanium",
+              "key": "w2026-W51w51-google-gemini-titanium"
+            }
+          ]
+        },
+        {
+          "block_id": "p5-anthropic-flashprove",
+          "block_type": "PARAGRAPH",
+          "text": "Anthropicは2026-12-17、「Progress on FlashProve」を公開した（pageはW51窓後の2026-12-22に更新）。model生成応答の性質を証明するopen-source research prototypeの更新で、Anthropicはprior release比最大30倍のproving throughput（1k-token requestでH100あたり最大3,680 tokens/sec、architecture hiding時2,900）、vLLM prefill比の推定overhead 3-5倍（hiding時4-7倍）、1 CPU coreでのverification 0.3-0.6秒、最大8k-token short-contextまたは256k-token long-context request対応を報告する。更新ではbf16 weight-commitment proof of concept（GPU演算を再現せず自社rounding ruleを固定）、formally verified Lean verifier、core logicがLeanに関連付けられたRust verifierを追加し、pageにlimitationsとopen problemsを列挙する。性能・overhead・context・formal verificationはauthor-reportedで特定model/configuration（Llama 4 Maverick benchmark等）に紐づき、FlashProveは研究prototypeのままでdeploymentにはmodel commitment公開・proved requests・hardware/prover・client verificationの選択を要する。2026-12-22更新はW51窓後である。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-flashprove",
+              "key": "w2026-W51w51-anthropic-flashprove"
+            }
+          ]
+        },
+        {
+          "block_id": "p5-anthropic-embedded-evaluators",
+          "block_type": "PARAGRAPH",
+          "text": "Anthropicは2026-12-15、frontier AI企業にindependent evaluator（IVO）を組み込むための政策原則を公開した。pageは、定義されたcatastrophic risk、安全practiceと独立したリスク判断に対するIVO評価、強い証拠に基づく政府の行動権限、独立性、access/confidentiality/security、scoped threshold、より大きなqualified IVO母集団の構築という7原則を提示する。さらにIVOの報酬支払い・契約終了を誰が担うか、政府evaluator、trade secretへのaccessと比較可能なrisk assessment、評価科学がなお初期段階であること等のgovernance詳細を論じる。これはAnthropicのpolicy proposalであり、enacted legislation、規制標準、Anthropic自体への独立監査ではない。政府・第三者のresponseは取得されておらず、実装可能性と執行可能性は開いている。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-anthropic-embedded-evaluators",
+              "key": "w2026-W51w51-anthropic-embedded-evaluators"
+            }
+          ]
+        },
+        {
+          "block_id": "p5-epoch-ai-distillation-report",
+          "block_type": "PARAGRAPH",
+          "text": "Epoch AIは2026-12-18、「Evidence of distillation in AI models' outputs」を公開した。131のAI modelのwriting patternを比較するためmodelごとに小さなanalog language modelを学習し、他modelの出力をどれだけ予測できるかで類似度を測る手法である。EpochはOpenAI・Anthropic・Google DeepMind・ByteDanceのmodelが自社の前身modelに最も類似する傾向があり、Kimi K3とGLM-5.3がClaude Fable 5に強い類似を示し、DeepSeek-V4-Proはdomainごとに異なると報告する。一方でEpoch自身が、異常に高い類似はdistillationの可能性を示すsignだが手法はdistillationが原因であることもcapabilityへの寄与度も確認できず、より大きいmodelやより多いcompute等の代替説明を排除できないと明記する。手法はoutput-pattern similarityを測るものでtraining-data provenanceではなく、distillation発生や能力移転を確立できない。131 model・4 task type・model access依存のデータで、ALM手法の完全な独立再現は取得されておらず、独立研究ではあるが規制・監査のfindingではない。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-epoch-ai-distillation-report",
+              "key": "w2026-W51w51-epoch-ai-distillation-report"
+            }
+          ]
+        },
+        {
+          "block_id": "p5-synthesis-note",
+          "block_type": "NOTE",
+          "text": "本節では、Gemini TitaniumとFlashProveをPRIMARYとし、Anthropic embedded evaluators政策原則とEpoch AI distillation reportをSUPPORTINGとして整理した。脆弱性件数・benchmark・security成果はGoogle/partner報告、FlashProve・embedded evaluatorsはAnthropic報告、Epoch AIは著者報告で手法限界付きであり、独立再現・外部監査・完全な一次検証はなく、研究prototype・政策提案・独立研究・規制findingの別を保持する。Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT 2件とDROP 10件を本節の主要な主張から除外する。",
+          "attribution_mode": "MIXED",
+          "citations": [
+            {
+              "discovery_id": "w51-google-gemini-titanium",
+              "key": "w2026-W51w51-google-gemini-titanium"
+            },
+            {
+              "discovery_id": "w51-anthropic-flashprove",
+              "key": "w2026-W51w51-anthropic-flashprove"
+            },
+            {
+              "discovery_id": "w51-anthropic-embedded-evaluators",
+              "key": "w2026-W51w51-anthropic-embedded-evaluators"
+            },
+            {
+              "discovery_id": "w51-epoch-ai-distillation-report",
+              "key": "w2026-W51w51-epoch-ai-distillation-report"
+            }
+          ]
+        },
+        {
+          "block_id": "P5-safety-security-verification-governance-boundaries",
+          "block_type": "CLAIM_BOUNDARY",
+          "text": "この節の読解上の境界: Gemini Titaniumの脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、Fairwind Beaconのvetted partner/public-sector段階展開に限定され実世界のmisuse controlsは未確立。 / FlashProveの30x/3,680 tok/s/3-5x overhead/context/bf16/Lean-Rust verifier主張はAnthropic著者報告で特定モデル/構成依存の研究prototypeに留まり、pageは2026-12-22（W51窓後）更新を含む。 / embedded evaluatorsはAnthropicのpolicy proposalで法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得。 / Epoch AIの131モデル出力類似性レポートは独立研究だが手法は出力パターン類似に限定されdistillationの発生や能力移転・寄与度を確認できず、データ/access依存で独立再現はない。 / Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-27、INSPECT 2件/DROP 10件の本文除外を保持する。 / Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured. / Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established. / Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing. / Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks). / FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification. / The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted. / This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic. / No government or third-party response was captured; practical implementation and enforceability remain open. / The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer. / Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured. / The report is independent research but not a regulatory/audit finding.",
+          "attribution_mode": "INFERENCE",
+          "citations": []
+        }
+      ]
+    }
+  ],
+  "bibliography": [
+    {
+      "discovery_id": "w51-google-gemini-helium",
+      "key": "w2026-W51w51-google-gemini-helium",
+      "title": "Gemini Helium",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-gemini-decision-2",
+      "key": "w2026-W51w51-google-gemini-decision-2",
+      "title": "Gemini Decision 2",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-deepseek-v4-1-flash-1214",
+      "key": "w2026-W51w51-deepseek-v4-1-flash-1214",
+      "title": "DeepSeek-V4.1-Flash-1214",
+      "author": "Unknown",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-mistral-5-nano-flash",
+      "key": "w2026-W51w51-mistral-5-nano-flash",
+      "title": "Mistral 5 Nano and Flash",
+      "author": "Unknown",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-perplexity-hydra-1-flash",
+      "key": "w2026-W51w51-perplexity-hydra-1-flash",
+      "title": "Perplexity Hydra 1 Flash",
+      "author": "Unknown",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-openai-gpt-6-3-astra-pre-window-boundary",
+      "key": "w2026-W51w51-openai-gpt-6-3-astra-pre-window-boundary",
+      "title": "GPT-6.3 Astra",
+      "author": "Unknown",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+      "key": "w2026-W51w51-tensorrt-llm-v1-4-0rc7",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc7",
+      "author": "Unknown",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-flashinfer-v0-7-8",
+      "key": "w2026-W51w51-flashinfer-v0-7-8",
+      "title": "FlashInfer v0.7.8",
+      "author": "Unknown",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-anthropic-scaling-agents",
+      "key": "w2026-W51w51-anthropic-scaling-agents",
+      "title": "Evidence from scaling agents at Anthropic",
+      "author": "Unknown",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-openai-skydive",
+      "key": "w2026-W51w51-openai-skydive",
+      "title": "Skydive",
+      "author": "Unknown",
+      "url": "https://openai.com/index/meet-skydive/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-replit-acquires-cline",
+      "key": "w2026-W51w51-replit-acquires-cline",
+      "title": "Replit acquisition of Cline",
+      "author": "Unknown",
+      "url": "https://replit.com/news/replit-acquires-cline",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-openai-enterprise-signals",
+      "key": "w2026-W51w51-openai-enterprise-signals",
+      "title": "OpenAI Enterprise Signals",
+      "author": "Unknown",
+      "url": "https://openai.com/signals/enterprise-data/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-gemini-agent-pre-window-boundary",
+      "key": "w2026-W51w51-google-gemini-agent-pre-window-boundary",
+      "title": "Gemini agent (Google Cloud December 2026 post)",
+      "author": "Unknown",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-fin-apex-3",
+      "key": "w2026-W51w51-fin-apex-3",
+      "title": "Fin Apex 3",
+      "author": "Unknown",
+      "url": "https://fin.ai/blog/apex-3",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-gemini-live-duplex-1",
+      "key": "w2026-W51w51-google-gemini-live-duplex-1",
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-openai-gpt-live-1-2",
+      "key": "w2026-W51w51-openai-gpt-live-1-2",
+      "title": "GPT-Live-1.2",
+      "author": "Unknown",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-meta-muse-image-video-2",
+      "key": "w2026-W51w51-meta-muse-image-video-2",
+      "title": "Muse Image 2 and Muse Video 2",
+      "author": "Unknown",
+      "url": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-lyria-4",
+      "key": "w2026-W51w51-google-lyria-4",
+      "title": "Lyria 4",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-meta-muse-realtime-voice",
+      "key": "w2026-W51w51-meta-muse-realtime-voice",
+      "title": "Muse Realtime Voice",
+      "author": "Unknown",
+      "url": "https://research.meta.ai/blog/muse-realtime-voice",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-comfyui-v0-49-0",
+      "key": "w2026-W51w51-comfyui-v0-49-0",
+      "title": "ComfyUI v0.49.0",
+      "author": "Unknown",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-anthropic-claude-conjectures",
+      "key": "w2026-W51w51-anthropic-claude-conjectures",
+      "title": "Claude Conjectures",
+      "author": "Unknown",
+      "url": "https://www.anthropic.com/conjectures",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-genmo-mochi-2",
+      "key": "w2026-W51w51-genmo-mochi-2",
+      "title": "Mochi 2",
+      "author": "Unknown",
+      "url": "https://genmo.ai/blog/mochi2",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-embeddinggemma-biomed",
+      "key": "w2026-W51w51-google-embeddinggemma-biomed",
+      "title": "EmbeddingGemma for Biomedicine",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-research-model-specializer",
+      "key": "w2026-W51w51-google-research-model-specializer",
+      "title": "Model Specializer",
+      "author": "Unknown",
+      "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-google-gemini-titanium",
+      "key": "w2026-W51w51-google-gemini-titanium",
+      "title": "Gemini Titanium",
+      "author": "Unknown",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-anthropic-flashprove",
+      "key": "w2026-W51w51-anthropic-flashprove",
+      "title": "FlashProve",
+      "author": "Unknown",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-anthropic-embedded-evaluators",
+      "key": "w2026-W51w51-anthropic-embedded-evaluators",
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "author": "Unknown",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "urldate": "2026-12-27"
+    },
+    {
+      "discovery_id": "w51-epoch-ai-distillation-report",
+      "key": "w2026-W51w51-epoch-ai-distillation-report",
+      "title": "Epoch AI evidence of distillation in model outputs",
+      "author": "Unknown",
+      "url": "https://epoch.ai/publications/evidence-of-distillation",
+      "urldate": "2026-12-27"
+    }
+  ]
+}

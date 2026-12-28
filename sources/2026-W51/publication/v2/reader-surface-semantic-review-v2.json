@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "SEMANTIC_EDITORIAL",
+  "reviewed_surface": {
+    "path": "sources/2026-W51/publication/v2/reader-surface-input-v2.json",
+    "sha256": "9ea486557585cd18239e9e6bec34ddcd2985a4bfcea7686bd89a77fda5df24e5"
+  },
+  "checks": [
+    {
+      "check_id": "READER_PIPELINE_INDEPENDENCE",
+      "status": "PASS",
+      "detail": "The structured reader surface is projected independently from the approved 2026-W51 Architecture, the five established Draft Packages/Results, and the established Profile Synthesis. Cover, deck, frontmatter heading/lede, five scope notes, five package headlines/decks, package prose, claim-boundary blocks, and the closing summary read as natural Japanese publication prose for an ordinary technical reader. The surface states the 2026-12-11 18:00 to 2026-12-18 18:00 America/New_York half-open window and cutoff, distinguishes primary-source documentation from DailyX community observations, explains the 2026-12-19 07:00-08:00 JST DailyX cutoff gap and unused 2026-12-20 corpus, separates report-subject and HTTP/PARTIAL limits, preserves preview/prerelease and license constraints, and does not require internal production-pipeline knowledge. The structured reader-surface lexical scan over the exact materialized surface reports zero findings (zero blocking and zero warning findings). The exact approved profile synthesis current_interpretation (10,280 characters across six internal paragraph breaks) is preserved as the closing synthesis paragraph.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover",
+        "reader-surface-input-v2.json:frontmatter",
+        "reader-surface-input-v2.json:visible_text",
+        "reader-surface-input-v2.json:final_summary",
+        "reader-surface-input-v2.json:closing_synthesis",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-models-inference:blocks",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-applications:blocks",
+        "reader-surface-input-v2.json:packages:P3-real-time-media-music:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-robotics-research:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-verification-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "CLOSING_SUMMARY_COMPLETENESS",
+      "status": "PASS",
+      "detail": "The final summary is headed 今週の総括 and contains three substantive Japanese paragraphs rendered after all five section bodies and before references. Paragraph 1 preserves the exact approved profile synthesis current_interpretation character-for-character (10,280 characters across six internal paragraph breaks). Paragraph 2 synthesizes all five packages: frontier/open-weight models and inference (Google Gemini Helium, Gemini Decision 2, DeepSeek-V4.1-Flash-1214, Mistral 5 Nano/Flash preview, Perplexity Hydra 1 Flash, pre-window OpenAI GPT-6.3 Astra, W50-continuing TensorRT-LLM v1.4.0rc7 and FlashInfer v0.7.8rc3-rc5/v0.7.8); enterprise agents and development tools (Anthropic scaling agents, OpenAI Skydive, Replit-Cline, OpenAI Enterprise Signals, pre-window Google Gemini agent, Fin Apex 3); real-time audio/video/image/music (Gemini Live 1/Duplex 1, GPT-Live-1.2, Muse Image 2/Video 2, Lyria 4, Muse Realtime Voice, ComfyUI v0.49.0); AI for science/biomedicine/robotics (Claude Conjectures, Mochi 2, EmbeddingGemma for Biomedicine, Model Specializer); and safety/cyber-defense/verification/governance (Gemini Titanium, FlashProve, embedded evaluators, Epoch AI distillation report). Paragraph 3 adds practical verification implications across all five areas, report-subject and HTTP/PARTIAL limits, pre-window and DailyX cutoff-gap boundaries, post-window captures/updates, preview/prerelease and license constraints, exclusion of insufficiently supported items, and W51 technical-significance/carry-over completeness limitations.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:final_summary.heading",
+        "reader-surface-input-v2.json:final_summary.paragraphs:1",
+        "reader-surface-input-v2.json:final_summary.paragraphs:2",
+        "reader-surface-input-v2.json:final_summary.paragraphs:3",
+        "reader-surface-input-v2.json:closing_synthesis"
+      ]
+    },
+    {
+      "check_id": "SOURCE_ATTRIBUTION_AND_BOUNDARY_PRESERVATION",
+      "status": "PASS",
+      "detail": "All five sections preserve vendor, project, author, company and partner attribution boundaries: Google-reported Helium, Decision 2, Gemini Live/Duplex, Lyria 4, EmbeddingGemma, Gemini Titanium and pre-window Gemini agent with independent evaluation/reproduction limits; DeepSeek-reported DeepSeek-V4.1-Flash-1214 with versioned-update, offline OSWorld subset and Claude Code harness limits; Mistral-reported preview models with modified MIT commercial-scale conditions and preview pricing; Perplexity-reported Hydra 1 Flash with HTTP 403 official blog, HF model card/report PDF primary material, own WANDR benchmark and legal/finance-only Vals AI evaluations; prerelease project-reported TensorRT-LLM v1.4.0rc7 (KV cache manager V2 crash/OOM, Kimi K3 accuracy regression, MTP failure, Mooncake not supported) and FlashInfer v0.7.8rc3-rc5/v0.7.8; OpenAI-reported pre-window GPT-6.3 Astra, Skydive (including 2026-12-18 update) and Enterprise Signals self-reported/anonymized measurements; Anthropic self-reported internal scaling-agent observations; Replit company-reported Cline acquisition with undisclosed financial terms; Fin self-service-data and vendor-defined hard resolution; Google Anthropic-partner policy proposal boundaries; Genmo/author-reported Mochi 2 with lab/task and Amazon FAR maintenance context; experimental/early-access Model Specializer; and Epoch AI independent research with output-pattern-similarity, causation, alternative-explanation, 131-model/4-task/access and no-independent-reproduction caveats. Chronology and negative-space boundaries are explicit: GPT-6.3 Astra pre-window 2026-12-11T19:00Z with W50 release authority and W51 DailyX 2026-12-13/14 discussion only; Google Gemini agent structured 2026-12-09/displayed Dec 10 pre-window overlap with W50 and W51 DailyX 2026-12-13 discussion only; DailyX observation 2026-12-12 07:00 JST through 2026-12-19 07:00 JST with a 07:00-08:00 JST gap before the 08:00 JST cutoff and no 2026-12-20 corpus; post-window 2026-12-27 captures and later updates (Helium 2026-12-23 modification, FlashProve 2026-12-22 update, Skydive 2026-12-18 update, Claude Conjectures 2026-12-18 update, Gemini API release notes later December changes); HTTP/PARTIAL limits for Physical Intelligence π1 (HTTP 429), Perplexity for Engineering (HTTP 403) and Midjourney V9 (HTTP 403); exclusion of π1, Perplexity for Engineering, Midjourney V9, W50 rechecks PocketRL and non-updated Qwen4-35B-A3B/FM-Pochi-32B re-mentions, and other out-of-scope items from main conclusions; and W51 technical-significance and carry-over LIMITATION.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:cover:deck",
+        "reader-surface-input-v2.json:frontmatter:lede",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:1",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:2",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:3",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:4",
+        "reader-surface-input-v2.json:frontmatter:scope_notes:5",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-models-inference:blocks",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-applications:blocks",
+        "reader-surface-input-v2.json:packages:P3-real-time-media-music:blocks",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-robotics-research:blocks",
+        "reader-surface-input-v2.json:packages:P5-safety-security-verification-governance:blocks"
+      ]
+    },
+    {
+      "check_id": "BIBLIOGRAPHY_AND_CITATION_INTEGRITY",
+      "status": "PASS",
+      "detail": "The bibliography contains 28 public source records with only public title, author, URL and urldate fields. Every deck and block citation key maps exactly to a bibliography entry (28 defined keys, 28 used keys, zero missing or unused keys across 28 deck citation references and 56 block citation references), and no excluded or unverified item is promoted into the reader-facing surface. All 28 cited discovery records have distinct identities and public URLs across the five sections.",
+      "evidence_locations": [
+        "reader-surface-input-v2.json:bibliography",
+        "reader-surface-input-v2.json:packages:P1-frontier-open-models-inference:deck_citations",
+        "reader-surface-input-v2.json:packages:P2-enterprise-agents-applications:deck_citations",
+        "reader-surface-input-v2.json:packages:P3-real-time-media-music:deck_citations",
+        "reader-surface-input-v2.json:packages:P4-ai-for-science-robotics-research:deck_citations",
+        "reader-surface-input-v2.json:packages:P5-safety-security-verification-governance:deck_citations"
+      ]
+    }
+  ],
+  "decision": "PASS",
+  "reviewed_by": "renew-JGAS-DeepSeek semantic-editorial reviewer",
+  "reviewed_at": "2026-12-28T06:47:05Z",
+  "recorded_at": "2026-12-28T06:47:05Z",
+  "status": "PASSED",
+  "findings": [],
+  "summary": "Exact 2026-W51 structured reader surface reviewed before TeX materialization: reader-pipeline independence with zero lexical findings, end-of-issue closing summary completeness with the exact approved 10,280-character current_interpretation plus two substantive whole-issue paragraphs, source attribution and chronology/scope boundary preservation including HTTP 429/403 limits, pre-window boundaries, post-window captures and completeness limitations, and bibliography/citation integrity across 28 cited public sources all pass with no unresolved findings.",
+  "review_sha256": "a28a029fdfa0d5a40283bcf3d15e5ac4fa9b47154e3cf8d22a5eaf582026cf47"
+}
