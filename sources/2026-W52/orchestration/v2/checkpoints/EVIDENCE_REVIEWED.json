@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "from_state": "EVIDENCE_REVIEWED",
+  "to_state": "SELECTION_COMPLETE",
+  "checkpoints": [
+    "selection"
+  ],
+  "recorded_at": "2026-12-28T12:00:10Z",
+  "implementation": {
+    "repository_commit_sha": "071af721237717f0f2e97b1b4996e714f32f4827",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "candidate-matrix",
+      "path": "sources/2026-W52/candidate-matrix-v2.json",
+      "sha256": "969b3818d963c0b1fdad3e9821467e7ac07f74621b37abba3f3d7da943500ac2"
+    },
+    {
+      "name": "candidate-selection",
+      "path": "sources/2026-W52/candidate-selection-v2.json",
+      "sha256": "accd681124755a886176e5fe696cce3a829397999b9bf386ce5ef238d1e557a5"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Candidate Matrix (33 candidates: MATERIAL=14, CONTEXT=19; VERIFIED=32, PARTIAL=1) and Candidate Selection (SELECTED=32 [14 PRIMARY, 18 SUPPORTING], HOLD=0, INSPECT=1, REJECT=0) validated through Core against accepted Evidence/Views/Materiality/Completeness; every Matrix candidate assigned exactly once",
+      "result": {
+        "path": "sources/2026-W52/orchestration/v2/stage-validation/EVIDENCE_REVIEWED-report.json",
+        "sha256": "019e8bd4cadd309f1d4c3afefa9dcbba72de7b3ee20834ad4c13b7f92b759de9"
+      }
+    }
+  ],
+  "summary": "Advance EVIDENCE_REVIEWED -> SELECTION_COMPLETE: Candidate Matrix 33 rows (MATERIAL=14, CONTEXT=19; VERIFIED=32, PARTIAL=1), Candidate Selection SELECTED=32 (14 PRIMARY, 18 SUPPORTING), HOLD=0, INSPECT=1 (Mistral Vibe harness), REJECT=0; every Matrix candidate assigned exactly once with W52 role namespaces."
+}
