@@ -26,15 +26,24 @@
 
 ## Human decision
 
-`PENDING` — Human による 2026-W51 Architecture Review r1 の判断はまだ記録されていない。`human_gates.architecture_review=pending`、`human_gate_provenance.architecture_review=null` であり、承認・却下・変更要求のいずれも推定しない。沈黙を承認とみなさない。Human が明示的に判断した後、canonical Human Gate tooling で exact reviewed commit・reviewed State SHA-256・3つの Gate inputs（`architecture-v2.json`、`architecture-review-summary-v2.json`、`architecture-review-attention-v2.json`）に対して記録する。
+`APPROVED` — Human が chat で 2026-W51 Architecture Review r1 を明示的に承認した（`承認します`）。canonical `scripts/survey_human_gate_v2.py record-architecture-approval` で exact reviewed commit `0c6d5ee96ceaac31b49b3da579d3258d216a9569`、reviewed state SHA-256 `1de4bb5b45a828b134a2deea3331f529a4cb56749800b90282b9ae886b5f189f`、3つの Gate inputs（`architecture-v2.json` SHA-256 `18fcbc46180b3abca9d8f3d6d9342b302fc939ece8d139212e511ca3e2f8855c`、`architecture-review-summary-v2.json` SHA-256 `9a9413996901163b8a4923126d56e8ba160a209edc803f6e346399dd0a33ab3f`、`architecture-review-attention-v2.json` SHA-256 `225f78205e6b84ae67005a89664593f9e7b1ab0d7621a1169b33cb420c0d205c`）に対して記録した。
+
+- `reviewed_by`: `Human`
+- `reviewed_at`: `2026-12-28T06:32:00Z`
+- `review_reference`: `chat: Human APPROVED 2026-W51 Architecture Review r1 (承認します)`
+- Approval record: `sources/2026-W51/gates/architecture-approval.json` — SHA-256 `731b7b3d4941381155d5ff8952d6fa7e0230a8f7723c3e11938d8655b0fce508`
+- Human review record: `sources/2026-W51/gates/reviews/architecture-r1.json` — SHA-256 `2d4b65166a39d45e1a8807adf40d8e01b25acc345af4a853277e858981ec097e`（approval snapshot は同一 SHA-256 `731b7b3d4941381155d5ff8952d6fa7e0230a8f7723c3e11938d8655b0fce508`）
+- Review index: `sources/2026-W51/gates/review-index.json` — SHA-256 `763b84e1c5fb64f31908cca1280e0273bd7b49b0533854ca3ad7f2f011f6da0b`（`ARCHITECTURE_REVIEW` revision 1 = `APPROVED`）
+- 承認後の Production State: `sources/2026-W51/production-state.json` — SHA-256 `388084aa92ab0ae460fa4f917768795196cb3dcd91314d7dc06b844b97d6d250`（`human_gates.architecture_review=approved`、`human_gate_provenance.architecture_review` は上記 approval record を指す。`human_gates.publication_preview=pending`、`human_gate_provenance.publication_preview=null` のまま、`next_action=stage:drafting-synthesis`、`terminal_reason=null`）
+- Architecture の `status` は `PROPOSED` のまま immutable 保持し、Human 判断は `gates/` の承認記録で別管理する。Publication Preview の承認・`PUBLICATION_PREVIEW` ゲート判断は一切推定・記録していない。
 
 ## Requested changes
 
-`PENDING` — Human decision が未記録のため、現時点で requested changes はない（未設定）。Human が `APPROVED` または `REQUEST_CHANGES` を明示するまで変更要求の有無を推定しない。
+なし（`requested_changes=null`）。Human は Architecture Review r1 を変更要求なしで承認した。
 
 ## Regeneration boundary
 
-`PENDING`（未確定） — Human decision が `PENDING` のため、regeneration boundary はまだ設定されていない。Human が `REQUEST_CHANGES` を選ぶ場合のみ、canonical Human Gate tooling で明示的な regeneration boundary を記録する。現時点で Drafting/Synthesis、Publication Candidate、Publication Preview は開始していない。
+Human は `REQUEST_CHANGES` を選ばなかったため、regeneration boundary は該当しない（`regeneration_boundary=null`）。下流の Drafting/Synthesis は承認済み Architecture に対して `ARCHITECTURE_ESTABLISHED` から開始する。Publication Preview は `pending` のままであり、Candidate/PDF はまだ提示・承認されていない。
 
 ## Shared-Core implication
 
