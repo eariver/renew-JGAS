@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "from_state": "DISCOVERY_COLLECTED",
+  "to_state": "CANDIDATES_NORMALIZED",
+  "checkpoints": [
+    "screening"
+  ],
+  "recorded_at": "2026-12-28T11:49:03Z",
+  "implementation": {
+    "repository_commit_sha": "b88a99017366048f0ef0bdd961b543233d6cf2f0",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "screening-acceptance",
+      "path": "sources/2026-W52/screening/v2/accepted/a3a23ca5b4426574f23dbfb9eb36ffc83407a30c1c4ff7beac60712f0d39eb37/screening-accepted.json",
+      "sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; Screening accepted result set validated through Core (40 decisions: KEEP=32, INSPECT=1, DROP=7; 33 non-DROP Evidence tasks)",
+      "result": {
+        "path": "sources/2026-W52/orchestration/v2/stage-validation/DISCOVERY_COLLECTED-report.json",
+        "sha256": "dca75c74d617ca660c01b762671f23550c7b66c72525d9d1070dfb346c016f28"
+      }
+    }
+  ],
+  "summary": "Advance DISCOVERY_COLLECTED -> CANDIDATES_NORMALIZED: 40 W52 Screening decisions (KEEP=32, INSPECT=1, DROP=7) accepted through Core, yielding 33 non-DROP Evidence tasks."
+}

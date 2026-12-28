@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+  "basis": {
+    "task_sha256": "6050e78d70724807bcd325ace69d50556ca05137979ba67c0236fb951eda5f32",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "gslm2",
+      "canonical_name": "GSLM2 6.5B spoken language model",
+      "entity_type": "MODEL",
+      "organization": "Meta",
+      "canonical_url": "https://huggingface.co/facebook/gslm2-6.5b"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "gslm2",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "GSLM2 6.5B spoken language model",
+    "canonical_url": "https://huggingface.co/facebook/gslm2-6.5b"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-18",
+        "subject_id": "gslm2",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Meta GSLM2 multi-stream spoken language model release (pre-window model card, W52 discussion)",
+      "published_at": "2026-12-18",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Meta's facebook/gslm2-6.5b Hugging Face model card metadata shows lastModified 2026-12-18T19:15Z, before the W52 window, and W52 DailyX 2026-12-22 reported the Hugging Face release.",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Hugging Face model card metadata and DailyX 2026-12-22 topic 4."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The card describes GSLM2 as a conversational spoken language model with 6.48B parameters (OPT 7B preset) accompanying 'GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling' (arXiv:2611.01143), taking speech-unit IDs from a SpidR 2.0 encoder trained on LibriSpeech-960h.",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Hugging Face model card body."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The model card lists a CC BY-NC 4.0 license and best checkpoint at training step 733000.",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Hugging Face model card license/checkpoint sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Model card precedes the W52 window (Dec 18); W52 material is release discussion only.",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use.",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Meta GSLM2 model-card timing (pre-window), 6.48B parameter description, SpidR/LibriSpeech/arXiv:2611.01143 references, CC BY-NC 4.0 license and W52 DailyX discussion from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-meta-gslm2; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "gslm2"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

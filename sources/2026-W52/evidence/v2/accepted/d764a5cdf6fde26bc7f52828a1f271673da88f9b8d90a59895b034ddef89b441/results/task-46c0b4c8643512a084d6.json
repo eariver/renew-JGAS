@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+  "basis": {
+    "task_sha256": "0d2dd0fd7b8956f4e604e81c6358a0a11a6adbbd09ec1e5a91ebaeeeb712efa3",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "iris-360",
+      "canonical_name": "Speridlabs iris-360",
+      "entity_type": "MODEL",
+      "organization": "Speridlabs",
+      "canonical_url": "https://huggingface.co/speridlabs/iris-360"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "iris-360",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "Speridlabs iris-360",
+    "canonical_url": "https://huggingface.co/speridlabs/iris-360"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-18",
+        "subject_id": "iris-360",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/speridlabs/iris-360",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Speridlabs iris-360 open-weight 360-degree panorama model (pre-window model card, W52 discussion)",
+      "published_at": "2026-12-18",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Speridlabs' iris-360 Hugging Face model metadata shows creation 2026-12-18T04:25Z (pre-window, last modified 2026-12-21) and the GitHub repository createdAt 2026-12-18T01:24Z; W52 DailyX 2026-12-24 discussed it.",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF metadata, GitHub metadata and DailyX 2026-12-24 topic 3."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model card describes iris-360 Dev as a 9B-parameter open-weights model turning a prompt, photos or both into a 3K equirectangular 360-degree panorama, built from a FLUX.2 klein base, with reported speeds (fast 10s H100/25s RTX 5090; dev 58s H100).",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card and README."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The model card/repository state a noncommercial open-weights license for Dev and a Pro variant available only on the Speridlabs platform.",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card license and GitHub README."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Model/card creation precedes the W52 window; W52 material is discussion/context only.",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured.",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify iris-360 HF/GitHub creation timing (pre-window), 9B Dev/Pro distinction, 3K equirectangular panorama capability, FLUX.2 klein base, speed claims, noncommercial license and W52 DailyX discussion from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-speridlabs-iris-360; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "iris-360"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

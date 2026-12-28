@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:6be6495a9108dfdf",
+  "basis": {
+    "task_sha256": "e7888055e735b04e1c736bd31fb0e313c67a4dd532571d8b787c7553ec13652b",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "vllm",
+      "canonical_name": "vLLM",
+      "entity_type": "FRAMEWORK",
+      "organization": "vLLM Project",
+      "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "vllm",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "vLLM",
+    "canonical_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-25T10:21:27Z",
+        "subject_id": "vllm",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "vLLM v0.36.0 release",
+      "published_at": "2026-12-25T10:21:27Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "vLLM published v0.36.0 on 2026-12-25T10:21:27Z.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON metadata."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes report 1,055 commits from 427 contributors, new models/multimodal support (Qwen4 MoE across NVIDIA/ROCm/XPU, Amazon FMR Ergo, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex, Inkling 2 Small on ROCm), attention/KV-cache/speculative-decoding changes and Rust frontend/API additions including Anthropic /v1/messages.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured vLLM release notes Highlights body."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Release notes also describe NVIDIA/AMD performance work and breaking or known changes.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured vLLM release notes performance/packaging sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Project-reported release notes; independent benchmarking was not captured.",
+      "subject_id": "vllm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify vLLM v0.36.0 release timestamp, commit/contributor counts, new-model/attention/performance/frontend claims from captured GitHub Releases JSON.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-vllm-v0-36-0; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "vllm"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

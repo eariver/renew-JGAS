@@ -32,12 +32,14 @@ This file records run context and navigation. Read current machine facts from `s
 
 - Profile applicability policy: `REQUIRED_BY_PROFILE`
 - Intake mode: Human-placed DailyX observation corpus at `origin/main:human/x-source_intake/` (no separate Grok Drive task run)
-- Imported DailyX Raw: `external/x/dailyx/raw/2026-12-20_0700.md` through `2026-12-26_0700.md` (7 exact-byte files, SHA-256 verified against `git show origin/main:human/x-source_intake/<name>`); observation periods cover `2026-12-19 07:00 JST` through `2026-12-26 07:00 JST`; W52 cutoff is `2026-12-26 08:00 JST` (from `2026-12-25T18:00:00-05:00`), leaving a 07:00-08:00 JST boundary gap; no post-cutoff corpus was copied or used. DailyX remains `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`
-- Latest result disposition: DailyX raw import complete (7 files); non-X collectors `arxiv-api-2026-W52-20261228T113133Z`, `github-releases-2026-W52-20261228T113325Z`, and `official-pages-2026-W52-20261228T113337Z` all `success` with 0 errors; combined report `collectors/source-intake-report.json`; raw provenance `raw-index.json` PASS 42/42
+- Imported DailyX Raw: `external/x/dailyx/raw/2026-12-20_0700.md` through `2026-12-26_0700.md` (7 exact-byte files, SHA-256 verified against `git show origin/main:human/x-source_intake/<name>`); file-metadata observation period covers `2026-12-19 07:00 JST` through `2026-12-26 07:00 JST`; W52 window starts `2026-12-19 08:00 JST` (one-hour overlap with W51's final 07:00-08:00 JST hour) and cutoff is `2026-12-26 08:00 JST` (one-hour 07:00-08:00 JST boundary gap); no post-cutoff corpus was copied or used. DailyX remains `DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY`
+- Latest result disposition: DailyX raw import complete (7 files) with provenance `external/x/dailyx/dailyx-source-provenance-v0.1.json` COMPLETE_IMPORT and `external/x/x-source-intake-v2.json` COMPLETE/NOT_REQUIRED validated through `survey_x_intake_v2.py`; non-X collectors `arxiv-api-2026-W52-20261228T113133Z`, `github-releases-2026-W52-20261228T113325Z`, `official-pages-2026-W52-20261228T113337Z` all `success` with 0 errors; primary capture run `20261228T114227Z` (43 sources: 39 HTTP 200, 4 recorded failures) with `run-ledger.json`; raw provenance `raw-index.json` PASS 85/85; Discovery 40 all-BASE accepted; Screening 40 decisions (KEEP=32, INSPECT=1, DROP=7); Evidence 33 Cards (32 VERIFIED, 1 PARTIAL; 14 MATERIAL, 19 CONTEXT); Materiality Ledger 40 rows (14 MATERIAL, 19 CONTEXT, 7 EXCLUDED); Profile Completeness LIMITED (current-relevance SATISFIED, technical-significance LIMITATION, carry-over LIMITATION; closure null)
 
 ## Deviations
 
-- Observation: DailyX observation periods end at 07:00 JST while the W52 cutoff is 08:00 JST; the 07:00-08:00 JST boundary interval is not covered by DailyX and no post-cutoff corpus was used.
+- Observation: DailyX observation periods cover `2026-12-19 07:00 JST` through `2026-12-26 07:00 JST`; W52 window start is `2026-12-19 08:00 JST` (one-hour overlap with W51's final hour) and cutoff is `2026-12-26 08:00 JST` (one-hour 07:00-08:00 JST gap). No post-cutoff corpus was used.
+- Primary capture failures recorded truthfully: Physical Intelligence π1 blog/PDF HTTP 429 Vercel Security Checkpoint; Perplexity for Engineering blog/help HTTP 403 Cloudflare shells; Mistral Vibe official Mistral X post returned a JavaScript-only shell and no official blog write-up was found, so it remains INSPECT/PARTIAL/CONTEXT.
+- Observation: primary captures were made 2026-12-28 after the window; some pages include post-cutoff updates (e.g., Anthropic golden-library dateModified 2026-12-26; HF Leaderboard v0.2/Dec 24 corrections).
 - Local invocation note: `scripts/source_intake.py --output-root .` wrote a stray root `source-intake-report.json`; it was removed and the truthful combined edition report was written from the actual successful `collector-run.json` files.
 
 ## Shared Core defects
@@ -50,4 +52,4 @@ This file records run context and navigation. Read current machine facts from `s
 
 ## Final disposition
 
-See session records and Production State. Latest session stopped at `ISSUE_INITIALIZED` (`next_action=stage:discovery`, `terminal_reason=null`, both Human gates `pending`); no Discovery or Screening started.
+See session records and Production State. Latest session stopped at `EVIDENCE_REVIEWED` (`next_action=stage:selection`, `terminal_reason=null`, both Human gates `pending`); Selection, Architecture and Human Gates not started.

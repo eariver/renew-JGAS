@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:45f9260c4a43cc15",
+  "basis": {
+    "task_sha256": "8bc06747c3f05be997aa3b39b83e69bb374c76e7f8d3931ee7e613c6bb6eea0d",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "sglang",
+      "canonical_name": "SGLang",
+      "entity_type": "FRAMEWORK",
+      "organization": "SGL Project",
+      "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "sglang",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "SGLang",
+    "canonical_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-22T05:08:06Z",
+        "subject_id": "sglang",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "SGLang v1.0.1 release",
+      "published_at": "2026-12-22T05:08:06Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "SGLang published v1.0.1 on 2026-12-22T05:08:06Z.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON metadata."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes report 2,256 PRs from 485 contributors and new-model support including Qwen4-35B-A3B, Mistral-Large-4, Inkling-2-Small/Mini, Hy4, Amazon Ergo, Ling-3.2, MiniCPM5-15B-A2.5B, ZAYA1.5, Nemotron 3.5 Parse/Decision/Rerank, Vidu S3, MAGI-2-preview, Ideogram 4.6 and LingBot-VLA-2.0.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured SGLang release notes New models section."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Release notes also cite PyTorch 2.15/CUDA 13.4 support, training-free looped middle layers, and GB300 performance improvements.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured SGLang release notes What's new section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Project-reported release notes; independent benchmarking was not captured.",
+      "subject_id": "sglang",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify SGLang v1.0.1 release timestamp, PR/contributor counts, new-model support list and training-free loop/PyTorch/GB300 claims from captured GitHub Releases JSON.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-sglang-v1-0-1; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "sglang"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

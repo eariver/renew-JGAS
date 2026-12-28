@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:ef96df5d0ca09f11",
+  "discovery_ids": [
+    "w52-tensorrt-llm-v1-4-0rc8"
+  ],
+  "source_records": [
+    {
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W52-20261228T113325Z",
+      "locator": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-18T18:00:00-05:00, 2026-12-25T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "prerelease": true,
+        "prior_selected_followup": "2026-W51 TensorRT-LLM v1.4.0rc7",
+        "project": "TensorRT-LLM",
+        "release": "v1.4.0rc8",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-28T11:33:25Z",
+      "published_at": "2026-12-21T08:04:29Z",
+      "raw_paths": [
+        "sources/2026-W52/collectors/github-releases/runs/20261228T113325Z/raw/nvidia__tensorrt-llm.json"
+      ],
+      "source_type": "github_release_api_response",
+      "summary_text": "NVIDIA published TensorRT-LLM v1.4.0rc8 as a prerelease on 2026-12-21T08:04:29Z, following the W51-selected v1.4.0rc7 line. Release notes list model-support additions (Kimi K3.1 Pro NVFP4 on GB300, Qwen4-35B-A3B BF16/FP8 on GB300, Nemotron Shortcut on Rubin, DeepSeek-V4.1-Flash NVFP4 SM103 targets, MiniMax-M3.1-Flash NVFP4, Cosmos3 Nano Sim Bimanual), API changes with breaking items and multiple known issues (KV cache manager V2 crashes/OOMs with chunked prefill, MTP speculative-decoding failures on 80GB, GLM-5.3-Flash NVFP4 load time, long-context stats hangs). Project-reported prerelease notes; not a stable release and independent benchmarking was not captured.",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc8 prerelease (W51 release-line follow-up)"
+    }
+  ],
+  "verification_targets": [
+    "Verify TensorRT-LLM v1.4.0rc8 release timestamp, model-support additions, API/breaking changes and known issues from captured GitHub Releases JSON."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "decisions": [
+      {
+        "discovery_id": "w52-tensorrt-llm-v1-4-0rc8",
+        "decision": "KEEP",
+        "scope_tags": [
+          "inference",
+          "infra",
+          "nvidia",
+          "carryover"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:f75a7138ec36c820",
+  "basis": {
+    "task_sha256": "7464da45f0307ffa304448a41f1d6553c725c0904a93823e86b4392591685464",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "local-llm-leaderboard",
+      "canonical_name": "Hugging Face OpenEvals Local LLM Leaderboard",
+      "entity_type": "BENCHMARK",
+      "organization": "Hugging Face OpenEvals",
+      "canonical_url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "local-llm-leaderboard",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "Hugging Face OpenEvals Local LLM Leaderboard",
+    "canonical_url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-20",
+        "subject_id": "local-llm-leaderboard",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Hugging Face OpenEvals Local LLM Leaderboard and Local AI Intelligence Index v0.1 preview",
+      "published_at": "2026-12-20",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Hugging Face OpenEvals' Local LLM Leaderboard Space and its captured methodology describe Local AI Intelligence Index v0.1 preview dated 2026-12-20, replacing an earlier DeepSWE-only index; W52 DailyX 2026-12-23 reported its release.",
+      "subject_id": "local-llm-leaderboard",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF Space page, methodology document and DailyX 2026-12-23 topic 4."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The methodology says index v0.1 is 50% DeepSWE (113 tasks, hidden-test pass rate) plus 50% Terminal-Bench 2.1 (88 of 89 tasks scored), both run with Pi 1.10.0, 262,144-token context and local quant serving (llama.cpp for GGUF, TabbyAPI/ExLlamaV3 for EXL3, vLLM for FP8/NVFP4), with 1-3 attempts and 95% intervals.",
+      "subject_id": "local-llm-leaderboard",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured methodology document sections on index/benchmarks/testing parameters."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The methodology states runs use the same harness/budget, highest supported reasoning effort, and notes v0.2/2026-12-24 reasoning-labelling corrections in the captured page.",
+      "subject_id": "local-llm-leaderboard",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured methodology version history and reasoning-effort sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark methodology, coverage and scores are OpenEvals-reported; independent replication was not captured.",
+      "subject_id": "local-llm-leaderboard",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "A DailyX claim of 12,000 GPU-hours was not found in the captured methodology page and remains unverified.",
+      "subject_id": "local-llm-leaderboard",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Local LLM Leaderboard Space/methodology, v0.1 index formula (DeepSWE + Terminal-Bench 2.1), Pi 1.10.0 harness/context, local-serving setups, version history and unverified DailyX GPU-hour claim from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-hf-local-llm-leaderboard; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "local-llm-leaderboard"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

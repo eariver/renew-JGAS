@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:45bb5d3bc497c9d2",
+  "basis": {
+    "task_sha256": "848adbc086038feb8c2bb6760154915f5d9f67a9cb8634ce0dc214e0b9efd6c7",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "datum-4b",
+      "canonical_name": "Datum-4B",
+      "entity_type": "MODEL",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.35146"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "datum-4b",
+    "artifact_type": "MODEL",
+    "canonical_name": "Datum-4B",
+    "canonical_url": "https://arxiv.org/abs/2612.35146"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-21",
+        "subject_id": "datum-4b",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.35146",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Datum-4B native robot-use agent SFT/RL paper, code and checkpoints",
+      "published_at": "2026-12-21",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The Datum-4B paper was submitted to arXiv 2026-12-21T16:30:59Z (2612.35146), with GitHub repository and Hugging Face checkpoints; W52 DailyX 2026-12-23 reported the release.",
+      "subject_id": "datum-4b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract page, GitHub repo, HF model card and DailyX 2026-12-23 topic 6."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The paper describes Datum, SFT of open-weight Qwen3.5-4B vision-language models as native robot-use agents using scripted simulator-state demonstrations without human demos or a stronger teacher.",
+      "subject_id": "datum-4b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract and GitHub README."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The paper reports Datum-4B at 74.3% LIBERO success matching PEAR-27B's 74.4% at about 1/880 estimated training compute, zero-shot transfer to a real robot, and 80.6% after online RL.",
+      "subject_id": "datum-4b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract and GitHub README results section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Results, compute comparison, transfer and benchmark claims are author-reported; independent replication was not captured.",
+      "subject_id": "datum-4b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "GitHub repository createdAt is 2026-12-14 (pre-window) and HF checkpoint metadata starts 2026-12-20; the arXiv submission is 2026-12-21 in-window.",
+      "subject_id": "datum-4b",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Datum-4B arXiv submission date, GitHub/HF availability, Qwen3.5-4B SFT method, LIBERO 74.3 vs PEAR-27B 74.4 with 1/880 compute, real-robot transfer and 80.6% RL result from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-datum-4b; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "datum-4b"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

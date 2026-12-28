@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:69483032b74a4447",
+  "basis": {
+    "task_sha256": "5fab52d77db6385be9a65de173f49892e3f93605bdabf403672ee199a25d381d",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "anthropic-ai-research-safeguards",
+      "canonical_name": "Anthropic AI research safeguards",
+      "entity_type": "OTHER",
+      "organization": "Anthropic",
+      "canonical_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "anthropic-ai-research-safeguards",
+    "artifact_type": "OTHER",
+    "canonical_name": "Anthropic AI research safeguards",
+    "canonical_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-18",
+        "subject_id": "anthropic-ai-research-safeguards",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Anthropic expanding safeguards on AI research (pre-window release, W52 discussion)",
+      "published_at": "2026-12-18",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic's 'Expanding our safeguards on AI research' page is dated 2026-12-18 (dateModified 2026-12-19T16:01Z), before the W52 window, and W52 DailyX 2026-12-20/21 reports in-window discussion of the policy.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic page metadata and DailyX 2026-12-20/21 files."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic says that starting with its next Opus model it will visibly block LLM pretraining research (data, tokenizers, architectures, optimizers and scaling at all sizes), with app fallback to an earlier Claude model, opt-in API blocking, and default application to all users.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic page Overview and 'What we're doing' sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Anthropic says most RL and kernel work will not be blocked for the next Opus, internal research models are unrestricted, and it acknowledges false positives while expecting the policy to be unpopular.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic page 'What we're doing' and internal-research sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "The announcement is immediately pre-window (Dec 18) and W52 material is discussion/context only; W51 did not include it and it is not a new W52 release.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Implementation details, false-positive rates and internal-model exception are Anthropic-reported; no independent verification was captured.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Page updated 2026-12-19; captured 2026-12-28 after the W52 window.",
+      "subject_id": "anthropic-ai-research-safeguards",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Anthropic safeguards publication/update dates, pretraining block scope, fallback/API opt-in, default application, internal-model exception and W52 DailyX discussion boundary from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Anthropic bytes confirm the Dec 18 (updated Dec 19) pre-window policy and its pretraining-block/fallback/internal-exception terms; W52 DailyX confirms in-window discussion only, with chronology boundary explicit.",
+        "subject_ids": [
+          "anthropic-ai-research-safeguards"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
