@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:32fa19a031f6c96b",
+  "basis": {
+    "task_sha256": "8e26838f75669eb8ca27728d1e4e672d053b721fe5a1700043b65e01afc12e6f",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "deepseek-v4-1-flash-1214",
+      "canonical_name": "DeepSeek-V4.1-Flash-1214",
+      "entity_type": "MODEL",
+      "organization": "DeepSeek",
+      "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "deepseek-v4-1-flash-1214",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "DeepSeek-V4.1-Flash-1214",
+    "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-14",
+        "subject_id": "deepseek-v4-1-flash-1214",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "DeepSeek V4.1-Flash-1214 open-weight agentic model update",
+      "published_at": "2026-12-14",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "DeepSeek updated DeepSeek-V4.1-Flash to the 1214 version on 2026-12-14, stating the model was jointly trained on NVIDIA and Ascend 950DT GPUs and is live across Web, App and API with unchanged API method/pricing via deepseek-flash.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DeepSeek API docs 2026-12-14 update and Hugging Face model card (lastModified 2026-12-14)."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The Hugging Face model card is MIT licensed and describes improved agentic and computer-use capabilities, with parallel tool calls reducing tool-call round trips and wait time while keeping total output length comparable.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DeepSeek Hugging Face model card license/introduction."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "DeepSeek reports Benchmark results including Terminal-Bench 4.1 61.1, Terminal-Bench Science 0.1 46.5, SWE-sweep 13.1, OSWorld V2.1 83.3 (official offline 82-task subset) and THU-ResearchMath 65.7, noting coding-agent scores used a Claude Code harness.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured DeepSeek Hugging Face model card benchmark table and API docs."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark, efficiency, agentic and computer-use claims are DeepSeek-reported; independent reproduction and real-world reliability were not captured.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The OSWorld figure is on the official offline subset and coding-agent scores used a specific Claude Code harness, limiting direct comparability.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The model is a versioned update to pre-existing DeepSeek-V4.1-Flash rather than a wholly new model family; W51 material is the 2026-12-14 1214 release.",
+      "subject_id": "deepseek-v4-1-flash-1214",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify DeepSeek-V4.1-Flash-1214 2026-12-14 release, MIT license, parallel-tool/agentic/computer-use claims, benchmark table and API pricing/availability from captured DeepSeek bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured DeepSeek API docs and HF model card confirm the 2026-12-14 release, MIT license, joint NVIDIA/Ascend training statement, parallel-tool/agentic/computer-use claims and benchmark table; performance claims are DeepSeek-reported.",
+        "subject_ids": [
+          "deepseek-v4-1-flash-1214"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

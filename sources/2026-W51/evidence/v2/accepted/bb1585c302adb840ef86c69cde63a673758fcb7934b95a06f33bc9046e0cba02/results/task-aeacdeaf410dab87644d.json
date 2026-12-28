@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:41372c25662faebe",
+  "basis": {
+    "task_sha256": "40e73ae75aff4d2b259b97e090a43fc5062aa8f7240430edad96b576a4714097",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "comfyui-v0-49-0",
+      "canonical_name": "ComfyUI v0.49.0",
+      "entity_type": "FRAMEWORK",
+      "organization": "Comfy-Org",
+      "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "comfyui-v0-49-0",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "ComfyUI v0.49.0",
+    "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-15T01:20:26Z",
+        "subject_id": "comfyui-v0-49-0",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "ComfyUI v0.49.0 release (W50 release-line follow-up)",
+      "published_at": "2026-12-15T01:20:26Z",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "ComfyUI published v0.49.0 on 2026-12-15T01:20:26Z, following the W50-selected v0.48.0 release.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON matching release v0.49.0."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The release highlights list ACE Music V1 Flash, seamless tiling nodes supporting Flux, Ideogram, Krea, MOSS, Qwen Image, Z image and Minimax Image, Spark attention support on NVIDIA 20- and 16-series GPUs, and various fixes/optimizations.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes highlights."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The notes list workflow template updates, CUDA graph support for LTXAV/Qwen Image 2.1/Krea2, partner-node additions and additional bug fixes/optimizations.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are project-reported; independent UI/quality testing was not captured.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Feature availability depends on model/partner nodes and GPU generation; no performance benchmarks were independently verified.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Only API release-note text was captured; linked PRs were not independently audited.",
+      "subject_id": "comfyui-v0-49-0",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ComfyUI v0.49.0 publication date and release-highlight claims (ACE Music, seamless tiling, Spark attention, fixes) from captured GitHub release API bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API JSON confirms v0.49.0 publication 2026-12-15T01:20:26Z, stable status and highlighted features/fixes; claims are project-reported.",
+        "subject_ids": [
+          "comfyui-v0-49-0"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

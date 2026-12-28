@@ -1,0 +1,1491 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w51-interactive-evidence-authoring-20261227",
+    "generated_at": "2026-12-27T22:48:06Z"
+  },
+  "records": [
+    {
+      "discovery_id": "w51-anthropic-claude-conjectures",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "claude-conjectures",
+        "canonical_name": "Claude Conjectures",
+        "entity_type": "OTHER",
+        "organization": "Anthropic",
+        "canonical_url": "https://www.anthropic.com/conjectures"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "Anthropic announced Claude Conjectures on 2026-12-17, releasing an open catalog of several hundred curated biology hypotheses selected from tens of thousands of candidate discoveries produced by Claude agents analyzing public genomics data over two months.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic page dated Dec 17, 2026."
+        },
+        {
+          "text": "Anthropic describes a grant program providing up to $100 million in funding; the page (updated 2026-12-18) states each accepted project receives an initial $120,000 in cash including up to $20,000 indirect costs plus $100,000 in Claude credits, with additional funding possible for public progress within six months.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic page grant/apply sections and Dec 18 update note."
+        },
+        {
+          "text": "Anthropic reports a preprint on its tests of conjectures and says its scientists found the quality unusually high, including examples such as a bacterial enzyme and coral DNA-cutting enzyme; these scientific quality/significance claims are author-reported.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic page conjectures/story and preprint mentions."
+        }
+      ],
+      "limitations": [
+        "Scientific validity, novelty and quality of the conjectures are Anthropic-reported and require independent experimental validation; the page itself frames them as ideas for researchers to pursue.",
+        "The $100 million figure is a program ceiling; individual awards and eligibility conditions are described on the page and may change.",
+        "Page was updated on 2026-12-18 (inside W51 window) to clarify the cash/credit split and preprint link."
+      ],
+      "verification": [
+        {
+          "target": "Verify Claude Conjectures publication date, tens of thousands of candidates/curated catalog, grant funding amounts and preprint claims from captured Anthropic bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Anthropic bytes confirm the 2026-12-17 announcement, open catalog of several hundred candidates, grant terms ($120k cash + $100k credits within an up-to-$100M program) and preprint mention; scientific quality claims remain author-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Claude Conjectures is an in-window AI-for-science catalog and funding program with potentially significant biology hypotheses, bounded to Anthropic-reported selection/quality and requiring independent validation.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-anthropic-embedded-evaluators",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "anthropic-embedded-evaluators-principles",
+        "canonical_name": "Policy principles for embedding independent evaluators in frontier AI companies",
+        "entity_type": "PAPER",
+        "organization": "Anthropic",
+        "canonical_url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "Anthropic published policy principles on 2026-12-15 for embedding independent evaluators (IVOs) in frontier AI companies.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic policy page dated Dec 15, 2026."
+        },
+        {
+          "text": "The page lays out seven principles for embedded-evaluation legislation covering defined catastrophic risks, IVO assessment of safety practices and independent risk judgment, government authority to act on strong evidence, independence, access/confidentiality/security, scoped thresholds and building a larger qualified IVO field.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic policy page sections 01-07."
+        },
+        {
+          "text": "The principles specifically discuss governance details such as who pays/terminates an IVO, government evaluators, access to trade secrets and comparable risk assessments, while acknowledging evaluation science is still early.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic policy page details."
+        }
+      ],
+      "limitations": [
+        "This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic.",
+        "No government or third-party response was captured; practical implementation and enforceability remain open."
+      ],
+      "verification": [
+        {
+          "target": "Verify Anthropic embedded-evaluators publication date and seven policy principles from captured Anthropic bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Anthropic bytes confirm the 2026-12-15 publication and seven embedded-evaluator principles; this is a company policy proposal only."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Anthropic's in-window embedded-evaluator policy paper is relevant frontier safety-governance context but not binding law or independent evaluation.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-anthropic-flashprove",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "flashprove",
+        "canonical_name": "FlashProve",
+        "entity_type": "FRAMEWORK",
+        "organization": "Anthropic",
+        "canonical_url": "https://www.anthropic.com/research/progress-on-flashprove"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "Anthropic published \"Progress on FlashProve\" on 2026-12-17 (page updated 2026-12-22 after the W51 window) describing updates to its open-source research prototype for proving properties of model-generated responses.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic research page and page update note."
+        },
+        {
+          "text": "Anthropic reports proving throughput up to 30x higher than the prior release (up to 3,680 tokens/sec per H100 on 1k-token requests, 2,900 with architecture hiding), estimated overhead 3-5x vLLM prefill (4-7x with architecture hiding), verification in 0.3-0.6 seconds on one CPU core and support for up to 8k-token short-context or 256k-token long-context requests.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic research page performance/context sections and benchmark table."
+        },
+        {
+          "text": "The update adds a bf16 weight-commitment proof of concept (fixing its own rounding rule rather than reproducing GPU arithmetic), a formally verified Lean verifier and a Rust verifier whose core logic is formally related to Lean; the page lists limitations and open problems.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic research page sections 05-08 and limitations heading."
+        }
+      ],
+      "limitations": [
+        "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+        "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+        "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted."
+      ],
+      "verification": [
+        {
+          "target": "Verify FlashProve progress publication date/update, 30x throughput/3,680 tok/s, 3-5x prefill overhead, context windows, bf16 proof and verifier claims from captured Anthropic bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Anthropic bytes confirm the 2026-12-17 publication/update, 30x/3,680 tok/s/3-5x overhead claims, 8k/256k context support, bf16 proof-of-concept and Lean/Rust verifier claims; performance/security claims are author-reported and research-stage."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "FlashProve progress is an in-window verifiable-inference efficiency and verifier update with materially improved reported proving throughput and longer contexts, bounded to author-reported research-prototype claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-anthropic-scaling-agents",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "anthropic-scaling-agents-report",
+        "canonical_name": "Evidence from scaling agents at Anthropic",
+        "entity_type": "PAPER",
+        "organization": "Anthropic",
+        "canonical_url": "https://www.anthropic.com/institute/scaling-agents"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "Anthropic published \"Evidence from scaling agents at Anthropic\" on 2026-12-15 describing eight months of internal agent-team deployment.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Anthropic page dated Dec 15, 2026."
+        },
+        {
+          "text": "Anthropic reports its most-used internal agent platform had about 43,000 agents running at any one time by October 2026 versus about 5,300 employees, about three-quarters of agents work in teams of 10 or more, work taking a person a workweek or more grew from 4% to about 70% of agents' output from March to October, and sessions with no clear specification grew to 41%.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic page findings section."
+        },
+        {
+          "text": "Anthropic describes team-scaling tests showing larger teams reach performance faster for modestly more tokens, and internal controls including traceable identities, sandboxed code, default-blocked outbound traffic, sensitive-work compartments and agent self-checking.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Anthropic page team-scaling and safety/security sections."
+        }
+      ],
+      "limitations": [
+        "These are Anthropic self-reported internal deployment observations and selected metrics; underlying data, definitions and methodology were not externally audited.",
+        "Agent-count and work-share figures are Anthropic platform measurements and may not generalize to other organizations.",
+        "Safety/control descriptions are Anthropic-reported and were not independently verified."
+      ],
+      "verification": [
+        {
+          "target": "Verify Anthropic scaling-agents publication date, 43,000 agents vs 5,300 employees, agent-team/long-running work shares, team-speed claims and security controls from captured Anthropic bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Anthropic bytes confirm the 2026-12-15 publication, 43,000-agent/5,300-employee figures, team-size/long-running-work/specification shares, team-scaling claims and security-control descriptions; all are self-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Anthropic's in-window report provides concrete large-scale internal evidence on agent teams and their governance, materially relevant to the agentic-research lane but bounded by self-reported internal data.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-comfyui-v0-49-0",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "comfyui-v0-49-0",
+        "canonical_name": "ComfyUI v0.49.0",
+        "entity_type": "FRAMEWORK",
+        "organization": "Comfy-Org",
+        "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "ComfyUI published v0.49.0 on 2026-12-15T01:20:26Z, following the W50-selected v0.48.0 release.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub Releases API JSON matching release v0.49.0."
+        },
+        {
+          "text": "The release highlights list ACE Music V1 Flash, seamless tiling nodes supporting Flux, Ideogram, Krea, MOSS, Qwen Image, Z image and Minimax Image, Spark attention support on NVIDIA 20- and 16-series GPUs, and various fixes/optimizations.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes highlights."
+        },
+        {
+          "text": "The notes list workflow template updates, CUDA graph support for LTXAV/Qwen Image 2.1/Krea2, partner-node additions and additional bug fixes/optimizations.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes body."
+        }
+      ],
+      "limitations": [
+        "Release notes are project-reported; independent UI/quality testing was not captured.",
+        "Feature availability depends on model/partner nodes and GPU generation; no performance benchmarks were independently verified.",
+        "Only API release-note text was captured; linked PRs were not independently audited."
+      ],
+      "verification": [
+        {
+          "target": "Verify ComfyUI v0.49.0 publication date and release-highlight claims (ACE Music, seamless tiling, Spark attention, fixes) from captured GitHub release API bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API JSON confirms v0.49.0 publication 2026-12-15T01:20:26Z, stable status and highlighted features/fixes; claims are project-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "ComfyUI v0.49.0 is an in-window image/audio workflow release continuing the W50-selected creative-tooling line, relevant ecosystem context bounded to project-reported notes.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-deepseek-v4-1-flash-1214",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "deepseek-v4-1-flash-1214",
+        "canonical_name": "DeepSeek-V4.1-Flash-1214",
+        "entity_type": "MODEL",
+        "organization": "DeepSeek",
+        "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "DeepSeek updated DeepSeek-V4.1-Flash to the 1214 version on 2026-12-14, stating the model was jointly trained on NVIDIA and Ascend 950DT GPUs and is live across Web, App and API with unchanged API method/pricing via deepseek-flash.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured DeepSeek API docs 2026-12-14 update and Hugging Face model card (lastModified 2026-12-14)."
+        },
+        {
+          "text": "The Hugging Face model card is MIT licensed and describes improved agentic and computer-use capabilities, with parallel tool calls reducing tool-call round trips and wait time while keeping total output length comparable.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured DeepSeek Hugging Face model card license/introduction."
+        },
+        {
+          "text": "DeepSeek reports Benchmark results including Terminal-Bench 4.1 61.1, Terminal-Bench Science 0.1 46.5, SWE-sweep 13.1, OSWorld V2.1 83.3 (official offline 82-task subset) and THU-ResearchMath 65.7, noting coding-agent scores used a Claude Code harness.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured DeepSeek Hugging Face model card benchmark table and API docs."
+        }
+      ],
+      "limitations": [
+        "Benchmark, efficiency, agentic and computer-use claims are DeepSeek-reported; independent reproduction and real-world reliability were not captured.",
+        "The OSWorld figure is on the official offline subset and coding-agent scores used a specific Claude Code harness, limiting direct comparability.",
+        "The model is a versioned update to pre-existing DeepSeek-V4.1-Flash rather than a wholly new model family; W51 material is the 2026-12-14 1214 release."
+      ],
+      "verification": [
+        {
+          "target": "Verify DeepSeek-V4.1-Flash-1214 2026-12-14 release, MIT license, parallel-tool/agentic/computer-use claims, benchmark table and API pricing/availability from captured DeepSeek bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured DeepSeek API docs and HF model card confirm the 2026-12-14 release, MIT license, joint NVIDIA/Ascend training statement, parallel-tool/agentic/computer-use claims and benchmark table; performance claims are DeepSeek-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "DeepSeek-V4.1-Flash-1214 is an in-window MIT open-weight agentic model update with explicit parallel tool-calling and computer-use changes, materially relevant to open-weight agent models but bounded to DeepSeek-reported benchmarks.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-epoch-ai-distillation-report",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "epoch-ai-distillation-report",
+        "canonical_name": "Epoch AI evidence of distillation in model outputs",
+        "entity_type": "PAPER",
+        "organization": "Epoch AI",
+        "canonical_url": "https://epoch.ai/publications/evidence-of-distillation"
+      },
+      "artifact_type": "PAPER",
+      "claims": [
+        {
+          "text": "Epoch AI published \"Evidence of distillation in AI models' outputs\" on 2026-12-18, comparing writing patterns of 131 AI models by training a small analog language model for each and testing how well it predicts other models' outputs.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Epoch AI report page dated Dec. 18, 2026."
+        },
+        {
+          "text": "Epoch reports OpenAI, Anthropic, Google DeepMind and ByteDance models are typically most similar to their own predecessors, while Kimi K3 and GLM-5.3 show strong similarity to Claude Fable 5 and DeepSeek-V4-Pro varies by domain.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Epoch AI report overview/results sections."
+        },
+        {
+          "text": "Epoch explicitly cautions that unusually high similarity is a sign of potential distillation, but its method cannot confirm that distillation is the cause or how much it contributes to capabilities, and notes alternative explanations such as larger models/more compute.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Epoch AI report overview/results sections."
+        }
+      ],
+      "limitations": [
+        "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+        "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+        "The report is independent research but not a regulatory/audit finding."
+      ],
+      "verification": [
+        {
+          "target": "Verify Epoch AI report date, 131-model ALM method, Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat from captured Epoch bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Epoch AI page confirms the 2026-12-18 publication, 131-model ALM output-similarity method, reported Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat; findings are author-reported and method-limited."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Epoch AI's 131-model output-similarity study is an in-window independent research contribution on distillation questions, but its explicit inability to confirm distillation keeps it as careful context rather than an established finding.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-fin-apex-3",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "apex-3",
+        "canonical_name": "Fin Apex 3",
+        "entity_type": "MODEL",
+        "organization": "Fin",
+        "canonical_url": "https://fin.ai/blog/apex-3"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Fin announced Apex 3 and Apex Flash 3 on 2026-12-17, describing Apex 3 as its first model pre-trained from scratch specifically for customer service and saying it has answered the majority of Fin's conversations over the prior month.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Fin blog page dated 17 December 2026."
+        },
+        {
+          "text": "Fin reports Apex 3 versus Apex 2 delivers 12.3% more hard resolutions (conversations where customers explicitly say the problem is solved), 50% fewer hallucinations and 19% faster responses.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Fin blog comparison section."
+        },
+        {
+          "text": "Fin reports Apex Flash 3 resolves 8.4% more customer calls and produces 31% fewer hallucinations than Apex Flash 2.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Fin blog comparison section."
+        }
+      ],
+      "limitations": [
+        "All performance comparisons are Fin-reported on its own service data; baseline details, evaluation protocol and independent benchmarks were not captured.",
+        "\"Hard resolution\" is a vendor-defined outcome based on explicit customer acknowledgment, not an externally standardized metric.",
+        "The blog does not disclose full model architecture, training data or cost economics in the captured page."
+      ],
+      "verification": [
+        {
+          "target": "Verify Fin Apex 3 publication date, from-scratch pretraining claim and comparative resolution/hallucination/speed figures from captured Fin bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Fin bytes confirm the 2026-12-17 announcement, from-scratch customer-service pretraining claim, majority-conversation claim and 12.3%/50%/19% and 8.4%/31% figures; all are Fin-reported comparative claims."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Fin Apex 3 is an in-window vertically specialized customer-service LLM with notable reported outcome gains, retained as context because all performance claims are vendor-reported.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-flashinfer-v0-7-8",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "flashinfer-v0-7-8",
+        "canonical_name": "FlashInfer v0.7.8",
+        "entity_type": "FRAMEWORK",
+        "organization": "FlashInfer",
+        "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "FlashInfer published v0.7.8rc3 (2026-12-12), v0.7.8rc4 (2026-12-15), v0.7.8rc5 (2026-12-16) and v0.7.8 stable (2026-12-16T19:04:09Z), continuing the W50-selected FlashInfer release line.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub Releases API JSON matching releases list."
+        },
+        {
+          "text": "The v0.7.8 release notes highlight a block-sparse attention indexer, experimental NVFP4 MoE and DeCo-Attention on Rubin, SM103 specialized sparse attention/MLA prefill/MoE/allreduce kernels, faster Blackwell block-scaled MoE/Gated DeltaProduct/KDA prefill and batch-invariant NVFP4 support.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes v0.7.8 highlights."
+        },
+        {
+          "text": "The notes also list Hopper DeepSeek-style sparse MLA/FP8 MLA decode and MoE kernels, RTX PRO 6000 Mamba2 prefill/W4A4 MegaMoE/Sage attention, and additional kernel/backend items.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes v0.7.8 highlights."
+        }
+      ],
+      "limitations": [
+        "Release notes are project-reported; independent kernel correctness/performance validation was not captured.",
+        "The rc releases are prereleases; only v0.7.8 is stable.",
+        "Specific GPU support and performance depend on hardware/driver configuration not tested in captured bytes."
+      ],
+      "verification": [
+        {
+          "target": "Verify FlashInfer v0.7.8rc3-rc5/v0.7.8 publication dates, stable/prerelease status and highlighted kernel/feature claims from captured GitHub release API bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API JSON confirms rc3/rc4/rc5 and stable v0.7.8 dates, prerelease flags and highlighted kernel/feature additions; claims are project-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "FlashInfer v0.7.8 is an in-window stable kernel release continuing the W50-selected inference-kernel line, relevant infrastructure context bounded to project-reported notes.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-genmo-mochi-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "mochi-2",
+        "canonical_name": "Mochi 2",
+        "entity_type": "MODEL",
+        "organization": "Genmo",
+        "canonical_url": "https://genmo.ai/blog/mochi2"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Genmo published Mochi 2 on 2026-12-14 as a 45-billion-parameter sparse mixture-of-experts causal next-frame prediction world model trained on video including egocentric and robot video across more than 70 human and robot embodiments.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Genmo blog page dated December 14, 2026."
+        },
+        {
+          "text": "Genmo claims Mochi 2 enables zero-shot robot control without task-specific teleoperation data or fine-tuning and ranks first among nine frontier video models on the WorldJudge blind pairwise benchmark for bimanual manipulation.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Genmo blog model/results sections."
+        },
+        {
+          "text": "The blog reports 1.2 cm median end-effector error after two minutes of self-forced simulation on held-out YAM trajectories and 59.6% zero-shot success on the MolmoSpaces evaluation, 10.1 points above the next learned policy.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Genmo blog benchmark/results section."
+        }
+      ],
+      "limitations": [
+        "All benchmark and zero-shot robot-control results are Genmo/author-reported; independent reproduction and physical-safety evaluation were not captured.",
+        "The page notes team members have joined Amazon Frontier AI & Robotics (FAR), a material organizational context for future maintenance/support.",
+        "The evaluation is laboratory-specific (YAM/Unitree platforms and selected tasks) and may not generalize."
+      ],
+      "verification": [
+        {
+          "target": "Verify Mochi 2 publication date, 45B/70+ embodiments/WorldJudge/YAM/MolmoSpaces claims and zero-shot robot control from captured Genmo bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Genmo bytes confirm the 2026-12-14 publication, 45B sparse MoE/70+ embodiments, WorldJudge/YAM/MolmoSpaces claims and zero-shot robot control; results are Genmo/author-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Mochi 2 is an in-window generalist robot world model with strong reported zero-shot control/benchmark results, materially relevant to robotics/world-model lanes but bounded to vendor-reported evaluation.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-embeddinggemma-biomed",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "embeddinggemma-biomed",
+        "canonical_name": "EmbeddingGemma for Biomedicine",
+        "entity_type": "MODEL",
+        "organization": "Google DeepMind",
+        "canonical_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Google released EmbeddingGemma for Biomedicine on 2026-12-17 as an open, lightweight multimodal embedding model built on EmbeddingGemma 2/Gemma 4 architecture.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog page dated Dec 17, 2026."
+        },
+        {
+          "text": "The model maps medical images, clinical text and single-cell expression profiles into a shared 768-dimensional space with 270M text-only or 440M text+vision active parameters in a 740M unified checkpoint, an 8,192-token context window and roughly 550 MB/880 MB weight memory, plus on-device LiteRT-LM variants under 200 MB.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog model architecture/memory/context sections."
+        },
+        {
+          "text": "Google reports it outperforms baselines on 32 of 33 primary biomedical benchmarks, surpasses MedSigLIP on 26 of 27 imaging/clinical-text tasks and leads six single-cell linear-probe benchmarks over scFoundation/Geneformer; it is available on Hugging Face, the Gemini platform and Kaggle under HAI-DEF Terms of Use.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog benchmark and availability sections."
+        }
+      ],
+      "limitations": [
+        "Benchmark comparisons and clinical-domain utility are Google-reported; independent clinical validation and deployment safety were not captured.",
+        "Model availability/terms are governed by HAI-DEF Terms of Use; license/medical-device regulatory status was not independently reviewed.",
+        "The page includes illustrative demonstrations explicitly marked as not finished/approved products."
+      ],
+      "verification": [
+        {
+          "target": "Verify EmbeddingGemma for Biomedicine publication date, parameter sizes/768-d/8,192-token context, open access/HAI-DEF terms and benchmark claims from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-17 release, 270M/440M/740M parameters, 768-d embedding space, 8,192-token context, on-device/memory details, HAI-DEF availability and reported 32/33, 26/27 and six single-cell benchmark results; benchmarks are Google-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "EmbeddingGemma for Biomedicine is an in-window open multimodal biomedical embedding release relevant to private/on-prem health AI retrieval, bounded to Google-reported benchmarks and HAI-DEF terms.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-gemini-agent-pre-window-boundary",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-agent-cloud-post-2026-12",
+        "canonical_name": "Gemini agent (Google Cloud December 2026 post)",
+        "entity_type": "AGENT",
+        "organization": "Google Cloud",
+        "canonical_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+      },
+      "artifact_type": "AGENT",
+      "claims": [
+        {
+          "text": "Google Cloud published \"Whats new with the Gemini agent\" describing global rollout, persistent cloud execution, invocation across web/mobile/CLI/Workspace/Slack, open MCP interoperability, specialized minis and third-party model choice; the page displays December 10, 2026 while structured datePublished metadata is 2026-12-09, both before the W51 window start 2026-12-11T23:00:00Z.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google Cloud blog page and metadata."
+        },
+        {
+          "text": "Google Cloud says administrators can opt in to Anthropic Claude Opus 5.5 and Sonnet 5.5 today, with OpenAI models rolling out in preview, and describes governed shared skills and minis for enterprise use.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google Cloud blog page product/governance sections."
+        },
+        {
+          "text": "W51 DailyX 2026-12-13 reports an in-window Google Cloud X post and discussion of this pre-window Gemini agent announcement.",
+          "evidence_class": "SOCIAL_OBSERVATION",
+          "context": "Captured DailyX 2026-12-13_0700.md topic 5."
+        }
+      ],
+      "limitations": [
+        "The Google Cloud post is pre-window (structured date 2026-12-09; displayed Dec 10), overlapping W50; W51 in-window material is discussion only, not a new W51 release.",
+        "Rollout, model choice, governance and availability claims are Google-reported; independent enterprise evaluation was not captured.",
+        "DailyX is discovery/community signal only and was not treated as technical Evidence authority."
+      ],
+      "verification": [
+        {
+          "target": "Verify Google Cloud Gemini agent page dates, pre-window chronology boundary, global rollout/persistent execution/MCP/minis/third-party model claims and W51 DailyX discussion from captured bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google Cloud page/metadata confirm the pre-window Dec 9/10 post, MCP/minis/persistent execution/third-party model claims and W51 DailyX 2026-12-13 in-window discussion; chronology boundary is explicit and claims are Google-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "The Gemini agent enterprise rollout post is immediately pre-window with in-window W51 discussion and is retained as bounded context, not a new W51 release, to avoid double-counting W50 coverage.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-gemini-decision-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-decision-2",
+        "canonical_name": "Gemini Decision 2",
+        "entity_type": "MODEL",
+        "organization": "Google",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google published Gemini Decision 2 on 2026-12-15 (page metadata datePublished 2026-12-15T21:00:00+00:00).",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog page and metadata."
+        },
+        {
+          "text": "The model natively evaluates text, images, audio, video and PDFs through the Gemini Decisions API, returning option probability/score decisions without output-token generation, with up to 256K-token context, 120-170 ms end-to-end API latency and access in Google AI Studio and public preview in Gemini for business.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page; API changelog Dec 16 entry lists Gemini Decision 2 on Decisions API v1beta."
+        },
+        {
+          "text": "Google reports Gemini Decision 2 ties for first on the Artificial Analysis Decision Index at score 79 (up 13 points) and costs $0.10 per 1M input tokens with $0 output tokens; over 30 billion decisions have been scored through the Decisions API.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page and Gemini API release notes."
+        }
+      ],
+      "limitations": [
+        "Quality, latency, index-score and pricing claims are Google-reported; independent production evaluation was not captured.",
+        "The Gemini API release notes were captured after the window and include later December changes; chronology relies on page dates and DailyX observation."
+      ],
+      "verification": [
+        {
+          "target": "Verify Gemini Decision 2 publication date, native multimodal/256K/120-170ms/$0.10 pricing/zero-output-token claims and AI Studio/business availability from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google page and API release notes confirm the 2026-12-15 publication, native text/image/audio/video/PDF inputs, Decisions API no-output-token design, 256K context, 120-170 ms claim, AI Studio/business access and $0.10/$0 pricing; benchmark/index claims are Google-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Gemini Decision 2 is an in-window Google frontier decision-specialized model with a distinct no-output-token API, long context and low-latency evaluation use cases, bounded to Google-reported benchmarks and pricing.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-gemini-helium",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-helium",
+        "canonical_name": "Gemini Helium",
+        "entity_type": "MODEL",
+        "organization": "Google",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google published Gemini Helium on 2026-12-18 (page metadata datePublished 2026-12-18T16:00:00+00:00) as a high-volume efficiency model succeeding Gemini Hydrogen, with a 1M-token context window.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog metadata/page and Gemini API release notes Dec 18 entry."
+        },
+        {
+          "text": "Google reports Gemini Helium scores 55 on the Artificial Analysis Intelligence Index v5.1 at xhigh (Hydrogen 50), uses over 40% fewer output tokens than Hydrogen, reaches 74.3% on Agents' Last Exam, 86.8% on GraphWalks 256k-1M and 1.3% indirect prompt-injection success.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog benchmark/safety sections."
+        },
+        {
+          "text": "Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens and is rolling out in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app and AI Mode in Google Search; the API changelog lists GA on free and paid tiers.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog pricing/rollout section and Gemini API release notes."
+        }
+      ],
+      "limitations": [
+        "Benchmark, token-efficiency, safety and pricing figures are Google-reported; independent evaluation was not captured.",
+        "Page metadata shows a 2026-12-23 modification after the W51 window; later edits could affect post-cutoff details."
+      ],
+      "verification": [
+        {
+          "target": "Verify Gemini Helium publication date, 1M context, AA Index 55, token-efficiency/benchmark/safety claims, pricing and rollout from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-18 Helium publication, 1M context, AA Index 55 claim, >40% output-token reduction claim, Agents' Last Exam/GraphWalks/prompt-injection figures, $1.50/$7.50 pricing and broad GA rollout; metrics are Google-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Gemini Helium is an in-window frontier efficiency model with broad API/product rollout and explicit token/cost/safety claims, materially relevant to serving economics and agent workloads but bounded to Google-reported benchmarks.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-gemini-live-duplex-1",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-live-duplex-1",
+        "canonical_name": "Gemini Live 1 and Gemini Live Duplex 1",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "Google",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google announced Gemini Live 1 and Gemini Live Duplex 1 on 2026-12-16.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog page dated Dec 16, 2026 and Gemini API release notes Dec 16 entry."
+        },
+        {
+          "text": "Gemini Live Duplex 1 is described as Google's first full-duplex model that can see, listen and speak at the same time (primarily English-optimized, 2000+ voices), while Gemini Live 1 upgrades the production real-time dialogue model across 70+ languages and 2000+ voices with multilingual task completion and multi-step tool use.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page and API changelog."
+        },
+        {
+          "text": "Both models are available in Google AI Studio and via the Live Interactions API, with Gemini Live 1 also on mobile in the Gemini app; Google reports Duplex 1 debuts #1 and Live 1 #3 on the Artificial Analysis Speech-to-Speech Index and both lead Hume Real World VoiceEQ.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page availability and benchmark sections."
+        }
+      ],
+      "limitations": [
+        "Latency, benchmark, voice-count and quality claims are Google-reported; independent latency/quality testing was not captured.",
+        "DailyX 2026-12-17..19 contains secondary discussion and rollout reports; primary release/date details rely on captured Google bytes."
+      ],
+      "verification": [
+        {
+          "target": "Verify Gemini Live 1 and Live Duplex 1 publication date, full-duplex audio/video capabilities, 70+ languages/2000+ voices, availability and benchmark claims from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google page/API notes confirm the 2026-12-16 announcement, full-duplex audio/video capability, 70+ languages/2000+ voices, AI Studio/Live Interactions API/mobile availability and reported #1/#3 Speech-to-Speech placement; benchmarks remain Google-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Gemini Live 1 and Live Duplex 1 are in-window real-time audio/video models advancing full-duplex conversation and voice-agent deployment across Google products, bounded to Google-reported benchmarks and availability.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-gemini-titanium",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gemini-titanium",
+        "canonical_name": "Gemini Titanium",
+        "entity_type": "MODEL",
+        "organization": "Google",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google announced Gemini Titanium on 2026-12-16 as a frontier cybersecurity model available to approved partners through the new Fairwind Beacon tier with additional vetting and security controls.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog page dated Dec 16, 2026."
+        },
+        {
+          "text": "Google reports Chrome/CodeMender testing found 140 previously unknown Chromium vulnerabilities (5x verified vulnerabilities versus competing models in its class and higher-quality patches in over 97% of cases), an early five-researcher test reported more than 100 zero-days on critical systems under responsible disclosure, and Wiz Red Agent found a cloud-access bypass in 15 minutes.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page Google/partner evaluation sections."
+        },
+        {
+          "text": "Google Security Operations measured 85.2% accuracy on real customer alert benchmarks and 79.9% simulated root-cause accuracy at over 2.3x lower latency; Titanium is priced at $6/$30 per million input/output tokens with staged partner/API expansion and planned CodeMender/Wiz integration.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page SecOps, pricing and availability sections."
+        }
+      ],
+      "limitations": [
+        "Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured.",
+        "Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established.",
+        "Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing."
+      ],
+      "verification": [
+        {
+          "target": "Verify Gemini Titanium publication date, Fairwind Beacon access, vulnerability/patch/SecOps claims, pricing and staged rollout from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-16 publication, Fairwind Beacon restricted access, reported Chromium/zero-day/SecOps findings and $6/$30 pricing; capability claims are Google/partner-reported and limited-access."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Gemini Titanium is an in-window frontier cyber-defense model with reported vulnerability-discovery capabilities and a new vetted access tier, materially relevant to AI security governance but bounded to vendor-reported results and restricted access.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-lyria-4",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "lyria-4",
+        "canonical_name": "Lyria 4",
+        "entity_type": "MODEL",
+        "organization": "Google DeepMind",
+        "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Google DeepMind announced Lyria 4 on 2026-12-15 as a music co-production model with timestamped song planning, support for user-supplied recordings, conversational section/lyrics/stem editing and tracks from 45 seconds to five minutes.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google blog page dated Dec 15, 2026."
+        },
+        {
+          "text": "Lyria 4 is rolling out in Google Flow Music, the Gemini API, Google AI Studio and the Gemini app for eligible Google AI Ultra subscribers (private preview in Gemini for business via API); the Gemini API changelog lists GA on the paid tier at $0.10 per request including each edit turn, 48 kHz stereo full-length songs, opt-in 48 kHz WAV and SynthID/C2PA provenance metadata.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog page and Gemini API release notes Lyria 4 entry."
+        },
+        {
+          "text": "Every generated or edited track carries an imperceptible SynthID audio watermark for transparency and provenance checks; Google says training uses materials it has rights to use.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Google blog responsibility section."
+        }
+      ],
+      "limitations": [
+        "Audio quality, editing fidelity, provenance effectiveness and copyright/rights claims are Google-reported; independent audio evaluation and legal review were not captured.",
+        "Availability is staged/plan-restricted (paid API tier, eligible Ultra subscribers, private preview in business); product availability may change after capture."
+      ],
+      "verification": [
+        {
+          "target": "Verify Lyria 4 publication date, 45s-5m timestamped song editing, 48kHz stereo, SynthID/C2PA and availability/pricing from captured Google bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google bytes confirm the 2026-12-15 publication, 45s-5m timestamped song planning/editing features, Flow Music/API/AI Studio/Gemini availability, $0.10/request paid API pricing and SynthID watermarking; quality/rights claims are Google-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Lyria 4 is an in-window Google music-generation and co-production model with structured editing and provenance features across consumer/API products, bounded to vendor-reported capability and rights claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-google-research-model-specializer",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "model-specializer",
+        "canonical_name": "Model Specializer",
+        "entity_type": "FRAMEWORK",
+        "organization": "Google Research",
+        "canonical_url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "Google Research introduced Model Specializer on 2026-12-18 as an experimental autonomous agent research system that lets domain experts adapt LLMs on their own data through automated data checks, prompt optimization and fine-tuning, with a paper and early-access sign-up.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Google Research blog page dated December 18, 2026."
+        },
+        {
+          "text": "The authors report the system followed sound ML practices and defined a problem/prepared data/recommended a modeling strategy 98% of the time and improved performance in 76% of runs across five core tasks (+11.7 percentage points on open-weight models and +7.5 points on API models over untuned baselines).",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Google Research blog reported results."
+        },
+        {
+          "text": "In controlled sweeps on five primary benchmarks, Model Specializer's single-pass configurations outperformed random grid search and matched single-shot blind human ML expert hyperparameter choices within 5% on average.",
+          "evidence_class": "AUTHOR_CLAIM",
+          "context": "Captured Google Research blog benchmark section."
+        }
+      ],
+      "limitations": [
+        "Reported gains are author-reported research-prototype results; independent reproduction and robustness across datasets were not captured.",
+        "The system is experimental with early-access sign-up, not a generally available production service.",
+        "Baseline choice, task selection and human-expert comparison design could affect reported results."
+      ],
+      "verification": [
+        {
+          "target": "Verify Model Specializer publication date, experimental agent workflow, 76% improvement/98% ML-practice/benchmark claims and early-access status from captured Google Research bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Google Research bytes confirm the 2026-12-18 announcement, experimental agent workflow, 98%/76%/11.7pp/7.5pp claims and early-access status; results are author-reported and research-stage."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Model Specializer is an in-window Google Research agent system for domain-expert model adaptation with notable reported ML-practice/benchmark gains, bounded to research-prototype and author-reported evidence.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-meta-muse-image-video-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "muse-image-2-muse-video-2",
+        "canonical_name": "Muse Image 2 and Muse Video 2",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "Meta",
+        "canonical_url": "https://research.meta.ai/blog/muse-video2-and-image2"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Meta introduced Muse Image 2 and Muse Video 2 on 2026-12-16 in a research blog and newsroom announcement.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Meta research blog and newsroom pages dated December 16, 2026."
+        },
+        {
+          "text": "Meta says Muse Video 2 generates video with synchronized audio up to 30 seconds from text and reference images/video/audio, supporting multi-shot stories, clip extension, character/style references and natural-language video editing; Muse Image 2 generates and edits images with reference inputs.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Meta research blog and newsroom feature sections."
+        },
+        {
+          "text": "The models are available in Muse/Meta AI/Instagram/Edits/WhatsApp and for developers through the Meta Model API and Muse Code, with listed pricing of $0.08 per second of input/output video and $0.01 per image.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Meta research blog availability/pricing section and newsroom page."
+        }
+      ],
+      "limitations": [
+        "Capability, audio/video quality, pricing and app availability claims are Meta-reported; independent evaluation was not captured.",
+        "The newsroom page displays both Dec 16 and Dec 17 dates, while the research blog and DailyX point to Dec 16; exact public rollout timing may vary."
+      ],
+      "verification": [
+        {
+          "target": "Verify Muse Image 2/Muse Video 2 publication date, 30-second synchronized-audio video/editing features, API/Muse availability and pricing from captured Meta bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Meta bytes confirm the 2026-12-16 publication, 30-second synchronized-audio video/reference/editing features, Meta Model API/Muse Code and app availability and $0.08/s + $0.01/image pricing; quality claims are Meta-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Muse Image 2 and Muse Video 2 are in-window media models with 30-second synchronized-audio video and editing workflows across Meta apps/API, materially relevant to multimodal media generation but bounded to Meta-reported capabilities.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-meta-muse-realtime-voice",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "muse-realtime-voice",
+        "canonical_name": "Muse Realtime Voice",
+        "entity_type": "MODEL",
+        "organization": "Meta",
+        "canonical_url": "https://research.meta.ai/blog/muse-realtime-voice"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "Meta introduced Muse Realtime Voice on 2026-12-17 as a speech-to-speech model on Meta Model API for agentic voice applications.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Meta research blog and developer blog pages dated December 17, 2026."
+        },
+        {
+          "text": "Meta says it handles the spoken conversation while asynchronously delegating lookups/reasoning/actions to the developer's own agent or a Muse model, offering over 200 voices and 11 languages, $0.02 per minute of session time plus reasoning tokens and sessions up to 60 minutes.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Meta developer and research blog feature/pricing sections."
+        },
+        {
+          "text": "Meta describes Muse Realtime Voice as delivering top-tier performance on agentic voice tasks at lower cost and cites an Artificial Analysis Speech-to-Speech score of 87 at $1.41/hour with a Muse Ember 1.0 Max backend as of 2026-12-16.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Meta research blog benchmark section."
+        }
+      ],
+      "limitations": [
+        "Performance, latency, benchmark and cost claims are Meta-reported/cited; independent reproduction was not captured.",
+        "Availability is through Meta Model API and may be region/account-gated; full production reliability and privacy behavior were not independently verified."
+      ],
+      "verification": [
+        {
+          "target": "Verify Muse Realtime Voice publication date, >200 voices/11 languages/$0.02 per minute/60-minute sessions, delegation and benchmark claim from captured Meta bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Meta bytes confirm the 2026-12-17 introduction, asynchronous delegation, >200 voices/11 languages, $0.02/minute/60-minute session terms and cited AA score 87; performance claims are Meta-reported/cited."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Muse Realtime Voice is an in-window speech-to-speech model with asynchronous agent delegation and explicit pricing, relevant context for voice-agent infrastructure but not a verified capability leap.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-mistral-5-nano-flash",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "mistral-5-nano-flash",
+        "canonical_name": "Mistral 5 Nano and Flash",
+        "entity_type": "MODEL_FAMILY",
+        "organization": "Mistral",
+        "canonical_url": "https://mistral.ai/news/mistral-5/"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Mistral announced the Mistral 5 family preview (\"NemoChonks\") on 2026-12-17: Mistral 5 Nano (95B total/7B active) and Mistral 5 Flash (422B total/24B active), developed in close partnership with NVIDIA and the Nemotron Coalition.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Mistral page dated December 17, 2026 and Mistral news index."
+        },
+        {
+          "text": "Mistral says the models are available as preview open-weight releases under the modified MIT Mistral 5 license via Hugging Face, OpenRouter and the Mistral platform, with API preview prices of $0.21/$0.025/$0.60 per M input/cached/output for Flash and $0.105/$0.0125/$0.30 for Nano.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Mistral page weights/license/pricing sections."
+        },
+        {
+          "text": "Mistral claims Nano can run on a single NVIDIA Hopper GPU and delivers frontier-class intelligence at about one-tenth the size of an average frontier model, while Flash scores 40.4 on the Artificial Analysis Intelligence Index and matches DeepSeek/GLM/Qwen models at smaller size; it also highlights cyber-defense/refusal performance.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Mistral page model/benchmark/cyber sections."
+        }
+      ],
+      "limitations": [
+        "Performance, efficiency, cyber-defense, refusal and benchmark claims are Mistral-reported; independent evaluation was not captured.",
+        "These are preview releases under a modified MIT license with commercial-scale conditions; full production readiness and license implications require review.",
+        "Pricing is preview pricing and may change."
+      ],
+      "verification": [
+        {
+          "target": "Verify Mistral 5 Nano/Flash preview publication date, parameter sizes, NVIDIA partnership, open-weight license, pricing and benchmark claims from captured Mistral bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Mistral bytes confirm the 2026-12-17 preview announcement, 95B/7B and 422B/24B specs, NVIDIA/Nemotron partnership, modified-MIT open weights, pricing and performance claims; benchmarks/claims are Mistral-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Mistral 5 Nano and Flash are in-window open-weight preview models with notable size/efficiency claims and a new Mistral 5 license, materially relevant to the open-model frontier but bounded to vendor-reported benchmarks.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-openai-enterprise-signals",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "openai-enterprise-signals",
+        "canonical_name": "OpenAI Enterprise Signals",
+        "entity_type": "OTHER",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/signals/enterprise-data/"
+      },
+      "artifact_type": "BENCHMARK",
+      "claims": [
+        {
+          "text": "OpenAI published Enterprise Signals and an accompanying December 15, 2026 report on enterprise AI adoption and the widening gap between frontier and typical firms.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI Enterprise Signals page and Dec 15 companion page."
+        },
+        {
+          "text": "OpenAI reports that typical firms more than doubled AI usage in 2026 and the typical-to-frontier usage gap widened from 4.9x in May to 8.1x in November, with regular AI-agent use to navigate websites/operate software 7x as common at frontier firms as at typical firms.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI companion report and Enterprise Signals page."
+        },
+        {
+          "text": "OpenAI reports more than 75% of its employees regularly used browser or computer tools versus 15% at frontier firms and 2% at typical firms, and says agentic products generated more than half of output tokens in every industry studied in November 2026.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI companion report and Enterprise Signals page metrics."
+        }
+      ],
+      "limitations": [
+        "All enterprise usage figures are OpenAI self-reported/anonymized measurements; definitions, sample construction and methodology were not independently audited.",
+        "The 4.9x-8.1x gap and 7x capability-use figures should be read as vendor-reported indicators, not benchmarked independent statistics."
+      ],
+      "verification": [
+        {
+          "target": "Verify Enterprise Signals publication date and self-reported enterprise adoption figures (4.9x to 8.1x gap, 7x agent use, employee tool use) from captured OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI bytes confirm the 2026-12-15 publication, 4.9x-to-8.1x gap claim, 7x agent-use gap and employee/tool adoption figures; all are OpenAI self-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Enterprise Signals provides in-window, self-reported enterprise agent-adoption data useful for context on the 2026 enterprise shift, but is not independent measurement.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-openai-gpt-6-3-astra-pre-window-boundary",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gpt-6-3-astra",
+        "canonical_name": "GPT-6.3 Astra",
+        "entity_type": "MODEL",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "OpenAI introduced GPT-6.3 Astra on 2026-12-11 (OpenAI RSS pubDate Fri, 11 Dec 2026 19:00:00 GMT), about four hours before the W51 window start 2026-12-11T23:00:00Z; the release is therefore pre-window with in-window discussion only.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI page and OpenAI News RSS item."
+        },
+        {
+          "text": "OpenAI describes native audio/video perception, Persistent mode in Codex, 3x ChatGPT usage for Plus/Pro/Business, 25% faster API serving and unchanged API prices ($8 input/$0.40 cached/$40 output per million tokens), alongside benchmark results including Terminal-Bench 4.1 67.3%.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI page sections and benchmark table."
+        },
+        {
+          "text": "W51 DailyX 2026-12-13/14 reports continued in-window community demos, comparisons and discussion of GPT-6.3 Astra; no new W51 official release or model-card update was captured.",
+          "evidence_class": "SOCIAL_OBSERVATION",
+          "context": "Captured DailyX 2026-12-13_0700.md and 2026-12-14_0700.md."
+        }
+      ],
+      "limitations": [
+        "GPT-6.3 Astra was released before the W51 window; only in-window community discussion is W51 material, so W50 remains primary issue authority for the release.",
+        "Feature, benchmark, pricing, speed and usage claims are OpenAI-reported; independent evaluation was not captured.",
+        "DailyX community demos/cost comparisons are social observations only."
+      ],
+      "verification": [
+        {
+          "target": "Verify GPT-6.3 Astra pre-window release timing (2026-12-11 19:00Z) and features/pricing/benchmarks plus W51 in-window DailyX discussion boundary from captured OpenAI/RSS/DailyX bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI/RSS bytes confirm the 2026-12-11 19:00Z pre-window release, native audio/video, Persistent mode, pricing/speed/usage and benchmark claims; W51 DailyX confirms in-window discussion only, with chronology boundary explicit."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "GPT-6.3 Astra is an immediately pre-window frontier release with substantial in-window W51 discussion; retained as bounded context under the Human editorial rule, not as a new W51 release.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-openai-gpt-live-1-2",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "gpt-live-1-2",
+        "canonical_name": "GPT-Live-1.2",
+        "entity_type": "MODEL",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "OpenAI published \"Introducing GPT-Live-1.2 with full-duplex video\" on 2026-12-18, describing a voice model that can listen, speak and see at the same time with live video and screen sharing on iOS and Android.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI page and OpenAI News RSS item dated Dec 18, 2026."
+        },
+        {
+          "text": "OpenAI says GPT-Live-1.2 is the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT (with GPT-Live-1.2 Quip for Free/Go), powers voice in Codex and calls with dot, adds 15 new ChatGPT voices for 41 voices across 11 languages, and is available in the OpenAI API with full-duplex video and 40 API voices plus a speech_eagerness control.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI page availability/voices/API sections."
+        },
+        {
+          "text": "The model extends GPT-Live-1's full-duplex audio architecture to native video and screen sharing so ChatGPT can guide users through real-time visual tasks while the camera is active only when live video is turned on.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI page native-video and show-what-you-see sections."
+        }
+      ],
+      "limitations": [
+        "Naturalness, quality, default-rollout and API-availability claims are OpenAI-reported; independent evaluation and actual user rollout coverage were not captured.",
+        "The page and RSS capture were made after the window; page content may include later changes."
+      ],
+      "verification": [
+        {
+          "target": "Verify GPT-Live-1.2 publication date, full-duplex video/screen sharing, availability/default roles, voices/languages and API support from captured OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI bytes confirm the 2026-12-18 publication, full-duplex audio/video/screen-sharing capability, default model roles, 41 ChatGPT/40 API voice counts and API availability; performance/quality claims are OpenAI-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "GPT-Live-1.2 is an in-window OpenAI voice/video model extending full-duplex interaction to live video and screen sharing across ChatGPT/API, materially relevant to real-time multimodal agents and bounded to OpenAI-reported claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-openai-skydive",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "skydive",
+        "canonical_name": "Skydive",
+        "entity_type": "PRODUCT",
+        "organization": "OpenAI",
+        "canonical_url": "https://openai.com/index/meet-skydive/"
+      },
+      "artifact_type": "PRODUCT",
+      "claims": [
+        {
+          "text": "OpenAI published \"Meet Skydive\" on 2026-12-14, describing a ChatGPT macOS desktop interface that uses voice or text to see the screen and click, type and navigate apps, with the page updated 2026-12-18 to note Windows availability.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured OpenAI page dated Dec 14, 2026 with Dec 18 update note."
+        },
+        {
+          "text": "OpenAI claims Skydive works in real time at speeds over 10x faster than ChatGPT's existing computer-use capabilities, can overlay graphics and prioritizes user input/interruption over agent input, asking for review before certain actions such as sending messages.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI page overview/how-it-works/safety sections."
+        },
+        {
+          "text": "OpenAI states it does not save screen images/video or microphone audio during Skydive use except constrained transcripts/summaries/action records when safety checks flag a concern.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured OpenAI page privacy/limitations sections."
+        }
+      ],
+      "limitations": [
+        "Speed, safety and privacy claims are OpenAI-reported; independent evaluation, safety audit and full availability/limitations were not captured.",
+        "The page was updated after initial publication (Dec 18 Windows availability); post-cutoff changes may not be distinguished."
+      ],
+      "verification": [
+        {
+          "target": "Verify Skydive publication date, macOS/Windows availability, voice/text screen control, speed/privacy/safety claims from captured OpenAI bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured OpenAI bytes confirm the 2026-12-14 publication, macOS interface and Dec 18 Windows update, voice/text screen control, >10x speed claim and privacy/safety descriptions; performance/privacy claims are OpenAI-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Skydive is an in-window OpenAI computer-use product that moves agentic desktop control into ChatGPT with explicit speed/safety/privacy claims, materially relevant to the computer-use agent lane but bounded to OpenAI-reported claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-perplexity-engineering",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "perplexity-for-engineering",
+        "canonical_name": "Perplexity for Engineering",
+        "entity_type": "PRODUCT",
+        "organization": "Perplexity",
+        "canonical_url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering"
+      },
+      "artifact_type": "PRODUCT",
+      "claims": [
+        {
+          "text": "DailyX 2026-12-18 reports Perplexity launching Perplexity for Engineering, a coding agent across local, remote and cloud environments with frontier-model orchestration and persistent Teammates, citing an official X post dated 2026-12-17.",
+          "evidence_class": "SOCIAL_OBSERVATION",
+          "context": "Captured DailyX 2026-12-18_0700.md topic 4."
+        },
+        {
+          "text": "Fresh W51 captures on 2026-12-27 of the official Perplexity blog and help-center pages returned HTTP 403 Cloudflare challenge shells (5,519 and 5,613 bytes), so primary feature, availability and pricing bytes were not obtained.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured primary runs 20261227T223855Z/20261227T223947Z Perplexity 403 captures and run-ledger entries."
+        }
+      ],
+      "limitations": [
+        "Official Perplexity pages returned HTTP 403 Cloudflare challenges; product details, availability and adoption claims remain DailyX/social observations only.",
+        "No official mirror or primary docs were captured; the DailyX internal-adoption claim is unverified.",
+        "DailyX is discovery/community signal only; this record is retained PARTIAL/CONTEXT/INSPECT, not established primary evidence."
+      ],
+      "verification": [
+        {
+          "target": "Verify Perplexity for Engineering release date/features/availability from captured HTTP 403 pages and DailyX social bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured primary bytes confirm HTTP 403 Cloudflare challenge shells on the official Perplexity blog/help pages; DailyX 2026-12-18 contains the Perplexity for Engineering launch and feature claims; official primary verification remains unavailable."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Perplexity for Engineering is an in-window coding-agent launch discussed in DailyX, but HTTP 403 official captures leave only social claims; retained PARTIAL/CONTEXT for inspection without promoting unverified product claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-perplexity-hydra-1-flash",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "hydra-1-flash",
+        "canonical_name": "Perplexity Hydra 1 Flash",
+        "entity_type": "MODEL",
+        "organization": "Perplexity",
+        "canonical_url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+      },
+      "artifact_type": "OPEN_WEIGHT",
+      "claims": [
+        {
+          "text": "Perplexity released Hydra 1 Flash on 2026-12-16 as an MIT-licensed 321B-parameter MoE model (8 of 288 experts active) post-trained from GLM-5.3-Flash with asynchronous reinforcement learning for single-agent and multi-agent web research.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Hugging Face model card and report PDF."
+        },
+        {
+          "text": "The model card describes peers sharing policy weights, running web search and code in a JavaScript sandbox and coordinating through a shared message board, with a standalone Rust harness/CLI and technical report arXiv:2612.35149.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Hugging Face model card harness/model sections."
+        },
+        {
+          "text": "Perplexity reports WANDR single-agent high-effort reward rises to 65.5% and scaling team K=1 to K=4 at high effort raises mean reward to 80.6% while modeled latency falls from 97 to 69.3 minutes; Vals AI is cited for an external Legal Research Bench v2 #1 open-weight result of 55.77% at $0.09 versus GLM-5.3-Flash 47.60% at $0.23 (Finance Agent v2.1 63.52% vs 60.59%).",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured Hugging Face model card evaluation sections; Perplexity blog itself returned HTTP 403."
+        }
+      ],
+      "limitations": [
+        "WANDR/training/team-scaling results are Perplexity-reported; WANDR is Perplexity's own benchmark and no full independent replication was captured.",
+        "Vals AI legal/finance evaluations are external but limited to those harnesses/benchmarks; broader research quality and safety were not assessed.",
+        "The Perplexity blog page returned HTTP 403; model card and report PDF provide the captured primary HYDRA material."
+      ],
+      "verification": [
+        {
+          "target": "Verify Hydra 1 Flash 2026-12-16 release, MIT license/321B MoE/GLM-5.3-Flash basis, multi-agent RL/WANDR/Vals AI benchmark claims from captured HF/report bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Hugging Face model card and report PDF confirm the 2026-12-16 Hydra 1 Flash release, MIT license, 321B MoE/8-of-288 experts, GLM-5.3-Flash basis, harness/model-card details and reported WANDR/Vals AI benchmark figures; WANDR/training claims are Perplexity-reported."
+        }
+      ],
+      "materiality": "MATERIAL",
+      "materiality_rationale": "Hydra 1 Flash is an in-window MIT open-weight 321B multi-agent research model with a captured model card/report and a cited external legal benchmark, materially relevant to open agentic-research models but bounded by Perplexity-reported WANDR results.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-physical-intelligence-pi1",
+      "status": "PARTIAL",
+      "entity": {
+        "entity_id": "pi1",
+        "canonical_name": "Physical Intelligence π1",
+        "entity_type": "MODEL",
+        "organization": "Physical Intelligence",
+        "canonical_url": "https://www.pi.website/blog/pi1"
+      },
+      "artifact_type": "MODEL",
+      "claims": [
+        {
+          "text": "DailyX 2026-12-18 reports Physical Intelligence releasing π1, a robot foundation model integrating language, vision and action with a reported task horizon of roughly seven minutes, citing a company announcement.",
+          "evidence_class": "SOCIAL_OBSERVATION",
+          "context": "Captured DailyX 2026-12-18_0700.md topic 11."
+        },
+        {
+          "text": "Fresh W51 captures on 2026-12-27 of the official pi.website blog page and PDF download returned HTTP 429 Vercel Security Checkpoint (25,208 bytes each), so official release date, architecture, benchmark and availability bytes were not obtained.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured primary run 20261227T223947Z pi-pi1.html/pi-pi1.pdf and run-ledger entries with status 429."
+        }
+      ],
+      "limitations": [
+        "Official primary captures returned HTTP 429; release date, architecture, benchmarks and availability remain DailyX/social claims only.",
+        "No legitimate official mirror/model card was captured; independent evaluation does not exist in captured bytes.",
+        "DailyX is discovery/community signal only; this record is retained PARTIAL/CONTEXT/INSPECT, not established primary evidence."
+      ],
+      "verification": [
+        {
+          "target": "Verify Physical Intelligence pi1 release date/features/7-minute horizon claims from captured HTTP 429 official page/PDF and DailyX social bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured primary bytes confirm HTTP 429 Vercel Security Checkpoint on pi.website page/PDF; DailyX 2026-12-18 contains the π1 seven-minute-horizon claim; official primary verification remains unavailable."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Physical Intelligence π1 is an in-window robotics model discussion, but HTTP 429 official captures leave only social claims; retained PARTIAL/CONTEXT for inspection without promoting unverified performance claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-replit-acquires-cline",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "replit-cline-acquisition",
+        "canonical_name": "Replit acquisition of Cline",
+        "entity_type": "ORGANIZATION",
+        "organization": "Replit",
+        "canonical_url": "https://replit.com/news/replit-acquires-cline"
+      },
+      "artifact_type": "OTHER",
+      "claims": [
+        {
+          "text": "Replit announced on 2026-12-16 that it acquired Cline, the company behind the open-source AI coding agent, with the entire Cline team joining Replit immediately and financial terms not disclosed.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured Replit announcement page dated December 16, 2026."
+        },
+        {
+          "text": "Replit says Cline has over 15 million software downloads, more than 100,000 daily active users and engineering users at Samsung, SAP and Oracle, and that Cline will remain open source under the Apache 2.0 license while its on-premises technology complements Replit's cloud agents.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Replit announcement page."
+        },
+        {
+          "text": "Replit cites an internal Terminal-Bench 2.1 evaluation where Cline raised an open-weight model's score from 77.5% to 88.8% through agent-harness improvements alone.",
+          "evidence_class": "VENDOR_CLAIM",
+          "context": "Captured Replit announcement page."
+        }
+      ],
+      "limitations": [
+        "Adoption, enterprise customer, benchmark and business-synergy claims are Replit-reported; financial terms were not disclosed and no independent audit was captured.",
+        "DailyX 2026-12-18 additionally discusses hosted-service wind-down/credit timeline as community information; that is social context and not grounded in the captured Replit page."
+      ],
+      "verification": [
+        {
+          "target": "Verify Replit-Cline acquisition date, Apache 2.0 continuity, downloads/users/enterprise/Terminal-Bench claims from captured Replit bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured Replit bytes confirm the 2026-12-16 acquisition announcement, undisclosed terms, entire team joining, Apache 2.0 continuity, 15M downloads/100k DAU claims, enterprise users and internal Terminal-Bench 2.1 77.5%->88.8% claim; non-disclosure and vendor attribution preserved."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "Replit's acquisition of Cline is a material in-window coding-agent business/ecosystem event with open-source continuity and enterprise on-prem context, bounded to company-reported adoption/benchmark claims.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    },
+    {
+      "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+      "status": "VERIFIED",
+      "entity": {
+        "entity_id": "tensorrt-llm-v1-4-0rc7",
+        "canonical_name": "NVIDIA TensorRT-LLM v1.4.0rc7",
+        "entity_type": "FRAMEWORK",
+        "organization": "NVIDIA",
+        "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+      },
+      "artifact_type": "FRAMEWORK",
+      "claims": [
+        {
+          "text": "NVIDIA published TensorRT-LLM v1.4.0rc7 as a prerelease on 2026-12-15T06:42:19Z, following the W50-selected v1.4.0rc6 line.",
+          "evidence_class": "PRIMARY_FACT",
+          "context": "Captured GitHub Releases API JSON matching release v1.4.0rc7."
+        },
+        {
+          "text": "The release notes list model-support additions including Qwen4-35B-A3B RTX PRO 6000 recipes, DeepSeek-V4.1-Flash Modeling V2 targets on four RTX PRO 6000 GPUs and GB300 layouts, Nemotron shortcut NVSA sparse attention/GDP layers, Kimi K3 NVFP4 Helix16 on Rubin, Inkling-2-Small on GB300 and MiniMax-H3 NVFP4/FP8 checkpoints.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes body."
+        },
+        {
+          "text": "The notes list known issues including KV cache manager V2 crash/OOM risk, Kimi K3 suffix-automaton accuracy loss, MTP speculative-decoding failures and Mooncake unsupported in the NGC release container, plus API changes such as requiring openai>=1.108.1.",
+          "evidence_class": "PROJECT_CLAIM",
+          "context": "Captured GitHub release notes body."
+        }
+      ],
+      "limitations": [
+        "Release notes are NVIDIA/project-reported; independent performance/support validation was not captured.",
+        "This is a prerelease, not a stable release, and known issues/limitations are explicitly listed.",
+        "Only captured API JSON release-note text was used; linked PRs/issues were not independently retrieved."
+      ],
+      "verification": [
+        {
+          "target": "Verify TensorRT-LLM v1.4.0rc7 publication/prerelease status, model-support additions and known issues from captured GitHub release API bytes.",
+          "status": "VERIFIED",
+          "finding": "Captured GitHub release API JSON confirms v1.4.0rc7 publication 2026-12-15T06:42:19Z, prerelease=true, listed model-support additions and known issues; release-note claims are project-reported."
+        }
+      ],
+      "materiality": "CONTEXT",
+      "materiality_rationale": "TensorRT-LLM v1.4.0rc7 is an in-window prerelease continuing the W50-selected serving-framework line, relevant to inference infrastructure context but not a stable validated release.",
+      "scope_dimensions": [
+        "current relevance",
+        "technical significance"
+      ],
+      "window_relation": "MAIN_EVENT",
+      "carry_over": false
+    }
+  ],
+  "completeness": {
+    "obligations": [
+      {
+        "obligation_id": "weekly:current-relevance",
+        "status": "SATISFIED",
+        "rationale": "W51 Discovery/Evidence covers the in-window 2026-12-11T23:00:00Z to 2026-12-18T23:00:00Z developments across frontier/multimodal models (Google Gemini Decision 2, Gemini Live 1/Duplex 1, Gemini Helium, Lyria 4; OpenAI GPT-Live-1.2; DeepSeek-V4.1-Flash-1214; Mistral 5 Nano/Flash), agents/enterprise (OpenAI Skydive and Enterprise Signals, Anthropic scaling agents, Google Model Specializer, Perplexity Hydra, Replit-Cline, Meta Muse Realtime Voice), safety/security/governance (Google Gemini Titanium, Anthropic embedded evaluators, FlashProve, Claude Conjectures, Epoch AI distillation report), science/robotics/media (Genmo Mochi 2, Meta Muse Image 2/Video 2, EmbeddingGemma for Biomedicine), inference/tooling follow-ups (TensorRT-LLM v1.4.0rc7, FlashInfer v0.7.8, ComfyUI v0.49.0), plus explicitly bounded immediately pre-window Gemini agent and GPT-6.3 Astra discussion, and W50 HOLD/INSPECT and selected-item rechecks/negative space (PocketRL, Midjourney V9, Qwen4-35B-A3B, FM-Pochi-32B, Gemini 4 rumor, Beal conjecture claim, xQc Roblox anecdote, Astra robot-safety claim, Sandflow Dust and Kling 4.5). Every Discovery has a Screening disposition and every non-DROP has an Evidence record with window relation; negative/uneditable social-only or failed-primary items were DROPped or retained PARTIAL/CONTEXT."
+      },
+      {
+        "obligation_id": "weekly:technical-significance",
+        "status": "LIMITATION",
+        "rationale": "Technical claims are separated into primary facts and vendor/project/author/social claims and grounded in captured W51 primary or collector bytes; DailyX was used only as discovery/community signal where primary verification was required. Technical significance remains limited by vendor/author-reported benchmarks, pricing, speed, quality, safety and security claims across Google, OpenAI, Anthropic, DeepSeek, Mistral, Genmo, Meta, Fin, Replit, TensorRT-LLM, FlashInfer and ComfyUI; HTTP 429 on Physical Intelligence π1 and HTTP 403 on Perplexity for Engineering leave those two products PARTIAL/CONTEXT/INSPECT with DailyX-only claims; FlashProve and Model Specializer remain research prototypes; Claude Conjectures and Epoch AI findings require independent validation; Hydra WANDR/training claims are Perplexity-reported with only limited external Vals AI evaluations; captured pages were fetched 2026-12-27 after the window and some include later updates (e.g. FlashProve 2026-12-22, Helium 2026-12-23, Skydive 2026-12-18); no independent reproductions were captured."
+      },
+      {
+        "obligation_id": "weekly:carry-over",
+        "status": "LIMITATION",
+        "rationale": "W50 HOLD PocketRL and INSPECT Midjourney V9 were rechecked with fresh W51 captures: PocketRL release/arXiv bytes are identical to W50 and Midjourney official page remains HTTP 403, with no W50-originated W51 DailyX/primary signal, so both remain W50 authority and are DROP negative-space rechecks in W51. W50-selected release-line updates that occurred in W51 were captured as fresh primary/API evidence: TensorRT-LLM v1.4.0rc7 (2026-12-15), FlashInfer v0.7.8rc3-rc5/v0.7.8 (2026-12-12..16) and ComfyUI v0.49.0 (2026-12-15). W50-selected Qwen4-35B-A3B and FM-Pochi-32B were re-discussed in W51 DailyX but fresh captures show no new official update/version, so they are DROP rechecks; W50-selected Gemini agent and GPT-6.3 Astra were included as explicitly bounded pre-window context with in-window discussion only. Other W50 selected items re-mentioned in W51 DailyX (e.g. Nano Banana 3, Claude Duet, Anthropic Risk Report updates, AlphaFold Kinome) had no new in-window official primary update captured and were not reused as W51 Evidence; old-line W35-W43 states/approvals and W44-W50 released artifacts were not reused or edited."
+      }
+    ],
+    "residual_limitations": [
+      "DailyX is a DISCOVERY_AND_COMMUNITY_SIGNAL_ONLY corpus; social-only claims (including π1 and Perplexity for Engineering features, Qwen4 local throughput, Gemini 4 leak, Beal proof, xQc Roblox anecdote, Astra robot-safety claim, Sandflow Dust and Kling 4.5) were not treated as primary technical Evidence authority.",
+      "The DailyX file metadata observation period is 2026-12-12 07:00 JST through 2026-12-19 07:00 JST (07:00 JST file windows); the W51 cutoff 2026-12-18T18:00:00-05:00 is 2026-12-19 08:00 JST, leaving a 07:00-08:00 JST boundary gap not covered by DailyX, and the 2026-12-20 post-cutoff corpus was not used.",
+      "Primary captures were made on 2026-12-27 after the W51 window; chronology relies on page/RSS/API/JSON metadata and DailyX observation, and some captured pages include post-window edits or later content (e.g. FlashProve updated 2026-12-22, Helium modified 2026-12-23, Skydive updated 2026-12-18, Anthropic Conjectures updated 2026-12-18).",
+      "Physical Intelligence π1 official page and PDF returned HTTP 429 Vercel Security Checkpoint and Perplexity for Engineering official blog/help pages returned HTTP 403 Cloudflare shells; those records remain PARTIAL/CONTEXT/INSPECT with DailyX-only feature claims, and Midjourney V9 W50 recheck remains HTTP 403.",
+      "Vendor, project, author and self-reported internal metrics (Google, OpenAI, Anthropic, DeepSeek, Mistral, Genmo, Meta, Fin, Replit, Epoch AI, Hydra) were not independently replicated; benchmark, pricing, speed, safety, security and adoption figures remain as attributed reported claims.",
+      "Epoch AI output-similarity evidence cannot establish distillation or capability transfer; Anthropic Claude Conjectures hypotheses and grants require independent scientific validation; Anthropic scaling-agents and policy documents are self-reported/internal or proposals; FlashProve and Model Specializer are research prototypes.",
+      "W50 rechecks (PocketRL HOLD, Midjourney V9 INSPECT) show no new W51 signal and remain W50 authority; Qwen4-35B-A3B and FM-Pochi-32B W51 re-discussions show no new official update; W50-selected items re-mentioned without new W51 primary updates were not carried into Evidence.",
+      "Lower-confidence DailyX items not promoted to Discovery/Evidence include MiniMax cryptography and DeepSeek Shanghai IPO business/media reports, post-quantum enterprise-response commentary, multimodal AIGC-detector social research claim, Google Workspace MCP policy reports, Google FTC settlement and US state AG lawsuit reports, and various unverified agent/tool anecdotes; these are retained only as unverified social/secondary negative space, not established W51 evidence."
+    ],
+    "closure": null
+  }
+}

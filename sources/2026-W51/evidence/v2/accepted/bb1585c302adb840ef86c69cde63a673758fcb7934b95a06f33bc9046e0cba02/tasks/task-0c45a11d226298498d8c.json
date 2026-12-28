@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:e71a51489c0059f1",
+  "discovery_ids": [
+    "w51-tensorrt-llm-v1-4-0rc7"
+  ],
+  "source_records": [
+    {
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W51-20261227T223352Z",
+      "locator": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-11T18:00:00-05:00, 2026-12-18T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "prerelease": true,
+        "prior_selected_followup": "2026-W50 TensorRT-LLM v1.4.0rc6",
+        "project": "TensorRT-LLM",
+        "release": "v1.4.0rc7",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-27T22:33:52Z",
+      "published_at": "2026-12-15T06:42:19Z",
+      "raw_paths": [
+        "sources/2026-W51/collectors/github-releases/runs/20261227T223352Z/raw/nvidia__tensorrt-llm.json"
+      ],
+      "source_type": "github_release_api_response",
+      "summary_text": "NVIDIA published TensorRT-LLM v1.4.0rc7 as a prerelease on 2026-12-15T06:42:19Z, following the W50-selected v1.4.0rc6 line. Release notes list model support additions including Qwen4-35B-A3B RTX PRO 6000 recipes, DeepSeek-V4.1-Flash Modeling V2 targets on four RTX PRO 6000 GPUs and GB300 layouts, Nemotron shortcut NVSA sparse attention/GDP layers, Kimi K3 NVFP4 Helix16 on Rubin, Inkling-2-Small on GB300, MiniMax-H3 NVFP4/FP8 checkpoints, API changes and multiple known issues (KV cache manager V2 crash/OOM, Kimi suffix-automaton accuracy loss, MTP speculative-decoding failures, Mooncake unsupported in NGC). Project-reported prerelease notes; not a stable release, and independent validation was not captured.",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc7 prerelease (W50 release-line follow-up)"
+    }
+  ],
+  "verification_targets": [
+    "Verify TensorRT-LLM v1.4.0rc7 publication/prerelease status, model-support additions and known issues from captured GitHub release API bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "decisions": [
+      {
+        "discovery_id": "w51-tensorrt-llm-v1-4-0rc7",
+        "decision": "KEEP",
+        "scope_tags": [
+          "inference-serving",
+          "nvidia",
+          "release",
+          "w50-followup"
+        ]
+      }
+    ]
+  }
+}

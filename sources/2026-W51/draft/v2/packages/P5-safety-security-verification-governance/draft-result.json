@@ -1,0 +1,746 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P5-safety-security-verification-governance",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "0fdc89606bb5e5fae168b0220ad09adf64a9149c07199d28153bd6d42102588a",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w51-drafting-synthesis-20261228",
+    "generated_at": "2026-12-28T06:34:08Z",
+    "run_reference": "w51-drafting-synthesis-20261228"
+  },
+  "headline": "AI安全性・サイバー防衛・検証・ガバナンス",
+  "deck": "Google Gemini Titanium（vetted Fairwind Beacon経由のcyber-defenseモデル）とAnthropic FlashProve（verifiable inference研究prototype更新）がW51の安全性・サイバー防衛・検証を主導し、Anthropicのembedded evaluators政策原則とEpoch AIの131モデル出力類似性レポートがガバナンスと手法限界の文脈を補った。独立したセキュリティ監査・法的効力・完全再現は限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gemini-titanium",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gemini-titanium",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "gemini-titanium",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "anthropic-embedded-evaluators-principles",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "anthropic-embedded-evaluators-principles",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "anthropic-embedded-evaluators-principles",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "epoch-ai-distillation-report",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p5-heading",
+      "block_type": "HEADING",
+      "text": "AI安全性・サイバー防衛・検証・ガバナンス",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p5-google-gemini-titanium",
+      "block_type": "PARAGRAPH",
+      "text": "Googleは2026-12-16、frontier cybersecurity model「Gemini Titanium」を発表し、追加のvettingとsecurity controlを伴う新tier「Fairwind Beacon」を通じて承認済みpartnerへ提供するとした。GoogleはChrome/CodeMenderでのテストで未発見のChromium脆弱性140件を見つけ、同classの競合model比でverified脆弱性5倍、97%超のケースで高品質patchを出したと報告する。早期の5研究者テストではresponsible disclosureの下でcritical systemのzero-dayを100超報告し、Wiz Red Agentは15分でcloud-access bypassを発見したという。Google Security Operationsはreal customer alert benchmarkでaccuracy 85.2%、simulated root-cause accuracy 79.9%をlatency 2.3倍超低減で測定し、価格は入力/出力100万トークンあたり$6/$30、段階的なpartner/API展開とCodeMender/Wiz統合を予定するとする。脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、accessはvetted Fairwind Beacon partner/public-sectorの段階展開に限定され一般availabilityや実世界のmisuse controlは確立されていない。Titaniumはdual-use cyber modelであり、本記録は防御的結果とaccess制約の報告であって独立security auditingではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-anthropic-flashprove",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-12-17、「Progress on FlashProve」を公開した（pageはW51窓後の2026-12-22に更新）。model生成応答の性質を証明するopen-source research prototypeの更新で、Anthropicはprior release比最大30倍のproving throughput（1k-token requestでH100あたり最大3,680 tokens/sec、architecture hiding時2,900）、vLLM prefill比の推定overhead 3-5倍（hiding時4-7倍）、1 CPU coreでのverification 0.3-0.6秒、最大8k-token short-contextまたは256k-token long-context request対応を報告する。更新ではbf16 weight-commitment proof of concept（GPU演算を再現せず自社rounding ruleを固定）、formally verified Lean verifier、core logicがLeanに関連付けられたRust verifierを追加し、pageにlimitationsとopen problemsを列挙する。性能・overhead・context・formal verificationはauthor-reportedで特定model/configuration（Llama 4 Maverick benchmark等）に紐づき、FlashProveは研究prototypeのままでdeploymentにはmodel commitment公開・proved requests・hardware/prover・client verificationの選択を要する。2026-12-22更新はW51窓後である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-anthropic-embedded-evaluators",
+      "block_type": "PARAGRAPH",
+      "text": "Anthropicは2026-12-15、frontier AI企業にindependent evaluator（IVO）を組み込むための政策原則を公開した。pageは、定義されたcatastrophic risk、安全practiceと独立したリスク判断に対するIVO評価、強い証拠に基づく政府の行動権限、独立性、access/confidentiality/security、scoped threshold、より大きなqualified IVO母集団の構築という7原則を提示する。さらにIVOの報酬支払い・契約終了を誰が担うか、政府evaluator、trade secretへのaccessと比較可能なrisk assessment、評価科学がなお初期段階であること等のgovernance詳細を論じる。これはAnthropicのpolicy proposalであり、enacted legislation、規制標準、Anthropic自体への独立監査ではない。政府・第三者のresponseは取得されておらず、実装可能性と執行可能性は開いている。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-epoch-ai-distillation-report",
+      "block_type": "PARAGRAPH",
+      "text": "Epoch AIは2026-12-18、「Evidence of distillation in AI models' outputs」を公開した。131のAI modelのwriting patternを比較するためmodelごとに小さなanalog language modelを学習し、他modelの出力をどれだけ予測できるかで類似度を測る手法である。EpochはOpenAI・Anthropic・Google DeepMind・ByteDanceのmodelが自社の前身modelに最も類似する傾向があり、Kimi K3とGLM-5.3がClaude Fable 5に強い類似を示し、DeepSeek-V4-Proはdomainごとに異なると報告する。一方でEpoch自身が、異常に高い類似はdistillationの可能性を示すsignだが手法はdistillationが原因であることもcapabilityへの寄与度も確認できず、より大きいmodelやより多いcompute等の代替説明を排除できないと明記する。手法はoutput-pattern similarityを測るものでtraining-data provenanceではなく、distillation発生や能力移転を確立できない。131 model・4 task type・model access依存のデータで、ALM手法の完全な独立再現は取得されておらず、独立研究ではあるが規制・監査のfindingではない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p5-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、Gemini TitaniumとFlashProveをPRIMARYとし、Anthropic embedded evaluators政策原則とEpoch AI distillation reportをSUPPORTINGとして整理した。脆弱性件数・benchmark・security成果はGoogle/partner報告、FlashProve・embedded evaluatorsはAnthropic報告、Epoch AIは著者報告で手法限界付きであり、独立再現・外部監査・完全な一次検証はなく、研究prototype・政策提案・独立研究・規制findingの別を保持する。Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT 2件とDROP 10件を本節の主要な主張から除外する。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P5-safety-security-verification-governance-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: Gemini Titaniumの脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、Fairwind Beaconのvetted partner/public-sector段階展開に限定され実世界のmisuse controlsは未確立。 / FlashProveの30x/3,680 tok/s/3-5x overhead/context/bf16/Lean-Rust verifier主張はAnthropic著者報告で特定モデル/構成依存の研究prototypeに留まり、pageは2026-12-22（W51窓後）更新を含む。 / embedded evaluatorsはAnthropicのpolicy proposalで法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得。 / Epoch AIの131モデル出力類似性レポートは独立研究だが手法は出力パターン類似に限定されdistillationの発生や能力移転・寄与度を確認できず、データ/access依存で独立再現はない。 / Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-27、INSPECT 2件/DROP 10件の本文除外を保持する。 / Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured. / Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established. / Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing. / Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks). / FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification. / The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted. / This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic. / No government or third-party response was captured; practical implementation and enforceability remain open. / The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer. / Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured. / The report is independent research but not a regulatory/audit finding.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "gemini-titanium",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "flashprove",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "anthropic-embedded-evaluators-principles",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-3",
+          "subject_id": "epoch-ai-distillation-report",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance Gemini Titanium（2026-12-16）、FlashProve（2026-12-17、page更新2026-12-22窓後）、embedded evaluators（2026-12-15）、Epoch AI distillation report（2026-12-18）をW51の安全性・サイバー防衛・検証・ガバナンスとして整理する",
+      "block_ids": [
+        "p5-google-gemini-titanium",
+        "p5-anthropic-flashprove",
+        "p5-anthropic-embedded-evaluators",
+        "p5-epoch-ai-distillation-report",
+        "p5-synthesis-note",
+        "P5-safety-security-verification-governance-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance TitaniumのFairwind Beacon vetted partner向け提供・Chrome/CodeMenderで140 unknown Chromium vulnerabilities（同クラス競合比5x verified・97%超で高品質patch）・early five-researcher testでresponsible disclosure下100超zero-days・Wiz Red Agentが15分でcloud-access bypass・Google SecOps 85.2% accuracy/79.9% simulated root-cause at >2.3x lower latency・$6/$30・段階展開とCodeMender/Wiz統合予定、FlashProveのprior release比最大30x proving throughput（1k-token requestでH100あたり最大3,680 tok/s、architecture hiding時2,900）・vLLM prefill比推定3-5x overhead（hiding時4-7x）・1 CPU coreで0.3-0.6秒verification・8k short/256k long context・bf16 weight-commitment proof of concept（自社rounding rule）・formally verified Lean verifierとLeanに関連付けられたRust verifier・limitations/open problems、embedded evaluatorsの7原則（defined catastrophic risks/IVO assessment・government authority・independence/access/confidentiality/security・scoped thresholds・larger IVO field・governance details/evaluation science early）、Epoch AIの131モデル・ALM出力pattern similarity・4 task type・OpenAI/Anthropic/DeepMind/ByteDanceの自社前身類似・Kimi K3/GLM-5.3のClaude Fable 5類似・DeepSeek-V4-Proのdomain差・distillation確認不可caveatを各報告主体の主張として区別する",
+      "block_ids": [
+        "p5-google-gemini-titanium",
+        "p5-anthropic-flashprove",
+        "p5-anthropic-embedded-evaluators",
+        "p5-epoch-ai-distillation-report",
+        "p5-synthesis-note",
+        "P5-safety-security-verification-governance-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research Titaniumはdual-use・vetted restricted accessでresponsible disclosure詳細は未取得、FlashProveは特定モデル/構成依存の研究prototypeでdeployment選択が必要・2026-12-22更新はW51窓後、embedded evaluatorsは法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得、Epoch AIは独立研究だが出力pattern類似のみでtraining-data provenanceやdistillation発生/能力移転/寄与度を確認できずaccess依存・独立再現なしであり、いずれも本文主要結論を過度に一般化しない",
+      "block_ids": [
+        "p5-google-gemini-titanium",
+        "p5-anthropic-flashprove",
+        "p5-anthropic-embedded-evaluators",
+        "p5-epoch-ai-distillation-report",
+        "p5-synthesis-note",
+        "P5-safety-security-verification-governance-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits 脆弱性件数・benchmark・security成果はGoogle/partner報告、FlashProve/embedded evaluatorsはAnthropic報告、Epoch AIは著者報告で手法限界付き、独立再現・外部監査・完全な一次検証はなく、Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT 2件（π1、Perplexity Engineering）とDROP 10件を本文主要結論から除外する",
+      "block_ids": [
+        "p5-google-gemini-titanium",
+        "p5-anthropic-flashprove",
+        "p5-anthropic-embedded-evaluators",
+        "p5-epoch-ai-distillation-report",
+        "p5-synthesis-note",
+        "P5-safety-security-verification-governance-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "Gemini Titaniumの脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、Fairwind Beaconのvetted partner/public-sector段階展開に限定され実世界のmisuse controlsは未確立。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "FlashProveの30x/3,680 tok/s/3-5x overhead/context/bf16/Lean-Rust verifier主張はAnthropic著者報告で特定モデル/構成依存の研究prototypeに留まり、pageは2026-12-22（W51窓後）更新を含む。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "embedded evaluatorsはAnthropicのpolicy proposalで法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Epoch AIの131モデル出力類似性レポートは独立研究だが手法は出力パターン類似に限定されdistillationの発生や能力移転・寄与度を確認できず、データ/access依存で独立再現はない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-27、INSPECT 2件/DROP 10件の本文除外を保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "No government or third-party response was captured; practical implementation and enforceability remain open.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "The report is independent research but not a regulatory/audit finding.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P5-safety-security-verification-governance-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "安全性・サイバー防衛・検証・ガバナンス"
+  }
+}

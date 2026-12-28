@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:61ef69a7ffb3cd70",
+  "basis": {
+    "task_sha256": "cacc17ab9e1baf6b43140ce1d1233ea40975f349973c0a5ef85d5b7b0b9bfda9",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashinfer-v0-7-8",
+      "canonical_name": "FlashInfer v0.7.8",
+      "entity_type": "FRAMEWORK",
+      "organization": "FlashInfer",
+      "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashinfer-v0-7-8",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashInfer v0.7.8",
+    "canonical_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-16T19:04:09Z",
+        "subject_id": "flashinfer-v0-7-8",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "FlashInfer v0.7.8rc3-rc5 and v0.7.8 stable releases (W50 release-line follow-up)",
+      "published_at": "2026-12-16T19:04:09Z",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "FlashInfer published v0.7.8rc3 (2026-12-12), v0.7.8rc4 (2026-12-15), v0.7.8rc5 (2026-12-16) and v0.7.8 stable (2026-12-16T19:04:09Z), continuing the W50-selected FlashInfer release line.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON matching releases list."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The v0.7.8 release notes highlight a block-sparse attention indexer, experimental NVFP4 MoE and DeCo-Attention on Rubin, SM103 specialized sparse attention/MLA prefill/MoE/allreduce kernels, faster Blackwell block-scaled MoE/Gated DeltaProduct/KDA prefill and batch-invariant NVFP4 support.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes v0.7.8 highlights."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The notes also list Hopper DeepSeek-style sparse MLA/FP8 MLA decode and MoE kernels, RTX PRO 6000 Mamba2 prefill/W4A4 MegaMoE/Sage attention, and additional kernel/backend items.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub release notes v0.7.8 highlights."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Release notes are project-reported; independent kernel correctness/performance validation was not captured.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The rc releases are prereleases; only v0.7.8 is stable.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "Specific GPU support and performance depend on hardware/driver configuration not tested in captured bytes.",
+      "subject_id": "flashinfer-v0-7-8",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashInfer v0.7.8rc3-rc5/v0.7.8 publication dates, stable/prerelease status and highlighted kernel/feature claims from captured GitHub release API bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured GitHub release API JSON confirms rc3/rc4/rc5 and stable v0.7.8 dates, prerelease flags and highlighted kernel/feature additions; claims are project-reported.",
+        "subject_ids": [
+          "flashinfer-v0-7-8"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

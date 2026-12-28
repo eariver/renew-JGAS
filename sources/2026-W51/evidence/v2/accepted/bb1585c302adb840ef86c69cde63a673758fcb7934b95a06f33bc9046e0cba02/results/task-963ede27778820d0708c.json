@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:6292bbce69b35344",
+  "basis": {
+    "task_sha256": "f00ba806daa54e1e3fe43f7256d7b3ccc77db8d75c28a8043428dcfee3e57e24",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-enterprise-signals",
+      "canonical_name": "OpenAI Enterprise Signals",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/signals/enterprise-data/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-enterprise-signals",
+    "artifact_type": "BENCHMARK",
+    "canonical_name": "OpenAI Enterprise Signals",
+    "canonical_url": "https://openai.com/signals/enterprise-data/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-15",
+        "subject_id": "openai-enterprise-signals",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/signals/enterprise-data/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Enterprise Signals report on enterprise AI adoption and agent use",
+      "published_at": "2026-12-15",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published Enterprise Signals and an accompanying December 15, 2026 report on enterprise AI adoption and the widening gap between frontier and typical firms.",
+      "subject_id": "openai-enterprise-signals",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI Enterprise Signals page and Dec 15 companion page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI reports that typical firms more than doubled AI usage in 2026 and the typical-to-frontier usage gap widened from 4.9x in May to 8.1x in November, with regular AI-agent use to navigate websites/operate software 7x as common at frontier firms as at typical firms.",
+      "subject_id": "openai-enterprise-signals",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI companion report and Enterprise Signals page."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI reports more than 75% of its employees regularly used browser or computer tools versus 15% at frontier firms and 2% at typical firms, and says agentic products generated more than half of output tokens in every industry studied in November 2026.",
+      "subject_id": "openai-enterprise-signals",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI companion report and Enterprise Signals page metrics."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "All enterprise usage figures are OpenAI self-reported/anonymized measurements; definitions, sample construction and methodology were not independently audited.",
+      "subject_id": "openai-enterprise-signals",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The 4.9x-8.1x gap and 7x capability-use figures should be read as vendor-reported indicators, not benchmarked independent statistics.",
+      "subject_id": "openai-enterprise-signals",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Enterprise Signals publication date and self-reported enterprise adoption figures (4.9x to 8.1x gap, 7x agent use, employee tool use) from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-12-15 publication, 4.9x-to-8.1x gap claim, 7x agent-use gap and employee/tool adoption figures; all are OpenAI self-reported.",
+        "subject_ids": [
+          "openai-enterprise-signals"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

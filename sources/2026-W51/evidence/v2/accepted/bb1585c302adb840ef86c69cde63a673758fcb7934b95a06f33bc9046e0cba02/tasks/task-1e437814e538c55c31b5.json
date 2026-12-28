@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:e029636a12196c2f",
+  "discovery_ids": [
+    "w51-perplexity-hydra-1-flash"
+  ],
+  "source_records": [
+    {
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261227T223855Z",
+      "locator": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-18_0700.md"
+        ],
+        "issue_window": "[2026-12-11T18:00:00-05:00, 2026-12-18T18:00:00-05:00)",
+        "lane": "open-weight-agentic-model",
+        "model": "Hydra 1 Flash",
+        "organization": "Perplexity",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-27T22:38:55Z",
+      "published_at": "2026-12-16",
+      "raw_paths": [
+        "sources/2026-W51/collectors/primary/runs/20261227T223855Z/raw/perplexity-hydra-hf.html",
+        "sources/2026-W51/collectors/primary/runs/20261227T223947Z/raw/perplexity-hydra-report.pdf",
+        "sources/2026-W51/collectors/primary/runs/20261227T223855Z/raw/perplexity-hydra.html",
+        "sources/2026-W51/external/x/dailyx/raw/2026-12-18_0700.md"
+      ],
+      "source_type": "PRIMARY_MODEL_CARD",
+      "summary_text": "Perplexity released Hydra 1 Flash on 2026-12-16 as an open-weight (MIT) 321B-parameter MoE model (8 of 288 experts active) post-trained from GLM-5.3-Flash with large-scale asynchronous reinforcement learning for single-agent and multi-agent web research. The model card describes peers sharing policy weights, running web search/code in a JavaScript sandbox and coordinating through a shared message board, with a standalone Rust harness/CLI and technical report; it reports WANDR single-agent high-effort reward 65.5%, rising to 80.6% with K=4 agents while modeled latency falls from 97 to 69.3 minutes, and Vals AI independent Legal Research Bench v2 #1 open-weight result 55.77% at $0.09 versus GLM-5.3-Flash 47.60% at $0.23 (Finance Agent v2.1 63.52% vs 60.59%). Perplexity blog page returned HTTP 403, but the HF model card and report PDF were captured; WANDR/training claims are Perplexity-reported and no full independent replication was captured.",
+      "title": "Perplexity Hydra 1 Flash 321B open-weight multi-agent research model"
+    }
+  ],
+  "verification_targets": [
+    "Verify Hydra 1 Flash 2026-12-16 release, MIT license/321B MoE/GLM-5.3-Flash basis, multi-agent RL/WANDR/Vals AI benchmark claims from captured HF/report bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "decisions": [
+      {
+        "discovery_id": "w51-perplexity-hydra-1-flash",
+        "decision": "KEEP",
+        "scope_tags": [
+          "models",
+          "perplexity",
+          "open-weight",
+          "agents",
+          "research"
+        ]
+      }
+    ]
+  }
+}

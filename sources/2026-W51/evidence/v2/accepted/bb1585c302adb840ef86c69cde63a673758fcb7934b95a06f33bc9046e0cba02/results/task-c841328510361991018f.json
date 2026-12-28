@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:fac3c7c3566185ce",
+  "basis": {
+    "task_sha256": "5810c79fb093f95afe1e2de35b9ba237b49b2fc7420daea4f06eb142fa8bed74",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "embeddinggemma-biomed",
+      "canonical_name": "EmbeddingGemma for Biomedicine",
+      "entity_type": "MODEL",
+      "organization": "Google DeepMind",
+      "canonical_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "embeddinggemma-biomed",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "EmbeddingGemma for Biomedicine",
+    "canonical_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-17",
+        "subject_id": "embeddinggemma-biomed",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Google EmbeddingGemma for Biomedicine open multimodal biomedical embedding model",
+      "published_at": "2026-12-17",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Google released EmbeddingGemma for Biomedicine on 2026-12-17 as an open, lightweight multimodal embedding model built on EmbeddingGemma 2/Gemma 4 architecture.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google blog page dated Dec 17, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The model maps medical images, clinical text and single-cell expression profiles into a shared 768-dimensional space with 270M text-only or 440M text+vision active parameters in a 740M unified checkpoint, an 8,192-token context window and roughly 550 MB/880 MB weight memory, plus on-device LiteRT-LM variants under 200 MB.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google blog model architecture/memory/context sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Google reports it outperforms baselines on 32 of 33 primary biomedical benchmarks, surpasses MedSigLIP on 26 of 27 imaging/clinical-text tasks and leads six single-cell linear-probe benchmarks over scFoundation/Geneformer; it is available on Hugging Face, the Gemini platform and Kaggle under HAI-DEF Terms of Use.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Google blog benchmark and availability sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark comparisons and clinical-domain utility are Google-reported; independent clinical validation and deployment safety were not captured.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Model availability/terms are governed by HAI-DEF Terms of Use; license/medical-device regulatory status was not independently reviewed.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The page includes illustrative demonstrations explicitly marked as not finished/approved products.",
+      "subject_id": "embeddinggemma-biomed",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify EmbeddingGemma for Biomedicine publication date, parameter sizes/768-d/8,192-token context, open access/HAI-DEF terms and benchmark claims from captured Google bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Google bytes confirm the 2026-12-17 release, 270M/440M/740M parameters, 768-d embedding space, 8,192-token context, on-device/memory details, HAI-DEF availability and reported 32/33, 26/27 and six single-cell benchmark results; benchmarks are Google-reported.",
+        "subject_ids": [
+          "embeddinggemma-biomed"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

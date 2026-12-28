@@ -1,0 +1,2017 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P5-safety-security-verification-governance",
+  "basis": {
+    "production_profile_sha256": "a39904eda0b4efcc07f57864743a76b7e71dd6b3766a190e42b9706657069bc1",
+    "architecture_sha256": "18fcbc46180b3abca9d8f3d6d9342b302fc939ece8d139212e511ca3e2f8855c",
+    "architecture_review_summary_sha256": "9a9413996901163b8a4923126d56e8ba160a209edc803f6e346399dd0a33ab3f",
+    "architecture_approval_sha256": "731b7b3d4941381155d5ff8952d6fa7e0230a8f7723c3e11938d8655b0fce508",
+    "candidate_matrix_sha256": "02c810e4a43ec3a137cc158d8fad39e824232890dc2813786a1318634e59fe22",
+    "candidate_selection_sha256": "59f2ed7938a99d96e2f0f87bd65f823866a85defbf5935bf367bc1f4c4c8de61",
+    "evidence_acceptance_sha256": "76e27c8e7c66717ad5c5c22df7a269c107ad437bdec26fca0890ec5e1c3243dd"
+  },
+  "package": {
+    "title": "AI安全性・サイバー防衛・検証・ガバナンス",
+    "purpose": "Google Gemini Titanium（vetted Fairwind Beacon経由のcyber-defense model）とAnthropic FlashProve（verifiable inferenceの研究prototype更新）を主軸に、Anthropicのembedded evaluators政策原則（company proposal）とEpoch AIの131モデル出力類似性によるdistillation証拠レポート（手法限界付き）を補助文脈として、W51の安全性・サイバーセキュリティ・検証・ガバナンス研究を報告主体・未独立検証・研究段階の境界付きで整理する。",
+    "drafting_order": 5,
+    "primary_candidate_ids": [
+      "candidate:2026-W51:8a571604a3ddf570",
+      "candidate:2026-W51:8e888baa7166e320"
+    ],
+    "supporting_candidate_ids": [
+      "candidate:2026-W51:c432510b762d7ad6",
+      "candidate:2026-W51:8e0b4ad82d4b0d51"
+    ],
+    "must_cover_requirements": [
+      "weekly:current-relevance Gemini Titanium（2026-12-16）、FlashProve（2026-12-17、page更新2026-12-22窓後）、embedded evaluators（2026-12-15）、Epoch AI distillation report（2026-12-18）をW51の安全性・サイバー防衛・検証・ガバナンスとして整理する",
+      "weekly:technical-significance TitaniumのFairwind Beacon vetted partner向け提供・Chrome/CodeMenderで140 unknown Chromium vulnerabilities（同クラス競合比5x verified・97%超で高品質patch）・early five-researcher testでresponsible disclosure下100超zero-days・Wiz Red Agentが15分でcloud-access bypass・Google SecOps 85.2% accuracy/79.9% simulated root-cause at >2.3x lower latency・$6/$30・段階展開とCodeMender/Wiz統合予定、FlashProveのprior release比最大30x proving throughput（1k-token requestでH100あたり最大3,680 tok/s、architecture hiding時2,900）・vLLM prefill比推定3-5x overhead（hiding時4-7x）・1 CPU coreで0.3-0.6秒verification・8k short/256k long context・bf16 weight-commitment proof of concept（自社rounding rule）・formally verified Lean verifierとLeanに関連付けられたRust verifier・limitations/open problems、embedded evaluatorsの7原則（defined catastrophic risks/IVO assessment・government authority・independence/access/confidentiality/security・scoped thresholds・larger IVO field・governance details/evaluation science early）、Epoch AIの131モデル・ALM出力pattern similarity・4 task type・OpenAI/Anthropic/DeepMind/ByteDanceの自社前身類似・Kimi K3/GLM-5.3のClaude Fable 5類似・DeepSeek-V4-Proのdomain差・distillation確認不可caveatを各報告主体の主張として区別する",
+      "weekly:supporting-research Titaniumはdual-use・vetted restricted accessでresponsible disclosure詳細は未取得、FlashProveは特定モデル/構成依存の研究prototypeでdeployment選択が必要・2026-12-22更新はW51窓後、embedded evaluatorsは法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得、Epoch AIは独立研究だが出力pattern類似のみでtraining-data provenanceやdistillation発生/能力移転/寄与度を確認できずaccess依存・独立再現なしであり、いずれも本文主要結論を過度に一般化しない",
+      "weekly:authority-limits 脆弱性件数・benchmark・security成果はGoogle/partner報告、FlashProve/embedded evaluatorsはAnthropic報告、Epoch AIは著者報告で手法限界付き、独立再現・外部監査・完全な一次検証はなく、Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W51 INSPECT 2件（π1、Perplexity Engineering）とDROP 10件を本文主要結論から除外する"
+    ],
+    "boundaries": [
+      "Gemini Titaniumの脆弱性件数・benchmark・security成果・partner展開はGoogle/partner報告でresponsible disclosure詳細・独立検証はなく、Fairwind Beaconのvetted partner/public-sector段階展開に限定され実世界のmisuse controlsは未確立。",
+      "FlashProveの30x/3,680 tok/s/3-5x overhead/context/bf16/Lean-Rust verifier主張はAnthropic著者報告で特定モデル/構成依存の研究prototypeに留まり、pageは2026-12-22（W51窓後）更新を含む。",
+      "embedded evaluatorsはAnthropicのpolicy proposalで法律・規制標準・独立監査ではなく政府/第三者応答・実装・執行可能性は未取得。",
+      "Epoch AIの131モデル出力類似性レポートは独立研究だが手法は出力パターン類似に限定されdistillationの発生や能力移転・寄与度を確認できず、データ/access依存で独立再現はない。",
+      "Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-27、INSPECT 2件/DROP 10件の本文除外を保持する。",
+      "Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured.",
+      "Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established.",
+      "Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing.",
+      "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+      "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+      "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted.",
+      "This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic.",
+      "No government or third-party response was captured; practical implementation and enforceability remain open.",
+      "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+      "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+      "The report is independent research but not a regulatory/audit finding."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W51",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "a39904eda0b4efcc07f57864743a76b7e71dd6b3766a190e42b9706657069bc1",
+      "profile_completeness_sha256": "0549aff78bdc977a98a41468cbbe90a7ca7f2ff3eac63f4f5e3c2c14f480f015",
+      "materiality_ledger_sha256": "8fb1215cd3e6b75cb5103d17b8668564dfdd12b8561c907bfb272ba1e55939ab",
+      "evidence_acceptance_sha256": "76e27c8e7c66717ad5c5c22df7a269c107ad437bdec26fca0890ec5e1c3243dd",
+      "edition_views_acceptance_sha256": "332c80c04e825dd70d92b3e46e8f90749912de8f935f62785c724764340e30b9"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W51:23e593ded4a0615f",
+        "evidence_task_id": "evidence:2026-W51:1509b373d19e6a87",
+        "discovery_ids": [
+          "w51-google-gemini-decision-2"
+        ],
+        "evidence_sha256": "c7ed9666f0d4ce623236502e1bf2e9d5eafaa4297a8c30f808ac6d4481ce4ede",
+        "edition_view_sha256": "97075b14989073386971160b6fc0d56cc6a1f1eaddd740c4aaf9924d839d6ee7",
+        "title": "Gemini Decision 2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Quality, latency, index-score and pricing claims are Google-reported; independent production evaluation was not captured.",
+          "The Gemini API release notes were captured after the window and include later December changes; chronology relies on page dates and DailyX observation."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Gemini Decision 2 is an in-window Google frontier decision-specialized model with a distinct no-output-token API, long context and low-latency evaluation use cases, bounded to Google-reported benchmarks and pricing.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:0604177a9e427dec",
+        "evidence_task_id": "evidence:2026-W51:17339c179005c053",
+        "discovery_ids": [
+          "w51-replit-acquires-cline"
+        ],
+        "evidence_sha256": "842e486c026bba22909f949b16ff33d2d87f45df21dc7d158413e04b70139ad9",
+        "edition_view_sha256": "1cce7403232ee9612494514e4e5c8dea213c6a1899c8e4c54440f3404d510c21",
+        "title": "Replit acquisition of Cline",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Adoption, enterprise customer, benchmark and business-synergy claims are Replit-reported; financial terms were not disclosed and no independent audit was captured.",
+          "DailyX 2026-12-18 additionally discusses hosted-service wind-down/credit timeline as community information; that is social context and not grounded in the captured Replit page."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Replit's acquisition of Cline is a material in-window coding-agent business/ecosystem event with open-source continuity and enterprise on-prem context, bounded to company-reported adoption/benchmark claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:546b0681ee03b52c",
+        "evidence_task_id": "evidence:2026-W51:2829c279f4629e52",
+        "discovery_ids": [
+          "w51-genmo-mochi-2"
+        ],
+        "evidence_sha256": "01aa50f3c844b36df4fa42d68f1b651a39b3b54bad9f660e43095663a0318a18",
+        "edition_view_sha256": "e2f2950592193510d91bd568e3abff64ff6f6c3883424035710bc54562a42f5c",
+        "title": "Mochi 2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "All benchmark and zero-shot robot-control results are Genmo/author-reported; independent reproduction and physical-safety evaluation were not captured.",
+          "The page notes team members have joined Amazon Frontier AI & Robotics (FAR), a material organizational context for future maintenance/support.",
+          "The evaluation is laboratory-specific (YAM/Unitree platforms and selected tasks) and may not generalize."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Mochi 2 is an in-window generalist robot world model with strong reported zero-shot control/benchmark results, materially relevant to robotics/world-model lanes but bounded to vendor-reported evaluation.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:2352976b6c848195",
+        "evidence_task_id": "evidence:2026-W51:32fa19a031f6c96b",
+        "discovery_ids": [
+          "w51-deepseek-v4-1-flash-1214"
+        ],
+        "evidence_sha256": "c1dc8f31ab42237a0682b6c880074ef6daf02fdc0c303ee0badf6337f4e070e2",
+        "edition_view_sha256": "d781b3ff23dd476865a87057bc49f0162c4ad0a98385b3aeb7e7a263da64fec7",
+        "title": "DeepSeek-V4.1-Flash-1214",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, efficiency, agentic and computer-use claims are DeepSeek-reported; independent reproduction and real-world reliability were not captured.",
+          "The OSWorld figure is on the official offline subset and coding-agent scores used a specific Claude Code harness, limiting direct comparability.",
+          "The model is a versioned update to pre-existing DeepSeek-V4.1-Flash rather than a wholly new model family; W51 material is the 2026-12-14 1214 release."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "DeepSeek-V4.1-Flash-1214 is an in-window MIT open-weight agentic model update with explicit parallel tool-calling and computer-use changes, materially relevant to open-weight agent models but bounded to DeepSeek-reported benchmarks.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:d3827dbdd06e3d7d",
+        "evidence_task_id": "evidence:2026-W51:39ef55212ed39473",
+        "discovery_ids": [
+          "w51-anthropic-scaling-agents"
+        ],
+        "evidence_sha256": "4908a16f15039331bdfc285b2e35da5a3749126841b1a5422d08b71eab17914f",
+        "edition_view_sha256": "29d29e706875b72fbab34a789aaba5626d0bfe53419170ae0514b711f2f91624",
+        "title": "Evidence from scaling agents at Anthropic",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "These are Anthropic self-reported internal deployment observations and selected metrics; underlying data, definitions and methodology were not externally audited.",
+          "Agent-count and work-share figures are Anthropic platform measurements and may not generalize to other organizations.",
+          "Safety/control descriptions are Anthropic-reported and were not independently verified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Anthropic's in-window report provides concrete large-scale internal evidence on agent teams and their governance, materially relevant to the agentic-research lane but bounded by self-reported internal data.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:aeacdeaf410dab87",
+        "evidence_task_id": "evidence:2026-W51:41372c25662faebe",
+        "discovery_ids": [
+          "w51-comfyui-v0-49-0"
+        ],
+        "evidence_sha256": "421c9e84a0a152973353da8c1bd102192295b67c61fc98966410e2ad354c20a7",
+        "edition_view_sha256": "c518f25cfb85b9c2af9a744ebe730c7e0bb804a7ef64e7ffab249300188b5142",
+        "title": "ComfyUI v0.49.0",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release notes are project-reported; independent UI/quality testing was not captured.",
+          "Feature availability depends on model/partner nodes and GPU generation; no performance benchmarks were independently verified.",
+          "Only API release-note text was captured; linked PRs were not independently audited."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "ComfyUI v0.49.0 is an in-window image/audio workflow release continuing the W50-selected creative-tooling line, relevant ecosystem context bounded to project-reported notes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:daca664716f09391",
+        "evidence_task_id": "evidence:2026-W51:44be9f3d94309410",
+        "discovery_ids": [
+          "w51-google-gemini-live-duplex-1"
+        ],
+        "evidence_sha256": "dcb0ad7e150029bdb1216e011a0b2705aef59265d829623721b6d133c241a9f2",
+        "edition_view_sha256": "634138532598c34d16f84cbb7f715bb97deb113440cf763a8d8b722a86f7131e",
+        "title": "Gemini Live 1 and Gemini Live Duplex 1",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Latency, benchmark, voice-count and quality claims are Google-reported; independent latency/quality testing was not captured.",
+          "DailyX 2026-12-17..19 contains secondary discussion and rollout reports; primary release/date details rely on captured Google bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Gemini Live 1 and Live Duplex 1 are in-window real-time audio/video models advancing full-duplex conversation and voice-agent deployment across Google products, bounded to Google-reported benchmarks and availability.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:7fc1dff1a7c52753",
+        "evidence_task_id": "evidence:2026-W51:53c9788338102be6",
+        "discovery_ids": [
+          "w51-mistral-5-nano-flash"
+        ],
+        "evidence_sha256": "597277469ab0712bd4824e7d14893b9259230103a6df8d58a29889baabfb76a1",
+        "edition_view_sha256": "9551ecaf78b0772115acdcef9d7bc6f1d2cb0c205c14b6aa398318385d5e5896",
+        "title": "Mistral 5 Nano and Flash",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Performance, efficiency, cyber-defense, refusal and benchmark claims are Mistral-reported; independent evaluation was not captured.",
+          "These are preview releases under a modified MIT license with commercial-scale conditions; full production readiness and license implications require review.",
+          "Pricing is preview pricing and may change."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Mistral 5 Nano and Flash are in-window open-weight preview models with notable size/efficiency claims and a new Mistral 5 license, materially relevant to the open-model frontier but bounded to vendor-reported benchmarks.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:58e282f9d7578fe9",
+        "evidence_task_id": "evidence:2026-W51:5732443f053d4478",
+        "discovery_ids": [
+          "w51-openai-skydive"
+        ],
+        "evidence_sha256": "3df7d967603c4bb4f376aeeb66569f06e532f38207531486bb1f11b4c1ea88ec",
+        "edition_view_sha256": "02e3943563971add7359c96fefa8f0525d85c6709ebb24ebe06309d6c7eb86cb",
+        "title": "Skydive",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Speed, safety and privacy claims are OpenAI-reported; independent evaluation, safety audit and full availability/limitations were not captured.",
+          "The page was updated after initial publication (Dec 18 Windows availability); post-cutoff changes may not be distinguished."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Skydive is an in-window OpenAI computer-use product that moves agentic desktop control into ChatGPT with explicit speed/safety/privacy claims, materially relevant to the computer-use agent lane but bounded to OpenAI-reported claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:7996da0286340b43",
+        "evidence_task_id": "evidence:2026-W51:5830f6d5e9925859",
+        "discovery_ids": [
+          "w51-anthropic-claude-conjectures"
+        ],
+        "evidence_sha256": "dfdd428cf070d7680b708d246bfd223275217d53089fc8ee4e89e6ca07492ed1",
+        "edition_view_sha256": "67a6d3f36c25a82ab57dbef6c7c7ee46643dd6f5f4d7f2f0690aca462a2abf7d",
+        "title": "Claude Conjectures",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Scientific validity, novelty and quality of the conjectures are Anthropic-reported and require independent experimental validation; the page itself frames them as ideas for researchers to pursue.",
+          "The $100 million figure is a program ceiling; individual awards and eligibility conditions are described on the page and may change.",
+          "Page was updated on 2026-12-18 (inside W51 window) to clarify the cash/credit split and preprint link."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Claude Conjectures is an in-window AI-for-science catalog and funding program with potentially significant biology hypotheses, bounded to Anthropic-reported selection/quality and requiring independent validation.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:8a571604a3ddf570",
+        "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+        "discovery_ids": [
+          "w51-google-gemini-titanium"
+        ],
+        "evidence_sha256": "0ed22354d2a1d89539138eea899f68bc1f887f78946806a312b7ea814ed5fbec",
+        "edition_view_sha256": "f3db663dc532f0edeea6ce7827a8ee84d47e4a1c5a28e27441050ff51cc99f62",
+        "title": "Gemini Titanium",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured.",
+          "Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established.",
+          "Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Gemini Titanium is an in-window frontier cyber-defense model with reported vulnerability-discovery capabilities and a new vetted access tier, materially relevant to AI security governance but bounded to vendor-reported results and restricted access.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:f75dc1f2fecf1270",
+        "evidence_task_id": "evidence:2026-W51:618879e60d11dd70",
+        "discovery_ids": [
+          "w51-google-lyria-4"
+        ],
+        "evidence_sha256": "b5eac39e8081a93befa2556476c59854441fd23631c6bc06aeaf847bebdadd8e",
+        "edition_view_sha256": "651ae2b0119d138935e9e5c5ecdbc0f14a03fd3f0cf65f78c4af37c963428578",
+        "title": "Lyria 4",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Audio quality, editing fidelity, provenance effectiveness and copyright/rights claims are Google-reported; independent audio evaluation and legal review were not captured.",
+          "Availability is staged/plan-restricted (paid API tier, eligible Ultra subscribers, private preview in business); product availability may change after capture."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Lyria 4 is an in-window Google music-generation and co-production model with structured editing and provenance features across consumer/API products, bounded to vendor-reported capability and rights claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:707d6f84988077cd",
+        "evidence_task_id": "evidence:2026-W51:61ef69a7ffb3cd70",
+        "discovery_ids": [
+          "w51-flashinfer-v0-7-8"
+        ],
+        "evidence_sha256": "8d528c3415f66623dc120d58ddfd0ecd8fc851d4f90e4f172fdcca6f13f17062",
+        "edition_view_sha256": "c237acd7a2993e6e0fc903cbebc6dd5dda9facbf9a1df3112d7f654a10f2fefe",
+        "title": "FlashInfer v0.7.8",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release notes are project-reported; independent kernel correctness/performance validation was not captured.",
+          "The rc releases are prereleases; only v0.7.8 is stable.",
+          "Specific GPU support and performance depend on hardware/driver configuration not tested in captured bytes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "FlashInfer v0.7.8 is an in-window stable kernel release continuing the W50-selected inference-kernel line, relevant infrastructure context bounded to project-reported notes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:8e0b4ad82d4b0d51",
+        "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+        "discovery_ids": [
+          "w51-epoch-ai-distillation-report"
+        ],
+        "evidence_sha256": "2eceaa365956c4a42b63af9a8983bb5ed11798702eed55cedc6d05f829d059f0",
+        "edition_view_sha256": "0084fc6ef7551610c0bc8bf475944fd78e844241479fafdb7c70394c4ea21483",
+        "title": "Epoch AI evidence of distillation in model outputs",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+          "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+          "The report is independent research but not a regulatory/audit finding."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Epoch AI's 131-model output-similarity study is an in-window independent research contribution on distillation questions, but its explicit inability to confirm distillation keeps it as careful context rather than an established finding.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:963ede27778820d0",
+        "evidence_task_id": "evidence:2026-W51:6292bbce69b35344",
+        "discovery_ids": [
+          "w51-openai-enterprise-signals"
+        ],
+        "evidence_sha256": "bd70d57cbd1c4162f1eb44ce7fddd4725a41212c8d3d0588f52d4365e3850042",
+        "edition_view_sha256": "e94fe16f6dfa3c4486ee1c61544c22684bebb15a6c84283b193cec95a5e40bab",
+        "title": "OpenAI Enterprise Signals",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "All enterprise usage figures are OpenAI self-reported/anonymized measurements; definitions, sample construction and methodology were not independently audited.",
+          "The 4.9x-8.1x gap and 7x capability-use figures should be read as vendor-reported indicators, not benchmarked independent statistics."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Enterprise Signals provides in-window, self-reported enterprise agent-adoption data useful for context on the 2026 enterprise shift, but is not independent measurement.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:8e888baa7166e320",
+        "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+        "discovery_ids": [
+          "w51-anthropic-flashprove"
+        ],
+        "evidence_sha256": "1d8263f8987f197b800861a3c9cd11e4a8766fd55e5e0f562a2c2d06391f4381",
+        "edition_view_sha256": "11c700dd8ddc172d8b63cc6fc309779208e42bf21f47110bbcf3279bc244c82c",
+        "title": "FlashProve",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+          "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+          "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "FlashProve progress is an in-window verifiable-inference efficiency and verifier update with materially improved reported proving throughput and longer contexts, bounded to author-reported research-prototype claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:80929f13f7da4083",
+        "evidence_task_id": "evidence:2026-W51:6b8864253e69757d",
+        "discovery_ids": [
+          "w51-perplexity-engineering"
+        ],
+        "evidence_sha256": "1d4ec390748d7ca080af7c322458f908d51d6104ca9829098e1de4b7b02eed10",
+        "edition_view_sha256": "99eb5b8eb146caa3c73f756eee267be38d384fa934fbf721521ccfa7de37fa2a",
+        "title": "Perplexity for Engineering",
+        "artifact_type": "PRODUCT",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Official Perplexity pages returned HTTP 403 Cloudflare challenges; product details, availability and adoption claims remain DailyX/social observations only.",
+          "No official mirror or primary docs were captured; the DailyX internal-adoption claim is unverified.",
+          "DailyX is discovery/community signal only; this record is retained PARTIAL/CONTEXT/INSPECT, not established primary evidence."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Perplexity for Engineering is an in-window coding-agent launch discussed in DailyX, but HTTP 403 official captures leave only social claims; retained PARTIAL/CONTEXT for inspection without promoting unverified product claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:7b9a1bf099efcb4e",
+        "evidence_task_id": "evidence:2026-W51:77ea49144f24d9fb",
+        "discovery_ids": [
+          "w51-physical-intelligence-pi1"
+        ],
+        "evidence_sha256": "2c821d1a4cd7e1cf07864abb3de40317e030bfb431f0e4542dd98a9db5f90c87",
+        "edition_view_sha256": "918daa66c44ffca3cef81b7d582f6d681946de4bfb877418285cd5b6d52cbc7d",
+        "title": "Physical Intelligence π1",
+        "artifact_type": "MODEL",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Official primary captures returned HTTP 429; release date, architecture, benchmarks and availability remain DailyX/social claims only.",
+          "No legitimate official mirror/model card was captured; independent evaluation does not exist in captured bytes.",
+          "DailyX is discovery/community signal only; this record is retained PARTIAL/CONTEXT/INSPECT, not established primary evidence."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Physical Intelligence π1 is an in-window robotics model discussion, but HTTP 429 official captures leave only social claims; retained PARTIAL/CONTEXT for inspection without promoting unverified performance claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:89900f1a1706738e",
+        "evidence_task_id": "evidence:2026-W51:7c4eaa31fbb21da9",
+        "discovery_ids": [
+          "w51-fin-apex-3"
+        ],
+        "evidence_sha256": "87ebaa5ee9e68009167e9b0a9435086cb3931f3327b193a4b37d073e0ad9fc17",
+        "edition_view_sha256": "9e73fb7aeccb741623ae1cced108c1535547d5f3d32b5d64dce7750ff17ccd6c",
+        "title": "Fin Apex 3",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "All performance comparisons are Fin-reported on its own service data; baseline details, evaluation protocol and independent benchmarks were not captured.",
+          "\"Hard resolution\" is a vendor-defined outcome based on explicit customer acknowledgment, not an externally standardized metric.",
+          "The blog does not disclose full model architecture, training data or cost economics in the captured page."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Fin Apex 3 is an in-window vertically specialized customer-service LLM with notable reported outcome gains, retained as context because all performance claims are vendor-reported.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:0c49bde17de14a4d",
+        "evidence_task_id": "evidence:2026-W51:7f7b62702076cf41",
+        "discovery_ids": [
+          "w51-google-research-model-specializer"
+        ],
+        "evidence_sha256": "39c422d03afdb2915d873a74596eb0bb41699bcbf3df0916ba5905d5006e10a9",
+        "edition_view_sha256": "709c93dc9be581aebc5614bf40c6585c96aa5628c74fd990bfb0b176aab70678",
+        "title": "Model Specializer",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Reported gains are author-reported research-prototype results; independent reproduction and robustness across datasets were not captured.",
+          "The system is experimental with early-access sign-up, not a generally available production service.",
+          "Baseline choice, task selection and human-expert comparison design could affect reported results."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Model Specializer is an in-window Google Research agent system for domain-expert model adaptation with notable reported ML-practice/benchmark gains, bounded to research-prototype and author-reported evidence.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:8ca76e8d4e79d8a6",
+        "evidence_task_id": "evidence:2026-W51:8480a5959ad6f9db",
+        "discovery_ids": [
+          "w51-google-gemini-helium"
+        ],
+        "evidence_sha256": "3f80db89d1ade5a5a7f1cb812d092571a4c7fbfa1f293c24c97dafcdf31d2839",
+        "edition_view_sha256": "0b34ff21fe25e8a06d85d0470bcbdd4851c3a61d249b3616007e286087fea8d7",
+        "title": "Gemini Helium",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, token-efficiency, safety and pricing figures are Google-reported; independent evaluation was not captured.",
+          "Page metadata shows a 2026-12-23 modification after the W51 window; later edits could affect post-cutoff details."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Gemini Helium is an in-window frontier efficiency model with broad API/product rollout and explicit token/cost/safety claims, materially relevant to serving economics and agent workloads but bounded to Google-reported benchmarks.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:f14dcb34f140dd3e",
+        "evidence_task_id": "evidence:2026-W51:8fd974d14bd92cd3",
+        "discovery_ids": [
+          "w51-google-gemini-agent-pre-window-boundary"
+        ],
+        "evidence_sha256": "fbfd4fc14df3b72457130cf746037889f8c82d70bb85694a10c60cead7b0a780",
+        "edition_view_sha256": "1192cafd78b6b3500e1894d7c80ba1ae09eb571164e0037379fb1600cee63c85",
+        "title": "Gemini agent (Google Cloud December 2026 post)",
+        "artifact_type": "AGENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The Google Cloud post is pre-window (structured date 2026-12-09; displayed Dec 10), overlapping W50; W51 in-window material is discussion only, not a new W51 release.",
+          "Rollout, model choice, governance and availability claims are Google-reported; independent enterprise evaluation was not captured.",
+          "DailyX is discovery/community signal only and was not treated as technical Evidence authority."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "The Gemini agent enterprise rollout post is immediately pre-window with in-window W51 discussion and is retained as bounded context, not a new W51 release, to avoid double-counting W50 coverage.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:e96af5fc84355577",
+        "evidence_task_id": "evidence:2026-W51:922d07ab143735a0",
+        "discovery_ids": [
+          "w51-openai-gpt-live-1-2"
+        ],
+        "evidence_sha256": "ce725db5d794c699e4d2f3bfa62aaf10b77329492ea7b58c16bba865fde3a5ef",
+        "edition_view_sha256": "34e5c3b06d7b925b0dc1fb08c4b3cd12def4f9bc5b7518f4d87ffaed22a7c495",
+        "title": "GPT-Live-1.2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Naturalness, quality, default-rollout and API-availability claims are OpenAI-reported; independent evaluation and actual user rollout coverage were not captured.",
+          "The page and RSS capture were made after the window; page content may include later changes."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "GPT-Live-1.2 is an in-window OpenAI voice/video model extending full-duplex interaction to live video and screen sharing across ChatGPT/API, materially relevant to real-time multimodal agents and bounded to OpenAI-reported claims.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:ecde49d09a1bbf01",
+        "evidence_task_id": "evidence:2026-W51:9e7509bbe98439ab",
+        "discovery_ids": [
+          "w51-meta-muse-image-video-2"
+        ],
+        "evidence_sha256": "36cb7fb63f774b9cfbcdcd5b70b8d3f52d1ed793744e8c02098fcf3161a1ce59",
+        "edition_view_sha256": "70f4a79cae8bcbdb0d8c69248dee0d9f47c7f61afb936884cb91484d0d02e7b6",
+        "title": "Muse Image 2 and Muse Video 2",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capability, audio/video quality, pricing and app availability claims are Meta-reported; independent evaluation was not captured.",
+          "The newsroom page displays both Dec 16 and Dec 17 dates, while the research blog and DailyX point to Dec 16; exact public rollout timing may vary."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Muse Image 2 and Muse Video 2 are in-window media models with 30-second synchronized-audio video and editing workflows across Meta apps/API, materially relevant to multimodal media generation but bounded to Meta-reported capabilities.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:c432510b762d7ad6",
+        "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+        "discovery_ids": [
+          "w51-anthropic-embedded-evaluators"
+        ],
+        "evidence_sha256": "b96e72e7f8f2db7a758bdefb990a06cd5546a26ea984cb28bc6cbebe7f32dae6",
+        "edition_view_sha256": "5214b05e7c9992f0c1689945867963dd4265513d164bdd16cf4d75f59998abc6",
+        "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic.",
+          "No government or third-party response was captured; practical implementation and enforceability remain open."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Anthropic's in-window embedded-evaluator policy paper is relevant frontier safety-governance context but not binding law or independent evaluation.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:4d33d715f6e611e2",
+        "evidence_task_id": "evidence:2026-W51:c3c265f49f6cb5dd",
+        "discovery_ids": [
+          "w51-openai-gpt-6-3-astra-pre-window-boundary"
+        ],
+        "evidence_sha256": "e33ddfddd30a2d80cc117f9b55b6c151f231ca1b489b973e854a786e82b10b4e",
+        "edition_view_sha256": "25e30b284dc1d3d3479e2e99fcc85d0857e0138714e373477d9fdc8ddbf2ee97",
+        "title": "GPT-6.3 Astra",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "GPT-6.3 Astra was released before the W51 window; only in-window community discussion is W51 material, so W50 remains primary issue authority for the release.",
+          "Feature, benchmark, pricing, speed and usage claims are OpenAI-reported; independent evaluation was not captured.",
+          "DailyX community demos/cost comparisons are social observations only."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "GPT-6.3 Astra is an immediately pre-window frontier release with substantial in-window W51 discussion; retained as bounded context under the Human editorial rule, not as a new W51 release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:1e437814e538c55c",
+        "evidence_task_id": "evidence:2026-W51:e029636a12196c2f",
+        "discovery_ids": [
+          "w51-perplexity-hydra-1-flash"
+        ],
+        "evidence_sha256": "396b6caa85f08cda504ea619d22979924e99ac115aa18a2a29a9d63e3e8222f2",
+        "edition_view_sha256": "41cb2d5c112f755f9e60c5f641f6df8d5ea3dfb3af48df58ba18dc761a8576f8",
+        "title": "Perplexity Hydra 1 Flash",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "WANDR/training/team-scaling results are Perplexity-reported; WANDR is Perplexity's own benchmark and no full independent replication was captured.",
+          "Vals AI legal/finance evaluations are external but limited to those harnesses/benchmarks; broader research quality and safety were not assessed.",
+          "The Perplexity blog page returned HTTP 403; model card and report PDF provide the captured primary HYDRA material."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Hydra 1 Flash is an in-window MIT open-weight 321B multi-agent research model with a captured model card/report and a cited external legal benchmark, materially relevant to open agentic-research models but bounded by Perplexity-reported WANDR results.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:0c45a11d22629849",
+        "evidence_task_id": "evidence:2026-W51:e71a51489c0059f1",
+        "discovery_ids": [
+          "w51-tensorrt-llm-v1-4-0rc7"
+        ],
+        "evidence_sha256": "92da6fc2c2b59b570e6f0a5ee0b90a950fca5292ce943cd3247879a38a97cba1",
+        "edition_view_sha256": "205cbb04f0388aba15b07dbd34fa03138c62655c2983d6c1dcbb90bb045e52f5",
+        "title": "NVIDIA TensorRT-LLM v1.4.0rc7",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release notes are NVIDIA/project-reported; independent performance/support validation was not captured.",
+          "This is a prerelease, not a stable release, and known issues/limitations are explicitly listed.",
+          "Only captured API JSON release-note text was used; linked PRs/issues were not independently retrieved."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "TensorRT-LLM v1.4.0rc7 is an in-window prerelease continuing the W50-selected serving-framework line, relevant to inference infrastructure context but not a stable validated release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:2815f3100b8d0576",
+        "evidence_task_id": "evidence:2026-W51:efce079cfdbf6121",
+        "discovery_ids": [
+          "w51-meta-muse-realtime-voice"
+        ],
+        "evidence_sha256": "d4c593016f7daa1dded4ba9d72b15bad3dab7112174cac19c5d5051f7c360a0b",
+        "edition_view_sha256": "783495e17c3534ee8ac788578f89659229e82e0b8143e90521195bbe12d58cc8",
+        "title": "Muse Realtime Voice",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Performance, latency, benchmark and cost claims are Meta-reported/cited; independent reproduction was not captured.",
+          "Availability is through Meta Model API and may be region/account-gated; full production reliability and privacy behavior were not independently verified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Muse Realtime Voice is an in-window speech-to-speech model with asynchronous agent delegation and explicit pricing, relevant context for voice-agent infrastructure but not a verified capability leap.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W51:c841328510361991",
+        "evidence_task_id": "evidence:2026-W51:fac3c7c3566185ce",
+        "discovery_ids": [
+          "w51-google-embeddinggemma-biomed"
+        ],
+        "evidence_sha256": "c731fe9c9879f297c3898640c9caddefc46463a04f5fb7a8af5a0ac2fc2ad307",
+        "edition_view_sha256": "5544ea997b20ba2428f0d94c2c588d0f6fff54bb0b042e38513982bc15cdab36",
+        "title": "EmbeddingGemma for Biomedicine",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark comparisons and clinical-domain utility are Google-reported; independent clinical validation and deployment safety were not captured.",
+          "Model availability/terms are governed by HAI-DEF Terms of Use; license/medical-device regulatory status was not independently reviewed.",
+          "The page includes illustrative demonstrations explicitly marked as not finished/approved products."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "EmbeddingGemma for Biomedicine is an in-window open multimodal biomedical embedding release relevant to private/on-prem health AI retrieval, bounded to Google-reported benchmarks and HAI-DEF terms.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 30,
+      "materiality_counts": {
+        "CONTEXT": 15,
+        "MATERIAL": 15
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 2,
+        "VERIFIED": 28
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W51",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "bb1585c302adb840ef86c69cde63a673758fcb7934b95a06f33bc9046e0cba02",
+    "package_sha256": "416f0b262a85b352d9a13809f47187d6f38303d41ee3036aa8fb7bcbe828fb62",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "result_count": 30,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W51:1509b373d19e6a87",
+        "discovery_ids": [
+          "w51-google-gemini-decision-2"
+        ],
+        "sha256": "c7ed9666f0d4ce623236502e1bf2e9d5eafaa4297a8c30f808ac6d4481ce4ede",
+        "status": "VERIFIED",
+        "filename": "task-23e593ded4a0615f7a76.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:17339c179005c053",
+        "discovery_ids": [
+          "w51-replit-acquires-cline"
+        ],
+        "sha256": "842e486c026bba22909f949b16ff33d2d87f45df21dc7d158413e04b70139ad9",
+        "status": "VERIFIED",
+        "filename": "task-0604177a9e427dec6e54.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:2829c279f4629e52",
+        "discovery_ids": [
+          "w51-genmo-mochi-2"
+        ],
+        "sha256": "01aa50f3c844b36df4fa42d68f1b651a39b3b54bad9f660e43095663a0318a18",
+        "status": "VERIFIED",
+        "filename": "task-546b0681ee03b52cc82f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:32fa19a031f6c96b",
+        "discovery_ids": [
+          "w51-deepseek-v4-1-flash-1214"
+        ],
+        "sha256": "c1dc8f31ab42237a0682b6c880074ef6daf02fdc0c303ee0badf6337f4e070e2",
+        "status": "VERIFIED",
+        "filename": "task-2352976b6c84819529fc.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:39ef55212ed39473",
+        "discovery_ids": [
+          "w51-anthropic-scaling-agents"
+        ],
+        "sha256": "4908a16f15039331bdfc285b2e35da5a3749126841b1a5422d08b71eab17914f",
+        "status": "VERIFIED",
+        "filename": "task-d3827dbdd06e3d7d1e1e.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:41372c25662faebe",
+        "discovery_ids": [
+          "w51-comfyui-v0-49-0"
+        ],
+        "sha256": "421c9e84a0a152973353da8c1bd102192295b67c61fc98966410e2ad354c20a7",
+        "status": "VERIFIED",
+        "filename": "task-aeacdeaf410dab87644d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:44be9f3d94309410",
+        "discovery_ids": [
+          "w51-google-gemini-live-duplex-1"
+        ],
+        "sha256": "dcb0ad7e150029bdb1216e011a0b2705aef59265d829623721b6d133c241a9f2",
+        "status": "VERIFIED",
+        "filename": "task-daca664716f09391ffd1.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:53c9788338102be6",
+        "discovery_ids": [
+          "w51-mistral-5-nano-flash"
+        ],
+        "sha256": "597277469ab0712bd4824e7d14893b9259230103a6df8d58a29889baabfb76a1",
+        "status": "VERIFIED",
+        "filename": "task-7fc1dff1a7c52753545e.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:5732443f053d4478",
+        "discovery_ids": [
+          "w51-openai-skydive"
+        ],
+        "sha256": "3df7d967603c4bb4f376aeeb66569f06e532f38207531486bb1f11b4c1ea88ec",
+        "status": "VERIFIED",
+        "filename": "task-58e282f9d7578fe90f2a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:5830f6d5e9925859",
+        "discovery_ids": [
+          "w51-anthropic-claude-conjectures"
+        ],
+        "sha256": "dfdd428cf070d7680b708d246bfd223275217d53089fc8ee4e89e6ca07492ed1",
+        "status": "VERIFIED",
+        "filename": "task-7996da0286340b438f7e.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+        "discovery_ids": [
+          "w51-google-gemini-titanium"
+        ],
+        "sha256": "0ed22354d2a1d89539138eea899f68bc1f887f78946806a312b7ea814ed5fbec",
+        "status": "VERIFIED",
+        "filename": "task-8a571604a3ddf570b333.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:618879e60d11dd70",
+        "discovery_ids": [
+          "w51-google-lyria-4"
+        ],
+        "sha256": "b5eac39e8081a93befa2556476c59854441fd23631c6bc06aeaf847bebdadd8e",
+        "status": "VERIFIED",
+        "filename": "task-f75dc1f2fecf12704421.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:61ef69a7ffb3cd70",
+        "discovery_ids": [
+          "w51-flashinfer-v0-7-8"
+        ],
+        "sha256": "8d528c3415f66623dc120d58ddfd0ecd8fc851d4f90e4f172fdcca6f13f17062",
+        "status": "VERIFIED",
+        "filename": "task-707d6f84988077cd3b56.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+        "discovery_ids": [
+          "w51-epoch-ai-distillation-report"
+        ],
+        "sha256": "2eceaa365956c4a42b63af9a8983bb5ed11798702eed55cedc6d05f829d059f0",
+        "status": "VERIFIED",
+        "filename": "task-8e0b4ad82d4b0d5123fe.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:6292bbce69b35344",
+        "discovery_ids": [
+          "w51-openai-enterprise-signals"
+        ],
+        "sha256": "bd70d57cbd1c4162f1eb44ce7fddd4725a41212c8d3d0588f52d4365e3850042",
+        "status": "VERIFIED",
+        "filename": "task-963ede27778820d0708c.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+        "discovery_ids": [
+          "w51-anthropic-flashprove"
+        ],
+        "sha256": "1d8263f8987f197b800861a3c9cd11e4a8766fd55e5e0f562a2c2d06391f4381",
+        "status": "VERIFIED",
+        "filename": "task-8e888baa7166e3208eec.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:6b8864253e69757d",
+        "discovery_ids": [
+          "w51-perplexity-engineering"
+        ],
+        "sha256": "1d4ec390748d7ca080af7c322458f908d51d6104ca9829098e1de4b7b02eed10",
+        "status": "PARTIAL",
+        "filename": "task-80929f13f7da408341d0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:77ea49144f24d9fb",
+        "discovery_ids": [
+          "w51-physical-intelligence-pi1"
+        ],
+        "sha256": "2c821d1a4cd7e1cf07864abb3de40317e030bfb431f0e4542dd98a9db5f90c87",
+        "status": "PARTIAL",
+        "filename": "task-7b9a1bf099efcb4e9ca1.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:7c4eaa31fbb21da9",
+        "discovery_ids": [
+          "w51-fin-apex-3"
+        ],
+        "sha256": "87ebaa5ee9e68009167e9b0a9435086cb3931f3327b193a4b37d073e0ad9fc17",
+        "status": "VERIFIED",
+        "filename": "task-89900f1a1706738ed103.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:7f7b62702076cf41",
+        "discovery_ids": [
+          "w51-google-research-model-specializer"
+        ],
+        "sha256": "39c422d03afdb2915d873a74596eb0bb41699bcbf3df0916ba5905d5006e10a9",
+        "status": "VERIFIED",
+        "filename": "task-0c49bde17de14a4daf6a.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:8480a5959ad6f9db",
+        "discovery_ids": [
+          "w51-google-gemini-helium"
+        ],
+        "sha256": "3f80db89d1ade5a5a7f1cb812d092571a4c7fbfa1f293c24c97dafcdf31d2839",
+        "status": "VERIFIED",
+        "filename": "task-8ca76e8d4e79d8a643dd.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:8fd974d14bd92cd3",
+        "discovery_ids": [
+          "w51-google-gemini-agent-pre-window-boundary"
+        ],
+        "sha256": "fbfd4fc14df3b72457130cf746037889f8c82d70bb85694a10c60cead7b0a780",
+        "status": "VERIFIED",
+        "filename": "task-f14dcb34f140dd3e86d0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:922d07ab143735a0",
+        "discovery_ids": [
+          "w51-openai-gpt-live-1-2"
+        ],
+        "sha256": "ce725db5d794c699e4d2f3bfa62aaf10b77329492ea7b58c16bba865fde3a5ef",
+        "status": "VERIFIED",
+        "filename": "task-e96af5fc84355577e2b5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:9e7509bbe98439ab",
+        "discovery_ids": [
+          "w51-meta-muse-image-video-2"
+        ],
+        "sha256": "36cb7fb63f774b9cfbcdcd5b70b8d3f52d1ed793744e8c02098fcf3161a1ce59",
+        "status": "VERIFIED",
+        "filename": "task-ecde49d09a1bbf0145ef.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+        "discovery_ids": [
+          "w51-anthropic-embedded-evaluators"
+        ],
+        "sha256": "b96e72e7f8f2db7a758bdefb990a06cd5546a26ea984cb28bc6cbebe7f32dae6",
+        "status": "VERIFIED",
+        "filename": "task-c432510b762d7ad682d0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:c3c265f49f6cb5dd",
+        "discovery_ids": [
+          "w51-openai-gpt-6-3-astra-pre-window-boundary"
+        ],
+        "sha256": "e33ddfddd30a2d80cc117f9b55b6c151f231ca1b489b973e854a786e82b10b4e",
+        "status": "VERIFIED",
+        "filename": "task-4d33d715f6e611e2fcdb.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:e029636a12196c2f",
+        "discovery_ids": [
+          "w51-perplexity-hydra-1-flash"
+        ],
+        "sha256": "396b6caa85f08cda504ea619d22979924e99ac115aa18a2a29a9d63e3e8222f2",
+        "status": "VERIFIED",
+        "filename": "task-1e437814e538c55c31b5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:e71a51489c0059f1",
+        "discovery_ids": [
+          "w51-tensorrt-llm-v1-4-0rc7"
+        ],
+        "sha256": "92da6fc2c2b59b570e6f0a5ee0b90a950fca5292ce943cd3247879a38a97cba1",
+        "status": "VERIFIED",
+        "filename": "task-0c45a11d226298498d8c.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:efce079cfdbf6121",
+        "discovery_ids": [
+          "w51-meta-muse-realtime-voice"
+        ],
+        "sha256": "d4c593016f7daa1dded4ba9d72b15bad3dab7112174cac19c5d5051f7c360a0b",
+        "status": "VERIFIED",
+        "filename": "task-2815f3100b8d0576eadc.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W51:fac3c7c3566185ce",
+        "discovery_ids": [
+          "w51-google-embeddinggemma-biomed"
+        ],
+        "sha256": "c731fe9c9879f297c3898640c9caddefc46463a04f5fb7a8af5a0ac2fc2ad307",
+        "status": "VERIFIED",
+        "filename": "task-c841328510361991018f.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W51:8a571604a3ddf570",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+      "evidence_sha256": "0ed22354d2a1d89539138eea899f68bc1f887f78946806a312b7ea814ed5fbec",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W51",
+        "evidence_task_id": "evidence:2026-W51:5be14e21ef8f3d06",
+        "basis": {
+          "task_sha256": "9838260016de954830de59e5e95b0bad528c09a4eb210f79eff3bab0e117b7d5",
+          "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "gemini-titanium",
+            "canonical_name": "Gemini Titanium",
+            "entity_type": "MODEL",
+            "organization": "Google",
+            "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "gemini-titanium",
+          "artifact_type": "MODEL",
+          "canonical_name": "Gemini Titanium",
+          "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        "temporal": {
+          "observed_at": "2026-12-27T22:48:06Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-16",
+              "subject_id": "gemini-titanium",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Google Gemini Titanium frontier cyber-defense model and Fairwind Beacon access tier",
+            "published_at": "2026-12-16",
+            "accessed_at": "2026-12-27T22:48:06Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Google announced Gemini Titanium on 2026-12-16 as a frontier cybersecurity model available to approved partners through the new Fairwind Beacon tier with additional vetting and security controls.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Google blog page dated Dec 16, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Google reports Chrome/CodeMender testing found 140 previously unknown Chromium vulnerabilities (5x verified vulnerabilities versus competing models in its class and higher-quality patches in over 97% of cases), an early five-researcher test reported more than 100 zero-days on critical systems under responsible disclosure, and Wiz Red Agent found a cloud-access bypass in 15 minutes.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Google blog page Google/partner evaluation sections."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "Google Security Operations measured 85.2% accuracy on real customer alert benchmarks and 79.9% simulated root-cause accuracy at over 2.3x lower latency; Titanium is priced at $6/$30 per million input/output tokens with staged partner/API expansion and planned CodeMender/Wiz integration.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Google blog page SecOps, pricing and availability sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Vulnerability counts, benchmark results, security outcomes and partner deployments are Google/partner-reported; responsible disclosure details and independent validation were not captured.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Access is limited to vetted Fairwind Beacon partners/public-sector/staged expansion, so general availability and real-world misuse controls are not established.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "Titanium is a dual-use cyber model; this card records reported defensive results and access constraints, not independent security auditing.",
+            "subject_id": "gemini-titanium",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Gemini Titanium publication date, Fairwind Beacon access, vulnerability/patch/SecOps claims, pricing and staged rollout from captured Google bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Google bytes confirm the 2026-12-16 publication, Fairwind Beacon restricted access, reported Chromium/zero-day/SecOps findings and $6/$30 pricing; capability claims are Google/partner-reported and limited-access.",
+              "subject_ids": [
+                "gemini-titanium"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W51:8e888baa7166e320",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+      "evidence_sha256": "1d8263f8987f197b800861a3c9cd11e4a8766fd55e5e0f562a2c2d06391f4381",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W51",
+        "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+        "basis": {
+          "task_sha256": "017cbef398c3a9dc06dae7999e9fe432e26e38fd34085046f016c788ce16b25c",
+          "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "flashprove",
+            "canonical_name": "FlashProve",
+            "entity_type": "FRAMEWORK",
+            "organization": "Anthropic",
+            "canonical_url": "https://www.anthropic.com/research/progress-on-flashprove"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "flashprove",
+          "artifact_type": "FRAMEWORK",
+          "canonical_name": "FlashProve",
+          "canonical_url": "https://www.anthropic.com/research/progress-on-flashprove"
+        },
+        "temporal": {
+          "observed_at": "2026-12-27T22:48:06Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-17",
+              "subject_id": "flashprove",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://www.anthropic.com/research/progress-on-flashprove",
+            "source_class": "PRIMARY_PAPER",
+            "title": "Anthropic FlashProve progress update on verifiable inference efficiency",
+            "published_at": "2026-12-17",
+            "accessed_at": "2026-12-27T22:48:06Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Anthropic published \"Progress on FlashProve\" on 2026-12-17 (page updated 2026-12-22 after the W51 window) describing updates to its open-source research prototype for proving properties of model-generated responses.",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic research page and page update note."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Anthropic reports proving throughput up to 30x higher than the prior release (up to 3,680 tokens/sec per H100 on 1k-token requests, 2,900 with architecture hiding), estimated overhead 3-5x vLLM prefill (4-7x with architecture hiding), verification in 0.3-0.6 seconds on one CPU core and support for up to 8k-token short-context or 256k-token long-context requests.",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic research page performance/context sections and benchmark table."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The update adds a bf16 weight-commitment proof of concept (fixing its own rounding rule rather than reproducing GPU arithmetic), a formally verified Lean verifier and a Rust verifier whose core logic is formally related to Lean; the page lists limitations and open problems.",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic research page sections 05-08 and limitations heading."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted.",
+            "subject_id": "flashprove",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify FlashProve progress publication date/update, 30x throughput/3,680 tok/s, 3-5x prefill overhead, context windows, bf16 proof and verifier claims from captured Anthropic bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Anthropic bytes confirm the 2026-12-17 publication/update, 30x/3,680 tok/s/3-5x overhead claims, 8k/256k context support, bf16 proof-of-concept and Lean/Rust verifier claims; performance/security claims are author-reported and research-stage.",
+              "subject_ids": [
+                "flashprove"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W51:c432510b762d7ad6",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+      "evidence_sha256": "b96e72e7f8f2db7a758bdefb990a06cd5546a26ea984cb28bc6cbebe7f32dae6",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W51",
+        "evidence_task_id": "evidence:2026-W51:b612f05a1d650f99",
+        "basis": {
+          "task_sha256": "d203525acb18d75ce5adcc51085a34bd4d2d0ed72f0e3e03428b7158caeabce5",
+          "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "anthropic-embedded-evaluators-principles",
+            "canonical_name": "Policy principles for embedding independent evaluators in frontier AI companies",
+            "entity_type": "PAPER",
+            "organization": "Anthropic",
+            "canonical_url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "anthropic-embedded-evaluators-principles",
+          "artifact_type": "PAPER",
+          "canonical_name": "Policy principles for embedding independent evaluators in frontier AI companies",
+          "canonical_url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+        },
+        "temporal": {
+          "observed_at": "2026-12-27T22:48:06Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-15",
+              "subject_id": "anthropic-embedded-evaluators-principles",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Anthropic policy principles for embedded independent evaluators in frontier AI companies",
+            "published_at": "2026-12-15",
+            "accessed_at": "2026-12-27T22:48:06Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Anthropic published policy principles on 2026-12-15 for embedding independent evaluators (IVOs) in frontier AI companies.",
+            "subject_id": "anthropic-embedded-evaluators-principles",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic policy page dated Dec 15, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The page lays out seven principles for embedded-evaluation legislation covering defined catastrophic risks, IVO assessment of safety practices and independent risk judgment, government authority to act on strong evidence, independence, access/confidentiality/security, scoped thresholds and building a larger qualified IVO field.",
+            "subject_id": "anthropic-embedded-evaluators-principles",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic policy page sections 01-07."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The principles specifically discuss governance details such as who pays/terminates an IVO, government evaluators, access to trade secrets and comparable risk assessments, while acknowledging evaluation science is still early.",
+            "subject_id": "anthropic-embedded-evaluators-principles",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Anthropic policy page details."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "This is an Anthropic policy proposal, not enacted legislation, a regulatory standard or an independent audit of Anthropic.",
+            "subject_id": "anthropic-embedded-evaluators-principles",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "No government or third-party response was captured; practical implementation and enforceability remain open.",
+            "subject_id": "anthropic-embedded-evaluators-principles",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Anthropic embedded-evaluators publication date and seven policy principles from captured Anthropic bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Anthropic bytes confirm the 2026-12-15 publication and seven embedded-evaluator principles; this is a company policy proposal only.",
+              "subject_ids": [
+                "anthropic-embedded-evaluators-principles"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W51:8e0b4ad82d4b0d51",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+      "evidence_sha256": "2eceaa365956c4a42b63af9a8983bb5ed11798702eed55cedc6d05f829d059f0",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W51",
+        "evidence_task_id": "evidence:2026-W51:627d5ff7e7eb96f4",
+        "basis": {
+          "task_sha256": "713e4dd41b7a521990e280e26a4908db76d681e11b71efe6b1108f6394b6ccf3",
+          "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "epoch-ai-distillation-report",
+            "canonical_name": "Epoch AI evidence of distillation in model outputs",
+            "entity_type": "PAPER",
+            "organization": "Epoch AI",
+            "canonical_url": "https://epoch.ai/publications/evidence-of-distillation"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "epoch-ai-distillation-report",
+          "artifact_type": "PAPER",
+          "canonical_name": "Epoch AI evidence of distillation in model outputs",
+          "canonical_url": "https://epoch.ai/publications/evidence-of-distillation"
+        },
+        "temporal": {
+          "observed_at": "2026-12-27T22:48:06Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-18",
+              "subject_id": "epoch-ai-distillation-report",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://epoch.ai/publications/evidence-of-distillation",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Epoch AI report on output similarity and potential distillation across 131 models",
+            "published_at": "2026-12-18",
+            "accessed_at": "2026-12-27T22:48:06Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Epoch AI published \"Evidence of distillation in AI models' outputs\" on 2026-12-18, comparing writing patterns of 131 AI models by training a small analog language model for each and testing how well it predicts other models' outputs.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Epoch AI report page dated Dec. 18, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Epoch reports OpenAI, Anthropic, Google DeepMind and ByteDance models are typically most similar to their own predecessors, while Kimi K3 and GLM-5.3 show strong similarity to Claude Fable 5 and DeepSeek-V4-Pro varies by domain.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Epoch AI report overview/results sections."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "Epoch explicitly cautions that unusually high similarity is a sign of potential distillation, but its method cannot confirm that distillation is the cause or how much it contributes to capabilities, and notes alternative explanations such as larger models/more compute.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Epoch AI report overview/results sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "The method measures output-pattern similarity, not training-data provenance, and cannot establish whether distillation occurred or capability transfer.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Data covers 131 models on four task types and depends on model access; no full independent replication of the ALM methodology was captured.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-3",
+            "text": "The report is independent research but not a regulatory/audit finding.",
+            "subject_id": "epoch-ai-distillation-report",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Epoch AI report date, 131-model ALM method, Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat from captured Epoch bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured Epoch AI page confirms the 2026-12-18 publication, 131-model ALM output-similarity method, reported Kimi K3/GLM-5.3/DeepSeek-V4-Pro findings and explicit non-confirmation caveat; findings are author-reported and method-limited.",
+              "subject_ids": [
+                "epoch-ai-distillation-report"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "安全性・サイバー防衛・検証・ガバナンス"
+  }
+}

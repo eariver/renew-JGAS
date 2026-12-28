@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "review_kind": "VISUAL",
+  "status": "PASSED",
+  "production_profile": {
+    "path": "sources/2026-W51/production-profile.json",
+    "sha256": "a39904eda0b4efcc07f57864743a76b7e71dd6b3766a190e42b9706657069bc1"
+  },
+  "reader_manuscript": {
+    "path": "sources/2026-W51/publication/v2/reader-manuscript-v2.json",
+    "sha256": "d61d4abb54f23cf87744199538135399231af42250c67cedf50fe23fcbb87018"
+  },
+  "source": {
+    "path": "surveys/weekly/2026-W51/main.tex",
+    "sha256": "b2c9ba32fb660fcc65eed75c220cb6e3c4c36db330992d237d4d8c4823289deb",
+    "byte_count": 84176
+  },
+  "pdf": {
+    "path": "surveys/weekly/2026-W51/main.pdf",
+    "sha256": "6725b4a73b47f6aab100ce1588996cbca6d8c7a00418a1c752c32a268914f1b9",
+    "byte_count": 413843
+  },
+  "page_count": 21,
+  "checks": [
+    {
+      "check_id": "EXACT_PDF_VISUAL_REVIEW",
+      "status": "PASS",
+      "detail": "Inspected the exact 21-page A4 PDF (595.276 x 841.89 pt) produced by TinyTeX LuaLaTeX/Biber, including rendered page images and extracted text across all 21 pages: embedded Latin and HaranoAji Japanese fonts, cover page 1 with headline/deck/anchors/cutoff/repository/build and strapline fully fitting without spill, frontmatter page 2 with issue heading/lede/five scope notes in the Evidence / scope boundary box fully fitting on one page, two-column body pages 3-14 with numbered sections 1-5, blue kickers, bold decks, citations and claim-boundary boxes, one-column closing summary pages 15-19, and references pages 20-21. Page 14 carries the tail of the Section 5 claim-boundary box at the top of the page with the remainder open; it is a partial final body page, not a blank page. Text is legible with no clipping, overlap, missing glyphs or broken URLs; section headings fit above blue kickers, decks wrap cleanly, and claim-boundary boxes contain their Japanese and English boundary text. Page 19 completes the closing summary with the lower area open, and page 21 completes references 24-28. No page is blank or an empty filler page. Final main.log reports zero overfull/underfull box, missing-character, undefined-reference, undefined-citation or biblatex-rerun warnings.",
+      "evidence_locations": [
+        "main.pdf:pages 1-21",
+        "main.pdf:page 1 (cover with full headline/deck/anchors/metadata/strapline)",
+        "main.pdf:page 2 (frontmatter heading, lede and five scope notes)",
+        "main.pdf:pages 3-14 (two-column body, section headings and claim-boundary boxes)",
+        "main.pdf:page 14 (partial final body page with Section 5 claim-boundary tail; not blank)",
+        "main.pdf:pages 15-19 (one-column closing summary with exact 10,280-character current_interpretation and two additional paragraphs)",
+        "main.pdf:pages 20-21 (References / Source Notes entries 1-28)",
+        "main.log:final pass with zero required warning patterns",
+        "sources/2026-W51/publication/v2/tex-build-logs/r1/04-lualatex.log",
+        "main.pdf.sha256:6725b4a73b47f6aab100ce1588996cbca6d8c7a00418a1c752c32a268914f1b9"
+      ]
+    },
+    {
+      "check_id": "WEEKLY_RENDERED_PAGE_REVIEW",
+      "status": "PASS",
+      "detail": "Page-by-page rendered review confirms page 1 cover title/deck/anchors/cutoff/repository/build labels; page 2 issue heading/lede/five scope notes box; pages 3-14 numbered sections 1-5 with kickers, bold decks, citations and claim-boundary boxes; pages 15-19 section 6 今週の総括 with three paragraphs including the exact approved 10,280-character current_interpretation; pages 20-21 References / Source Notes with 28 entries. The PDF is 21 pages versus the Architecture soft target of 18 and maximum of 24; all approved content is present, no blank filler pages were added, and every page has readable non-empty text. The 21-page layout includes a five-page one-column closing summary because of the exact approved 10,280-character synthesis length plus two additional whole-issue paragraphs, with no overflow or clipping; cover and frontmatter were tightened edition-locally so each fits its single page; page 14 is the partial final two-column body page carrying the Section 5 claim-boundary tail.",
+      "evidence_locations": [
+        "main.pdf:page 1 (cover layout)",
+        "main.pdf:page 2 (frontmatter and scope box layout)",
+        "main.pdf:pages 3-14 (sections 1-5 body layout)",
+        "main.pdf:page 14 (partial final body page)",
+        "main.pdf:pages 15-19 (closing summary layout)",
+        "main.pdf:pages 20-21 (bibliography layout)",
+        "main.pdf:text extraction:page count 21, 413,843 bytes verified with pypdf and pdftotext"
+      ]
+    }
+  ],
+  "reviewed_by": "renew-JGAS-DeepSeek visual reviewer",
+  "recorded_at": "2026-12-28T06:50:37Z",
+  "review_sha256": "88a469a6435cd1d9e730ece370829452034ae343d76eaefb5d4f7b6cd1382c10"
+}

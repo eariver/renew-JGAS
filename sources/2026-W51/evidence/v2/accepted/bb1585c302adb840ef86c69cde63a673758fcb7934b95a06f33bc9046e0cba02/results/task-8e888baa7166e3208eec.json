@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:648144f1847390ec",
+  "basis": {
+    "task_sha256": "017cbef398c3a9dc06dae7999e9fe432e26e38fd34085046f016c788ce16b25c",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "flashprove",
+      "canonical_name": "FlashProve",
+      "entity_type": "FRAMEWORK",
+      "organization": "Anthropic",
+      "canonical_url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "flashprove",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "FlashProve",
+    "canonical_url": "https://www.anthropic.com/research/progress-on-flashprove"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-17",
+        "subject_id": "flashprove",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "source_class": "PRIMARY_PAPER",
+      "title": "Anthropic FlashProve progress update on verifiable inference efficiency",
+      "published_at": "2026-12-17",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "Anthropic published \"Progress on FlashProve\" on 2026-12-17 (page updated 2026-12-22 after the W51 window) describing updates to its open-source research prototype for proving properties of model-generated responses.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic research page and page update note."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Anthropic reports proving throughput up to 30x higher than the prior release (up to 3,680 tokens/sec per H100 on 1k-token requests, 2,900 with architecture hiding), estimated overhead 3-5x vLLM prefill (4-7x with architecture hiding), verification in 0.3-0.6 seconds on one CPU core and support for up to 8k-token short-context or 256k-token long-context requests.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic research page performance/context sections and benchmark table."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The update adds a bf16 weight-commitment proof of concept (fixing its own rounding rule rather than reproducing GPU arithmetic), a formally verified Lean verifier and a Rust verifier whose core logic is formally related to Lean; the page lists limitations and open problems.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Anthropic research page sections 05-08 and limitations heading."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Performance, overhead, context-window and formal-verification claims are author-reported and tied to specific models/configurations (e.g., Llama 4 Maverick benchmarks).",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "FlashProve remains a research prototype; deployment requires choices about model commitment publication, proved requests, hardware/prover and client verification.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-3",
+      "text": "The page carries a 2026-12-22 update outside the W51 window; post-window edits are noted.",
+      "subject_id": "flashprove",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify FlashProve progress publication date/update, 30x throughput/3,680 tok/s, 3-5x prefill overhead, context windows, bf16 proof and verifier claims from captured Anthropic bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured Anthropic bytes confirm the 2026-12-17 publication/update, 30x/3,680 tok/s/3-5x overhead claims, 8k/256k context support, bf16 proof-of-concept and Lean/Rust verifier claims; performance/security claims are author-reported and research-stage.",
+        "subject_ids": [
+          "flashprove"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

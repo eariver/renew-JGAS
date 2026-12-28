@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W51",
+  "evidence_task_id": "evidence:2026-W51:5732443f053d4478",
+  "basis": {
+    "task_sha256": "420b8403dc63462d8d9df2d2df5e3e0362281834e5bbc811eae428a8c98a8767",
+    "screening_acceptance_sha256": "09e6c227fe4e68aa59050a8fa0c95ee84a4f391f22cadae5fedf18778425fc6b",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "skydive",
+      "canonical_name": "Skydive",
+      "entity_type": "PRODUCT",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/meet-skydive/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "skydive",
+    "artifact_type": "PRODUCT",
+    "canonical_name": "Skydive",
+    "canonical_url": "https://openai.com/index/meet-skydive/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-27T22:48:06Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-14",
+        "subject_id": "skydive",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/meet-skydive/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Skydive computer-use interface for ChatGPT desktop",
+      "published_at": "2026-12-14",
+      "accessed_at": "2026-12-27T22:48:06Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published \"Meet Skydive\" on 2026-12-14, describing a ChatGPT macOS desktop interface that uses voice or text to see the screen and click, type and navigate apps, with the page updated 2026-12-18 to note Windows availability.",
+      "subject_id": "skydive",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page dated Dec 14, 2026 with Dec 18 update note."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI claims Skydive works in real time at speeds over 10x faster than ChatGPT's existing computer-use capabilities, can overlay graphics and prioritizes user input/interruption over agent input, asking for review before certain actions such as sending messages.",
+      "subject_id": "skydive",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page overview/how-it-works/safety sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI states it does not save screen images/video or microphone audio during Skydive use except constrained transcripts/summaries/action records when safety checks flag a concern.",
+      "subject_id": "skydive",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page privacy/limitations sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Speed, safety and privacy claims are OpenAI-reported; independent evaluation, safety audit and full availability/limitations were not captured.",
+      "subject_id": "skydive",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The page was updated after initial publication (Dec 18 Windows availability); post-cutoff changes may not be distinguished.",
+      "subject_id": "skydive",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Skydive publication date, macOS/Windows availability, voice/text screen control, speed/privacy/safety claims from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured OpenAI bytes confirm the 2026-12-14 publication, macOS interface and Dec 18 Windows update, voice/text screen control, >10x speed claim and privacy/safety descriptions; performance/privacy claims are OpenAI-reported.",
+        "subject_ids": [
+          "skydive"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
