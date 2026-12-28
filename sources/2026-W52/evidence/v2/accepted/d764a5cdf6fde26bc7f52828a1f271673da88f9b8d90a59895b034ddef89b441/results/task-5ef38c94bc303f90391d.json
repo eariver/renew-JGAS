@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:7f2079d5d3ac8549",
+  "basis": {
+    "task_sha256": "f314fce8d3397a0c0a327c79dbd7bd50d5d8323cba61e8046d0ceedc9b89ccbd",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "weights-inference-bio-models",
+      "canonical_name": "Weights-only inference on DNA and protein models",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.39780"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "weights-inference-bio-models",
+    "artifact_type": "PAPER",
+    "canonical_name": "Weights-only inference on DNA and protein models",
+    "canonical_url": "https://arxiv.org/abs/2612.39780"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-23T17:52:37Z",
+        "subject_id": "weights-inference-bio-models",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.39780",
+      "source_class": "PRIMARY_PAPER",
+      "title": "arXiv:2612.39780 What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+      "published_at": "2026-12-23T17:52:37Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.39780 was submitted 2026-12-23T17:52:37Z by Koilakos, Tzanakakis and Georgakopoulos-Soares, and W52 DailyX 2026-12-26 summarized its 54/54 ordering claim.",
+      "subject_id": "weights-inference-bio-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract page and DailyX 2026-12-26 topic 4."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report testing five LLMs in a Python sandbox with forward passes and internet prohibited; Opus 5.5 ordered checkpoints in all 54 attempts and identified edit types in 69/72.",
+      "subject_id": "weights-inference-bio-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The authors report clade accuracy rising from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade, and Opus 5.5 recovering 99.6% of scrambled amino-acid assignments and 85% of top contact attention heads in the largest ESM-2 model.",
+      "subject_id": "weights-inference-bio-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Results are author-reported and not independently replicated; claims are bounded to the tested biological sequence models and sandbox protocol.",
+      "subject_id": "weights-inference-bio-models",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv:2612.39780 submission date/authors, sandbox constraints, 54/54 checkpoint ordering, edit-type and clade/attention findings from captured arXiv bytes and W52 DailyX summary boundary.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-arxiv-weights-inference; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "weights-inference-bio-models"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

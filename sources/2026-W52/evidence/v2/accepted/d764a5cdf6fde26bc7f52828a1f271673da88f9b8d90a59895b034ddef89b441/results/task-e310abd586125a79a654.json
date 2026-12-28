@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+  "basis": {
+    "task_sha256": "81ffd9a156c667c3f1ccf1bbe0877e6719feb8217cfa85d10fcaa82a2fa8db4e",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-sound-model",
+      "canonical_name": "OpenAI sound-generation model",
+      "entity_type": "MODEL",
+      "organization": "OpenAI",
+      "canonical_url": "https://deploymentsafety.openai.com/sound"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-sound-model",
+    "artifact_type": "MODEL",
+    "canonical_name": "OpenAI sound-generation model",
+    "canonical_url": "https://deploymentsafety.openai.com/sound"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-23",
+        "subject_id": "openai-sound-model",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://deploymentsafety.openai.com/sound",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI Sound generation model System Card",
+      "published_at": "2026-12-23",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI's Deployment Safety Hub published a Sound System Card on 2026-12-23.",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI Deployment Safety Hub page dated Dec 23, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The card describes a text-to-audio model bringing sound effects, ambience, instrumental music and speech to ChatGPT and Codex on paid plans starting at Go and above; it generates audio from text and does not edit existing recordings.",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Sound System Card section 1."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The card says the model was trained on partner music data, trainer/researcher data and public non-music data and embeds Google DeepMind's SynthID watermark, detectable via OpenAI's public tool though harder for short or mixed clips.",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Sound System Card sections 2 and 4."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured.",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI Sound System Card publication date, text-to-audio model capabilities/paid-plan availability, non-editing limitation, training data description and SynthID/audio provenance claims from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-openai-sound-system-card; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "openai-sound-model"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

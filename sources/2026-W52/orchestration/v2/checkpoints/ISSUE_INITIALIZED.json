@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "from_state": "ISSUE_INITIALIZED",
+  "to_state": "DISCOVERY_COLLECTED",
+  "checkpoints": [
+    "discovery"
+  ],
+  "recorded_at": "2026-12-28T11:48:47Z",
+  "implementation": {
+    "repository_commit_sha": "b88a99017366048f0ef0bdd961b543233d6cf2f0",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "discovery-acceptance",
+      "path": "sources/2026-W52/discovery/discovery-accepted-v2.json",
+      "sha256": "86ec0c9a0bc7a6e630d8c912270c02e1d7e30c571740fcd910d5cb7f96a2e527"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; DailyX provenance, X Source Intake v2 manifest, Discovery acceptance (40 BASE records), and raw-index verification (85/85) validated through Core",
+      "result": {
+        "path": "sources/2026-W52/orchestration/v2/stage-validation/ISSUE_INITIALIZED-report.json",
+        "sha256": "f78bbae2847e7692baf14aa8f314cf998b8d0db7aa088f6dc4f73fdfbe3b6019"
+      }
+    }
+  ],
+  "summary": "Advance ISSUE_INITIALIZED -> DISCOVERY_COLLECTED: 40 W52 BASE Discovery records accepted through Core with complete DailyX provenance, X Source Intake v2 COMPLETE/NOT_REQUIRED, primary capture run 20261228T114227Z and raw-index 85/85."
+}

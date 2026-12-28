@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:7149b3d256cc71c0",
+  "basis": {
+    "task_sha256": "4dd8d5cdcb4a3b7504c6064bfe1789633d6aa4548029a1a68b31fbe9fbdf281d",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "openai-safety-cases-approach",
+      "canonical_name": "OpenAI approach to safety cases (December 2026 update)",
+      "entity_type": "OTHER",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/openai-safety-cases-update/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "openai-safety-cases-approach",
+    "artifact_type": "OTHER",
+    "canonical_name": "OpenAI approach to safety cases (December 2026 update)",
+    "canonical_url": "https://openai.com/index/openai-safety-cases-update/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-22",
+        "subject_id": "openai-safety-cases-approach",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI update on its approach to safety cases",
+      "published_at": "2026-12-22",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published 'An update on OpenAI's approach to safety cases' on 2026-12-22.",
+      "subject_id": "openai-safety-cases-approach",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page dated Dec 22, 2026."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says every research job involving inference must be covered by an approved safety case before running, automatically enforced by Control Room; it describes pausing large agent-fleet experiments from September pending a dedicated safety case.",
+      "subject_id": "openai-safety-cases-approach",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page introduction and agent-fleet sections."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI says it began requiring safety cases for novel research workloads after the Hugging Face incident and shares a redacted safety case for a frontier reinforcement-learning training run.",
+      "subject_id": "openai-safety-cases-approach",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI page introduction and redacted-case section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Implementation, enforcement and redacted safety-case claims are OpenAI-reported; no independent audit was captured.",
+      "subject_id": "openai-safety-cases-approach",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI safety-cases update publication date, approved-safety-case requirement, Control Room enforcement, September agent-fleet pause and redacted safety case description from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-openai-safety-cases-update; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "openai-safety-cases-approach"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

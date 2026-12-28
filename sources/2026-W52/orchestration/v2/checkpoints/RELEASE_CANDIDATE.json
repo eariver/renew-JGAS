@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "from_state": "RELEASE_CANDIDATE",
+  "to_state": "FROZEN",
+  "checkpoints": [
+    "freeze"
+  ],
+  "recorded_at": "2026-12-28T19:03:15Z",
+  "implementation": {
+    "repository_commit_sha": "e37310c87a628e35139f84dd318b393233d77a29",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "freeze-record",
+      "path": "sources/2026-W52/publication/v2/freeze-record-v2.json",
+      "sha256": "5183087a6842d03d0f4f8d31fd2df99ff4d8b1804bb96bd7cc0c708315d4d6f7"
+    },
+    {
+      "name": "release-manifest",
+      "path": "sources/2026-W52/publication/v2/release-manifest-v2.json",
+      "sha256": "6ea9b7f447a99e8eb683ed2c3e51467dc74de6cc5f81a7da996df3c6ab29e702"
+    },
+    {
+      "name": "visual-review-record",
+      "path": "sources/2026-W52/publication/v2/visual-review-v2.json",
+      "sha256": "18539fc73c3b3a1e12109904ff11c1ae09bd6efef0e8ddca8c1d428ca7be6643"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes for RELEASE_CANDIDATE -> FROZEN; Human Publication Preview r1 APPROVED on exact reviewed commit e37310c87a628e35139f84dd318b393233d77a29 with SHA-bound approval 5a3dc71e2e253b4bcff711158b91bbeeeb0a0f83a312ccd174d52ad0cdcd99d9 (approval_id publication-preview:2026-W52:75edcb239547c2e02e56); Freeze record SHA-256 5183087a6842d03d0f4f8d31fd2df99ff4d8b1804bb96bd7cc0c708315d4d6f7 and Release Manifest SHA-256 6ea9b7f447a99e8eb683ed2c3e51467dc74de6cc5f81a7da996df3c6ab29e702 (release_identity weekly/2026-W52) bind the unchanged Publication Candidate SHA-256 3b612c2dee3093b06669d1fba0ce4ddfcfbdfca29d403288891f8aaf51b886d6, candidate pre-preview Visual Review SHA-256 18539fc73c3b3a1e12109904ff11c1ae09bd6efef0e8ddca8c1d428ca7be6643, and 19-page/359,845-byte PDF SHA-256 d5bbb8613e89293e1a5a241a594755b03e5329344fd9d0166e60dfc43f6035a8",
+      "result": {
+        "path": "sources/2026-W52/orchestration/v2/stage-validation/RELEASE_CANDIDATE-report.json",
+        "sha256": "5bd17c5ce8447d204c143e0da01719f535085f93c185aea7089253e74132fb66"
+      }
+    }
+  ],
+  "summary": "Recorded Human Publication Preview r1 APPROVED on exact reviewed commit e37310c87a628e35139f84dd318b393233d77a29; built exact Freeze record and Release Manifest (release_identity weekly/2026-W52) binding unchanged Publication Candidate, approval, pre-preview Visual Review and 19-page/359,845-byte PDF; stage validated RELEASE_CANDIDATE -> FROZEN only."
+}

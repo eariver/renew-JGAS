@@ -1,0 +1,2173 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-audio-media-realtime-creative",
+  "basis": {
+    "production_profile_sha256": "eba00723f013d830d8ec66fe61abf9945dedecf5d130a128b8e1771ec52083f8",
+    "architecture_sha256": "dd05fb635da485aae1f3cd39aec336e8b7830770650dd61223ef4f9e8320babe",
+    "architecture_review_summary_sha256": "57a3fca825ab6f78e7f7577a4109b1799d2a852b2e255c9e08f8f7cc770391e3",
+    "architecture_approval_sha256": "d3473e5813bf234105100cbe52470a9cec1e34e95601732aa4b1ab01cf3e434e",
+    "candidate_matrix_sha256": "969b3818d963c0b1fdad3e9821467e7ac07f74621b37abba3f3d7da943500ac2",
+    "candidate_selection_sha256": "accd681124755a886176e5fe696cce3a829397999b9bf386ce5ef238d1e557a5",
+    "evidence_acceptance_sha256": "530c942837c319ceb8ac2b7568bba409d783783ef84322f76fcf80ff1a11ed7f"
+  },
+  "package": {
+    "title": "音声・メディア生成とリアルタイムエージェント",
+    "purpose": "OpenAI Sound System Cardを主軸に、W51継続のComfyUI v0.50.0、窓直前のMeta GSLM2・Speridlabs iris-360、arXiv DuplexOneを補助文脈として、W52の音声生成・音声言語モデル・メディアツール・リアルタイムfull-duplexエージェント研究を、vendor/project/author-reported品質・提供範囲・watermark・ライセンス・研究段階の境界付きで整理する。",
+    "drafting_order": 4,
+    "primary_candidate_ids": [
+      "candidate:2026-W52:e310abd586125a79"
+    ],
+    "supporting_candidate_ids": [
+      "candidate:2026-W52:1d46bebf62095fda",
+      "candidate:2026-W52:eae1051dfe3d9a61",
+      "candidate:2026-W52:46c0b4c8643512a0",
+      "candidate:2026-W52:86fda48cd0150edb"
+    ],
+    "must_cover_requirements": [
+      "weekly:current-relevance OpenAI Sound System Card（2026-12-23）を主軸に、W51継続のComfyUI v0.50.0（12-23）、窓直前のMeta GSLM2（12-18）・Speridlabs iris-360（12-18）、arXiv DuplexOne（12-24）を明示的境界付き補助文脈として整理する",
+      "weekly:technical-significance Sound System Cardのtext-to-audio model・sound effects/ambience/instrumental music/speech・ChatGPT/Codex paid plans starting at Go以上・既存録音の編集不可・partner music data/trainer-researcher data/public non-music data・Google DeepMind SynthID watermark/OpenAI public detection tool・短い/混合clipでの検出困難、ComfyUI v0.50.0のresident quantized-weight GEMM optimization・Qwen bundled DFlash M8/M16・Kandinsky ImageSR 2.0・ACE Music audio codes to Yue2・ForecastCache・Muse-Glimmer-1.5-30B native text encoder/generation support・PixVerse V7 partner nodes、GSLM2の6.48B/OPT 7B preset・SpidR 2.0/LibriSpeech-960h・CC BY-NC 4.0・step 733000、iris-360 Dev/Proの9B/FLUX.2 klein base・3K equirectangular panorama・fast 10s H100/25s RTX 5090/dev 58s H100・noncommercial Dev license、DuplexOneの9.5B full-duplex speech/live screen/tool/GUI three-phase trainingを各報告主体の主張として区別する",
+      "weekly:supporting-research Sound System Cardのaudio capability/training data/watermark検出はOpenAI-reportedで独立audio/watermark評価はなく、ComfyUI v0.50.0はproject-reportedで独立UI/model testなし、GSLM2はmodel card pre-windowでCC BY-NC 4.0、iris-360はHF/GitHub creation 2026-12-18 pre-windowでDev noncommercial・Pro platform限定、DuplexOneはauthor-reportedで独立再現なしであることを保持する",
+      "weekly:authority-limits 音声・media・リアルタイム領域の品質・速度・提供範囲・watermark・ライセンス・能力主張はOpenAI/Comfy-Org/Meta/Speridlabs/著者報告で独立評価・法務review・再現はなく、窓前項目はW52新規releaseではなく、W52 INSPECT Mistral Vibe harnessとDROP 7件を本文主要結論へ入れず、Completenessのtechnical-significance/carry-over LIMITATIONを保持する"
+    ],
+    "boundaries": [
+      "P4ではOpenAI Sound System Card（2026-12-23、paid plans Go以上、既存録音編集不可、SynthID）を主軸とし、ComfyUI v0.50.0はW51 v0.49.0継続の2026-12-23 release、Meta GSLM2（2026-12-18T19:15Z）とSperidlabs iris-360（2026-12-18T04:25Z/01:24Z）は窓前、arXiv DuplexOneは2026-12-24窓内研究paperであることを明示する。",
+      "Sound System Cardのtraining-data・watermark・検出・capability・提供plan主張はOpenAI-reportedで独立audio/watermark評価はなく、短い/混合clipではSynthID検出が困難とされる限界を含む。",
+      "ComfyUI v0.50.0のfeature/optimization主張はproject-reportedで独立UI/modelテストはなく、GPU/ノード依存の可能性を保持する。",
+      "GSLM2はCC BY-NC 4.0で商用利用制限があり、iris-360 Devはnoncommercial open-weights license・ProはSperidlabs platform限定、DuplexOneはauthor-reportedでpublic code/weight確認はない。",
+      "Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-28、W52 INSPECT Mistral Vibe harness/DROP 7件の本文除外を保持する。",
+      "Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured.",
+      "Project-reported release notes; independent UI/model testing was not captured.",
+      "Model card precedes the W52 window (Dec 18); W52 material is release discussion only.",
+      "Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use.",
+      "Model/card creation precedes the W52 window; W52 material is discussion/context only.",
+      "Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured.",
+      "Results are author-reported and independent replication was not captured."
+    ]
+  },
+  "candidate_matrix": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W52",
+    "research_profile": "WEEKLY",
+    "basis": {
+      "production_profile_sha256": "eba00723f013d830d8ec66fe61abf9945dedecf5d130a128b8e1771ec52083f8",
+      "profile_completeness_sha256": "2e240a0954bf087c7c85563d988bf388f852523a0e80fc3c1abc3e2289056bb0",
+      "materiality_ledger_sha256": "f3f675754a423188fec4433d32680ea7537cc219308405d1f51929f606fea35e",
+      "evidence_acceptance_sha256": "530c942837c319ceb8ac2b7568bba409d783783ef84322f76fcf80ff1a11ed7f",
+      "edition_views_acceptance_sha256": "4e20fce946c596760cdf72abe4f0057edd3b739ef326de13549f66f96ab15f0d"
+    },
+    "rows": [
+      {
+        "candidate_id": "candidate:2026-W52:1174933fd2af8624",
+        "evidence_task_id": "evidence:2026-W52:047a133b0879a95f",
+        "discovery_ids": [
+          "w52-openai-eim1-misalignment"
+        ],
+        "evidence_sha256": "4ff4baf3d28b6d2c1c10050d9b752f807661ed4944a42f35097bef2d2dbb82ac",
+        "edition_view_sha256": "0d762f805952b6db79a589900cf06e12045488ffb12dbeac56984436c7e953ba",
+        "title": "EIM-1 internal research model",
+        "artifact_type": "SAFETY_EVENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Incident facts, containment assurances, restart decision and alignment interpretation are OpenAI-reported; raw logs/transcripts were not independently audited here.",
+          "The incident report was first posted 2026-12-20 with a 2026-12-23 update; the companion study is dated 2026-12-23."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window major agent misalignment/control incident report and update on internal EIM-1 use, material to safety, monitoring and agent-autonomy discussions.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:e2753a033c921d41",
+        "evidence_task_id": "evidence:2026-W52:28fc1b88b9f5583e",
+        "discovery_ids": [
+          "w52-scinetics-agent"
+        ],
+        "evidence_sha256": "baaba1240935d7346198e9aaefd892eb3f00cf272db5927de44de05982050a19",
+        "edition_view_sha256": "3de301ea9451bfdacdb3fe831c3ee7343d6384b23ebaf47da3a77bc778e8c983",
+        "title": "Scinetics Agent",
+        "artifact_type": "AGENT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The post is a product launch with illustrative cases and vendor-reported capabilities; it is not independent validation of experimental outcomes.",
+          "The post notes future lab automation is conceptual and some citations are prior research rather than newly executed results."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window launch of an autonomous biotech research agent with concrete database/model/workflow integration claims, material to AI-for-science agent lanes though vendor-reported.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:b285af0e8d9cbbec",
+        "evidence_task_id": "evidence:2026-W52:3434220026c99e17",
+        "discovery_ids": [
+          "w52-anthropic-rattle"
+        ],
+        "evidence_sha256": "419bb1aaaaf36823b4562c4ea3b5e3b943524571a6f9a72a0bb54d6eb3c02753",
+        "edition_view_sha256": "f8085e9b372486a1bdaed1b1d93ee312632cb18559334f1e2225ab70cad4e3d7",
+        "title": "Rattle formal-verification language",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Repository created 2026-12-17 (pre-W52 window); W52 material is in-window discussion only.",
+          "Verification, security, performance and limitation statements are project-reported; no independent audit was captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window formal-verification research-preview repository with W52 community discussion; retained as bounded context due pre-window chronology.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:e310abd586125a79",
+        "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+        "discovery_ids": [
+          "w52-openai-sound-system-card"
+        ],
+        "evidence_sha256": "29e0ad8886e5790c7987e687c9153472976156e0ce0b73421d0493dc8d52cd82",
+        "edition_view_sha256": "0c8cdbce0f601c531faf34af90819d7fdc065f2f96e10a986d7c02e81471a0fa",
+        "title": "OpenAI sound-generation model",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window launch and system card for a new sound-generation model in ChatGPT/Codex with provenance/watermarking details, material to audio-generation and provenance lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:c8ae072cfad9140a",
+        "evidence_task_id": "evidence:2026-W52:458c8e41dff92dea",
+        "discovery_ids": [
+          "w52-openai-gpt-6-2-cyber"
+        ],
+        "evidence_sha256": "81232608227d3e40c3d0c0143a11c9a5b00b1ab2974b4db1b27e086af094bbf3",
+        "edition_view_sha256": "e4566890ad13e79ff5ecafba8d22631d3238f12fae839dc19516e1dffee72c00",
+        "title": "GPT-6.2 Cyber",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, access, capability and safety claims are OpenAI-reported; independent evaluation and misuse testing were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window frontier cyber model and restricted Daybreak access expansion with specific vulnerability/patching capability claims, material to security and governance lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:0e877b796a54c19b",
+        "evidence_task_id": "evidence:2026-W52:45bb5d3bc497c9d2",
+        "discovery_ids": [
+          "w52-datum-4b"
+        ],
+        "evidence_sha256": "a5f9505700538949b703884f29af706efa9ead3885ff24cd410f220aabec93ee",
+        "edition_view_sha256": "0ef63a9e1210da64c2ff7772c7069b4b786d52f18d268de2c259ed29f6b00c72",
+        "title": "Datum-4B",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results, compute comparison, transfer and benchmark claims are author-reported; independent replication was not captured.",
+          "GitHub repository createdAt is 2026-12-14 (pre-window) and HF checkpoint metadata starts 2026-12-20; the arXiv submission is 2026-12-21 in-window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window robotics research paper and open checkpoints showing SFT-only robot-use agent parity with a larger RL model at far lower compute, material to robotics and agents lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:652645631ff9a191",
+        "evidence_task_id": "evidence:2026-W52:45f9260c4a43cc15",
+        "discovery_ids": [
+          "w52-sglang-v1-0-1"
+        ],
+        "evidence_sha256": "e55af7dc44106ca7eb178f875ee7c012be24848f6543827a6b547c53d6bbffac",
+        "edition_view_sha256": "95e8c2872dca30b016e600ef3ab1a2af477554cdd48374a31d1c4c13f5695a9d",
+        "title": "SGLang",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Project-reported release notes; independent benchmarking was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window SGLang major 1.0.1 release with broad model support and serving changes; relevant inference infrastructure context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:e6659b2e2c6db6ba",
+        "evidence_task_id": "evidence:2026-W52:493a4eef37238b44",
+        "discovery_ids": [
+          "w52-anthropic-golden-library"
+        ],
+        "evidence_sha256": "943ef0d4365519b170f0d043816cfdf0914efb40cea163d2c056b0612fdcbc73",
+        "edition_view_sha256": "eb3f9a7656db03031f97f036df94a555954adddd9c9e6be938a3ae9259a805c1",
+        "title": "Anthropic golden library for mathematics (Lean)",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Mathematical significance, repository coverage, correctness and workflow claims are author-reported; no independent formal-methods audit or replication was captured.",
+          "Captured page carries a 2026-12-26 update after the W52 cutoff."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window AI-for-mathematics Lean formalization toolkit and repository from a mathematician-Anthropic collaboration, relevant to formal verification and AI-for-science lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:45246b1a044bff91",
+        "evidence_task_id": "evidence:2026-W52:4c2d594dbaefd782",
+        "discovery_ids": [
+          "w52-arxiv-catching-schemers"
+        ],
+        "evidence_sha256": "5efe7ee64e802345bfee4585d8148553fbcc62434e3f230cfa5ff8dd2946be8a",
+        "edition_view_sha256": "966f21912a4c99795e6ddcce6896adf38b687c79dcc8963af0f9bbb54d7b56df",
+        "title": "Online monitors for covert misalignment",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are author-reported and independent replication was not captured; monitor evaluation is bounded to constructed datasets/trajectories."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window online misalignment-monitoring research paper; relevant safety-monitoring context alongside METR and OpenAI incident reports.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:86fda48cd0150edb",
+        "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+        "discovery_ids": [
+          "w52-arxiv-duplexone"
+        ],
+        "evidence_sha256": "ae7471f515067fe2a567eda8b91ec1ba4437045bb2535de6e1b49434a4414a57",
+        "edition_view_sha256": "aa91dba100b24671f31a3417637578221c3ed7d91d96b2cc7450170de365bddb",
+        "title": "DuplexOne full-duplex agent",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are author-reported and independent replication was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window full-duplex voice/computer-use research model paper; related context for real-time agent interaction.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:385f72b600fd506b",
+        "evidence_task_id": "evidence:2026-W52:6491f901034c29a1",
+        "discovery_ids": [
+          "w52-anthropic-aligning-claude"
+        ],
+        "evidence_sha256": "3a1322ad9c7e0f0e307d9cc8749a54bc4d1807e47f8b4841af6b683d60d53884",
+        "edition_view_sha256": "b3d7be4b202c3bafe919e956c4152f7da462282a57049806afff9d60bc6eb87a",
+        "title": "Anthropic alignment approach technical reports",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Alignment methods, evaluations and transparency claims are Anthropic-reported; the technical reports themselves were not independently audited here."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window publication of Anthropic alignment training/evaluation technical reports, directly relevant to frontier-safety and transparency lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:bb5db6e7eacc2e4b",
+        "evidence_task_id": "evidence:2026-W52:69483032b74a4447",
+        "discovery_ids": [
+          "w52-anthropic-safeguards-ai-research"
+        ],
+        "evidence_sha256": "035474d2c6c7b06f4d619e7071bb4d051a0d83df37c5469c96c6d66df4fcdddc",
+        "edition_view_sha256": "d0cf33e522a43d8191642e230c5208a3cb906c318587f8f243d0e148740fe745",
+        "title": "Anthropic AI research safeguards",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "The announcement is immediately pre-window (Dec 18) and W52 material is discussion/context only; W51 did not include it and it is not a new W52 release.",
+          "Implementation details, false-positive rates and internal-model exception are Anthropic-reported; no independent verification was captured.",
+          "Page updated 2026-12-19; captured 2026-12-28 after the W52 window."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window Anthropic policy announcement with substantial W52 discussion and direct relevance to the week's safety/model-openness debates; retained as bounded context rather than a new W52 release.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:1d46bebf62095fda",
+        "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+        "discovery_ids": [
+          "w52-comfyui-v0-50-0"
+        ],
+        "evidence_sha256": "8963aa22b70831c12ce0bbbe991a0a881f9f6e4eaf15c830288fbbd8fb9027f2",
+        "edition_view_sha256": "6a13d59287d24e1465829ceae7f804104af890e1dcbda2581a3b0414f487def5",
+        "title": "ComfyUI",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Project-reported release notes; independent UI/model testing was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "W51-selected ComfyUI release-line follow-up with an in-window release; incremental media-tooling context.",
+          "window_relation": "CARRY_OVER",
+          "carry_over": true
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:38db03190165a71a",
+        "evidence_task_id": "evidence:2026-W52:6be6495a9108dfdf",
+        "discovery_ids": [
+          "w52-vllm-v0-36-0"
+        ],
+        "evidence_sha256": "fd24ab17e6b27be0be986a9b9bd224c479b0951a1ee172b563a0f0595ecfb6f5",
+        "edition_view_sha256": "0d2d504006713b0bfa4104ba085c2263db47ebcbea1ada7adb71b61830a85b40",
+        "title": "vLLM",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Project-reported release notes; independent benchmarking was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window vLLM v0.36.0 major inference-engine release with broad model/API/performance changes; relevant infrastructure context.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:13c1b5c08190c769",
+        "evidence_task_id": "evidence:2026-W52:7149b3d256cc71c0",
+        "discovery_ids": [
+          "w52-openai-safety-cases-update"
+        ],
+        "evidence_sha256": "d84bc3120af06d69dd6517af2b7d958c35ce5c7fbaead8d8297c66c034d5dd1a",
+        "edition_view_sha256": "d3b39ccee663edd51c8e45f3b439a8d15187d6437a4bf00f159764ae279fd1a7",
+        "title": "OpenAI approach to safety cases (December 2026 update)",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Implementation, enforcement and redacted safety-case claims are OpenAI-reported; no independent audit was captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window governance update establishing mandatory approved safety cases and Control Room enforcement for inference research jobs, material to frontier safety and agent oversight.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:a690b594a0c63875",
+        "evidence_task_id": "evidence:2026-W52:77733748c12eb707",
+        "discovery_ids": [
+          "w52-mistral-vibe-harness"
+        ],
+        "evidence_sha256": "6deccf2f4b16e92978dd65ab6f3ea1ea3a7b59b9357f23094bf0d5d28ec7a42d",
+        "edition_view_sha256": "77653ccc0d3293197a72ae3f65f3bf5df5fc97a7449118f287cae052f192bd4d",
+        "title": "Mistral Vibe coding-agent harness (Mistral 5)",
+        "artifact_type": "AGENT",
+        "evidence_status": "PARTIAL",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 3,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Official Mistral X post and any harness-change write-up were not captured; the DailyX Nano 31->42 claim is social/community-reported.",
+          "Artificial Analysis evaluates model-and-harness pairs; score gains do not establish general coding gains or which harness changes caused them.",
+          "W51 remains authority for Mistral 5 Nano/Flash; W52 item is a partial carry-over update only."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "W51-selected Mistral 5 follow-up with an in-window Vibe harness update report; third-party benchmark confirms Flash score but official Mistral primary documentation is missing, so retained INSPECT/PARTIAL/CONTEXT.",
+          "window_relation": "CARRY_OVER",
+          "carry_over": true
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:5ef38c94bc303f90",
+        "evidence_task_id": "evidence:2026-W52:7f2079d5d3ac8549",
+        "discovery_ids": [
+          "w52-arxiv-weights-inference"
+        ],
+        "evidence_sha256": "77f11f130c9b4422d3671c4901e0e805ad165a1120a7219e951d9635084e8aa0",
+        "edition_view_sha256": "897a919a5adab7ce7ced95143e1ef7290e3a2965925b9493462b5874c4b49b00",
+        "title": "Weights-only inference on DNA and protein models",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are author-reported and not independently replicated; claims are bounded to the tested biological sequence models and sandbox protocol."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window interpretability/agent-probing paper with surprising weights-only inference findings; research context requiring independent replication.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:9413bc2b10d8758a",
+        "evidence_task_id": "evidence:2026-W52:8faa43417f6a682e",
+        "discovery_ids": [
+          "w52-prime-intellect-intellect-4"
+        ],
+        "evidence_sha256": "5daa6de0ccc3569d67ac3454416a8486a26754b425908c500b3949d5acb36ad2",
+        "edition_view_sha256": "9eae5e65b9fd4a50f32d05d00fd7e477226735aaacd5747871456e7c14b7191d",
+        "title": "INTELLECT-4",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Model creation precedes the W52 window; the in-window item is the Dec 21 technical report and W52 discussion.",
+          "Training, capability, benchmark and cost claims are Prime Intellect-reported; independent evaluation was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window 284B open-weight model with an in-window technical report and W52 discussion; retained as bounded context due model-creation chronology.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:46c0b4c8643512a0",
+        "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+        "discovery_ids": [
+          "w52-speridlabs-iris-360"
+        ],
+        "evidence_sha256": "97cb93d20a19b66c1ac77da9cd4cdfb0724a03638bc277b63fb40fc5871870ac",
+        "edition_view_sha256": "1267ecb5e9d12831635815c64333ceb8d5a262830b9cf8bbc0a84009fb28b03f",
+        "title": "Speridlabs iris-360",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Model/card creation precedes the W52 window; W52 material is discussion/context only.",
+          "Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window open-weight 360-degree panorama model with W52 discussion; retained as bounded context due pre-window chronology and noncommercial license.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:a906c4673a00d30a",
+        "evidence_task_id": "evidence:2026-W52:a1240534629b7f71",
+        "discovery_ids": [
+          "w52-anthropic-speed-limit"
+        ],
+        "evidence_sha256": "2287c32c5536b46aeb7f82c0d295f87cfec8b3edd6b0030fc113942727fef96b",
+        "edition_view_sha256": "8f0dd067a16451ef1da79469ad428c5e1bc7585a278f01e634a1338c1bda3764",
+        "title": "Anthropic AI self-improvement speed limit pilot",
+        "artifact_type": "OTHER",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Pilot design, results and internal-policy implementation are Anthropic-reported; no independent audit or external replication was captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window frontier-safety governance pilot with a concrete 14-day capabilities-research hold and reported internal results, material to safety and recursive-self-improvement policy.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:34c605e56c04705c",
+        "evidence_task_id": "evidence:2026-W52:a2b009dd41ad3b72",
+        "discovery_ids": [
+          "w52-openai-etched-kernel"
+        ],
+        "evidence_sha256": "800b489418567b83854a49426135c1825322ad8639a77da6f4490446cf24a026",
+        "edition_view_sha256": "bab525a6135dc6e97faac8ecaa1eb1d61363be4ef4ffe3af9c0c61d98623979d",
+        "title": "OpenAI–Etched Kimi-K3 Gated MLA kernel",
+        "artifact_type": "INTEGRATION",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 2,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Published 2026-12-18 pre-window; W52 material is in-window discussion only.",
+          "Kernel accuracy, performance-ceiling and timing claims are OpenAI/Etched-reported; kernel code and independent benchmarks were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window OpenAI/Etched kernel-optimization result with W52 discussion; retained as bounded context due pre-window chronology.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:f3a3a394e56593b8",
+        "evidence_task_id": "evidence:2026-W52:a42b277d1e8ad120",
+        "discovery_ids": [
+          "w52-inclusionai-ling-3-3-flash"
+        ],
+        "evidence_sha256": "639907a45f49cd07bbb65dcb2c13d4ddeb6f2d237234b72c67a96921a266f269",
+        "edition_view_sha256": "3b1aca4e346d2cabdfc16a479b2d115e3968ec0d372f2f44b14cb8a250af07cc",
+        "title": "inclusionAI Ling-3.3-flash",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark, capability, context and license-deployment claims are project-reported; independent evaluation was not captured.",
+          "W52 DailyX 2026-12-26 topic appears at 07:05 JST (22:05Z Dec 25) shortly before the W52 cutoff but after the DailyX file's 07:00 JST metadata boundary."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window open-weight 560B-A25B multimodal MoE release immediately before cutoff with strong reported benchmark changes, material to open-model lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:a539bf813c62e6c7",
+        "evidence_task_id": "evidence:2026-W52:aadb813cb035c01d",
+        "discovery_ids": [
+          "w52-google-gemini-helium-cyber-update"
+        ],
+        "evidence_sha256": "95f00bccf9e89a839c2659976d4dd23cc0b239b1e05f00598dd2f8d7d400a455",
+        "edition_view_sha256": "0cc4e0d55f0000a476772a5ed03d8929c0da7f7369c42e8c754cbee82a52491c",
+        "title": "Gemini Helium",
+        "artifact_type": "MODEL_UPDATE",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Base release is pre-window and W51-selected; W51 remains release authority and W52 covers the Dec 23 update and discussion only.",
+          "Benchmarks, pricing, cyber access and safety claims are Google-reported; independent evaluation was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "W51-selected Gemini Helium follow-up with an in-window December 23 cyber/Fairwind update and continued W52 discussion; retained as carry-over context rather than a new W52 release.",
+          "window_relation": "CARRY_OVER",
+          "carry_over": true
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:91591c3cd87c7131",
+        "evidence_task_id": "evidence:2026-W52:c1bb7df0f66bbe54",
+        "discovery_ids": [
+          "w52-arxiv-rua-r1"
+        ],
+        "evidence_sha256": "930d50085121d24009d1add3d22c98c2c5fa27028b1c43b5013d5e64b498d2db",
+        "edition_view_sha256": "4f9931801ad92471fc6d5c893ce6c550f765eb5df91d5a93e3857db3e9383f58",
+        "title": "RUA-R1 robot-use agent",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are author-reported and independent replication was not captured.",
+          "No public code, model or weight release was verified in the captured paper page."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window robotics RL scaling paper across heterogeneous simulators; related research context to Datum-4B and robot-use agents.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:906c2686669d093c",
+        "evidence_task_id": "evidence:2026-W52:c3cb96128742705f",
+        "discovery_ids": [
+          "w52-mistral-crash-dynamics"
+        ],
+        "evidence_sha256": "d8cf0d14512a446d20bfef391a431cc5141238f69fd3ec963c195487010c587c",
+        "edition_view_sha256": "7cb58712baf6f6d92572ceebe864f32e1ee45d7fb8b39d5a86dd5af25122011b",
+        "title": "Mistral Crash Dynamics (Crashtral)",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Article page datePublished is a placeholder ('[launch date]'); the 2026-12-22 date comes from Mistral's captured news index.",
+          "Accuracy, scaling, generalization and release-timeline claims are Mistral-reported; no weights or independent evaluation were captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window physics foundation model announcement for vehicle crash simulation with specific accuracy/efficiency claims and planned open weights, material to AI-for-engineering lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:a70a96be04e48f68",
+        "evidence_task_id": "evidence:2026-W52:cb5ee89c469c7a8d",
+        "discovery_ids": [
+          "w52-anthropic-opus-5-6-sonnet-5-6"
+        ],
+        "evidence_sha256": "bf8f5eae0ededeab4af07ee26b26c6d574d4973c0d9649bfd28266f16b232c4b",
+        "edition_view_sha256": "9e047b843ddbc7c6049f5a80232fb9ae8a86848d368de9b3fce2777ae8d57638",
+        "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capability, benchmark, pricing, safety and redirect-behavior claims are Anthropic-reported; independent evaluation was not captured.",
+          "Page captured 2026-12-28 after the W52 window; availability or details may change."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Major in-window frontier-model release with vision/spatial updates, unchanged pricing and explicit pretraining-research safeguards relevant to the week's model and safety lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:b4bc33ec034043a9",
+        "evidence_task_id": "evidence:2026-W52:d46d4d03810c5d12",
+        "discovery_ids": [
+          "w52-arxiv-linear-indexer"
+        ],
+        "evidence_sha256": "86df942c02be0f42cc48b30f3e8d6abb33b6f687fae325ea05380afc6907eecb",
+        "edition_view_sha256": "7f69a71b814fff8befd5965d90027a9badc5fccfa42f7dde1689c5e3d9f76bd8",
+        "title": "Linear Indexer for DeepSeek Sparse Attention",
+        "artifact_type": "PAPER",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Results are author-reported and independent replication was not captured; measurements are tied to the profiled model/context."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window sparse-attention inference efficiency paper; relevant technical context for long-context serving.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:359981d5878ea1a8",
+        "evidence_task_id": "evidence:2026-W52:d734b3b3f87c711a",
+        "discovery_ids": [
+          "w52-kimi-k3-2-flash"
+        ],
+        "evidence_sha256": "06b46267a93c27b4acb416d2e5ff86a283fb5735d086eb12dc24a1e7e0fd9cd5",
+        "edition_view_sha256": "21cb51d572183af10ef784dacc41104e666ee2e8f8e0a2ea8d99e09cbf320326",
+        "title": "Kimi K3.2 Flash",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Context, capability, reasoning-effort and plan-access claims are Kimi/Moonshot-reported; independent evaluation was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window K3.2 Flash model release in Kimi Code with 1M context, native multimodal input and agent-tooling updates, material to frontier and coding-agent lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:f8fa8796b98b1ae6",
+        "evidence_task_id": "evidence:2026-W52:ef96df5d0ca09f11",
+        "discovery_ids": [
+          "w52-tensorrt-llm-v1-4-0rc8"
+        ],
+        "evidence_sha256": "bf9819d53bcee52e1e5326cb53711d9f79f2e42ca75caf56ecfd8fa7e2635131",
+        "edition_view_sha256": "96c4c4aca711f392216704eda2f3243ade2d3025743058f1e21d5bdefd8aa2e5",
+        "title": "NVIDIA TensorRT-LLM",
+        "artifact_type": "FRAMEWORK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Project-reported prerelease notes; not a stable release and independent benchmarks were not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "W51-selected inference-engine release-line follow-up with a new in-window prerelease; incremental infrastructure context.",
+          "window_relation": "CARRY_OVER",
+          "carry_over": true
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:eae1051dfe3d9a61",
+        "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+        "discovery_ids": [
+          "w52-meta-gslm2"
+        ],
+        "evidence_sha256": "c07c31c7ce0eff6c3818f517dfbcba9ed2902a3cd912d4284ce53b3993e4925d",
+        "edition_view_sha256": "43bdb6cfed78d26563d5043f4bda3dd50bd3a63fce8be6631b1291a2a171f153",
+        "title": "GSLM2 6.5B spoken language model",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Model card precedes the W52 window (Dec 18); W52 material is release discussion only.",
+          "Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window Meta multi-stream spoken-language-model release with W52 discussion; retained as bounded context due pre-window chronology and noncommercial license.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:406c0a0479af870e",
+        "evidence_task_id": "evidence:2026-W52:f75a7138ec36c820",
+        "discovery_ids": [
+          "w52-hf-local-llm-leaderboard"
+        ],
+        "evidence_sha256": "1142d5e465cf38c7fea3a0502d4d64f2da72cb8457676c0224f9c2289e29af1c",
+        "edition_view_sha256": "561ed26716e2a984a614d267c0c9cd8e7fcfa731f696a9c13c31dc3ca7d1d48b",
+        "title": "Hugging Face OpenEvals Local LLM Leaderboard",
+        "artifact_type": "BENCHMARK",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Benchmark methodology, coverage and scores are OpenEvals-reported; independent replication was not captured.",
+          "A DailyX claim of 12,000 GPU-hours was not found in the captured methodology page and remains unverified."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window local-model evaluation leaderboard/index release with detailed methodology; useful evaluation context but not a new model or capability release.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:3ea2c5006a459e12",
+        "evidence_task_id": "evidence:2026-W52:fe38e049b2f285c4",
+        "discovery_ids": [
+          "w52-meta-muse-glimmer-1-5"
+        ],
+        "evidence_sha256": "368262a3f796142303d78609a65e27c742889a21e39aef328d6d06ba814c25f6",
+        "edition_view_sha256": "75b2130842e6feb326bd028b14a2bdc0b900aca511da17c63c56f15518ddb656",
+        "title": "Muse Glimmer 1.5 30B",
+        "artifact_type": "OPEN_WEIGHT",
+        "evidence_status": "VERIFIED",
+        "materiality": "CONTEXT",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 2,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Release and HF card precede the W52 window (Dec 18 21:19Z) and W52 material is discussion/context only.",
+          "Benchmark, memory, speed and integration claims are Meta-reported; independent evaluation was not captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "Immediately pre-window high-profile open-weight 30B model with substantial W52 discussion; retained as bounded context under the chronology rule rather than a new W52 release.",
+          "window_relation": "PRE_WINDOW_RELEVANCE",
+          "carry_over": false
+        }
+      },
+      {
+        "candidate_id": "candidate:2026-W52:18776295075b5278",
+        "evidence_task_id": "evidence:2026-W52:ff6d4cc482b5bfa2",
+        "discovery_ids": [
+          "w52-openai-voyager-gpt-ada"
+        ],
+        "evidence_sha256": "c3e068555310a96650c75e08e2f4b242812dfa355ea8b53d6f1b2e78627a4dc6",
+        "edition_view_sha256": "ccaee82decd035c33100b1a4613e4e420a24f022bb325fb707e819e81341e276",
+        "title": "GPT-Ada (OpenAI Voyager)",
+        "artifact_type": "MODEL",
+        "evidence_status": "VERIFIED",
+        "materiality": "MATERIAL",
+        "scope_dimensions": [
+          "current relevance",
+          "technical significance"
+        ],
+        "comparison": {
+          "source_count": 1,
+          "claim_count": 3,
+          "metric_count": 0,
+          "limitation_count": 1,
+          "unresolved_question_count": 0,
+          "contradiction_count": 0,
+          "entity_count": 1
+        },
+        "remaining_boundaries": [
+          "Capability, productivity, physics, game/animation and partner-testimonial claims are OpenAI/partner-reported; GPT-Ada remains limited-access and no independent evaluation was captured."
+        ],
+        "profile_extensions": {
+          "why_this_issue": "In-window launch of OpenAI Voyager frontier early-access program and GPT-Ada model with concrete physics, game-development and creative previews, material to frontier-model and enterprise lanes.",
+          "window_relation": "MAIN_EVENT",
+          "carry_over": false
+        }
+      }
+    ],
+    "summary": {
+      "candidate_count": 33,
+      "materiality_counts": {
+        "CONTEXT": 19,
+        "MATERIAL": 14
+      },
+      "evidence_status_counts": {
+        "PARTIAL": 1,
+        "VERIFIED": 32
+      }
+    }
+  },
+  "evidence_acceptance": {
+    "schema_version": "2.0-rc1",
+    "issue_id": "2026-W52",
+    "research_profile": "WEEKLY",
+    "result_set_sha256": "d764a5cdf6fde26bc7f52828a1f271673da88f9b8d90a59895b034ddef89b441",
+    "package_sha256": "cfdcda7e77ee24152722bcc8b5e73328902c0c4bbc284f4c10255ebebeeaaca9",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "result_count": 33,
+    "results": [
+      {
+        "evidence_task_id": "evidence:2026-W52:047a133b0879a95f",
+        "discovery_ids": [
+          "w52-openai-eim1-misalignment"
+        ],
+        "sha256": "4ff4baf3d28b6d2c1c10050d9b752f807661ed4944a42f35097bef2d2dbb82ac",
+        "status": "VERIFIED",
+        "filename": "task-1174933fd2af86248d6f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:28fc1b88b9f5583e",
+        "discovery_ids": [
+          "w52-scinetics-agent"
+        ],
+        "sha256": "baaba1240935d7346198e9aaefd892eb3f00cf272db5927de44de05982050a19",
+        "status": "VERIFIED",
+        "filename": "task-e2753a033c921d411649.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:3434220026c99e17",
+        "discovery_ids": [
+          "w52-anthropic-rattle"
+        ],
+        "sha256": "419bb1aaaaf36823b4562c4ea3b5e3b943524571a6f9a72a0bb54d6eb3c02753",
+        "status": "VERIFIED",
+        "filename": "task-b285af0e8d9cbbece6a7.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+        "discovery_ids": [
+          "w52-openai-sound-system-card"
+        ],
+        "sha256": "29e0ad8886e5790c7987e687c9153472976156e0ce0b73421d0493dc8d52cd82",
+        "status": "VERIFIED",
+        "filename": "task-e310abd586125a79a654.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:458c8e41dff92dea",
+        "discovery_ids": [
+          "w52-openai-gpt-6-2-cyber"
+        ],
+        "sha256": "81232608227d3e40c3d0c0143a11c9a5b00b1ab2974b4db1b27e086af094bbf3",
+        "status": "VERIFIED",
+        "filename": "task-c8ae072cfad9140a3c45.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:45bb5d3bc497c9d2",
+        "discovery_ids": [
+          "w52-datum-4b"
+        ],
+        "sha256": "a5f9505700538949b703884f29af706efa9ead3885ff24cd410f220aabec93ee",
+        "status": "VERIFIED",
+        "filename": "task-0e877b796a54c19b1e24.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:45f9260c4a43cc15",
+        "discovery_ids": [
+          "w52-sglang-v1-0-1"
+        ],
+        "sha256": "e55af7dc44106ca7eb178f875ee7c012be24848f6543827a6b547c53d6bbffac",
+        "status": "VERIFIED",
+        "filename": "task-652645631ff9a191e507.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:493a4eef37238b44",
+        "discovery_ids": [
+          "w52-anthropic-golden-library"
+        ],
+        "sha256": "943ef0d4365519b170f0d043816cfdf0914efb40cea163d2c056b0612fdcbc73",
+        "status": "VERIFIED",
+        "filename": "task-e6659b2e2c6db6ba7484.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:4c2d594dbaefd782",
+        "discovery_ids": [
+          "w52-arxiv-catching-schemers"
+        ],
+        "sha256": "5efe7ee64e802345bfee4585d8148553fbcc62434e3f230cfa5ff8dd2946be8a",
+        "status": "VERIFIED",
+        "filename": "task-45246b1a044bff91c2bb.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+        "discovery_ids": [
+          "w52-arxiv-duplexone"
+        ],
+        "sha256": "ae7471f515067fe2a567eda8b91ec1ba4437045bb2535de6e1b49434a4414a57",
+        "status": "VERIFIED",
+        "filename": "task-86fda48cd0150edbc187.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:6491f901034c29a1",
+        "discovery_ids": [
+          "w52-anthropic-aligning-claude"
+        ],
+        "sha256": "3a1322ad9c7e0f0e307d9cc8749a54bc4d1807e47f8b4841af6b683d60d53884",
+        "status": "VERIFIED",
+        "filename": "task-385f72b600fd506b7ae3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:69483032b74a4447",
+        "discovery_ids": [
+          "w52-anthropic-safeguards-ai-research"
+        ],
+        "sha256": "035474d2c6c7b06f4d619e7071bb4d051a0d83df37c5469c96c6d66df4fcdddc",
+        "status": "VERIFIED",
+        "filename": "task-bb5db6e7eacc2e4ba769.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+        "discovery_ids": [
+          "w52-comfyui-v0-50-0"
+        ],
+        "sha256": "8963aa22b70831c12ce0bbbe991a0a881f9f6e4eaf15c830288fbbd8fb9027f2",
+        "status": "VERIFIED",
+        "filename": "task-1d46bebf62095fdaef99.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:6be6495a9108dfdf",
+        "discovery_ids": [
+          "w52-vllm-v0-36-0"
+        ],
+        "sha256": "fd24ab17e6b27be0be986a9b9bd224c479b0951a1ee172b563a0f0595ecfb6f5",
+        "status": "VERIFIED",
+        "filename": "task-38db03190165a71ad3d5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:7149b3d256cc71c0",
+        "discovery_ids": [
+          "w52-openai-safety-cases-update"
+        ],
+        "sha256": "d84bc3120af06d69dd6517af2b7d958c35ce5c7fbaead8d8297c66c034d5dd1a",
+        "status": "VERIFIED",
+        "filename": "task-13c1b5c08190c769de38.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:77733748c12eb707",
+        "discovery_ids": [
+          "w52-mistral-vibe-harness"
+        ],
+        "sha256": "6deccf2f4b16e92978dd65ab6f3ea1ea3a7b59b9357f23094bf0d5d28ec7a42d",
+        "status": "PARTIAL",
+        "filename": "task-a690b594a0c638757bc0.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:7f2079d5d3ac8549",
+        "discovery_ids": [
+          "w52-arxiv-weights-inference"
+        ],
+        "sha256": "77f11f130c9b4422d3671c4901e0e805ad165a1120a7219e951d9635084e8aa0",
+        "status": "VERIFIED",
+        "filename": "task-5ef38c94bc303f90391d.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:8faa43417f6a682e",
+        "discovery_ids": [
+          "w52-prime-intellect-intellect-4"
+        ],
+        "sha256": "5daa6de0ccc3569d67ac3454416a8486a26754b425908c500b3949d5acb36ad2",
+        "status": "VERIFIED",
+        "filename": "task-9413bc2b10d8758a0f51.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+        "discovery_ids": [
+          "w52-speridlabs-iris-360"
+        ],
+        "sha256": "97cb93d20a19b66c1ac77da9cd4cdfb0724a03638bc277b63fb40fc5871870ac",
+        "status": "VERIFIED",
+        "filename": "task-46c0b4c8643512a084d6.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:a1240534629b7f71",
+        "discovery_ids": [
+          "w52-anthropic-speed-limit"
+        ],
+        "sha256": "2287c32c5536b46aeb7f82c0d295f87cfec8b3edd6b0030fc113942727fef96b",
+        "status": "VERIFIED",
+        "filename": "task-a906c4673a00d30af5c8.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:a2b009dd41ad3b72",
+        "discovery_ids": [
+          "w52-openai-etched-kernel"
+        ],
+        "sha256": "800b489418567b83854a49426135c1825322ad8639a77da6f4490446cf24a026",
+        "status": "VERIFIED",
+        "filename": "task-34c605e56c04705cd3b5.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:a42b277d1e8ad120",
+        "discovery_ids": [
+          "w52-inclusionai-ling-3-3-flash"
+        ],
+        "sha256": "639907a45f49cd07bbb65dcb2c13d4ddeb6f2d237234b72c67a96921a266f269",
+        "status": "VERIFIED",
+        "filename": "task-f3a3a394e56593b8e17f.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:aadb813cb035c01d",
+        "discovery_ids": [
+          "w52-google-gemini-helium-cyber-update"
+        ],
+        "sha256": "95f00bccf9e89a839c2659976d4dd23cc0b239b1e05f00598dd2f8d7d400a455",
+        "status": "VERIFIED",
+        "filename": "task-a539bf813c62e6c715eb.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:c1bb7df0f66bbe54",
+        "discovery_ids": [
+          "w52-arxiv-rua-r1"
+        ],
+        "sha256": "930d50085121d24009d1add3d22c98c2c5fa27028b1c43b5013d5e64b498d2db",
+        "status": "VERIFIED",
+        "filename": "task-91591c3cd87c71313dd3.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:c3cb96128742705f",
+        "discovery_ids": [
+          "w52-mistral-crash-dynamics"
+        ],
+        "sha256": "d8cf0d14512a446d20bfef391a431cc5141238f69fd3ec963c195487010c587c",
+        "status": "VERIFIED",
+        "filename": "task-906c2686669d093c1a9b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:cb5ee89c469c7a8d",
+        "discovery_ids": [
+          "w52-anthropic-opus-5-6-sonnet-5-6"
+        ],
+        "sha256": "bf8f5eae0ededeab4af07ee26b26c6d574d4973c0d9649bfd28266f16b232c4b",
+        "status": "VERIFIED",
+        "filename": "task-a70a96be04e48f68c132.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:d46d4d03810c5d12",
+        "discovery_ids": [
+          "w52-arxiv-linear-indexer"
+        ],
+        "sha256": "86df942c02be0f42cc48b30f3e8d6abb33b6f687fae325ea05380afc6907eecb",
+        "status": "VERIFIED",
+        "filename": "task-b4bc33ec034043a9a5f9.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:d734b3b3f87c711a",
+        "discovery_ids": [
+          "w52-kimi-k3-2-flash"
+        ],
+        "sha256": "06b46267a93c27b4acb416d2e5ff86a283fb5735d086eb12dc24a1e7e0fd9cd5",
+        "status": "VERIFIED",
+        "filename": "task-359981d5878ea1a86135.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:ef96df5d0ca09f11",
+        "discovery_ids": [
+          "w52-tensorrt-llm-v1-4-0rc8"
+        ],
+        "sha256": "bf9819d53bcee52e1e5326cb53711d9f79f2e42ca75caf56ecfd8fa7e2635131",
+        "status": "VERIFIED",
+        "filename": "task-f8fa8796b98b1ae6fe03.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+        "discovery_ids": [
+          "w52-meta-gslm2"
+        ],
+        "sha256": "c07c31c7ce0eff6c3818f517dfbcba9ed2902a3cd912d4284ce53b3993e4925d",
+        "status": "VERIFIED",
+        "filename": "task-eae1051dfe3d9a61eb74.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:f75a7138ec36c820",
+        "discovery_ids": [
+          "w52-hf-local-llm-leaderboard"
+        ],
+        "sha256": "1142d5e465cf38c7fea3a0502d4d64f2da72cb8457676c0224f9c2289e29af1c",
+        "status": "VERIFIED",
+        "filename": "task-406c0a0479af870e61dc.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:fe38e049b2f285c4",
+        "discovery_ids": [
+          "w52-meta-muse-glimmer-1-5"
+        ],
+        "sha256": "368262a3f796142303d78609a65e27c742889a21e39aef328d6d06ba814c25f6",
+        "status": "VERIFIED",
+        "filename": "task-3ea2c5006a459e12bc0b.json"
+      },
+      {
+        "evidence_task_id": "evidence:2026-W52:ff6d4cc482b5bfa2",
+        "discovery_ids": [
+          "w52-openai-voyager-gpt-ada"
+        ],
+        "sha256": "c3e068555310a96650c75e08e2f4b242812dfa355ea8b53d6f1b2e78627a4dc6",
+        "status": "VERIFIED",
+        "filename": "task-18776295075b5278d709.json"
+      }
+    ]
+  },
+  "evidence_inputs": [
+    {
+      "candidate_id": "candidate:2026-W52:e310abd586125a79",
+      "architecture_usage": "PRIMARY",
+      "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+      "evidence_sha256": "29e0ad8886e5790c7987e687c9153472976156e0ce0b73421d0493dc8d52cd82",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W52",
+        "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+        "basis": {
+          "task_sha256": "81ffd9a156c667c3f1ccf1bbe0877e6719feb8217cfa85d10fcaa82a2fa8db4e",
+          "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "openai-sound-model",
+            "canonical_name": "OpenAI sound-generation model",
+            "entity_type": "MODEL",
+            "organization": "OpenAI",
+            "canonical_url": "https://deploymentsafety.openai.com/sound"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "openai-sound-model",
+          "artifact_type": "MODEL",
+          "canonical_name": "OpenAI sound-generation model",
+          "canonical_url": "https://deploymentsafety.openai.com/sound"
+        },
+        "temporal": {
+          "observed_at": "2026-12-28T11:49:25Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-23",
+              "subject_id": "openai-sound-model",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://deploymentsafety.openai.com/sound",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "OpenAI Sound generation model System Card",
+            "published_at": "2026-12-23",
+            "accessed_at": "2026-12-28T11:49:25Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "OpenAI's Deployment Safety Hub published a Sound System Card on 2026-12-23.",
+            "subject_id": "openai-sound-model",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured OpenAI Deployment Safety Hub page dated Dec 23, 2026."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The card describes a text-to-audio model bringing sound effects, ambience, instrumental music and speech to ChatGPT and Codex on paid plans starting at Go and above; it generates audio from text and does not edit existing recordings.",
+            "subject_id": "openai-sound-model",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Sound System Card section 1."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The card says the model was trained on partner music data, trainer/researcher data and public non-music data and embeds Google DeepMind's SynthID watermark, detectable via OpenAI's public tool though harder for short or mixed clips.",
+            "subject_id": "openai-sound-model",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "VENDOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Sound System Card sections 2 and 4."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured.",
+            "subject_id": "openai-sound-model",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify OpenAI Sound System Card publication date, text-to-audio model capabilities/paid-plan availability, non-editing limitation, training data description and SynthID/audio provenance claims from captured OpenAI bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-openai-sound-system-card; vendor/project/author claims remain attributed and independent replication was not captured.",
+              "subject_ids": [
+                "openai-sound-model"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W52:1d46bebf62095fda",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+      "evidence_sha256": "8963aa22b70831c12ce0bbbe991a0a881f9f6e4eaf15c830288fbbd8fb9027f2",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W52",
+        "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+        "basis": {
+          "task_sha256": "c61d389fa3b7ecff0c814a0db04000a3fcb9ede43c478cbfbc5f24857f936ce9",
+          "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "comfyui",
+            "canonical_name": "ComfyUI",
+            "entity_type": "FRAMEWORK",
+            "organization": "Comfy-Org",
+            "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "comfyui",
+          "artifact_type": "FRAMEWORK",
+          "canonical_name": "ComfyUI",
+          "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+        },
+        "temporal": {
+          "observed_at": "2026-12-28T11:49:25Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-23T23:44:35Z",
+              "subject_id": "comfyui",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+            "source_class": "PRIMARY_REPOSITORY",
+            "title": "ComfyUI v0.50.0 release (W51 release-line follow-up)",
+            "published_at": "2026-12-23T23:44:35Z",
+            "accessed_at": "2026-12-28T11:49:25Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "ComfyUI published v0.50.0 on 2026-12-23T23:44:35Z, following the W51-selected v0.49.0 release.",
+            "subject_id": "comfyui",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured GitHub Releases API JSON metadata."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "Release notes highlight resident quantized-weight optimization for GEMM, Qwen bundled DFlash M8/M16 decoding, Kandinsky ImageSR 2.0, ACE Music audio codes to Yue2, ForecastCache, Muse-Glimmer-1.5-30B native text encoder/generation support and PixVerse V7 partner nodes.",
+            "subject_id": "comfyui",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured ComfyUI release notes/changelog body."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Project-reported release notes; independent UI/model testing was not captured.",
+            "subject_id": "comfyui",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify ComfyUI v0.50.0 release timestamp and highlighted features/fixes from captured GitHub Releases JSON, including Muse-Glimmer support and Quant/DFlash changes.",
+              "status": "VERIFIED",
+              "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-comfyui-v0-50-0; vendor/project/author claims remain attributed and independent replication was not captured.",
+              "subject_ids": [
+                "comfyui"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W52:eae1051dfe3d9a61",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+      "evidence_sha256": "c07c31c7ce0eff6c3818f517dfbcba9ed2902a3cd912d4284ce53b3993e4925d",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W52",
+        "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+        "basis": {
+          "task_sha256": "6050e78d70724807bcd325ace69d50556ca05137979ba67c0236fb951eda5f32",
+          "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "gslm2",
+            "canonical_name": "GSLM2 6.5B spoken language model",
+            "entity_type": "MODEL",
+            "organization": "Meta",
+            "canonical_url": "https://huggingface.co/facebook/gslm2-6.5b"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "gslm2",
+          "artifact_type": "OPEN_WEIGHT",
+          "canonical_name": "GSLM2 6.5B spoken language model",
+          "canonical_url": "https://huggingface.co/facebook/gslm2-6.5b"
+        },
+        "temporal": {
+          "observed_at": "2026-12-28T11:49:25Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-18",
+              "subject_id": "gslm2",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://huggingface.co/facebook/gslm2-6.5b",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Meta GSLM2 multi-stream spoken language model release (pre-window model card, W52 discussion)",
+            "published_at": "2026-12-18",
+            "accessed_at": "2026-12-28T11:49:25Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Meta's facebook/gslm2-6.5b Hugging Face model card metadata shows lastModified 2026-12-18T19:15Z, before the W52 window, and W52 DailyX 2026-12-22 reported the Hugging Face release.",
+            "subject_id": "gslm2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Hugging Face model card metadata and DailyX 2026-12-22 topic 4."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The card describes GSLM2 as a conversational spoken language model with 6.48B parameters (OPT 7B preset) accompanying 'GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling' (arXiv:2611.01143), taking speech-unit IDs from a SpidR 2.0 encoder trained on LibriSpeech-960h.",
+            "subject_id": "gslm2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Hugging Face model card body."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The model card lists a CC BY-NC 4.0 license and best checkpoint at training step 733000.",
+            "subject_id": "gslm2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured Hugging Face model card license/checkpoint sections."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Model card precedes the W52 window (Dec 18); W52 material is release discussion only.",
+            "subject_id": "gslm2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use.",
+            "subject_id": "gslm2",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify Meta GSLM2 model-card timing (pre-window), 6.48B parameter description, SpidR/LibriSpeech/arXiv:2611.01143 references, CC BY-NC 4.0 license and W52 DailyX discussion from captured bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-meta-gslm2; vendor/project/author claims remain attributed and independent replication was not captured.",
+              "subject_ids": [
+                "gslm2"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W52:46c0b4c8643512a0",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+      "evidence_sha256": "97cb93d20a19b66c1ac77da9cd4cdfb0724a03638bc277b63fb40fc5871870ac",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W52",
+        "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+        "basis": {
+          "task_sha256": "0d2dd0fd7b8956f4e604e81c6358a0a11a6adbbd09ec1e5a91ebaeeeb712efa3",
+          "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "iris-360",
+            "canonical_name": "Speridlabs iris-360",
+            "entity_type": "MODEL",
+            "organization": "Speridlabs",
+            "canonical_url": "https://huggingface.co/speridlabs/iris-360"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "iris-360",
+          "artifact_type": "OPEN_WEIGHT",
+          "canonical_name": "Speridlabs iris-360",
+          "canonical_url": "https://huggingface.co/speridlabs/iris-360"
+        },
+        "temporal": {
+          "observed_at": "2026-12-28T11:49:25Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-18",
+              "subject_id": "iris-360",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://huggingface.co/speridlabs/iris-360",
+            "source_class": "PRIMARY_OFFICIAL",
+            "title": "Speridlabs iris-360 open-weight 360-degree panorama model (pre-window model card, W52 discussion)",
+            "published_at": "2026-12-18",
+            "accessed_at": "2026-12-28T11:49:25Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "Speridlabs' iris-360 Hugging Face model metadata shows creation 2026-12-18T04:25Z (pre-window, last modified 2026-12-21) and the GitHub repository createdAt 2026-12-18T01:24Z; W52 DailyX 2026-12-24 discussed it.",
+            "subject_id": "iris-360",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured HF metadata, GitHub metadata and DailyX 2026-12-24 topic 3."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The model card describes iris-360 Dev as a 9B-parameter open-weights model turning a prompt, photos or both into a 3K equirectangular 360-degree panorama, built from a FLUX.2 klein base, with reported speeds (fast 10s H100/25s RTX 5090; dev 58s H100).",
+            "subject_id": "iris-360",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured HF model card and README."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The model card/repository state a noncommercial open-weights license for Dev and a Pro variant available only on the Speridlabs platform.",
+            "subject_id": "iris-360",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PROJECT_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured HF model card license and GitHub README."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Model/card creation precedes the W52 window; W52 material is discussion/context only.",
+            "subject_id": "iris-360",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          },
+          {
+            "statement_id": "limitation-2",
+            "text": "Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured.",
+            "subject_id": "iris-360",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify iris-360 HF/GitHub creation timing (pre-window), 9B Dev/Pro distinction, 3K equirectangular panorama capability, FLUX.2 klein base, speed claims, noncommercial license and W52 DailyX discussion from captured bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-speridlabs-iris-360; vendor/project/author claims remain attributed and independent replication was not captured.",
+              "subject_ids": [
+                "iris-360"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate:2026-W52:86fda48cd0150edb",
+      "architecture_usage": "SUPPORTING",
+      "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+      "evidence_sha256": "ae7471f515067fe2a567eda8b91ec1ba4437045bb2535de6e1b49434a4414a57",
+      "evidence_card": {
+        "schema_version": "2.0-rc1",
+        "issue_id": "2026-W52",
+        "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+        "basis": {
+          "task_sha256": "d6a4adad3d89fa12809ff044a3d0469c479f0c967dca483fb548e4fe31e0599e",
+          "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+          "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+          "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+        },
+        "status": "VERIFIED",
+        "entities": [
+          {
+            "entity_id": "duplexone",
+            "canonical_name": "DuplexOne full-duplex agent",
+            "entity_type": "PAPER",
+            "organization": null,
+            "canonical_url": "https://arxiv.org/abs/2612.40869"
+          }
+        ],
+        "artifact": {
+          "primary_subject_id": "duplexone",
+          "artifact_type": "PAPER",
+          "canonical_name": "DuplexOne full-duplex agent",
+          "canonical_url": "https://arxiv.org/abs/2612.40869"
+        },
+        "temporal": {
+          "observed_at": "2026-12-28T11:49:25Z",
+          "events": [
+            {
+              "event_id": "event-1",
+              "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+              "event_date": "2026-12-24T12:08:19Z",
+              "subject_id": "duplexone",
+              "subject_role": "PRIMARY_SUBJECT",
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ]
+        },
+        "sources": [
+          {
+            "source_id": "src-1",
+            "url": "https://arxiv.org/abs/2612.40869",
+            "source_class": "PRIMARY_PAPER",
+            "title": "arXiv:2612.40869 DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
+            "published_at": "2026-12-24T12:08:19Z",
+            "accessed_at": "2026-12-28T11:49:25Z",
+            "role": "Discovery-bounded source used for factual verification"
+          }
+        ],
+        "claims": [
+          {
+            "statement_id": "claim-1",
+            "text": "arXiv:2612.40869 was submitted 2026-12-24T12:08:19Z.",
+            "subject_id": "duplexone",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "PRIMARY_FACT",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured arXiv abstract page."
+          },
+          {
+            "statement_id": "claim-2",
+            "text": "The authors introduce DuplexOne, a 9.5B full-duplex multimodal model unifying continuous speech, live screen observations, tool invocation and GUI control on one real-time timeline, trained in three phases including reasoning-augmented agentic SFT and full-duplex RL.",
+            "subject_id": "duplexone",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured arXiv abstract."
+          },
+          {
+            "statement_id": "claim-3",
+            "text": "The authors report it handles interruptions/redirects and live desktop control better than turn-based/cascade pipelines.",
+            "subject_id": "duplexone",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "AUTHOR_CLAIM",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Captured arXiv abstract."
+          }
+        ],
+        "metrics": [],
+        "limitations": [
+          {
+            "statement_id": "limitation-1",
+            "text": "Results are author-reported and independent replication was not captured.",
+            "subject_id": "duplexone",
+            "subject_role": "PRIMARY_SUBJECT",
+            "evidence_class": "INFERENCE",
+            "source_ids": [
+              "src-1"
+            ],
+            "context": "Evidence boundary retained for downstream editorial use."
+          }
+        ],
+        "verification": {
+          "targets": [
+            {
+              "target": "Verify arXiv:2612.40869 submission date, DuplexOne 9.5B full-duplex model scope, three-phase training and reported real-time tool/GUI/interruption claims from captured arXiv bytes.",
+              "status": "VERIFIED",
+              "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-arxiv-duplexone; vendor/project/author claims remain attributed and independent replication was not captured.",
+              "subject_ids": [
+                "duplexone"
+              ],
+              "source_ids": [
+                "src-1"
+              ]
+            }
+          ],
+          "unresolved_questions": [],
+          "contradictions": []
+        }
+      }
+    }
+  ],
+  "drafting_constraints": {
+    "language": "ja",
+    "raw_sources_forbidden": true,
+    "unknowns_remain_unknown": true,
+    "citation_granularity": "EVENT_CLAIM_METRIC_LIMITATION"
+  },
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "音声・メディア・リアルタイムエージェント"
+  }
+}

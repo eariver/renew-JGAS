@@ -1,0 +1,672 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "research_profile": "WEEKLY",
+  "publication_profile": "WEEKLY_MAGAZINE",
+  "package_id": "P4-audio-media-realtime-creative",
+  "draft_version": "v1.0",
+  "status": "ESTABLISHED",
+  "basis": {
+    "draft_package_sha256": "0a195eddb78ea168b7ca19c99361048c97dbe756692b1f9cd535d7c5e1036fdd",
+    "prompt_id": "article-drafting-v2",
+    "prompt_sha256": "b687313312a23025228c16c3f10cb68f669b910cd7215e41886d4dd91f44fe11"
+  },
+  "runner": {
+    "provider": "renew-JGAS-DeepSeek",
+    "model": "deepseek-v4.1-flash",
+    "invocation": "w52-drafting-synthesis-20261228",
+    "generated_at": "2026-12-28T12:23:28Z",
+    "run_reference": "w52-drafting-synthesis-20261228"
+  },
+  "headline": "音声・メディア生成とリアルタイムエージェント",
+  "deck": "OpenAI Sound System CardがW52の音声生成を主導し、W51継続のComfyUI v0.50.0、窓直前のMeta GSLM2・Speridlabs iris-360、arXiv DuplexOneが音声言語モデル・メディアツール・リアルタイムfull-duplex研究の文脈を補った。品質・提供範囲・watermark・ライセンス・研究段階の主張はOpenAI/Comfy-Org/Meta/Speridlabs/著者報告で、独立評価・法務reviewは限定的である。",
+  "deck_attribution_mode": "MIXED",
+  "deck_evidence_refs": [
+    {
+      "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "openai-sound-model",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "gslm2",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "iris-360",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+      "kind": "CLAIM",
+      "evidence_id": "claim-1",
+      "subject_id": "duplexone",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+      "kind": "CLAIM",
+      "evidence_id": "claim-2",
+      "subject_id": "duplexone",
+      "subject_role": "PRIMARY_SUBJECT"
+    },
+    {
+      "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+      "kind": "CLAIM",
+      "evidence_id": "claim-3",
+      "subject_id": "duplexone",
+      "subject_role": "PRIMARY_SUBJECT"
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p4-heading",
+      "block_type": "HEADING",
+      "text": "音声・メディア生成とリアルタイムエージェント",
+      "attribution_mode": "NONE",
+      "evidence_refs": []
+    },
+    {
+      "block_id": "p4-sound-system-card",
+      "block_type": "PARAGRAPH",
+      "text": "OpenAIのDeployment Safety Hubは2026-12-23、Sound System Cardを公開した。cardはtext-to-audio modelを説明し、sound effects、ambience、instrumental music、speechをChatGPTとCodexへ提供し、paid plansはGo以上が対象である。このmodelはtextからaudioを生成し、既存の録音を編集することはできない。cardによれば、partner music data、trainer/researcher data、public non-music dataで訓練され、Google DeepMindのSynthID watermarkを埋め込み、OpenAIのpublic detection toolで検出できるが、短いまたはmixed clipでは検出が難しい。能力・training data・safety・watermarkの主張はOpenAI報告で、独立したaudio評価・watermark評価は未取得である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-comfyui",
+      "block_type": "PARAGRAPH",
+      "text": "ComfyUIは2026-12-23T23:44:35Zにv0.50.0を公開した（W51-selected v0.49.0の継続）。release notesはresident quantized-weight optimization for GEMM、Qwen bundled DFlash M8/M16 decoding、Kandinsky ImageSR 2.0、ACE Music audio codes to Yue2、ForecastCache、Muse-Glimmer-1.5-30B native text encoder/generation support、PixVerse V7 partner nodesを挙げる。project-reported release notesで独立したUI/model testingは未取得である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-pre-window-gslm2-iris",
+      "block_type": "PARAGRAPH",
+      "text": "窓直前のSUPPORTING文脈として、Metaのfacebook/gslm2-6.5b Hugging Face model card metadataはlastModified 2026-12-18T19:15Z（W52 window前）を記録し、W52 DailyX 2026-12-22がHugging Face releaseを報じた。cardはGSLM2を6.48B parameters（OPT 7B preset）のconversational spoken language modelとし、論文「GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling」（arXiv:2611.01143）に対応し、LibriSpeech-960hで訓練したSpidR 2.0 encoderからspeech-unit IDsを取ると説明する。cardはCC BY-NC 4.0 licenseとbest checkpoint training step 733000を記載する。Speridlabsのiris-360はHugging Face metadataのcreation 2026-12-18T04:25Z（窓前、last modified 2026-12-21）、GitHub repository createdAt 2026-12-18T01:24Zで、W52 DailyX 2026-12-24が議論した。model cardはiris-360 Devを9B-parameter open-weights modelとし、prompt・photosまたは両方から3K equirectangular 360-degree panoramaを生成し、FLUX.2 klein baseから作られ、fast 10s H100/25s RTX 5090、dev 58s H100と報告する。card/repositoryはDevにnoncommercial open-weights license、Pro variantはSperidlabs platform限定としている。速度・品質・license・derivative-baseの主張はproject報告で独立benchmarkは未取得である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-duplexone",
+      "block_type": "PARAGRAPH",
+      "text": "arXiv:2612.40869は2026-12-24T12:08:19Zにsubmittedされ、著者らは9.5B full-duplex multimodal model DuplexOneを提示する。continuous speech、live screen observations、tool invocation、GUI controlを1つのreal-time timeline上で統合し、reasoning-augmented agentic SFTとfull-duplex RLを含む3段階で訓練したとし、turn-based/cascade pipelinesよりinterruptions/redirectsとlive desktop controlをうまく扱うと報告する。結果は著者報告で独立再現は未取得である。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "p4-synthesis-note",
+      "block_type": "NOTE",
+      "text": "本節では、OpenAI Sound System CardをPRIMARYとし、W51継続のComfyUI v0.50.0、窓直前のMeta GSLM2・Speridlabs iris-360、arXiv DuplexOneをSUPPORTINGとして整理した。音声・media・リアルタイム領域の品質・速度・提供範囲・watermark・ライセンス・能力主張はOpenAI/Comfy-Org/Meta/Speridlabs/著者報告で独立評価・法務review・再現はなく、窓前項目はW52新規releaseではなく、GSLM2はCC BY-NC 4.0、iris-360 Devはnoncommercial/Pro platform限定である。Completenessのtechnical-significance/carry-over LIMITATIONを保持し、W52 INSPECT Mistral Vibe harnessとDROP 7件を本節の主要結論へ入れない。",
+      "attribution_mode": "MIXED",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-1",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-2",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "CLAIM",
+          "evidence_id": "claim-3",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    },
+    {
+      "block_id": "P4-audio-media-realtime-creative-boundaries",
+      "block_type": "CLAIM_BOUNDARY",
+      "text": "この節の読解上の境界: P4ではOpenAI Sound System Card（2026-12-23、paid plans Go以上、既存録音編集不可、SynthID）を主軸とし、ComfyUI v0.50.0はW51 v0.49.0継続の2026-12-23 release、Meta GSLM2（2026-12-18T19:15Z）とSperidlabs iris-360（2026-12-18T04:25Z/01:24Z）は窓前、arXiv DuplexOneは2026-12-24窓内研究paperであることを明示する。 / Sound System Cardのtraining-data・watermark・検出・capability・提供plan主張はOpenAI-reportedで独立audio/watermark評価はなく、短い/混合clipではSynthID検出が困難とされる限界を含む。 / ComfyUI v0.50.0のfeature/optimization主張はproject-reportedで独立UI/modelテストはなく、GPU/ノード依存の可能性を保持する。 / GSLM2はCC BY-NC 4.0で商用利用制限があり、iris-360 Devはnoncommercial open-weights license・ProはSperidlabs platform限定、DuplexOneはauthor-reportedでpublic code/weight確認はない。 / Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-28、W52 INSPECT Mistral Vibe harness/DROP 7件の本文除外を保持する。 / Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured. / Project-reported release notes; independent UI/model testing was not captured. / Model card precedes the W52 window (Dec 18); W52 material is release discussion only. / Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use. / Model/card creation precedes the W52 window; W52 material is discussion/context only. / Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured. / Results are author-reported and independent replication was not captured.",
+      "attribution_mode": "INFERENCE",
+      "evidence_refs": [
+        {
+          "evidence_task_id": "evidence:2026-W52:3a3f66fbf13762ca",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "openai-sound-model",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "comfyui",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:ef97bccb795d8878",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "gslm2",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:98a7519c178051d4",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-2",
+          "subject_id": "iris-360",
+          "subject_role": "PRIMARY_SUBJECT"
+        },
+        {
+          "evidence_task_id": "evidence:2026-W52:58513807f731a7b6",
+          "kind": "LIMITATION",
+          "evidence_id": "limitation-1",
+          "subject_id": "duplexone",
+          "subject_role": "PRIMARY_SUBJECT"
+        }
+      ]
+    }
+  ],
+  "must_cover_coverage": [
+    {
+      "requirement": "weekly:current-relevance OpenAI Sound System Card（2026-12-23）を主軸に、W51継続のComfyUI v0.50.0（12-23）、窓直前のMeta GSLM2（12-18）・Speridlabs iris-360（12-18）、arXiv DuplexOne（12-24）を明示的境界付き補助文脈として整理する",
+      "block_ids": [
+        "p4-sound-system-card",
+        "p4-comfyui",
+        "p4-pre-window-gslm2-iris",
+        "p4-duplexone",
+        "p4-synthesis-note",
+        "P4-audio-media-realtime-creative-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:technical-significance Sound System Cardのtext-to-audio model・sound effects/ambience/instrumental music/speech・ChatGPT/Codex paid plans starting at Go以上・既存録音の編集不可・partner music data/trainer-researcher data/public non-music data・Google DeepMind SynthID watermark/OpenAI public detection tool・短い/混合clipでの検出困難、ComfyUI v0.50.0のresident quantized-weight GEMM optimization・Qwen bundled DFlash M8/M16・Kandinsky ImageSR 2.0・ACE Music audio codes to Yue2・ForecastCache・Muse-Glimmer-1.5-30B native text encoder/generation support・PixVerse V7 partner nodes、GSLM2の6.48B/OPT 7B preset・SpidR 2.0/LibriSpeech-960h・CC BY-NC 4.0・step 733000、iris-360 Dev/Proの9B/FLUX.2 klein base・3K equirectangular panorama・fast 10s H100/25s RTX 5090/dev 58s H100・noncommercial Dev license、DuplexOneの9.5B full-duplex speech/live screen/tool/GUI three-phase trainingを各報告主体の主張として区別する",
+      "block_ids": [
+        "p4-sound-system-card",
+        "p4-comfyui",
+        "p4-pre-window-gslm2-iris",
+        "p4-duplexone",
+        "p4-synthesis-note",
+        "P4-audio-media-realtime-creative-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:supporting-research Sound System Cardのaudio capability/training data/watermark検出はOpenAI-reportedで独立audio/watermark評価はなく、ComfyUI v0.50.0はproject-reportedで独立UI/model testなし、GSLM2はmodel card pre-windowでCC BY-NC 4.0、iris-360はHF/GitHub creation 2026-12-18 pre-windowでDev noncommercial・Pro platform限定、DuplexOneはauthor-reportedで独立再現なしであることを保持する",
+      "block_ids": [
+        "p4-sound-system-card",
+        "p4-comfyui",
+        "p4-pre-window-gslm2-iris",
+        "p4-duplexone",
+        "p4-synthesis-note",
+        "P4-audio-media-realtime-creative-boundaries"
+      ]
+    },
+    {
+      "requirement": "weekly:authority-limits 音声・media・リアルタイム領域の品質・速度・提供範囲・watermark・ライセンス・能力主張はOpenAI/Comfy-Org/Meta/Speridlabs/著者報告で独立評価・法務review・再現はなく、窓前項目はW52新規releaseではなく、W52 INSPECT Mistral Vibe harnessとDROP 7件を本文主要結論へ入れず、Completenessのtechnical-significance/carry-over LIMITATIONを保持する",
+      "block_ids": [
+        "p4-sound-system-card",
+        "p4-comfyui",
+        "p4-pre-window-gslm2-iris",
+        "p4-duplexone",
+        "p4-synthesis-note",
+        "P4-audio-media-realtime-creative-boundaries"
+      ]
+    }
+  ],
+  "boundary_dispositions": [
+    {
+      "boundary": "P4ではOpenAI Sound System Card（2026-12-23、paid plans Go以上、既存録音編集不可、SynthID）を主軸とし、ComfyUI v0.50.0はW51 v0.49.0継続の2026-12-23 release、Meta GSLM2（2026-12-18T19:15Z）とSperidlabs iris-360（2026-12-18T04:25Z/01:24Z）は窓前、arXiv DuplexOneは2026-12-24窓内研究paperであることを明示する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Sound System Cardのtraining-data・watermark・検出・capability・提供plan主張はOpenAI-reportedで独立audio/watermark評価はなく、短い/混合clipではSynthID検出が困難とされる限界を含む。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "ComfyUI v0.50.0のfeature/optimization主張はproject-reportedで独立UI/modelテストはなく、GPU/ノード依存の可能性を保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "GSLM2はCC BY-NC 4.0で商用利用制限があり、iris-360 Devはnoncommercial open-weights license・ProはSperidlabs platform限定、DuplexOneはauthor-reportedでpublic code/weight確認はない。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Completeness LIMITATION（technical-significance/carry-over）、窓後capture 2026-12-28、W52 INSPECT Mistral Vibe harness/DROP 7件の本文除外を保持する。",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Capability, training-data, safety and watermark claims are OpenAI-reported; independent audio or watermark evaluation was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Project-reported release notes; independent UI/model testing was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Model card precedes the W52 window (Dec 18); W52 material is release discussion only.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Performance and language-modeling claims were not independently validated; CC BY-NC 4.0 restricts commercial use.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Model/card creation precedes the W52 window; W52 material is discussion/context only.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Speed, quality, license and derivative-base claims are project-reported; no independent benchmark was captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    },
+    {
+      "boundary": "Results are author-reported and independent replication was not captured.",
+      "handling": "EXPLICITLY_STATED",
+      "block_ids": [
+        "P4-audio-media-realtime-creative-boundaries"
+      ],
+      "rationale": "Approved Architecture boundary is preserved explicitly in the Draft Result."
+    }
+  ],
+  "profile_extensions": {},
+  "publication_extensions": {
+    "section_label": "音声・メディア・リアルタイムエージェント"
+  }
+}

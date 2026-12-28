@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Local LLM Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hf-yellow:#FFD21E; --hf-orange:#FF9D00;
+    --gray-50:#F9FAFB; --gray-100:#F3F4F6; --gray-200:#E5E7EB; --gray-300:#D1D5DB; --gray-400:#9CA3AF;
+    --gray-500:#6B7280; --gray-600:#4B5563; --gray-700:#374151; --gray-800:#1F2937; --gray-900:#111827;
+    --gray-850:#141C2E; --gray-925:#101623; --gray-950:#0B0F19;
+    --font-sans:"Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow-alt:0 10px 20px #0000000a,0 2px 6px #0000000a,0 0 1px #0000000a;
+    --accent-hover:#4F46E5;
+    /* dashboard slots mapped to Hub tokens */
+    --font-anthropic-sans: var(--font-sans);
+    --font-anthropic-serif: var(--font-sans);
+    --color-fg: #000000; --color-fg-muted: var(--gray-500); --color-panel: #FFFFFF; --color-border-line: var(--gray-200);
+    --color-bad: #B91C1C; --page-bg: #FFFFFF;
+    --cds-gap-lg: 24px; --cds-gap-md: 16px; --cds-gap-sm: 8px; --cds-gap-xs: 4px;
+    --cds-pad-lg: 20px; --cds-pad-md: 12px; --cds-pad-sm: 8px; --cds-radius: 12px;
+    --cds-font-size-title: 34px; --cds-font-size-body: 16px; --cds-font-size-heading: 18px; --cds-font-size-caption: 13px;
+    --cds-font-weight-medium: 600;
+    --cds-chart-grid: var(--gray-100); --cds-chart-reference: var(--gray-400); --cds-text-secondary: var(--gray-500);
+    --cds-surface-popover: #FFFFFF; --cds-border: var(--gray-200); --cds-shadow-popover: var(--shadow-alt);
+    --header-bg: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-fg: #E5E7EB; --color-fg-muted: var(--gray-400); --color-panel: var(--gray-925); --color-border-line: var(--gray-800);
+      --color-bad: #F87171; --page-bg: var(--gray-950);
+      --cds-chart-grid: var(--gray-800); --cds-chart-reference: var(--gray-500); --cds-text-secondary: var(--gray-400);
+      --cds-surface-popover: var(--gray-850); --cds-border: #374151; --cds-shadow-popover: 0 10px 20px #00000066;
+      --accent-hover: #EAB308; --header-bg: var(--gray-950);
+    }
+  }
+  body { margin: 0; background: var(--page-bg); color: var(--color-fg); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .hf-bar { height: 3px; background: linear-gradient(90deg, var(--hf-yellow), var(--hf-orange)); }
+  .hf-header { background: var(--header-bg); border-bottom: 1px solid var(--color-border-line); }
+  .hf-header-in, .hf-main, .ds-foot { max-width: 1280px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 40px); box-sizing: border-box; }
+  .hf-header-in { height: 64px; display: flex; align-items: center; gap: 12px; }
+  .hf-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-fg); text-decoration: none; font-weight: 700; font-size: 26px; letter-spacing: -.015em; white-space: nowrap; }
+  .hf-brand svg { flex: none; }
+  .hf-crumb { font-family: var(--font-mono); font-size: 15px; color: var(--color-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .hf-crumb b { color: var(--color-fg); font-weight: 500; }
+  .hf-nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 16px; }
+  .hf-nav a { color: var(--gray-700); text-decoration: none; }
+  .hf-nav a:hover { color: var(--accent-hover); }
+  .hf-cta { background: #000; color: #fff !important; border-radius: 9999px; padding: .4rem 1rem; font-weight: 600; }
+  .hf-cta:hover { color: #fff !important; opacity: .88; }
+  @media (prefers-color-scheme: dark) { .hf-nav a { color: var(--gray-300); } .hf-cta { background: #fff; color: #000 !important; } .hf-cta:hover { color: #000 !important; } }
+  @media (max-width: 720px) { .hf-nav a:not(.hf-cta) { display: none; } }
+  .hf-main { padding-top: 14px; padding-bottom: 8px; }
+  .dash-skeleton { opacity: .4; }
+  .ds-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 24px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--color-border-line); }
+  .ds-foot a { color: inherit; }
+  .ds-foot a:hover { color: var(--accent-hover); }
+  /* link-colours */
+  /* Links with no colour rule of their own (card descriptions, notes, Read more texts, phone cards...): browser blue was
+     #0000EE on the dark cards (1.9:1). Light keeps the browser's look; dark gets a light blue (AA on every dark surface).
+     Zero specificity (:where), so every existing rule (color: inherit, nav, tags, footer...) still wins; SVG links untouched. */
+  :root { --link: #0000EE; --link-visited: #551A8B; --link-hover: var(--accent-hover); }
+  @media (prefers-color-scheme: dark) { :root { --link: #8AB4F8; --link-visited: #8AB4F8; } }
+  :where(a:not(svg a)) { color: var(--link); }
+  :where(a:not(svg a):visited) { color: var(--link-visited); }
+  :where(a:not(svg a):hover) { color: var(--link-hover); }
+  :where(a:not(svg a):focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="hf-bar"></div>
+<header class="hf-header"><div class="hf-header-in">
+  <a class="hf-brand" href="index.html" data-dsV03><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 88" width="30" height="28" fill="none" role="img" aria-label="Hugging Face">
+	<path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z" />
+	<path
+		fill="#FF9D0B"
+		d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z"
+	/>
+	<path
+		fill="#3A3B45"
+		d="M58.5 32.3c1.28.44 1.78 3.06 3.07 2.38a5 5 0 1 0-6.76-2.07c.61 1.15 2.55-.72 3.7-.32ZM34.95 32.3c-1.28.44-1.79 3.06-3.07 2.38a5 5 0 1 1 6.76-2.07c-.61 1.15-2.56-.72-3.7-.32Z"
+	/>
+	<path
+		fill="#FF323D"
+		d="M46.96 56.29c9.83 0 13-8.76 13-13.26 0-2.34-1.57-1.6-4.09-.36-2.33 1.15-5.46 2.74-8.9 2.74-7.19 0-13-6.88-13-2.38s3.16 13.26 13 13.26Z"
+	/>
+	<path
+		fill="#3A3B45"
+		fill-rule="evenodd"
+		d="M39.43 54a8.7 8.7 0 0 1 5.3-4.49c.4-.12.81.57 1.24 1.28.4.68.82 1.37 1.24 1.37.45 0 .9-.68 1.33-1.35.45-.7.89-1.38 1.32-1.25a8.61 8.61 0 0 1 5 4.17c3.73-2.94 5.1-7.74 5.1-10.7 0-2.34-1.57-1.6-4.09-.36l-.14.07c-2.31 1.15-5.39 2.67-8.77 2.67s-6.45-1.52-8.77-2.67c-2.6-1.29-4.23-2.1-4.23.29 0 3.05 1.46 8.06 5.47 10.97Z"
+		clip-rule="evenodd"
+	/>
+	<path
+		fill="#FF9D0B"
+		d="M70.71 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM24.21 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM17.52 48c-1.62 0-3.06.66-4.07 1.87a5.97 5.97 0 0 0-1.33 3.76 7.1 7.1 0 0 0-1.94-.3c-1.55 0-2.95.59-3.94 1.66a5.8 5.8 0 0 0-.8 7 5.3 5.3 0 0 0-1.79 2.82c-.24.9-.48 2.8.8 4.74a5.22 5.22 0 0 0-.37 5.02c1.02 2.32 3.57 4.14 8.52 6.1 3.07 1.22 5.89 2 5.91 2.01a44.33 44.33 0 0 0 10.93 1.6c5.86 0 10.05-1.8 12.46-5.34 3.88-5.69 3.33-10.9-1.7-15.92-2.77-2.78-4.62-6.87-5-7.77-.78-2.66-2.84-5.62-6.25-5.62a5.7 5.7 0 0 0-4.6 2.46c-1-1.26-1.98-2.25-2.86-2.82A7.4 7.4 0 0 0 17.52 48Zm0 4c.51 0 1.14.22 1.82.65 2.14 1.36 6.25 8.43 7.76 11.18.5.92 1.37 1.31 2.14 1.31 1.55 0 2.75-1.53.15-3.48-3.92-2.93-2.55-7.72-.68-8.01.08-.02.17-.02.24-.02 1.7 0 2.45 2.93 2.45 2.93s2.2 5.52 5.98 9.3c3.77 3.77 3.97 6.8 1.22 10.83-1.88 2.75-5.47 3.58-9.16 3.58-3.81 0-7.73-.9-9.92-1.46-.11-.03-13.45-3.8-11.76-7 .28-.54.75-.76 1.34-.76 2.38 0 6.7 3.54 8.57 3.54.41 0 .7-.17.83-.6.79-2.85-12.06-4.05-10.98-8.17.2-.73.71-1.02 1.44-1.02 3.14 0 10.2 5.53 11.68 5.53.11 0 .2-.03.24-.1.74-1.2.33-2.04-4.9-5.2-5.21-3.16-8.88-5.06-6.8-7.33.24-.26.58-.38 1-.38 3.17 0 10.66 6.82 10.66 6.82s2.02 2.1 3.25 2.1c.28 0 .52-.1.68-.38.86-1.46-8.06-8.22-8.56-11.01-.34-1.9.24-2.85 1.31-2.85Z"
+	/>
+	<path
+		fill="#FFD21E"
+		d="M38.6 76.69c2.75-4.04 2.55-7.07-1.22-10.84-3.78-3.77-5.98-9.3-5.98-9.3s-.82-3.2-2.69-2.9c-1.87.3-3.24 5.08.68 8.01 3.91 2.93-.78 4.92-2.29 2.17-1.5-2.75-5.62-9.82-7.76-11.18-2.13-1.35-3.63-.6-3.13 2.2.5 2.79 9.43 9.55 8.56 11-.87 1.47-3.93-1.71-3.93-1.71s-9.57-8.71-11.66-6.44c-2.08 2.27 1.59 4.17 6.8 7.33 5.23 3.16 5.64 4 4.9 5.2-.75 1.2-12.28-8.53-13.36-4.4-1.08 4.11 11.77 5.3 10.98 8.15-.8 2.85-9.06-5.38-10.74-2.18-1.7 3.21 11.65 6.98 11.76 7.01 4.3 1.12 15.25 3.49 19.08-2.12Z"
+	/>
+	<path
+		fill="#FF9D0B"
+		d="M77.4 48c1.62 0 3.07.66 4.07 1.87a5.97 5.97 0 0 1 1.33 3.76 7.1 7.1 0 0 1 1.95-.3c1.55 0 2.95.59 3.94 1.66a5.8 5.8 0 0 1 .8 7 5.3 5.3 0 0 1 1.78 2.82c.24.9.48 2.8-.8 4.74a5.22 5.22 0 0 1 .37 5.02c-1.02 2.32-3.57 4.14-8.51 6.1-3.08 1.22-5.9 2-5.92 2.01a44.33 44.33 0 0 1-10.93 1.6c-5.86 0-10.05-1.8-12.46-5.34-3.88-5.69-3.33-10.9 1.7-15.92 2.78-2.78 4.63-6.87 5.01-7.77.78-2.66 2.83-5.62 6.24-5.62a5.7 5.7 0 0 1 4.6 2.46c1-1.26 1.98-2.25 2.87-2.82A7.4 7.4 0 0 1 77.4 48Zm0 4c-.51 0-1.13.22-1.82.65-2.13 1.36-6.25 8.43-7.76 11.18a2.43 2.43 0 0 1-2.14 1.31c-1.54 0-2.75-1.53-.14-3.48 3.91-2.93 2.54-7.72.67-8.01a1.54 1.54 0 0 0-.24-.02c-1.7 0-2.45 2.93-2.45 2.93s-2.2 5.52-5.97 9.3c-3.78 3.77-3.98 6.8-1.22 10.83 1.87 2.75 5.47 3.58 9.15 3.58 3.82 0 7.73-.9 9.93-1.46.1-.03 13.45-3.8 11.76-7-.29-.54-.75-.76-1.34-.76-2.38 0-6.71 3.54-8.57 3.54-.42 0-.71-.17-.83-.6-.8-2.85 12.05-4.05 10.97-8.17-.19-.73-.7-1.02-1.44-1.02-3.14 0-10.2 5.53-11.68 5.53-.1 0-.19-.03-.23-.1-.74-1.2-.34-2.04 4.88-5.2 5.23-3.16 8.9-5.06 6.8-7.33-.23-.26-.57-.38-.98-.38-3.18 0-10.67 6.82-10.67 6.82s-2.02 2.1-3.24 2.1a.74.74 0 0 1-.68-.38c-.87-1.46 8.05-8.22 8.55-11.01.34-1.9-.24-2.85-1.31-2.85Z"
+	/>
+	<path
+		fill="#FFD21E"
+		d="M56.33 76.69c-2.75-4.04-2.56-7.07 1.22-10.84 3.77-3.77 5.97-9.3 5.97-9.3s.82-3.2 2.7-2.9c1.86.3 3.23 5.08-.68 8.01-3.92 2.93.78 4.92 2.28 2.17 1.51-2.75 5.63-9.82 7.76-11.18 2.13-1.35 3.64-.6 3.13 2.2-.5 2.79-9.42 9.55-8.55 11 .86 1.47 3.92-1.71 3.92-1.71s9.58-8.71 11.66-6.44c2.08 2.27-1.58 4.17-6.8 7.33-5.23 3.16-5.63 4-4.9 5.2.75 1.2 12.28-8.53 13.36-4.4 1.08 4.11-11.76 5.3-10.97 8.15.8 2.85 9.05-5.38 10.74-2.18 1.69 3.21-11.65 6.98-11.76 7.01-4.31 1.12-15.26 3.49-19.08-2.12Z"
+	/>
+</svg><span>Local LLM Leaderboard</span></a>
+  <nav class="hf-nav">
+    <a href="index.html">Leaderboard</a>
+    <a href="methodology.html" aria-current="page" style="font-weight:600">Methodology</a>
+    <a href="request.html">Request</a>
+    <a class="hf-cta" href="https://github.com/NielsRogge/harbor-hf-jobs" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="hf-main">
+<style>
+  .mt { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; font-family: var(--font-sans); color: var(--color-fg); }
+  @media (max-width: 860px) { .mt { grid-template-columns: 1fr; } .mt-toc { position: static !important; } }
+  .mt-toc { position: sticky; top: 16px; font-size: 14px; border-left: 1px solid var(--color-border-line); padding-left: 14px; }
+  .mt-toc p { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .mt-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .mt-toc ol ol { padding-left: 12px; margin-top: 6px; }
+  .mt-toc a { color: var(--color-fg-muted); text-decoration: none; }
+  .mt-toc a:hover { color: var(--accent-hover); }
+  .mt-body { max-width: 860px; font-size: 16px; line-height: 1.6; }
+  .mt-body h1 { font-size: 32px; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; margin: 0 0 6px; }
+  .mt-body h2 { font-size: 22px; font-weight: 700; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--color-border-line); scroll-margin-top: 16px; }
+  .mt-body h3 { font-size: 18px; font-weight: 600; margin: 24px 0 6px; scroll-margin-top: 16px; }
+  .mt-body p, .mt-body li { color: var(--color-fg); }
+  .mt-body a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .mt-body a:hover { color: var(--accent-hover); }
+  .mt-body code { font-family: var(--font-mono); font-size: 13.5px; }
+  .mt-kicker { color: var(--color-fg-muted); font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+  .mt-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 9999px; background: #FEF3C7; color: #B45309; }
+  @media (prefers-color-scheme: dark) { .mt-tag { background: #422006; color: #FCD34D; } }
+  .mt-formula { font-family: var(--font-mono); font-size: 15px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 12px 16px; margin: 12px 0; overflow-x: auto; }
+  .mt-tw { overflow-x: auto; margin: 12px 0; }
+  .mt-t { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .mt-t th, .mt-t td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .mt-t th { color: var(--color-fg-muted); font-weight: 600; white-space: nowrap; }
+  .mt-t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mt-dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 16px; margin: 10px 0; font-size: 15px; }
+  .mt-dl dt { color: var(--color-fg-muted); font-weight: 600; }
+  .mt-dl dd { margin: 0; }
+  @media (max-width: 560px) { .mt-dl { grid-template-columns: 1fr; } .mt-dl dd { margin-bottom: 8px; } }
+  .mt-credit { font-size: 15px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 3px solid #FF9D00; border-radius: 8px; padding: 10px 14px; margin: 0 0 8px; }
+  .mt-cols { columns: 3 220px; column-gap: 24px; font-size: 14px; margin: 8px 0; padding-left: 28px; }
+  .mt-cols li { break-inside: avoid; }
+  .mt-card { border: 1px solid var(--color-border-line); border-radius: 12px; padding: 4px 20px 14px; background: var(--color-panel); margin: 16px 0; }
+</style>
+
+<div class="mt">
+  <nav class="mt-toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#index">Local AI Intelligence Index</a></li>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#calculation">How the index is calculated</a>
+        <ol>
+          <li><a href="#formula">Formula</a></li>
+          <li><a href="#coverage">Coverage and failures</a></li>
+          <li><a href="#intervals">95% intervals</a></li>
+          <li><a href="#provisional">Final and provisional runs</a></li>
+        </ol>
+      </li>
+      <li><a href="#parameters">Testing parameters</a></li>
+      <li><a href="#evals">Index evaluations</a>
+        <ol>
+          <li><a href="#deepswe">DeepSWE</a></li>
+          <li><a href="#tb21">Terminal-Bench 2.1</a></li>
+        </ol>
+      </li>
+      <li><a href="#additional">Additional evaluations</a>
+        <ol><li><a href="#tb41-subset">Terminal-Bench 4.1 subset</a></li></ol>
+      </li>
+      <li><a href="#serving">Models, serving and hardware</a></li>
+      <li><a href="#metrics">Cost, time, tokens and memory</a></li>
+      <li><a href="#traces">Traces and data</a></li>
+      <li><a href="#history">Version history</a></li>
+    </ol>
+  </nav>
+
+  <article class="mt-body">
+    <h1>Methodology</h1>
+    <p class="mt-kicker">How the Local AI Intelligence Index and the leaderboards on this Space are produced.</p>
+    <p class="mt-credit">The Local AI Intelligence Index is inspired by the <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">Artificial Analysis Intelligence Index</a>, which benchmarks hosted models and APIs. This is a variant of it for models you run yourself: it compares specific quants and file formats (GGUF, EXL3, FP8/FP4) served with local inference engines, on agentic benchmarks. Its methodology page, structure and principles follow theirs; credit to the Artificial Analysis team for the original.</p>
+
+    <h2 id="index">Local AI Intelligence Index <span class="mt-tag">v0.2 preview</span></h2>
+    <p>The Local AI Intelligence Index measures how well a model, in the exact form you would run it locally (a specific <a href="https://huggingface.co/docs/hub/en/gguf" target="_blank" rel="noopener">GGUF</a>, <a href="https://github.com/turboderp-org/exllamav3" target="_blank" rel="noopener">EXL3</a> or FP8/FP4 <a href="https://huggingface.co/docs/transformers/main/en/quantization/overview" target="_blank" rel="noopener">quant</a>, i.e. a compressed version of a model's weights, with a specific inference engine), performs as an autonomous agent. Version 0.1 combines two agentic benchmarks with equal weight: one for software engineering in real repositories and one for general work in a Linux terminal. Both are run with the same agent harness (<a href="https://pi.dev" target="_blank" rel="noopener">Pi</a>), the same context window and the same budget for every run, so differences between rows come from the model and its quantization.</p>
+    <div class="mt-tw"><table class="mt-t">
+      <thead><tr><th>Category</th><th>Evaluation</th><th>Tasks</th><th>Attempts</th><th>Scoring</th><th>Weight</th><th>Harness</th><th>Agent internet</th></tr></thead>
+      <tbody>
+        <tr><td>Coding</td><td><a href="#deepswe">DeepSWE</a></td><td class="n">113</td><td class="n">1 to 3</td><td>Pass rate: hidden tests pass</td><td class="n">50%</td><td>Pi 1.10.0</td><td>No</td></tr>
+        <tr><td>Terminal / general agentic</td><td><a href="#tb21">Terminal-Bench 2.1</a></td><td class="n">88 of 89</td><td class="n">1 to 3</td><td>Share of tasks solved (task tests pass)</td><td class="n">50%</td><td>Pi 1.10.0</td><td>Yes, filtered</td></tr>
+      </tbody>
+    </table></div>
+    <p>The index is a preview: weights, benchmarks and the number of attempts may change before v1.0. Terminal-Bench 4.1 (shown as an <a href="#additional">additional evaluation</a>) may be added to the index or replace Terminal-Bench 2.1 later. PLE is not part of v0.2.</p>
+
+    <h2 id="principles">Principles</h2>
+    <ul>
+      <li><b>The artifact you download is what we test.</b> Every row is one specific set of weights (a quant file, or an API endpoint for reference), served the way a local user would serve it: <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> for GGUF, <a href="https://github.com/theroyallab/tabbyAPI" target="_blank" rel="noopener">TabbyAPI</a> (ExLlamaV3) for EXL3, <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> for FP8/NVFP4 checkpoints.</li>
+      <li><b>Same harness, same budget.</b> Every run in the index uses Pi 1.10.0, a 262,144-token context window with Pi's automatic compaction, each model's highest officially supported reasoning effort (each row's name says the level it ran at; see <i>Reasoning effort</i> below), the sampling settings its model card recommends, and the same time limits.</li>
+      <li data-effort-note><b>Reasoning effort.</b> Each model is ranked at the highest reasoning effort its developer officially supports, and every quant of a model at the same level: Qwen4 (and its fine-tunes) and Inkling 2 Mini at xhigh, NemoChonk-Nano and DeepSeek-V4.1-Flash at max, Muse Glimmer 1.5 and Qwen3.8 at xhigh (their default), Hy4.1 at high, GLM-5.4 at max. Pi sends the level as the request's reasoning_effort and the chat template writes it into the prompt; every run checks at start-up that the served prompt carries it. Each row's name says the level it ran at. Rows marked provisional ran at a lower level (their template's default, high) and are ranked until their top-effort rerun lands; then the rerun is ranked and the earlier run stays listed as an unranked extra.</li>
+      <li><b>Agentic and verifiable.</b> Tasks are graded by running the benchmark's own tests in a fresh sandbox after the agent is done; no LLM judge is involved in the index.</li>
+      <li><b>Transparent.</b> Every trial's full trace (agent messages, tool calls, logs and grader output) is stored in datasets on the Hugging Face Hub (private for now, see <a href="#traces">Traces and data</a>), and the scores, intervals and run lists behind every chart are downloadable as JSON. The code that runs the evaluations is open: <a href="https://github.com/NielsRogge/harbor-hf-jobs" target="_blank" rel="noopener">harbor-hf-jobs</a>.</li>
+      <li><b>Reproducible infrastructure.</b> All compute runs on <a href="https://huggingface.co/docs/hub/jobs-overview" target="_blank" rel="noopener">Hugging Face Jobs</a>; tasks run in <a href="https://harborframework.com" target="_blank" rel="noopener">Harbor</a>, a framework for running agent benchmarks in sandboxes, with pinned dataset revisions.</li>
+    </ul>
+
+    <h2 id="calculation">How the index is calculated</h2>
+    <h3 id="formula">Formula</h3>
+    <p>Each benchmark gives a score from 0 to 100: the percentage of its tasks the run solved. The index is their mean:</p>
+    <div class="mt-formula">index = 0.5 × DeepSWE pass rate + 0.5 × Terminal-Bench 2.1 score</div>
+    <p>DeepSWE pass rate = tasks passed ÷ tasks graded × 100, of 113 tasks. Terminal-Bench 2.1 score = tasks solved ÷ tasks graded × 100, of 88 tasks. With several attempts, a task counts with its mean over them. For example, a run with every task graded that passes 62 of 113 DeepSWE tasks (54.9) and solves 67 of 88 Terminal-Bench 2.1 tasks (76.1) gets an index of (54.9 + 76.1) / 2 = 65.5.</p>
+    <p>Both benchmarks are scored without normalization: a benchmark where models spread out more contributes more to differences in the index. However many attempts a run has, every graded task weighs the same within its benchmark.</p>
+
+    <h3 id="coverage">Coverage and failures</h3>
+    <ul>
+      <li><b>Limits the model runs into count as failures.</b> A task that ends without a grade because the model ran out of time, context or output scores 0, as in normal use.</li>
+      <li><b>Infrastructure failures are rerun once.</b> Trials lost to problems on our side (a sandbox that died, a provider rate limit, a verifier time-out) are rerun in a separate job; when a task has several graded trials, the last one counts. Tasks still without a reward after the rerun are ungraded: they leave the denominator, and the main page shows how many tasks of each run were graded. Older terminus-2 runs, whose graded tasks were not recorded, still count them as failures.</li>
+      <li><b>Minimum coverage.</b> A run's Terminal-Bench 2.1 score is shown once at least 85 of the 88 tasks are graded and the run has finished. A DeepSWE Pi run is used once at least 110 of 113 tasks are graded.</li>
+      <li><b>One Terminal-Bench 2.1 task, install-windows-3.11, is left out</b> for every run. Its name contains a dot, which Hugging Face Jobs does not accept in the labels our harness gives each sandbox, so until 2026-12-19 its sandbox was refused and the task went ungraded (scored 0) in every run. The label handling is fixed, but most runs were made before the fix; rather than mix runs with and without the task, Terminal-Bench 2.1 is scored over the other 88 tasks for everyone.</li>
+    </ul>
+
+    <h3 id="intervals">95% intervals</h3>
+    <p>Every score comes with a 95% interval that reflects how much it depends on the particular tasks in the benchmark:</p>
+    <ul>
+      <li>DeepSWE: the <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval" target="_blank" rel="noopener">Wilson score interval</a> for a pass rate over the graded tasks; with several attempts, the same t interval as Terminal-Bench 2.1.</li>
+      <li>Terminal-Bench 2.1: mean ± t × sd / √n over the n graded tasks' rewards (a <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student-t</a> interval).</li>
+      <li>Index: the two intervals combined as independent errors, index ± √(a² + b²) / 2, where a and b are the distances from each benchmark score to its own interval bound (computed separately for the lower and upper side).</li>
+    </ul>
+    <p>Runs are evaluated on the same tasks, so two runs can differ significantly even when their whiskers overlap. For pairwise comparisons we use a paired <a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)" target="_blank" rel="noopener">bootstrap</a> over tasks (<code>harbor_hf.bootstrap</code> in the repository).</p>
+
+    <h3 id="provisional">Final and provisional runs</h3>
+    <p>Earlier DeepSWE runs on this Space used Harbor's <a href="https://harborframework.com" target="_blank" rel="noopener">terminus-2</a> agent; we are rerunning every quant with Pi so that both benchmarks use the same harness. The harness changes scores (for most Qwen4 quants Pi scores 1–8 points lower on DeepSWE, for Inkling 2 Mini about 10 points higher), so until the migration is done:</p>
+    <ul>
+      <li><b>Final</b>: the run's DeepSWE score on the board is a Pi run of all 113 tasks and its Terminal-Bench 2.1 score is from Pi.</li>
+      <li><b>Provisional</b>: the DeepSWE Pi run is not on the board yet. The index uses a finished Pi run if one has at least 110 of 113 tasks graded, otherwise the terminus-2 score. Provisional runs are ranked, marked "prov." in the table and listed under the index chart; their index will change once their Pi DeepSWE run is in.</li>
+    </ul>
+
+    <h2 id="parameters">Testing parameters</h2>
+    <dl class="mt-dl">
+      <dt>Agent harness</dt><dd><a href="https://pi.dev" target="_blank" rel="noopener">Pi</a> coding agent 1.10.0, run inside each task's sandbox through Harbor.</dd>
+      <dt>Context window</dt><dd>262,144 tokens, with Pi's automatic compaction when a conversation gets close (16,384 tokens reserved). Up to 32,768 output tokens per model call.</dd>
+      <dt>Reasoning effort</dt><dd>The level the run received, named in the row (e.g. "high", "max"; API rows that sent none: "provider default"). Correction, 2026-12-24: Qwen4 FP8 (API), ThinkingCap FP8 and Swift FP8 were labelled "xhigh" here, but Pi sent "high" to the model, so their runs are now labelled "high". The scores are unchanged. Pi is fixed for new runs.</dd>
+      <dt>Sampling</dt><dd>As recommended on each model card (e.g. temperature 1.0, top-p 0.95 for Muse Glimmer 1.5; temperature 1 without truncation for Inkling 2 Mini); otherwise the engine's defaults for the model.</dd>
+      <dt>Attempts</dt><dd>One to three per task, averaged per task in the index. A repeat counts once at least 110 of the 113 DeepSWE tasks, or 85 of the 88 Terminal-Bench 2.1 tasks, are graded. The DeepSWE and Terminal-Bench 2.1 leaderboards show the first attempt.</dd>
+      <dt>Time limits</dt><dd>2.5× each task's own agent and verifier time limits, since local quants generate more slowly than hosted APIs. From 2026-12-27, a single shell command in an agent's run is stopped after 30 minutes.</dd>
+      <dt>Concurrency</dt><dd>4 tasks at a time per llama.cpp or TabbyAPI server, 16 per vLLM server. Each task has its own CPU sandbox.</dd>
+      <dt>Sandboxes</dt><dd>Each task runs in its own container on a Hugging Face Jobs CPU instance (cpu-basic; larger for tasks that need it). The grader runs in the same container after the agent finishes.</dd>
+    </dl>
+
+    <h2 id="evals">Index evaluations</h2>
+    <div class="mt-card">
+      <h3 id="deepswe">DeepSWE</h3>
+      <dl class="mt-dl">
+        <dt>Dataset</dt><dd><a href="https://huggingface.co/datasets/datacurve/deep-swe" target="_blank" rel="noopener">datacurve/deep-swe</a> at revision <code>6d6f134</code>, all 113 tasks.</dd>
+        <dt>Task</dt><dd>Implement a feature or fix in a real open-source repository from an issue-style description. Graded by hidden tests that must pass after the agent's changes.</dd>
+        <dt>Implementation</dt><dd>The agent has no network access. Git history past each task's base commit is removed before the agent starts, so it cannot read the upstream solution from later commits or branches. The grader runs with network access; three broken tasks are fixed in the grading step, so the reference solutions pass all 113.</dd>
+        <dt>Metric</dt><dd>Pass rate over the graded tasks of 113 (95% interval).</dd>
+        <dt>Note</dt><dd>The official DeepSWE leaderboard uses <a href="https://github.com/SWE-agent/mini-swe-agent" target="_blank" rel="noopener">mini-swe-agent</a>, so our scores are comparable with each other, not with that leaderboard or with model-card numbers.</dd>
+        <dt>Traces</dt><dd>On the Hugging Face Hub, private for now (<a href="#traces">why</a>).</dd>
+      </dl>
+    </div>
+    <div class="mt-card">
+      <h3 id="tb21">Terminal-Bench 2.1</h3>
+      <dl class="mt-dl">
+        <dt>Dataset</dt><dd><a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1" target="_blank" rel="noopener">harborframework/terminal-bench-2.1</a> at revision <code>3e235df</code>: 89 tasks, 88 scored (install-windows-3.11 left out, see <a href="#coverage">Coverage and failures</a>).</dd>
+        <dt>Task</dt><dd>Hard, realistic tasks in a Linux terminal: building and debugging software, system administration, data processing, security, scientific computing. Graded by each task's test script.</dd>
+        <dt>Implementation</dt><dd>The agent has internet access through a URL filter that blocks the benchmark's own sources. The grader runs unconfined, as on Docker (needed for tasks that start local process groups); the two torch-* tasks get a larger CPU sandbox so their tests fit in the time limit.</dd>
+        <dt>Metric</dt><dd>Mean task reward ×100 over the graded tasks of 88 (95% t interval).</dd>
+        <dt>Traces</dt><dd>On the Hugging Face Hub, private for now (<a href="#traces">why</a>).</dd>
+      </dl>
+    </div>
+
+    <h2 id="additional">Additional evaluations</h2>
+    <p>Shown as separate leaderboards on the main page, not part of the v0.2 index:</p>
+    <div class="mt-tw"><table class="mt-t">
+      <thead><tr><th>Evaluation</th><th>Tasks</th><th>Attempts</th><th>Harness</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://huggingface.co/datasets/harborframework/terminal-bench" target="_blank" rel="noopener">Terminal-Bench 4.1</a></td><td class="n">50</td><td class="n">2</td><td>Pi 1.10.0</td><td>A fixed 50-task subset of v4.1.0 (<a href="#tb41-subset">which tasks</a>), at the benchmark's own time limits. A task's score is the mean over its finished attempts; a run shows once its first attempt has ≥ 48 of 50 tasks graded. Candidate for a future index version.</td></tr>
+        <tr><td><a href="https://huggingface.co/datasets/google/physical-engineerings-last-exam" target="_blank" rel="noopener">PLE (Physical-Engineering&#39;s Last Exam)</a></td><td class="n">29</td><td class="n">1</td><td>Pi</td><td>The 29 dev tasks (dataset revision <code>cff3e54</code>), 12 graded by automated checks and 17 by an LLM judge; partial credit. Paused, not part of v0.1.</td></tr>
+      </tbody>
+    </table></div>
+    <h3 id="tb41-subset">Terminal-Bench 4.1 task subset</h3>
+    <p>Terminal-Bench 4.1 (v4.1.0) has 66 tasks. 16 of them cannot run in Hugging Face Jobs sandboxes: 11 need a multi-container (docker-compose) environment, 2 exceed the sandboxes' resource limits and 3 need a GPU. Every run uses the other 50, listed in <code>harbor_hf/benchmarks/subsets/terminal-bench-4.1-50.txt</code> in the repository:</p>
+    <ol class="mt-cols"><li><code>atrx-vep-crispr</code></li><li><code>batched-eval-parity</code></li><li><code>biped-contact-dynamics</code></li><li><code>bun-sourcemap-leak</code></li><li><code>cad-model</code></li><li><code>cargo-flight-dispatch</code></li><li><code>coq-block-bound</code></li><li><code>data-anonymization</code></li><li><code>embedding-drift-monitor</code></li><li><code>fin-saccr-rwa</code></li><li><code>foodstuff-beta-activity</code></li><li><code>formal-crypto</code></li><li><code>freecad-impeller</code></li><li><code>freecad-platform-drawing</code></li><li><code>freecad-spring-clip</code></li><li><code>glycan-ms2-elucidation</code></li><li><code>gsea-proteomics</code></li><li><code>hof-topology-interpenetration</code></li><li><code>html-js-filter</code></li><li><code>interleaved-vigenere</code></li><li><code>ks-solver-cpp</code></li><li><code>lake-temp-glm</code></li><li><code>layout-config-recreation</code></li><li><code>layout-config-recreation2</code></li><li><code>mp-checkpoint-consolidation</code></li><li><code>music-harmony</code></li><li><code>mvcc-lsm-compaction</code></li><li><code>ontology-kg-querying</code></li><li><code>photonic-waveguide-routing</code></li><li><code>pretrain-shard-corruption</code></li><li><code>production-planning</code></li><li><code>protein-autointerp-disulfide</code></li><li><code>react-lead-form</code></li><li><code>retro-console-soc</code></li><li><code>risk-scorer-replay</code></li><li><code>roy-polymorph-cn</code></li><li><code>rs-archive-clone</code></li><li><code>satb-audio-transcription</code></li><li><code>session-window-debug</code></li><li><code>sglang-qwen-burst</code></li><li><code>shadow-relay</code></li><li><code>sound-change-cascade</code></li><li><code>takens-embedding-lean</code></li><li><code>telecom-entity-resolution</code></li><li><code>uefi-bootkit</code></li><li><code>vf2-speedup-networkx</code></li><li><code>vllm-deepseek-streaming</code></li><li><code>vpp-loss-divergence</code></li><li><code>wal-recovery-ordering</code></li><li><code>wdm-design</code></li></ol>
+
+    <h2 id="serving">Models, serving and hardware</h2>
+    <ul>
+      <li><b>GGUF quants</b> are served with llama.cpp (one recent build for all runs; a newer build where a model needs it), 4 parallel slots.</li>
+      <li><b>EXL3 quants</b> are served with TabbyAPI (ExLlamaV3) on one RTX PRO 6000.</li>
+      <li><b>FP8 and NVFP4 checkpoints</b> are served with vLLM.</li>
+      <li><b>API rows</b> (grey in the charts) call the model's original weights through <a href="https://huggingface.co/docs/inference-providers/en/index" target="_blank" rel="noopener">Hugging Face Inference Providers</a>, as a reference for what the quants lose.</li>
+      <li>Self-served models run on NVIDIA <a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener">H200</a> (141 GB) or <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/" target="_blank" rel="noopener">RTX PRO 6000</a> (96 GB) GPUs on Hugging Face Jobs, 1–4 GPUs per job depending on the model's size. The hardware does not change scores, only speed and cost.</li>
+    </ul>
+
+    <h2 id="metrics">Cost, time, tokens and memory</h2>
+    <ul>
+      <li><b>Cost per task</b>: for self-served runs, the GPU time of every job in the run (including reruns and idle time at the end of a job) at $5 per H200-hour and $2.75 per RTX PRO 6000-hour, divided by the number of tasks. For API runs, the recorded tokens at the provider's listed prices. CPU sandboxes are the same for every run and are left out. The index charts use the run's DeepSWE cost.</li>
+      <li><b>Time per task</b>: mean agent wall-clock minutes per task, from the traces.</li>
+      <li><b>Output tokens</b>: totals reported by the serving engine or API; the reasoning share is estimated by tokenizing each step's reasoning and answer text with the model's own tokenizer.</li>
+      <li><b>Minimum memory</b>: what one request at the full 262,144-token context needs: the weights (without input tables that llama.cpp keeps in system RAM), the KV cache at that context and about 1.5 GB of compute buffers. Shown as VRAM and as unified memory (for Macs, which by default let the GPU use about 75% of RAM).</li>
+    </ul>
+
+    <h2 id="traces">Traces and data</h2>
+    <ul>
+      <li>Traces of every trial (agent messages, tool calls, sandbox logs, grader output, per-run results) are stored in datasets on the Hugging Face Hub, but are <b>private for now</b>. They contain the benchmarks' task files, tests and the agents' solutions: publishing them could leak test data into future training sets (data contamination), and would redistribute benchmark content beyond what the datasets' licenses and access terms allow (DeepSWE, Terminal-Bench 4.1 and PLE are gated on the Hub). We plan to release them in a form that respects both.</li>
+      <li>Index and leaderboard data on this Space: <a href="index.json">index.json</a> (index, intervals, final/provisional status), <a href="results.json">results.json</a> (DeepSWE runs with cost, time, tokens and memory), <a href="tb21.json">tb21.json</a> and <a href="tb41.json">tb41.json</a> (Terminal-Bench runs and their job lists).</li>
+      <li>Evaluation code, benchmark profiles and the job queue: <a href="https://github.com/NielsRogge/harbor-hf-jobs" target="_blank" rel="noopener">harbor-hf-jobs</a>.</li>
+    </ul>
+
+    <h2 id="history">Version history</h2>
+    <div class="mt-tw"><table class="mt-t">
+      <thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
+      <tbody>
+        <tr><td>v0.2 preview</td><td>2026-12-28</td><td>Same benchmarks and weights (50% DeepSWE + 50% Terminal-Bench 2.1, Pi). Each model is ranked at the highest reasoning effort its developer officially supports, every quant of a model at the same level, and every row names the level it ran at. Rows that ran at a lower level stay ranked, marked provisional, until their rerun at the top level lands; the rerun then takes their place and they stay on the benchmark boards as unranked extras. First top-level rerun ranked: DeepSeek-V4.1-Flash FP8 (API) at max.</td></tr>
+        <tr><td>v0.1 preview</td><td>2026-12-20</td><td>50% DeepSWE (113 tasks) + 50% Terminal-Bench 2.1 (88 tasks), both with Pi. Methodology page modelled on Artificial Analysis'. Replaces the DeepSWE-only index (terminus-2) previously shown on this Space. Every run with both scores is ranked; runs whose DeepSWE score is not yet a Pi run are marked provisional.</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+</div>
+
+</main>
+<p class="ds-foot">Runs with <a href="https://github.com/NielsRogge/harbor-hf-jobs" target="_blank" rel="noopener">harbor-hf-jobs</a> (Harbor on Hugging Face Jobs). Data: <a href="results.json" target="_blank" rel="noopener">results.json</a>.</p>
+</body>
+</html>

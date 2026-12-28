@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:a42b277d1e8ad120",
+  "basis": {
+    "task_sha256": "270ca7c6e15d060fa7a08a62a82885cbcec4eca1e516fecfcecfc67f69b65621",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "ling-3-3-flash",
+      "canonical_name": "inclusionAI Ling-3.3-flash",
+      "entity_type": "MODEL",
+      "organization": "inclusionAI",
+      "canonical_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "ling-3-3-flash",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "inclusionAI Ling-3.3-flash",
+    "canonical_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-24",
+        "subject_id": "ling-3-3-flash",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "inclusionAI Ling-3.3-flash 560B-A25B multimodal MoE open-weight release",
+      "published_at": "2026-12-24",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "inclusionAI's Ling-3.3-flash Hugging Face model card metadata shows creation 2026-12-24T06:30Z and last modification 2026-12-25T16:51Z before the W52 cutoff; W52 DailyX 2026-12-26 reported early access.",
+      "subject_id": "ling-3-3-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF metadata and DailyX 2026-12-26 topic 1."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The card describes Ling-3.3-flash as a native multimodal MoE with 560B total/25B active parameters, 1M-token context, MIT license and text/image/video inputs.",
+      "subject_id": "ling-3-3-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card introduction."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The card reports Artificial Analysis Intelligence Index v5.1.1 score 41 (up 11 from 30), Terminal-Bench-Science 39.0% and HLE Diamond 37.1.",
+      "subject_id": "ling-3-3-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card benchmark section."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Benchmark, capability, context and license-deployment claims are project-reported; independent evaluation was not captured.",
+      "subject_id": "ling-3-3-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "W52 DailyX 2026-12-26 topic appears at 07:05 JST (22:05Z Dec 25) shortly before the W52 cutoff but after the DailyX file's 07:00 JST metadata boundary.",
+      "subject_id": "ling-3-3-flash",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Ling-3.3-flash HF creation/modification timing, 560B-A25B MoE/1M context/MIT claims, reported Index 41/Terminal-Bench-Science/HLE scores and W52 DailyX boundary from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-inclusionai-ling-3-3-flash; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "ling-3-3-flash"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

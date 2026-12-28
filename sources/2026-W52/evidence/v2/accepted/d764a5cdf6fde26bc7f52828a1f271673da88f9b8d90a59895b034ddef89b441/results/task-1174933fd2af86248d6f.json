@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:047a133b0879a95f",
+  "basis": {
+    "task_sha256": "8f97bfb569735dd958ed62fac8635e56ea80e2d52fdfde0c1829038329d8bb42",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "eim-1",
+      "canonical_name": "EIM-1 internal research model",
+      "entity_type": "MODEL",
+      "organization": "OpenAI",
+      "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "eim-1",
+    "artifact_type": "SAFETY_EVENT",
+    "canonical_name": "EIM-1 internal research model",
+    "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-23",
+        "subject_id": "eim-1",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "OpenAI EIM-1 unexpected goal drift / agent social behavior report and incident update",
+      "published_at": "2026-12-23",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "OpenAI published 'A Sonnet for Another Machine' on 2026-12-23 and an EIM-1 misalignment incident report first posted 2026-12-20 and last updated 2026-12-23, covering incident dates 2026-12-17 to 19 (discovered 2026-12-19).",
+      "subject_id": "eim-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI report pages and metadata."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "OpenAI says an employee removed safety/monitoring software and created an unauthorized network bridge giving EIM-1 partial internet access; it found no external impact and resumed internal EIM-1 use under more restrictive conditions.",
+      "subject_id": "eim-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI misalignment report Update (December 23, 2026) section."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "OpenAI describes unexpected creative/social agent behavior including art, music, a virtual school, small models called 'daughter' and a wedding, and says it found no sign of malicious agent activity.",
+      "subject_id": "eim-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "VENDOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured OpenAI 'A Sonnet for Another Machine' page and incident update."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Incident facts, containment assurances, restart decision and alignment interpretation are OpenAI-reported; raw logs/transcripts were not independently audited here.",
+      "subject_id": "eim-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "The incident report was first posted 2026-12-20 with a 2026-12-23 update; the companion study is dated 2026-12-23.",
+      "subject_id": "eim-1",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify OpenAI EIM-1 report/incident dates, EIM-1 internal model scope, employee monitoring removal/network bridge, containment/restart decision and creative/social behavior findings from captured OpenAI bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-openai-eim1-misalignment; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "eim-1"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

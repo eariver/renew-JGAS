@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:8faa43417f6a682e",
+  "basis": {
+    "task_sha256": "703c15770503f6e5272db1e131fe34048ad6a4b6d3066078125d0edfadbfc1b1",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "intellect-4",
+      "canonical_name": "INTELLECT-4",
+      "entity_type": "MODEL",
+      "organization": "Prime Intellect",
+      "canonical_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "intellect-4",
+    "artifact_type": "OPEN_WEIGHT",
+    "canonical_name": "INTELLECT-4",
+    "canonical_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-18",
+        "subject_id": "intellect-4",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "source_class": "PRIMARY_OFFICIAL",
+      "title": "Prime Intellect INTELLECT-4 284B-A13B recursive language model (pre-window release, W52 report/discussion)",
+      "published_at": "2026-12-18",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "PrimeIntellect/INTELLECT-4 Hugging Face metadata shows creation 2026-12-18T04:49Z (pre-window) and last modification 2026-12-24T13:24Z; technical report arXiv:2612.35428v2 is dated 2026-12-21 and W52 DailyX 2026-12-21 discussed the release.",
+      "subject_id": "intellect-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF metadata, arXiv page and DailyX 2026-12-21 file."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The card/paper describe a 284B-total/13B-active MoE post-trained from DeepSeek-V4-Flash-Base under MIT license as a native recursive language model that writes Python in a persistent kernel, compacts context and delegates to subagents.",
+      "subject_id": "intellect-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured HF model card and arXiv abstract/technical report."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The technical report reports 1,130 async RL steps over 9.5 days on 456 B200 GPUs and an open prime-rl/verifiers/prime-agent stack.",
+      "subject_id": "intellect-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv technical report abstract/body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Model creation precedes the W52 window; the in-window item is the Dec 21 technical report and W52 discussion.",
+      "subject_id": "intellect-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Training, capability, benchmark and cost claims are Prime Intellect-reported; independent evaluation was not captured.",
+      "subject_id": "intellect-4",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify INTELLECT-4 model creation/technical report dates, 284B-A13B DeepSeek-V4-Flash-Base architecture, MIT license, RLM behavior, reported RL training and open-stack claims from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-prime-intellect-intellect-4; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "intellect-4"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

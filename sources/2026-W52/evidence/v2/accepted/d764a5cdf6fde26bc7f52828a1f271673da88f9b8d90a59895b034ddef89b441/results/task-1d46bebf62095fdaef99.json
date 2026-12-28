@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:6ac764e2be466f26",
+  "basis": {
+    "task_sha256": "c61d389fa3b7ecff0c814a0db04000a3fcb9ede43c478cbfbc5f24857f936ce9",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "comfyui",
+      "canonical_name": "ComfyUI",
+      "entity_type": "FRAMEWORK",
+      "organization": "Comfy-Org",
+      "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "comfyui",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "ComfyUI",
+    "canonical_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-23T23:44:35Z",
+        "subject_id": "comfyui",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "ComfyUI v0.50.0 release (W51 release-line follow-up)",
+      "published_at": "2026-12-23T23:44:35Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "ComfyUI published v0.50.0 on 2026-12-23T23:44:35Z, following the W51-selected v0.49.0 release.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON metadata."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes highlight resident quantized-weight optimization for GEMM, Qwen bundled DFlash M8/M16 decoding, Kandinsky ImageSR 2.0, ACE Music audio codes to Yue2, ForecastCache, Muse-Glimmer-1.5-30B native text encoder/generation support and PixVerse V7 partner nodes.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured ComfyUI release notes/changelog body."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Project-reported release notes; independent UI/model testing was not captured.",
+      "subject_id": "comfyui",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify ComfyUI v0.50.0 release timestamp and highlighted features/fixes from captured GitHub Releases JSON, including Muse-Glimmer support and Quant/DFlash changes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-comfyui-v0-50-0; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "comfyui"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

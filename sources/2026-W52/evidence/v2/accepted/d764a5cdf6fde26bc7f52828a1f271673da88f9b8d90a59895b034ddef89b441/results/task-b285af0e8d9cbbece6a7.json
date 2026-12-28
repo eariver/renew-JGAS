@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:3434220026c99e17",
+  "basis": {
+    "task_sha256": "eccb3140bc01d8e22487101d67f9f0d1bddfc8622e726b2c2016dd243219f040",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "rattle",
+      "canonical_name": "Rattle formal-verification language",
+      "entity_type": "FRAMEWORK",
+      "organization": "Anthropic",
+      "canonical_url": "https://github.com/anthropics/rattle"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "rattle",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "Rattle formal-verification language",
+    "canonical_url": "https://github.com/anthropics/rattle"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-17",
+        "subject_id": "rattle",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/anthropics/rattle",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "Anthropic Rattle formal-verification language research preview (pre-window repository, W52 discussion)",
+      "published_at": "2026-12-17",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "The GitHub repository anthropics/rattle shows createdAt 2026-12-17T15:10:54Z, before the W52 window; W52 DailyX 2026-12-21 reports in-window discussion of Rattle.",
+      "subject_id": "rattle",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub repository metadata and DailyX 2026-12-21 file."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The repository describes Rattle as a Rust-like dependently typed language with contracts in AnTT aiming for end-to-end verification to x86-64 Linux executables, including compiler, AnTT proof assistant and Lean/AnTT x86 processor model.",
+      "subject_id": "rattle",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Rattle GitHub README."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The repository says Rattle is an Apache-2.0 research preview that is not security-audited, not maintained and lists limitations: trusted frontend, tested-not-proved x86/Linux model, known holes and FFI assumptions.",
+      "subject_id": "rattle",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured Rattle GitHub README security/limitations sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Repository created 2026-12-17 (pre-W52 window); W52 material is in-window discussion only.",
+      "subject_id": "rattle",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    },
+    {
+      "statement_id": "limitation-2",
+      "text": "Verification, security, performance and limitation statements are project-reported; no independent audit was captured.",
+      "subject_id": "rattle",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify Rattle GitHub creation date, project description/AnTT contracts, Apache-2.0 research-preview status/limitations and W52 DailyX discussion boundary from captured bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-anthropic-rattle; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "rattle"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

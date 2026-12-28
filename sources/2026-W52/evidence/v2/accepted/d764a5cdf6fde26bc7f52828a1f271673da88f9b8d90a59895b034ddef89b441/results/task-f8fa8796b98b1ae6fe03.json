@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:ef96df5d0ca09f11",
+  "basis": {
+    "task_sha256": "5635f8081fd03b4467b728ce0c07504ac9472516e5eb624accb046a3e316c244",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "tensorrt-llm",
+      "canonical_name": "NVIDIA TensorRT-LLM",
+      "entity_type": "FRAMEWORK",
+      "organization": "NVIDIA",
+      "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "tensorrt-llm",
+    "artifact_type": "FRAMEWORK",
+    "canonical_name": "NVIDIA TensorRT-LLM",
+    "canonical_url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-21T08:04:29Z",
+        "subject_id": "tensorrt-llm",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
+      "source_class": "PRIMARY_REPOSITORY",
+      "title": "NVIDIA TensorRT-LLM v1.4.0rc8 prerelease (W51 release-line follow-up)",
+      "published_at": "2026-12-21T08:04:29Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "NVIDIA published TensorRT-LLM v1.4.0rc8 as a prerelease on 2026-12-21T08:04:29Z, following the W51-selected v1.4.0rc7 line.",
+      "subject_id": "tensorrt-llm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured GitHub Releases API JSON metadata."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "Release notes list model-support additions including Kimi K3.1 Pro NVFP4 on GB300, Qwen4-35B-A3B BF16/FP8 on GB300, Nemotron Shortcut on Rubin, DeepSeek-V4.1-Flash NVFP4 SM103 targets, MiniMax-M3.1-Flash NVFP4 and Cosmos3 Nano Sim Bimanual.",
+      "subject_id": "tensorrt-llm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured TensorRT-LLM release notes body."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "Release notes list breaking API changes and known issues including KV cache manager V2 crashes/OOMs with chunked prefill, MTP speculative-decoding failures on 80GB, GLM-5.3-Flash NVFP4 load time and long-context stats hangs.",
+      "subject_id": "tensorrt-llm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PROJECT_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured TensorRT-LLM release notes Known Issues/API sections."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Project-reported prerelease notes; not a stable release and independent benchmarks were not captured.",
+      "subject_id": "tensorrt-llm",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify TensorRT-LLM v1.4.0rc8 release timestamp, model-support additions, API/breaking changes and known issues from captured GitHub Releases JSON.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-tensorrt-llm-v1-4-0rc8; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "tensorrt-llm"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}

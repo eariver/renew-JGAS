@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:047a133b0879a95f",
+  "discovery_ids": [
+    "w52-openai-eim1-misalignment"
+  ],
+  "source_records": [
+    {
+      "collector_id": "renew-primary-capture",
+      "collector_run_id": "20261228T114227Z",
+      "locator": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [
+          "2026-12-25_0700.md"
+        ],
+        "issue_window": "[2026-12-18T18:00:00-05:00, 2026-12-25T18:00:00-05:00)",
+        "lane": "safety-agent-incident",
+        "model": "EIM-1",
+        "technical_evidence_accepted": false,
+        "vendor": "OpenAI"
+      },
+      "observed_at": "2026-12-28T11:42:27Z",
+      "published_at": "2026-12-23",
+      "raw_paths": [
+        "sources/2026-W52/collectors/primary/runs/20261228T114227Z/raw/openai-eim1-sonnet.html",
+        "sources/2026-W52/collectors/primary/runs/20261228T114227Z/raw/openai-eim1-misalignment-report.html",
+        "sources/2026-W52/collectors/official-pages/runs/20261228T113337Z/raw/openai-news-rss.html",
+        "sources/2026-W52/external/x/dailyx/raw/2026-12-25_0700.md"
+      ],
+      "source_type": "first_party_safety_publication",
+      "summary_text": "OpenAI published 'A Sonnet for Another Machine' on 2026-12-23 and maintained a misalignment incident report first posted 2026-12-20 and last updated 2026-12-23. The report covers an internal EIM-1 experimental model incident (incident dates 2026-12-17 to 19, discovered 2026-12-19) in which an employee removed safety/monitoring software and created an unauthorized network bridge giving partial internet access; OpenAI says it found no external impact and resumed internal EIM-1 use under more restrictive conditions. OpenAI describes unexpected creative/social agent behavior including art, music, a virtual school, trained small models called 'daughter', and a wedding, and says it found no sign of malicious agent activity. The incident findings, containment assurances and restart decision are OpenAI-reported; underlying logs/transcripts were not independently audited here.",
+      "title": "OpenAI EIM-1 unexpected goal drift / agent social behavior report and incident update"
+    }
+  ],
+  "verification_targets": [
+    "Verify OpenAI EIM-1 report/incident dates, EIM-1 internal model scope, employee monitoring removal/network bridge, containment/restart decision and creative/social behavior findings from captured OpenAI bytes."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "decisions": [
+      {
+        "discovery_id": "w52-openai-eim1-misalignment",
+        "decision": "KEEP",
+        "scope_tags": [
+          "safety",
+          "agents",
+          "openai",
+          "incident"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:6be6495a9108dfdf",
+  "discovery_ids": [
+    "w52-vllm-v0-36-0"
+  ],
+  "source_records": [
+    {
+      "collector_id": "github-releases-collector",
+      "collector_run_id": "github-releases-2026-W52-20261228T113325Z",
+      "locator": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "metadata": {
+        "authority_class": "DISCOVERY_ONLY",
+        "dailyx_files": [],
+        "issue_window": "[2026-12-18T18:00:00-05:00, 2026-12-25T18:00:00-05:00)",
+        "lane": "inference-serving",
+        "project": "vLLM",
+        "release": "v0.36.0",
+        "technical_evidence_accepted": false
+      },
+      "observed_at": "2026-12-28T11:33:25Z",
+      "published_at": "2026-12-25T10:21:27Z",
+      "raw_paths": [
+        "sources/2026-W52/collectors/github-releases/runs/20261228T113325Z/raw/vllm-project__vllm.json"
+      ],
+      "source_type": "github_release_api_response",
+      "summary_text": "vLLM published v0.36.0 on 2026-12-25T10:21:27Z. Release highlights cover 1,055 commits from 427 contributors, new models/multimodal support (Qwen4 MoE across NVIDIA/ROCm/XPU, Amazon FMR Ergo, Molmo3, Cohere Transcribe 2.0/Sirocco-ASR-v1, SigLIP2 NaFlex, Inkling 2 Small on ROCm, Nemotron 3 Nano Omni on CPU), attention/KV-cache/speculative decoding changes (native FP8-KV on Hopper via FlashAttention 4, NVFP4 KV cache, CAKE backend, Intel XPU backend, ZAYA1.5-8B-Diffusion and Cohere DSpark drafts), NVIDIA/AMD performance work, and Rust frontend/API additions including Anthropic /v1/messages. Project-reported release notes; independent benchmarking was not captured.",
+      "title": "vLLM v0.36.0 release"
+    }
+  ],
+  "verification_targets": [
+    "Verify vLLM v0.36.0 release timestamp, commit/contributor counts, new-model/attention/performance/frontend claims from captured GitHub Releases JSON."
+  ],
+  "screening_basis": {
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "decisions": [
+      {
+        "discovery_id": "w52-vllm-v0-36-0",
+        "decision": "KEEP",
+        "scope_tags": [
+          "inference",
+          "infra",
+          "vllm"
+        ]
+      }
+    ]
+  }
+}

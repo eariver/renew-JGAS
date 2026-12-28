@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "evidence_task_id": "evidence:2026-W52:d46d4d03810c5d12",
+  "basis": {
+    "task_sha256": "733c4a3492b7bd569079e6d1f47d4ea3ec75a5d66fa8f9af16690df0773cb527",
+    "screening_acceptance_sha256": "6b897edadabbd9696905e043e514aa083bd9d1acbb1c4598af6997dbc59c7440",
+    "prompt_sha256": "fc2129ff2d21791a45a8ae2dd754dd7fca1a6101594408b3f51aa13f38a4a64b",
+    "result_contract_sha256": "48568a0ea687257fd368e3d2ea33f560e7c9806aa3a9b9e81136f05f052abc91"
+  },
+  "status": "VERIFIED",
+  "entities": [
+    {
+      "entity_id": "linear-indexer",
+      "canonical_name": "Linear Indexer for DeepSeek Sparse Attention",
+      "entity_type": "PAPER",
+      "organization": null,
+      "canonical_url": "https://arxiv.org/abs/2612.38694"
+    }
+  ],
+  "artifact": {
+    "primary_subject_id": "linear-indexer",
+    "artifact_type": "PAPER",
+    "canonical_name": "Linear Indexer for DeepSeek Sparse Attention",
+    "canonical_url": "https://arxiv.org/abs/2612.38694"
+  },
+  "temporal": {
+    "observed_at": "2026-12-28T11:49:25Z",
+    "events": [
+      {
+        "event_id": "event-1",
+        "event_type": "SOURCE_PUBLICATION_OR_RELEASE",
+        "event_date": "2026-12-23T09:29:52Z",
+        "subject_id": "linear-indexer",
+        "subject_role": "PRIMARY_SUBJECT",
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://arxiv.org/abs/2612.38694",
+      "source_class": "PRIMARY_PAPER",
+      "title": "arXiv:2612.38694 Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+      "published_at": "2026-12-23T09:29:52Z",
+      "accessed_at": "2026-12-28T11:49:25Z",
+      "role": "Discovery-bounded source used for factual verification"
+    }
+  ],
+  "claims": [
+    {
+      "statement_id": "claim-1",
+      "text": "arXiv:2612.38694 was submitted 2026-12-23T09:29:52Z.",
+      "subject_id": "linear-indexer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "PRIMARY_FACT",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract page."
+    },
+    {
+      "statement_id": "claim-2",
+      "text": "The authors report DeepSeek's Lightning Indexer accounts for 33.3% of prefill GPU busy time at 256K context in a DeepSeek-V4-Flash profile.",
+      "subject_id": "linear-indexer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract."
+    },
+    {
+      "statement_id": "claim-3",
+      "text": "The authors introduce Linear Indexer, a training-free method folding 64 weighted query heads into one linear score while preserving retrieval, optionally reranking an enlarged shortlist with the original scorer, and report prefill acceleration.",
+      "subject_id": "linear-indexer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "AUTHOR_CLAIM",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Captured arXiv abstract."
+    }
+  ],
+  "metrics": [],
+  "limitations": [
+    {
+      "statement_id": "limitation-1",
+      "text": "Results are author-reported and independent replication was not captured; measurements are tied to the profiled model/context.",
+      "subject_id": "linear-indexer",
+      "subject_role": "PRIMARY_SUBJECT",
+      "evidence_class": "INFERENCE",
+      "source_ids": [
+        "src-1"
+      ],
+      "context": "Evidence boundary retained for downstream editorial use."
+    }
+  ],
+  "verification": {
+    "targets": [
+      {
+        "target": "Verify arXiv:2612.38694 submission date, Lightning Indexer 33.3% prefill profile, Linear Indexer training-free head-folding/reranking method and reported acceleration claims from captured arXiv bytes.",
+        "status": "VERIFIED",
+        "finding": "Captured W52 discovery-bounded bytes confirm the stated dates, attribution and factual claims for w52-arxiv-linear-indexer; vendor/project/author claims remain attributed and independent replication was not captured.",
+        "subject_ids": [
+          "linear-indexer"
+        ],
+        "source_ids": [
+          "src-1"
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "contradictions": []
+  }
+}
