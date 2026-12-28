@@ -3,7 +3,7 @@
   "issue_id": "2026-W51",
   "research_profile": "WEEKLY",
   "publication_profile": "WEEKLY_MAGAZINE",
-  "lifecycle_state": "RELEASE_CANDIDATE",
+  "lifecycle_state": "FROZEN",
   "profile": {
     "path": "sources/2026-W51/production-profile.json",
     "sha256": "a39904eda0b4efcc07f57864743a76b7e71dd6b3766a190e42b9706657069bc1"
@@ -24,18 +24,21 @@
   },
   "human_gates": {
     "architecture_review": "approved",
-    "publication_preview": "pending"
+    "publication_preview": "approved"
   },
   "human_gate_provenance": {
     "architecture_review": {
       "path": "sources/2026-W51/gates/architecture-approval.json",
       "sha256": "731b7b3d4941381155d5ff8952d6fa7e0230a8f7723c3e11938d8655b0fce508"
     },
-    "publication_preview": null
+    "publication_preview": {
+      "path": "sources/2026-W51/gates/publication-preview-approval.json",
+      "sha256": "e36b3c707efcbf2d2c076bd4fbdb12a3c6a511728624b34407e6aa79c799c266"
+    }
   },
   "target_gate": "ARCHITECTURE_REVIEW",
-  "next_action": "PUBLICATION_PREVIEW",
-  "terminal_reason": "HUMAN_GATE_REACHED",
+  "next_action": "stage:release",
+  "terminal_reason": null,
   "exception_gate": {
     "status": "inactive",
     "reason": null
@@ -50,8 +53,8 @@
     "architecture": "passed",
     "draft": "passed",
     "validation": "passed",
-    "publication_preview": "pending",
-    "freeze": "pending",
+    "publication_preview": "passed",
+    "freeze": "passed",
     "release": "pending"
   },
   "checkpoint_provenance": {
@@ -91,8 +94,14 @@
       "path": "sources/2026-W51/orchestration/v2/checkpoints/DRAFT_COMPLETE.json",
       "sha256": "2baa72192805b32ff71d62d177fedbe491aed1328d543ebd2aa54fc068af81c9"
     },
-    "publication_preview": null,
-    "freeze": null,
+    "publication_preview": {
+      "path": "sources/2026-W51/gates/publication-preview-approval.json",
+      "sha256": "e36b3c707efcbf2d2c076bd4fbdb12a3c6a511728624b34407e6aa79c799c266"
+    },
+    "freeze": {
+      "path": "sources/2026-W51/orchestration/v2/checkpoints/RELEASE_CANDIDATE.json",
+      "sha256": "9b1f52ca76051cfe9219bf53f56248a1b2d9dcea47397289be18e3924237d52b"
+    },
     "release": null
   },
   "legacy_compatibility": {
@@ -155,6 +164,12 @@
       "to": "RELEASE_CANDIDATE",
       "recorded_at": "2026-12-28T06:56:43Z",
       "repository_commit_sha": "5384feceeea07ef1f4bf6c6d9522c858f2cc1373"
+    },
+    {
+      "from": "RELEASE_CANDIDATE",
+      "to": "FROZEN",
+      "recorded_at": "2026-12-28T11:18:57Z",
+      "repository_commit_sha": "a6bcfd98f3f1f0552284fac0c28f183b772fd839"
     }
   ]
 }
