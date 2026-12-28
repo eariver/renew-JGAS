@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0-rc1",
+  "issue_id": "2026-W52",
+  "from_state": "DRAFT_COMPLETE",
+  "to_state": "VALIDATED_DRAFT",
+  "checkpoints": [
+    "validation"
+  ],
+  "recorded_at": "2026-12-28T12:44:39Z",
+  "implementation": {
+    "repository_commit_sha": "afe7e2e468e37da04156875c266c0fb0811ca66b",
+    "orchestrator_version": "survey-production-core-v2/0.15-postintegration-transport-thematic"
+  },
+  "contract": {
+    "pipeline_contract_version": "2.0-rc1",
+    "pipeline_contract_sha256": "3adfbda22131eac4017ef867aef2ebb2f346f884731c4ea8343e9062392eabd5",
+    "quality_contract_version": "2.0-rc1",
+    "quality_contract_sha256": "b5b955d524fb438c0f1b2c9490bea1da2083e79028d67a55ca424bbfc20f2958",
+    "research_profile_version": "2.0-rc1",
+    "research_profile_sha256": "666f8a064b190ffd35216e26d6fdf2dd0fa932cac7b1b0d6448e262ded77b9a8",
+    "publication_profile_version": "2.0-rc1",
+    "publication_profile_sha256": "99adff93ff443e02bdcce639ce5fc4d4c959ee45a804da70efc4277db57fdddb"
+  },
+  "artifacts": [
+    {
+      "name": "publication-pdf",
+      "path": "surveys/weekly/2026-W52/main.pdf",
+      "sha256": "d5bbb8613e89293e1a5a241a594755b03e5329344fd9d0166e60dfc43f6035a8"
+    },
+    {
+      "name": "quality-regression-bundle",
+      "path": "sources/2026-W52/publication/v2/quality-regression-bundle-v2.json",
+      "sha256": "328bf3e6aa10f912165dcd127e38fc4af585de3e2468b373f77e2e2b60302258"
+    },
+    {
+      "name": "reader-manuscript",
+      "path": "sources/2026-W52/publication/v2/reader-manuscript-v2.json",
+      "sha256": "a096f666f3b2f6e441abef251f713bc5467038c0d8ef8524d2061ada5598507e"
+    },
+    {
+      "name": "reader-surface-gate",
+      "path": "sources/2026-W52/publication/v2/reader-surface-gate-v2.json",
+      "sha256": "0253dc1e5eb6a1aa5542b3f809df8a2b9a974ec16ed118a1245efd4dd2018db6"
+    },
+    {
+      "name": "semantic-review",
+      "path": "sources/2026-W52/publication/v2/semantic-editorial-review-v2.json",
+      "sha256": "83b6cb2d344b186b2e4989bfc71b3efaf945c130d3e51ca252f57637c0e3cf2e"
+    },
+    {
+      "name": "validated-source",
+      "path": "surveys/weekly/2026-W52/main.tex",
+      "sha256": "08b3ddefc5f63f9193e295e6bdea8ab238278266306209e4506a888765a75b86"
+    },
+    {
+      "name": "visual-review",
+      "path": "sources/2026-W52/publication/v2/visual-review-v2.json",
+      "sha256": "18539fc73c3b3a1e12109904ff11c1ae09bd6efef0e8ddca8c1d428ca7be6643"
+    }
+  ],
+  "reviews": [
+    {
+      "check_id": "CORE_STAGE_CONTRACT",
+      "kind": "DETERMINISTIC",
+      "status": "PASS",
+      "executor": "renew-JGAS-DeepSeek local stage validation",
+      "evidence": "survey_stage_validation_v2 PASS on exact current bytes; validated Weekly reader manuscript (16 approved Architecture must-cover requirements FULFILLED; FINAL_SYNTHESIS and WEEKLY_COMMUNITY_MOVEMENT FULFILLED) SHA-256 a096f666f3b2f6e441abef251f713bc5467038c0d8ef8524d2061ada5598507e, exact validated main.tex SHA-256 08b3ddefc5f63f9193e295e6bdea8ab238278266306209e4506a888765a75b86, real 19-page/359,845-byte TinyTeX LuaLaTeX/Biber PDF SHA-256 d5bbb8613e89293e1a5a241a594755b03e5329344fd9d0166e60dfc43f6035a8 with clean final log, deterministic quality bundle SHA-256 328bf3e6aa10f912165dcd127e38fc4af585de3e2468b373f77e2e2b60302258 (bundle_sha256 51d9f61c9fa65cf577a148795d362bc656e1ad4b127a07e0b02e4c0ce832bfe6), semantic-editorial review (11 expected checks PASS) SHA-256 83b6cb2d344b186b2e4989bfc71b3efaf945c130d3e51ca252f57637c0e3cf2e (review_sha256 ad3d707ac80d8764c4246359d12a2ae73340d6ba1da5513b72c4aa71a8f55fbe), visual review (2 expected checks PASS) SHA-256 18539fc73c3b3a1e12109904ff11c1ae09bd6efef0e8ddca8c1d428ca7be6643 (review_sha256 60c3c079e3716d29a90dad7c86e3f574e915da8974ad62f86ba41158c266956e), and reader-surface gate (PASSED, zero findings) SHA-256 0253dc1e5eb6a1aa5542b3f809df8a2b9a974ec16ed118a1245efd4dd2018db6 (gate_sha256 f4e6d47bf0387ab2003e1dd138640b64a39c83669f3ac6a5cbeee425a99d1bb4); closing summary 今週の総括 before references with three paragraphs preserving the exact approved 12,702-character current_interpretation (TeX escaping only) plus two additional whole-issue paragraphs; stage validation report SHA-256 b8b7fa0eaa16a88782c270324c469ede24a636143161dfe3e2569e075a5db5cb",
+      "result": {
+        "path": "sources/2026-W52/orchestration/v2/stage-validation/DRAFT_COMPLETE-report.json",
+        "sha256": "b8b7fa0eaa16a88782c270324c469ede24a636143161dfe3e2569e075a5db5cb"
+      }
+    }
+  ],
+  "summary": "Validated 2026-W52 Weekly reader manuscript, exact generated LuaLaTeX/Biber source and real 19-page PDF with clean final log, deterministic QA bundle, semantic-editorial and visual reviews, and zero-finding Reader-Surface Gate; closing summary 今週の総括 before references preserves exact 12,702-character current_interpretation plus two synthesis paragraphs; advance DRAFT_COMPLETE -> VALIDATED_DRAFT only."
+}
